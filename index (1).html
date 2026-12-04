@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is it a scam?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calm and clear for anyone, from a teenager to a grandmother
+   IDEA a postal inspection desk: the message laid on the counter and stamped with a verdict
+   PICTURE the pasted message as a phone bubble with the suspicious parts marked, and a big rubber stamp
+   COLOUR steel panel, black ink, white paper, alarm red; amber and green for the other two stamps
+   TYPE Inter Tight 800 for titles and stamp, Inter for text
+   LAYOUT laptop: message and stamp left, reasons right; phone: title, message, stamp, reasons, actions */
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#ffffff,#22272b);--ink:light-dark(#0d0f11,#eef1f3);--soft:light-dark(#4a5560,#a9b3bc);--line:light-dark(#b9c2ca,#38414a);--red:light-dark(#d81f14,#ff5a4f);--amber:light-dark(#a86a00,#f2b13a);--green:light-dark(#1b7a43,#4cc77f);--bubble:light-dark(#eef1f4,#2c3237);--redbg:light-dark(#ffe1de,#4a1f1c);--ambbg:light-dark(#fff0c9,#46381a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+a{color:inherit}
+button{font:600 16px/1 Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.main{background:var(--ink);color:var(--panel)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px}
+.top h1{font-size:clamp(36px,6vw,52px);font-weight:800}
+.top p{margin:8px 0 0;max-width:58ch;color:var(--soft)}
+.priv{font-size:14px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--panel)}
+</style>
+<header class="band" style="padding-bottom:0">
+  <div class="wrap top">
+    <div>
+      <h1>Is it a scam?</h1>
+      <p>Paste the text, WhatsApp or email you got. We highlight what looks suspicious and show you how to check it without clicking anything.</p>
+    </div>
+    <span class="priv">Checked on your device. Your message is never sent anywhere.</span>
+  </div>
+</header>
+
+<style>
+.desk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){.desk{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,24px)}
+label.lab{display:block;font-weight:600;margin-bottom:8px}
+textarea{width:100%;min-height:120px;font:16px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bubble);color:var(--ink);resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ex{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;font-size:14px;color:var(--soft)}
+.ex button{min-height:36px;font-size:14px;font-weight:500;padding:0 12px;border-color:var(--line)}
+.view{position:relative;margin-top:20px;padding-top:8px}
+.phone{background:var(--bubble);border-radius:18px 18px 18px 4px;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:560px;min-height:80px}
+.phone:empty::before{content:"Your message will appear here with the suspicious parts marked.";color:var(--soft)}
+mark{border-radius:4px;padding:0 2px;color:inherit}
+mark.r{background:var(--redbg);box-shadow:inset 0 -2px 0 var(--red)}
+mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
+.stamp{display:inline-block;margin-top:18px;border:5px double currentColor;border-radius:12px;padding:10px 18px 12px;transform:rotate(-4deg);font-family:"Inter Tight",sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1;animation:hit .35s ease-out}
+.stamp b{display:block;font-size:clamp(28px,5vw,40px)}
+.stamp span{display:block;font-size:15px;font-weight:600;margin-top:6px;font-family:Inter,sans-serif}
+.stamp.r{color:var(--red)}.stamp.a{color:var(--amber)}.stamp.g{color:var(--green)}
+@keyframes hit{from{transform:rotate(-4deg) scale(1.6);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}
+.why h2{font-size:24px;margin-bottom:12px}
+.why ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.why li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;align-items:start}
+.why li i{width:14px;height:14px;border-radius:50%;margin-top:5px;background:var(--soft)}
+.why li.r i{background:var(--red)}.why li.a i{background:var(--amber)}.why li.g i{background:var(--green)}
+.why li code{font:500 14px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;background:var(--bubble);padding:1px 5px;border-radius:4px}
+.check{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.check h3{font-size:19px;margin-bottom:10px}
+.trk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.trk code{font:600 15px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.trk a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--ink);color:var(--panel);text-decoration:none;font-weight:600}
+.small{font-size:14px;color:var(--soft)}
+</style>
+<main class="band">
+  <div class="wrap desk">
+    <section class="card" aria-label="Message">
+      <label class="lab" for="msg">The message you received</label>
+      <textarea id="msg" spellcheck="false" placeholder="Paste the whole message here, including any link"></textarea>
+      <div class="row">
+        <button class="main" id="go" type="button">Check it</button>
+        <button id="clear" type="button">Clear</button>
+      </div>
+      <div class="ex" id="ex"><span>Try an example:</span></div>
+      <div class="view">
+        <div class="phone" id="out" aria-live="polite"></div>
+        <div id="stamp"></div>
+      </div>
+    </section>
+    <section class="card why" aria-label="Result">
+      <h2 id="whyT">Why</h2>
+      <ul id="why"></ul>
+      <div class="check" id="check"></div>
+    </section>
+  </div>
+</main>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.rules h2{font-size:clamp(26px,3.6vw,34px);grid-column:1/-1}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.rule h3{font-size:18px;margin-bottom:6px}
+.rule p{margin:0;color:var(--soft)}
+.rule.alert{border-color:var(--red)}
+.rule.alert h3{color:var(--red)}
+.tel{font:800 28px "Inter Tight",sans-serif;white-space:nowrap;color:var(--ink)}
+.sites{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sites a{font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:var(--bubble)}
+footer{font-size:14px;color:var(--soft)}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="wrap rules">
+    <h2>Rules for any message</h2>
+    <div class="rule"><h3>Don’t tap the link</h3><p>Even if it looks real. Type the official address yourself or open the official app, and look for the parcel, fine or notice there.</p></div>
+    <div class="rule"><h3>Nobody bills you by text</h3><p>Postal services, banks, tax offices and toll companies don’t ask you to pay a small fee or enter card details through a link in a message.</p></div>
+    <div class="rule"><h3>Check the number</h3><p>If you are expecting a parcel, compare the tracking number with the one the shop gave you. If the official site can’t find it, be suspicious.</p></div>
+    <div class="rule alert"><h3>Already tapped and typed details?</h3><p>Call your bank now to block the card. If you entered a password, change it. You can forward scam texts to</p><p class="tel">7726</p><p>in the US, UK and several other countries. In Spain, call 017.</p></div>
+    <div class="rule" style="grid-column:1/-1"><h3>Official delivery websites</h3><p>Open one from here and paste your tracking number into its search box.</p><div class="sites" id="sites"></div></div>
+  </div>
+</section>
+
+<footer class="band" style="padding-top:0">
+  <div class="wrap">This tool looks for common scam signs, but it can’t promise a message is safe. When in doubt, don’t tap, and go to the official website yourself. The examples are real or typical scam messages, shown for learning.</div>
+</footer>
+
+<script>
+{
+/*CORE*/
+const OFF={usps:['usps.com'],ups:['ups.com'],fedex:['fedex.com'],dhl:['dhl.com','dhl.de','dhl.co.uk'],royalmail:['royalmail.com'],evri:['evri.com'],canadapost:['canadapost-postescanada.ca','canadapost.ca'],auspost:['auspost.com.au'],anpost:['anpost.com','anpost.ie'],correos:['correos.es','correos.com'],amazon:['amazon.com','amazon.co.uk','amazon.es','amazon.de','amazon.ca','amazon.com.au'],irs:['irs.gov'],hmrc:['hmrc.gov.uk','gov.uk'],chase:['chase.com'],bankofamerica:['bankofamerica.com'],wellsfargo:['wellsfargo.com'],hsbc:['hsbc.com','hsbc.co.uk'],barclays:['barclays.co.uk','barclays.com'],lloyds:['lloydsbank.com'],santander:['santander.co.uk','santander.com','bancosantander.es'],paypal:['paypal.com'],venmo:['venmo.com'],zelle:['zellepay.com'],booking:['booking.com'],airbnb:['airbnb.com','airbnb.co.uk'],netflix:['netflix.com'],apple:['apple.com','icloud.com'],microsoft:['microsoft.com','live.com'],google:['google.com'],whatsapp:['whatsapp.com'],ezpass:['e-zpassny.com','ezpassnj.com','ezpassva.com']};
+const NAME={usps:'USPS',ups:'UPS',fedex:'FedEx',dhl:'DHL',royalmail:'Royal Mail',evri:'Evri',canadapost:'Canada Post',auspost:'Australia Post',anpost:'An Post',correos:'Correos',amazon:'Amazon',irs:'the IRS',hmrc:'HMRC',chase:'Chase',bankofamerica:'Bank of America',wellsfargo:'Wells Fargo',hsbc:'HSBC',barclays:'Barclays',lloyds:'Lloyds',santander:'Santander',paypal:'PayPal',venmo:'Venmo',zelle:'Zelle',booking:'Booking.com',airbnb:'Airbnb',netflix:'Netflix',apple:'Apple',microsoft:'Microsoft',google:'Google',whatsapp:'WhatsApp',ezpass:'E-ZPass'};
+const MENTION=[[/\bUSPS\b|postal service/i,'usps'],[/\bUPS\b/,'ups'],[/fedex/i,'fedex'],[/\bDHL\b/i,'dhl'],[/royal\s?mail/i,'royalmail'],[/\bevri\b|\bhermes\b/i,'evri'],[/canada\s?post/i,'canadapost'],[/aus(?:tralia)?\s?post/i,'auspost'],[/\ban\s?post\b/i,'anpost'],[/\bcorreos\b/i,'correos'],[/\bamazon\b/i,'amazon'],[/\bIRS\b/,'irs'],[/\bHMRC\b/i,'hmrc'],[/\bchase\b/i,'chase'],[/bank of america|\bBofA\b/i,'bankofamerica'],[/wells\s?fargo/i,'wellsfargo'],[/\bhsbc\b/i,'hsbc'],[/barclays/i,'barclays'],[/lloyds/i,'lloyds'],[/santander/i,'santander'],[/paypal/i,'paypal'],[/venmo/i,'venmo'],[/\bzelle\b/i,'zelle'],[/booking\.com|\bbooking\b/i,'booking'],[/airbnb/i,'airbnb'],[/netflix/i,'netflix'],[/\bapple\b|icloud/i,'apple'],[/microsoft|outlook/i,'microsoft'],[/\bgoogle\b|gmail/i,'google'],[/whatsapp/i,'whatsapp'],[/e-?z\s?pass/i,'ezpass']];
+const SHORT=['bit.ly','tinyurl.com','t.co','cutt.ly','is.gd','shorturl.at','rb.gy','t.ly','ow.ly','s.id','goo.gl','tiny.cc','bit.do','rebrand.ly','short.gy','urlz.fr','l.ead.me'];
+const BADTLD=['top','xyz','info','click','online','site','live','icu','buzz','shop','vip','cc','cn','ru','sbs','cfd','bond','rest','monster','lat','tk','ml','ga','cf','gq','pw','club','fun','space','website','support','help','services','world','life','store','ws','cyou','mom','beauty','autos'];
+const TLD='com|net|org|gov|uk|ca|au|ie|us|es|eu|info|top|xyz|online|site|live|icu|click|shop|vip|cc|io|me|app|link|ly|gl|to|at|gd|id|co|de|pt|fr|ru|cn|bond|cfd|sbs|rest|monster|buzz|lat|life|world|store|support|help|services|pro|biz|ws|tk|ml|ga|cf|gq|pw|club|fun|space|website|tech|digital|cyou|mom|beauty|autos|lead\\.me';
+const URLRE=new RegExp("\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\/[^\\s<>\"']*|(?:https?:\\/\\/|www\\.)[^\\s<>\"']+|\\b[a-z0-9][a-z0-9-]*(?:\\.[a-z0-9-]+)*\\.(?:"+TLD+")\\b(?:\\/[^\\s<>\"']*)?","gi");
+const SIG=[
+ {re:/\b(?:pay(?:ment)?|fee|customs|duty|duties|charge|settle|outstanding balance|unpaid)\b/gi,lvl:'a',p:2,t:'It asks you to pay something. Real delivery, toll and tax services don’t collect fees through a link in a text.'},
+ {re:/[$£€]\s?\d+(?:[.,]\d{2})?|\d+[.,]\d{2}\s?(?:usd|gbp|eur|dollars|pounds|euros)\b/gi,lvl:'r',p:3,t:'A small amount of money appears. It’s the classic trick: pay a little so they can steal your card.'},
+ {re:/urgent|final notice|last (?:notice|warning)|immediately|within (?:24|48) ?h(?:ours)?|expires?|today only|act now|deadline/gi,lvl:'a',p:2,t:'It rushes you. They want you to act before you think.'},
+ {re:/\b(?:locked|suspended|disabled|blocked|restricted|deactivated|frozen)\b/gi,lvl:'a',p:2,t:'It threatens to lock or close something of yours.'},
+ {re:/(?:verify|update|confirm|validate)\s+(?:your|the)\s+(?:details|information|info|identity|account)|password|\bPIN\b|\bCVV\b|card (?:number|details)|(?:verification|security|one-time) code/gi,lvl:'r',p:4,t:'It asks for details, passwords or codes. No real company asks for those by message.'},
+ {re:/\bprize\b|you(?:’ve|'ve| have) won|\brefund\b|\breward\b|free gift|you are eligible|claim (?:your|now)/gi,lvl:'a',p:2,t:'It promises a prize, a gift or a refund.'},
+ {re:/\bhi (?:mum|mom|dad)\b|(?:new|changed my) (?:number|phone)|(?:lost|dropped|broke) my phone/gi,lvl:'r',p:5,t:'It’s the “Hi Mum, new number” scam. Call your child on their usual number before doing anything.'},
+ {re:/on hold|could not be delivered|unable to deliver|delivery (?:attempt|failed)|incomplete address|incorrect address|reschedule (?:your )?delivery|redelivery/gi,lvl:'a',p:2,t:'It says your parcel is on hold or couldn’t be delivered. That’s the favourite excuse.'},
+ {re:/\bfine\b|penalty|unpaid toll|\btoll\b|tax refund|tax return/gi,lvl:'a',p:2,t:'It mentions fines, tolls or tax. Those are sent through official channels, not random texts.'}
+];
+const NORM=s=>s.replace(/0/g,'o').replace(/1/g,'l').replace(/3/g,'e').replace(/4/g,'a').replace(/5/g,'s').replace(/rn/g,'m').replace(/vv/g,'w');
+const lev=(a,b)=>{const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]};
+const reg=h=>{const l=h.split('.');const n=/^(?:gob|gov|com|org|edu|co|net|ac)$/.test(l[l.length-2]||'')&&l.length>2?3:2;return l.slice(-n).join('.')};
+const officialOf=r=>Object.keys(OFF).find(k=>OFF[k].includes(r));
+function parseUrl(raw){
+  let u=raw.replace(/[.,;:!?)\]»”]+$/,'');
+  let rest=u.replace(/^https?:\/\//i,'');
+  let host=rest.split(/[\/?#]/)[0];
+  const at=host.includes('@');
+  if(at)host=host.split('@').pop();
+  host=host.replace(/:\d+$/,'').toLowerCase();
+  return {raw:u,host,at,http:/^http:\/\//i.test(u),reg:reg(host)};
+}
+function lookalike(host,r){
+  const out=[];
+  const toks=host.split(/[.\-]/).filter(Boolean);
+  toks.pop();
+  for(const k of Object.keys(OFF)){
+    if(OFF[k].includes(r))continue;
+    for(const t0 of toks){
+      const t=NORM(t0);
+      const hit=k.length<4?t===k:(t===k||(k.length>=5&&t.includes(k))||(k.length>=5&&t.length>=5&&lev(t,k)<=1));
+      if(hit){out.push(k);break}
+    }
+  }
+  return out;
+}
+function analyze(text){
+  const marks=[],reasons=[];let pts=0;const add=(lvl,p,t)=>{reasons.push({lvl,t});pts+=p};
+  const urls=[];for(const m of text.matchAll(URLRE)){const u=parseUrl(m[0]);if(!/[a-z]/i.test(u.host)&&!/^\d{1,3}(?:\.\d{1,3}){3}$/.test(u.host))continue;urls.push(u);marks.push({s:m.index,e:m.index+u.raw.length,c:'a',u})}
+  const mentioned=[...new Set(MENTION.filter(([re])=>re.test(text)).map(x=>x[1]))];
+  let strong=false;
+  for(const u of urls){
+    const off=officialOf(u.reg);const mk=marks.find(x=>x.u===u);
+    if(/^\d{1,3}(?:\.\d{1,3}){3}$/.test(u.host)){add('r',5,'The link is a bare IP address, '+u.host+', not a website name. Real companies don’t do that.');mk.c='r';strong=true;continue}
+    if(u.host.includes('xn--')){add('r',5,'The link uses look-alike letters from other alphabets, '+u.host+'.');mk.c='r';strong=true;continue}
+    if(u.at){add('r',4,'The link hides the real website behind an @. It actually goes to '+u.host+'.');mk.c='r'}
+    if(SHORT.includes(u.reg)||SHORT.includes(u.host)){add('a',3,'It’s a shortened link ('+u.host+'). You can’t see where it really goes.');continue}
+    const fake=lookalike(u.host,u.reg);
+    if(fake.length){add('r',6,'The link imitates '+NAME[fake[0]]+', but the real website is '+u.reg+', which isn’t theirs.');mk.c='r';strong=true;continue}
+    if(off){add('g',0,'The link is on the official '+NAME[off]+' domain ('+u.reg+'). A good sign, but not enough. Check it yourself on their site, without tapping.');mk.c='';
+      if(u.http)add('n',0,'It uses http rather than https. Official sites usually use https.');continue}
+    const tld=u.host.split('.').pop();
+    if(mentioned.length){add('r',5,'It claims to be from '+NAME[mentioned[0]]+', but the link goes to '+u.reg+', which isn’t their official site.');mk.c='r';strong=true}
+    else add('a',2,'The link goes to '+u.reg+'. It isn’t a well-known site, look at it closely.');
+    if(BADTLD.includes(tld)){add('a',2,'It ends in .'+tld+', an ending often used by scam sites.');mk.c='r'}
+    if(u.http)add('a',1,'It uses http rather than https.');
+  }
+  for(const s of SIG){let hit=false;for(const m of text.matchAll(s.re)){hit=true;marks.push({s:m.index,e:m.index+m[0].length,c:s.lvl})}if(hit)add(s.lvl,s.p,s.t)}
+  if(/tap|click|visit|go to|log ?in/i.test(text)&&urls.length)pts+=1;
+  const trk=[];const seen=new Set();
+  for(const m of text.matchAll(/\b(P[A-Z0-9]{22})\b/g)){if(!seen.has(m[1])){seen.add(m[1]);trk.push({n:m[1],k:'correos'})}}
+  for(const m of text.matchAll(/\b(?:(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-Z0-9]{10,30}|\d{18,34})\b/g)){if(!seen.has(m[0])){seen.add(m[0]);trk.push({n:m[0],k:''})}}
+  if(trk.length)add('a',2,'It’s a delivery notice with a tracking number, the most common hook. If you are expecting something, make sure the number matches the one the shop gave you, and look it up yourself on the official site.');
+  const v=!text.trim()?'':(strong||pts>=6)?'r':pts>=2?'a':'g';
+  return {v,pts,reasons,marks,trk,mentioned};
+}
+/*END*/
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const SITES=[['USPS','https://www.usps.com'],['UPS','https://www.ups.com'],['FedEx','https://www.fedex.com'],['DHL','https://www.dhl.com'],['Royal Mail','https://www.royalmail.com'],['Evri','https://www.evri.com'],['Canada Post','https://www.canadapost-postescanada.ca'],['Australia Post','https://auspost.com.au'],['An Post','https://www.anpost.com'],['Correos (Spain)','https://www.correos.es'],['Amazon','https://www.amazon.com']];
+$('sites').innerHTML=SITES.map(([n,u])=>'<a href="'+u+'" rel="noopener noreferrer">'+esc(n)+'</a>').join('');
+const VERD={r:['Very likely a scam','Don’t tap. Delete it.'],a:['Suspicious','Check it before you do anything.'],g:['No clear warning signs','Still, check it yourself on the official site.']};
+function render(){
+  const text=$('msg').value;const R=analyze(text);
+  const ms=R.marks.filter(m=>m.c).sort((a,b)=>a.s-b.s||b.e-a.e);let html='',pos=0;
+  for(const m of ms){if(m.s<pos)continue;html+=esc(text.slice(pos,m.s))+'<mark class="'+m.c+'">'+esc(text.slice(m.s,m.e))+'</mark>';pos=m.e}
+  html+=esc(text.slice(pos));$('out').innerHTML=text.trim()?html:'';
+  $('stamp').innerHTML=R.v?'<div class="stamp '+R.v+'" role="status"><b>'+VERD[R.v][0]+'</b><span>'+VERD[R.v][1]+'</span></div>':'';
+  const order={r:0,a:1,g:2,n:3};
+  const rs=R.reasons.slice().sort((a,b)=>order[a.lvl]-order[b.lvl]);
+  $('whyT').textContent=R.v?'Why':'Paste a message to start';
+  $('why').innerHTML=R.v?(rs.length?rs:[{lvl:'g',t:'We found no odd links and no requests for money or details.'}]).map(r=>'<li class="'+r.lvl+'"><i></i><span>'+esc(r.t)+'</span></li>').join(''):'<li><i></i><span>Copy the whole message, link included, and paste it in the box.</span></li>';
+  let ck='';
+  if(R.trk.length){ck='<h3>Check it yourself, without their link</h3>'+R.trk.slice(0,3).map(t=>'<div class="trk"><code>'+esc(t.n)+'</code>'+(t.k==='correos'?'<a href="https://www.correos.es/es/es/herramientas/localizador/envios/detalle?tracking-number='+encodeURIComponent(t.n)+'" rel="noopener noreferrer">Search on Correos</a>':'<button type="button" data-copy="'+esc(t.n)+'">Copy number</button>')+'</div>').join('')+'<p class="small">'+(R.trk.some(t=>t.k==='correos')?'This button opens the official Correos site, not the link in the message. If it finds nothing, be suspicious.':'Copy the number and paste it on the official site of your delivery company, listed below.')+'</p>'}
+  else if(R.mentioned.length){const k=R.mentioned[0];ck='<h3>Check it yourself, without their link</h3><p class="small">Type the official address of '+esc(NAME[k])+' yourself, <b>'+esc(OFF[k][0])+'</b>, or open their app.</p>'}
+  $('check').innerHTML=ck;$('check').style.display=ck?'':'none';
+}
+const EX=[
+ ['Parcel fee','USPS: Your package is on hold due to an incomplete address. To reschedule delivery, pay the $1.99 redelivery fee within 24 hours: https://usps.redeliver-track.top/home'],
+ ['Unpaid toll','Final notice: you have an unpaid toll of $6.95. Pay today to avoid a penalty: ezpass-tollpay.xyz/pay'],
+ ['Bank locked','HSBC: We detected unusual activity and your account has been suspended. Verify your details immediately at bit.ly/hsbc-secure'],
+ ['Hi Mum','Hi Mum, I dropped my phone and this is my new number. Save it. Can you do me an urgent favour?']
+];
+$('ex').insertAdjacentHTML('beforeend',EX.map((e,i)=>'<button type="button" data-ex="'+i+'">'+esc(e[0])+'</button>').join(''));
+$('ex').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;$('msg').value=EX[+b.dataset.ex][1];render()});
+$('check').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const n=b.dataset.copy;try{navigator.clipboard.writeText(n).then(()=>{b.textContent='Copied'},()=>{b.textContent='Press and hold the number to copy it'})}catch(err){b.textContent='Press and hold the number to copy it'}});
+$('go').addEventListener('click',render);
+$('clear').addEventListener('click',()=>{$('msg').value='';render();$('msg').focus()});
+let tm;$('msg').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(render,250)});
+$('msg').value=EX[1][1];render();
+}
+</script>
+</body>
+</html>
