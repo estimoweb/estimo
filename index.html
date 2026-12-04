@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Es timo?</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Pega el SMS, WhatsApp o correo sospechoso y te decimos si tiene pinta de timo y cómo comprobarlo sin pinchar en nada. Gratis y sin enviar tus datos a ningún sitio.">
+<meta name="theme-color" content="#d81f14">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 /* VOICE everyday, calm and clear for anyone, from a teenager to a grandmother
    IDEA a postal inspection desk: the message laid on the counter and stamped with a verdict
@@ -18,20 +20,25 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
 .band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
 a{color:inherit}
 button{font:600 16px/1 Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
 button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 button.main{background:var(--ink);color:var(--panel)}
+.btn{display:inline-flex;align-items:center;font:600 16px/1 Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+.btn:focus-within,.btn:hover{outline:3px solid var(--line)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
+.nav{display:flex;gap:8px;margin-top:18px;padding-bottom:2px}
+.nav a{flex:none;font-weight:600;font-size:15px;text-decoration:none;padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.nav a:hover{border-color:var(--ink)}
 .top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px}
 .top h1{font-size:clamp(36px,6vw,52px);font-weight:800}
 .top p{margin:8px 0 0;max-width:58ch;color:var(--soft)}
@@ -45,6 +52,7 @@ button.main{background:var(--ink);color:var(--panel)}
     </div>
     <span class="priv">Se analiza en tu móvil. El mensaje no se envía a ningún sitio.</span>
   </div>
+  <nav class="wrap nav scroll" aria-label="Secciones"><a href="#detector">Analizar un mensaje</a><a href="#circulan">Timos que circulan ahora</a><a href="#picado">Ya he picado, ¿qué hago?</a><a href="#reglas">Reglas de oro</a><a href="#como">Cómo funciona</a></nav>
 </header>
 
 <style>
@@ -79,20 +87,31 @@ mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
 .trk code{font:600 15px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 .trk a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--ink);color:var(--panel);text-decoration:none;font-weight:600}
 .small{font-size:14px;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.acts button{border-color:var(--line)}
+.wa{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#1f8a4c;color:#fff;font-weight:600;text-decoration:none}
+.wa:hover{background:#176b3b}
 </style>
-<main class="band">
+<main class="band" id="detector">
   <div class="wrap desk">
     <section class="card" aria-label="Mensaje">
       <label class="lab" for="msg">El mensaje que te ha llegado</label>
       <textarea id="msg" spellcheck="false" placeholder="Pega aquí el mensaje completo, con el enlace si lo tiene"></textarea>
       <div class="row">
         <button class="main" id="go" type="button">Analizar</button>
+        <label class="btn" for="img">Subir captura de pantalla</label>
+        <input type="file" id="img" accept="image/*" hidden>
         <button id="clear" type="button">Borrar</button>
       </div>
+      <p class="small" id="ocrSt">¿No sabes copiar el mensaje? Haz una captura de pantalla y súbela. Se lee en tu móvil, la imagen no se envía a ningún sitio.</p>
       <div class="ex" id="ex"><span>Probar con un ejemplo:</span></div>
       <div class="view">
         <div class="phone" id="out" aria-live="polite"></div>
         <div id="stamp"></div>
+        <div class="acts" id="acts" hidden>
+          <button type="button" id="speak">🔊 Leer en voz alta</button>
+          <a id="wa" class="wa" href="#" target="_blank" rel="noopener noreferrer">Avisar a mi familia por WhatsApp</a>
+        </div>
       </div>
     </section>
     <section class="card why" aria-label="Resultado">
@@ -116,7 +135,88 @@ mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
 .sites a{font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:var(--bubble)}
 footer{font-size:14px;color:var(--soft)}
 </style>
-<section class="band" style="padding-top:0">
+<style>
+.sec h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
+.sec .lead{margin:0 0 20px;color:var(--soft);max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.timo{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.timo h3{font-size:19px}
+.timo .sms{background:var(--bubble);border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.timo p{margin:0}
+.timo .src{font-size:14px;color:var(--soft)}
+.timo button{align-self:flex-start;min-height:40px;font-size:15px}
+.tip{margin-top:16px;background:var(--ambbg);border-radius:14px;padding:14px 18px}
+.acc{display:grid;gap:10px}
+.acc details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 18px}
+.acc summary{cursor:pointer;font:700 18px/1.3 "Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px 0;list-style-position:outside}
+.acc details[open] summary{border-bottom:1px solid var(--line)}
+.acc ol{margin:12px 0 16px;padding-left:22px;display:grid;gap:6px}
+.always{margin-top:16px;border:2px solid var(--red);border-radius:14px;padding:16px 18px;background:var(--panel)}
+.always h3{color:var(--red);font-size:19px;margin-bottom:6px}
+.always ul{margin:0;padding-left:20px}
+</style>
+<section class="band sec" id="circulan" style="padding-top:0">
+  <div class="wrap">
+    <h2>Timos que circulan ahora</h2>
+    <p class="lead">Los más repetidos según los avisos de INCIBE de 2026. Actualizado en diciembre de 2026. Los mensajes de ejemplo están escritos por nosotros imitando a los reales.</p>
+    <div class="grid" id="timos"></div>
+    <p class="tip"><b>Ojo con este truco.</b> A veces el SMS falso aparece dentro de la misma conversación que los mensajes de verdad de tu banco o de Hacienda. Los timadores pueden falsificar el nombre del remitente. Que salga en el hilo de siempre no significa que sea real.</p>
+  </div>
+</section>
+
+<section class="band sec" id="picado" style="padding-top:0">
+  <div class="wrap">
+    <h2>Ya he picado, ¿qué hago?</h2>
+    <p class="lead">Que no te dé vergüenza, le pasa a muchísima gente. Lo importante es actuar rápido. Elige lo que te ha pasado.</p>
+    <div class="acc">
+      <details><summary>Di los datos de mi tarjeta</summary><ol>
+        <li>Llama a tu banco ahora y pide que bloqueen la tarjeta. Usa el teléfono de la parte de atrás de la tarjeta o el de su app, nunca uno que venga en el mensaje.</li>
+        <li>Revisa los últimos movimientos y apunta los que no reconozcas.</li>
+        <li>Pon una denuncia en la Policía Nacional o la Guardia Civil con capturas del mensaje. La necesitarás para reclamar el dinero.</li>
+        <li>Si el banco no te devuelve lo robado, puedes reclamar ante el Banco de España.</li>
+      </ol></details>
+      <details><summary>Hice un Bizum o una transferencia</summary><ol>
+        <li>Llama a tu banco inmediatamente. Si ha pasado muy poco tiempo, a veces se puede frenar.</li>
+        <li>Guarda el justificante, el número al que enviaste el dinero y las capturas de la conversación.</li>
+        <li>Pon una denuncia con todo eso.</li>
+        <li>Bloquea al número y avisa a tu familia por si les escriben a ellos.</li>
+      </ol></details>
+      <details><summary>Llamé al número que venía o di un código por teléfono</summary><ol>
+        <li>Cuelga y no vuelvas a llamar a ese número.</li>
+        <li>Llama tú a tu banco desde su teléfono oficial y cuéntales qué códigos o datos diste.</li>
+        <li>Cambia las claves de tu banca online desde la app oficial.</li>
+        <li>Recuerda que tu banco nunca te pide códigos ni claves por teléfono.</li>
+      </ol></details>
+      <details><summary>Puse mi contraseña en la web del enlace</summary><ol>
+        <li>Entra en la web o app oficial y cambia esa contraseña ya.</li>
+        <li>Cámbiala también en cualquier otro sitio donde uses la misma.</li>
+        <li>Activa la verificación en dos pasos si el servicio la tiene.</li>
+        <li>Cierra las sesiones abiertas en otros dispositivos, suele estar en ajustes de seguridad.</li>
+      </ol></details>
+      <details><summary>Instalé una app o dejé que me controlaran el móvil</summary><ol>
+        <li>Pon el móvil en modo avión para cortar la conexión.</li>
+        <li>No entres en tu banco desde ese móvil. Llama al banco desde otro teléfono.</li>
+        <li>Desinstala la app que te hicieron instalar.</li>
+        <li>Pide ayuda gratis al 017. Si tienes dudas, restablece el móvil de fábrica después de guardar tus fotos.</li>
+      </ol></details>
+      <details><summary>Di mi DNI u otros datos personales</summary><ol>
+        <li>Pon una denuncia para que conste, por si alguien usa tu identidad.</li>
+        <li>Desconfía de llamadas o mensajes que usen esos datos para parecer de fiar.</li>
+        <li>Vigila tus cuentas y cualquier préstamo o alta que no hayas pedido.</li>
+      </ol></details>
+    </div>
+    <div class="always">
+      <h3>En todos los casos</h3>
+      <ul>
+        <li>Guarda capturas, números y enlaces antes de borrar nada.</li>
+        <li>Llama gratis al <b>017</b>, la línea de ayuda en ciberseguridad de INCIBE.</li>
+        <li>Después, bloquea al remitente y borra el mensaje.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="reglas">
   <div class="wrap rules">
     <h2>Lo que vale para cualquier mensaje</h2>
     <div class="rule"><h3>No pinches el enlace</h3><p>Aunque parezca de verdad. Entra tú en la web o la app oficial escribiendo la dirección, y busca allí el envío, la multa o el aviso.</p></div>
@@ -127,6 +227,37 @@ footer{font-size:14px;color:var(--soft)}
   </div>
 </section>
 
+<style>
+.como{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.como h2{grid-column:1/-1;font-size:clamp(26px,3.6vw,34px)}
+.como .rule ul{margin:8px 0 0;padding-left:20px;color:var(--soft)}
+.como .rule li{margin-bottom:4px}
+</style>
+<section class="band" style="padding-top:0" id="como">
+  <div class="wrap como">
+    <h2>Cómo funciona y tu privacidad</h2>
+    <div class="rule"><h3>Qué mira el detector</h3>
+      <ul>
+        <li>Si el enlace lleva a la web oficial o a una que la imita, con letras cambiadas, guiones o finales raros como .top.</li>
+        <li>Si te pide dinero, datos, claves o códigos, o te mete prisa.</li>
+        <li>Las excusas típicas de los timos que circulan, como el paquete retenido, la multa o la tarjeta sanitaria.</li>
+        <li>Los números de seguimiento, para que los compruebes tú en la web oficial.</li>
+      </ul>
+      <p style="margin-top:10px">Busca señales, no adivina. Un timo bien hecho puede pasar desapercibido, por eso siempre te decimos cómo comprobarlo tú.</p></div>
+    <div class="rule"><h3>Tu privacidad</h3>
+      <ul>
+        <li>El mensaje y las capturas se analizan dentro de tu móvil u ordenador. No se envían a ningún sitio.</li>
+        <li>No hay cookies, ni registro, ni estadísticas de visitas, ni publicidad.</li>
+        <li>Para leer capturas, la primera vez se descarga un lector de texto gratuito desde un servidor público. Tu imagen no viaja con él.</li>
+        <li>La web está alojada en GitHub Pages. Como cualquier servidor, registra datos técnicos de las visitas por seguridad. Nosotros no los vemos ni los guardamos.</li>
+      </ul></div>
+    <div class="rule"><h3>Instálala en tu móvil</h3>
+      <p>Abre esta web en el navegador del móvil y elige <b>Añadir a pantalla de inicio</b> o <b>Instalar aplicación</b>. En Android, después podrás mantener pulsado un SMS sospechoso, tocar <b>Compartir</b> y elegir <b>¿Es timo?</b>, sin copiar ni pegar.</p></div>
+    <div class="rule"><h3>Código abierto</h3>
+      <p>El código de la web es público, para que cualquiera pueda revisar que hace lo que dice. Es gratuita y no pide nada a cambio.</p></div>
+  </div>
+</section>
+
 <footer class="band" style="padding-top:0">
   <div class="wrap">Esta herramienta busca señales típicas de estafa, pero no puede garantizar que un mensaje sea seguro. Ante la duda, no pinches y ve tú a la web oficial. Los ejemplos son mensajes de estafa reales o típicos, con fines didácticos.</div>
 </footer>
@@ -134,9 +265,9 @@ footer{font-size:14px;color:var(--soft)}
 <script>
 {
 /*CORE*/
-const OFF={correos:['correos.es','correos.com'],correosexpress:['correosexpress.com'],seur:['seur.com'],gls:['gls-spain.es','gls-group.eu','gls-group.com'],mrw:['mrw.es'],dhl:['dhl.es','dhl.com'],ups:['ups.com'],fedex:['fedex.com'],nacex:['nacex.es'],cttexpress:['cttexpress.com'],inpost:['inpost.es'],amazon:['amazon.es','amazon.com'],agenciatributaria:['agenciatributaria.gob.es','agenciatributaria.es'],dgt:['dgt.es','dgt.gob.es'],bbva:['bbva.es','bbva.com'],ing:['ing.es'],santander:['bancosantander.es','santander.es','santander.com'],caixabank:['caixabank.es','caixabank.com'],sabadell:['bancsabadell.com'],unicaja:['unicajabanco.es'],bizum:['bizum.es'],paypal:['paypal.com','paypal.es'],booking:['booking.com'],airbnb:['airbnb.es','airbnb.com'],netflix:['netflix.com'],movistar:['movistar.es'],vodafone:['vodafone.es'],orange:['orange.es'],iberdrola:['iberdrola.es'],endesa:['endesa.com','endesaclientes.com'],naturgy:['naturgy.es'],apple:['apple.com','icloud.com'],microsoft:['microsoft.com','live.com'],google:['google.com']};
-const NAME={correos:'Correos',correosexpress:'Correos Express',seur:'SEUR',gls:'GLS',mrw:'MRW',dhl:'DHL',ups:'UPS',fedex:'FedEx',nacex:'Nacex',cttexpress:'CTT Express',inpost:'InPost',amazon:'Amazon',agenciatributaria:'Hacienda',dgt:'la DGT',bbva:'BBVA',ing:'ING',santander:'Santander',caixabank:'CaixaBank',sabadell:'Sabadell',unicaja:'Unicaja',bizum:'Bizum',paypal:'PayPal',booking:'Booking',airbnb:'Airbnb',netflix:'Netflix',movistar:'Movistar',vodafone:'Vodafone',orange:'Orange',iberdrola:'Iberdrola',endesa:'Endesa',naturgy:'Naturgy',apple:'Apple',microsoft:'Microsoft',google:'Google'};
-const MENTION=[[/correos\s+express/i,'correosexpress'],[/\bcorreos\b/i,'correos'],[/\bseur\b/i,'seur'],[/\bGLS\b/,'gls'],[/\bMRW\b/,'mrw'],[/\bDHL\b/i,'dhl'],[/\bUPS\b/,'ups'],[/\bfedex\b/i,'fedex'],[/\bnacex\b/i,'nacex'],[/\bctt\b/i,'cttexpress'],[/\binpost\b/i,'inpost'],[/\bamazon\b/i,'amazon'],[/hacienda|agencia tributaria/i,'agenciatributaria'],[/\bDGT\b|tr[aá]fico/i,'dgt'],[/\bbbva\b/i,'bbva'],[/\bING\b/,'ing'],[/santander/i,'santander'],[/caixabank|la caixa/i,'caixabank'],[/sabadell/i,'sabadell'],[/unicaja/i,'unicaja'],[/\bbizum\b/i,'bizum'],[/paypal/i,'paypal'],[/booking/i,'booking'],[/airbnb/i,'airbnb'],[/netflix/i,'netflix'],[/movistar/i,'movistar'],[/vodafone/i,'vodafone'],[/\borange\b/i,'orange'],[/iberdrola/i,'iberdrola'],[/endesa/i,'endesa'],[/naturgy/i,'naturgy'],[/\bapple\b|icloud/i,'apple'],[/microsoft|outlook/i,'microsoft'],[/\bgoogle\b|gmail/i,'google']];
+const OFF={correos:['correos.es','correos.com'],correosexpress:['correosexpress.com'],seur:['seur.com'],gls:['gls-spain.es','gls-group.eu','gls-group.com'],mrw:['mrw.es'],dhl:['dhl.es','dhl.com'],ups:['ups.com'],fedex:['fedex.com'],nacex:['nacex.es'],cttexpress:['cttexpress.com'],inpost:['inpost.es'],amazon:['amazon.es','amazon.com'],agenciatributaria:['agenciatributaria.gob.es','agenciatributaria.es'],dgt:['dgt.es','dgt.gob.es'],segsocial:['seg-social.es','seg-social.gob.es'],bbva:['bbva.es','bbva.com'],ing:['ing.es'],santander:['bancosantander.es','santander.es','santander.com'],caixabank:['caixabank.es','caixabank.com'],sabadell:['bancsabadell.com'],unicaja:['unicajabanco.es'],bizum:['bizum.es'],paypal:['paypal.com','paypal.es'],booking:['booking.com'],airbnb:['airbnb.es','airbnb.com'],netflix:['netflix.com'],movistar:['movistar.es'],vodafone:['vodafone.es'],orange:['orange.es'],iberdrola:['iberdrola.es'],endesa:['endesa.com','endesaclientes.com'],naturgy:['naturgy.es'],apple:['apple.com','icloud.com'],microsoft:['microsoft.com','live.com'],google:['google.com']};
+const NAME={correos:'Correos',correosexpress:'Correos Express',seur:'SEUR',gls:'GLS',mrw:'MRW',dhl:'DHL',ups:'UPS',fedex:'FedEx',nacex:'Nacex',cttexpress:'CTT Express',inpost:'InPost',amazon:'Amazon',agenciatributaria:'Hacienda',dgt:'la DGT',segsocial:'la Seguridad Social',bbva:'BBVA',ing:'ING',santander:'Santander',caixabank:'CaixaBank',sabadell:'Sabadell',unicaja:'Unicaja',bizum:'Bizum',paypal:'PayPal',booking:'Booking',airbnb:'Airbnb',netflix:'Netflix',movistar:'Movistar',vodafone:'Vodafone',orange:'Orange',iberdrola:'Iberdrola',endesa:'Endesa',naturgy:'Naturgy',apple:'Apple',microsoft:'Microsoft',google:'Google'};
+const MENTION=[[/correos\s+express/i,'correosexpress'],[/\bcorreos\b/i,'correos'],[/\bseur\b/i,'seur'],[/\bGLS\b/,'gls'],[/\bMRW\b/,'mrw'],[/\bDHL\b/i,'dhl'],[/\bUPS\b/,'ups'],[/\bfedex\b/i,'fedex'],[/\bnacex\b/i,'nacex'],[/\bctt\b/i,'cttexpress'],[/\binpost\b/i,'inpost'],[/\bamazon\b/i,'amazon'],[/hacienda|agencia tributaria|\bAEAT\b/i,'agenciatributaria'],[/\bDGT\b|tr[aá]fico/i,'dgt'],[/seguridad social|tarjeta sanitaria/i,'segsocial'],[/\bbbva\b/i,'bbva'],[/\bING\b/,'ing'],[/santander/i,'santander'],[/caixabank|la caixa/i,'caixabank'],[/sabadell/i,'sabadell'],[/unicaja/i,'unicaja'],[/\bbizum\b/i,'bizum'],[/paypal/i,'paypal'],[/booking/i,'booking'],[/airbnb/i,'airbnb'],[/netflix/i,'netflix'],[/movistar/i,'movistar'],[/vodafone/i,'vodafone'],[/\borange\b/i,'orange'],[/iberdrola/i,'iberdrola'],[/endesa/i,'endesa'],[/naturgy/i,'naturgy'],[/\bapple\b|icloud/i,'apple'],[/microsoft|outlook/i,'microsoft'],[/\bgoogle\b|gmail/i,'google']];
 const SHORT=['bit.ly','tinyurl.com','t.co','cutt.ly','is.gd','shorturl.at','rb.gy','t.ly','ow.ly','s.id','goo.gl','tiny.cc','bit.do','rebrand.ly','short.gy','urlz.fr','acortar.link','l.ead.me'];
 const BADTLD=['top','xyz','info','click','online','site','live','icu','buzz','shop','vip','cc','cn','ru','sbs','cfd','bond','rest','monster','lat','tk','ml','ga','cf','gq','pw','club','fun','space','website','support','help','services','world','life','store','ws','cyou','mom','beauty','autos'];
 const TLD='es|com|net|org|eu|info|top|xyz|online|site|live|icu|click|shop|vip|cc|io|me|app|link|ly|gl|to|at|gd|id|co|de|pt|fr|uk|us|ru|cn|bond|cfd|sbs|rest|monster|buzz|lat|life|world|store|support|help|services|pro|biz|ws|tk|ml|ga|cf|gq|pw|club|fun|space|website|tech|digital|cyou|mom|beauty|autos|lead\\.me';
@@ -150,7 +281,11 @@ const SIG=[
  {re:/premio|has (?:sido )?ganad|reembolso|devoluci[oó]n de|te corresponde|regalo/gi,lvl:'a',p:2,t:'Promete un premio, un regalo o una devolución.'},
  {re:/hola (?:mam[aá]|pap[aá])|(?:he cambiado|cambi[eé]) de (?:n[uú]mero|m[oó]vil|tel[eé]fono)|(?:este es|es) mi nuevo n[uú]mero|se me ha (?:ca[ií]do|roto) el m[oó]vil/gi,lvl:'r',p:5,t:'Es el timo del hijo o la hija con número nuevo. Llama al número de siempre antes de hacer nada.'},
  {re:/retenid[oa]|no (?:se ha podido|hemos podido|pudimos) entregar|direcci[oó]n (?:incorrecta|incompleta)|reprogramar (?:la )?entrega/gi,lvl:'a',p:2,t:'Dice que tu paquete está retenido o no se pudo entregar. Es la excusa favorita.'},
- {re:/\bmulta\b|sanci[oó]n|embargo/gi,lvl:'a',p:2,t:'Habla de multas o sanciones. La DGT y Hacienda notifican por sus canales oficiales.'}
+ {re:/\bmulta\b|sanci[oó]n|embargo/gi,lvl:'a',p:2,t:'Habla de multas o sanciones. La DGT y Hacienda notifican por sus canales oficiales.'},
+ {re:/(?:renov\w*|actualiz\w*|caduc\w*)\s+(?:de\s+|su\s+|tu\s+|la\s+)*tarjeta sanitaria|tarjeta sanitaria\s+(?:caduca|ha caducado|vence)/gi,lvl:'r',p:4,t:'Pide renovar la tarjeta sanitaria por un enlace. Es un timo que suplanta a la Seguridad Social, la tarjeta no se renueva así.'},
+ {re:/(?:falta|no consta|sin)\s+(?:el\s+)?n[uú]mero de (?:casa|portal|vivienda|puerta)/gi,lvl:'a',p:2,t:'Dice que falta el número de tu casa. Es la excusa de una campaña de timos de paquetería detectada por INCIBE.'},
+ {re:/ll[aá]m(?:e|a|enos|anos|ar)\s+(?:al|a este|urgentemente al)\s*(?:n[uú]mero|tel[eé]fono)?|contacte?\s+(?:con nosotros\s+)?(?:en el|al)\s+\d/gi,lvl:'a',p:2,t:'Te pide que llames a un número. Si dudas, llama tú al teléfono oficial que aparece en su web o en tu tarjeta, nunca al del mensaje.'},
+ {re:/\b(?:\+34\s?)?(?:80[367]|905)[\s.-]?\d{3}[\s.-]?\d{3}\b/g,lvl:'r',p:4,t:'Aparece un número de tarificación especial (803, 806, 807 o 905). Llamar ahí cuesta mucho dinero.'}
 ];
 const NORM=s=>s.replace(/0/g,'o').replace(/1/g,'l').replace(/3/g,'e').replace(/4/g,'a').replace(/5/g,'s').replace(/rn/g,'m').replace(/vv/g,'w');
 const lev=(a,b)=>{const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]};
@@ -165,8 +300,11 @@ function parseUrl(raw){
   host=host.replace(/:\d+$/,'').toLowerCase();
   return {raw:u,host,at,http:/^http:\/\//i.test(u),reg:reg(host)};
 }
+const LEGIT=['amazonaws.com','googleusercontent.com','googleapis.com','microsoftonline.com','office.com','applecdn.com'];
 function lookalike(host,r){
   const out=[];
+  if(LEGIT.includes(r))return out;
+  const compact=NORM(host.split('.').slice(0,-1).join('').replace(/-/g,''));
   const toks=host.split(/[.\-]/).filter(Boolean);
   toks.pop();
   for(const k of Object.keys(OFF)){
@@ -176,6 +314,7 @@ function lookalike(host,r){
       const hit=k.length<4?t===k:(t===k||(k.length>=5&&t.includes(k))||(k.length>=5&&t.length>=5&&lev(t,k)<=1));
       if(hit){out.push(k);break}
     }
+    if(!out.includes(k)&&k.length>=6&&compact.includes(k))out.push(k);
   }
   return out;
 }
@@ -229,7 +368,35 @@ function render(){
   if(R.trk.length){ck='<h3>Compruébalo tú, sin usar su enlace</h3>'+R.trk.slice(0,3).map(t=>'<div class="trk"><code>'+esc(t.n)+'</code>'+(t.k==='correos'?'<a href="https://www.correos.es/es/es/herramientas/localizador/envios/detalle?tracking-number='+encodeURIComponent(t.n)+'" rel="noopener noreferrer">Buscar en Correos</a>':'<button type="button" data-copy="'+esc(t.n)+'">Copiar número</button>')+'</div>').join('')+'<p class="small">'+(R.trk.some(t=>t.k==='correos')?'Este botón abre la web oficial de Correos, no el enlace del mensaje. Si sale “No encontramos resultados”, desconfía.':'Copia el número y pégalo en la web oficial de tu empresa de paquetería, más abajo.')+'</p>'}
   else if(R.mentioned.length){const k=R.mentioned[0];ck='<h3>Compruébalo tú, sin usar su enlace</h3><p class="small">Escribe tú la dirección oficial de '+esc(NAME[k])+' en el navegador, <b>'+esc(OFF[k][0])+'</b>, o entra en su app.</p>'}
   $('check').innerHTML=ck;$('check').style.display=ck?'':'none';
+  try{updActs(R)}catch(err){}
 }
+const TIMOS=[
+ {t:'Paquete con dirección incompleta',m:'Correos: su paquete no ha podido ser entregado porque falta el número de casa. Actualice su dirección y abone 1,79 € en correos-entregas.top',q:'Datos personales y de tu tarjeta con la excusa de un pago pequeño.',f:'INCIBE, campaña de paquetería'},
+ {t:'Hacienda tiene una comunicación para ti',m:'AEAT: tiene una notificación pendiente sobre su declaración. Consulte el documento aquí antes de 48 horas: agencia-tributaria-notificaciones.com',q:'Tus datos personales y bancarios.',f:'INCIBE, mayo de 2026'},
+ {t:'Renovar la tarjeta sanitaria',m:'Seguridad Social: su tarjeta sanitaria caduca este mes. Renuévela en el siguiente enlace para no perder la cobertura: segsocial-tarjeta.info',q:'Datos personales y, a veces, de la tarjeta bancaria.',f:'INCIBE, agosto de 2026'},
+ {t:'Multa de tráfico pendiente',m:'DGT: tiene una multa pendiente de pago. Abónela hoy con descuento para evitar el recargo: dgt-sanciones.online/pago',q:'Nombre, matrícula y datos de la tarjeta.',f:'INCIBE'},
+ {t:'Tu banco te pide que llames',m:'Banco: hemos bloqueado una operación sospechosa en su cuenta. Si no la reconoce, llame urgentemente al 911 234 567.',q:'Que des por teléfono tus claves o códigos, o que muevas tu dinero a una "cuenta segura".',f:'INCIBE'},
+ {t:'Hijo o hija con número nuevo',m:'Hola mamá, se me ha roto el móvil y este es mi número nuevo. Necesito que me hagas un Bizum urgente, luego te lo devuelvo.',q:'Que hagas un Bizum o una transferencia.',f:'INCIBE'}
+];
+$('timos').innerHTML=TIMOS.map((x,i)=>'<article class="timo"><h3>'+esc(x.t)+'</h3><div class="sms">'+esc(x.m)+'</div><p><b>Qué buscan:</b> '+esc(x.q)+'</p><p class="src">Fuente: '+esc(x.f)+'</p><button type="button" data-t="'+i+'">Probar en el detector</button></article>').join('');
+$('timos').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;$('msg').value=TIMOS[+b.dataset.t].m;render();$('detector').scrollIntoView({behavior:'smooth'})});
+const ocrSt=$('ocrSt');const OCRDEF=ocrSt.textContent;
+const loadTess=()=>new Promise((res,rej)=>{if(window.Tesseract)return res();const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
+async function readImg(file){
+  if(!file||!/^image\//.test(file.type))return;
+  ocrSt.textContent='Preparando el lector de capturas. La primera vez tarda un poco…';
+  try{
+    await loadTess();
+    const r=await window.Tesseract.recognize(file,'spa',{logger:m=>{if(m.status==='recognizing text')ocrSt.textContent='Leyendo la captura… '+Math.round(m.progress*100)+' %';}});
+    const t=(r.data&&r.data.text||'').trim();
+    if(!t){ocrSt.textContent='No hemos encontrado texto en la imagen. Prueba con una captura más nítida.';return}
+    $('msg').value=t;render();
+    ocrSt.textContent='Listo. Revisa el texto leído, a veces se cuela alguna letra mal.';
+  }catch(err){ocrSt.textContent='No se ha podido leer la captura. Prueba a copiar y pegar el texto del mensaje.'}
+}
+$('img').addEventListener('change',e=>{readImg(e.target.files[0]);e.target.value=''});
+$('msg').addEventListener('paste',e=>{const f=[...(e.clipboardData&&e.clipboardData.files||[])].find(x=>/^image\//.test(x.type));if(f){e.preventDefault();readImg(f)}});
+$('clear').addEventListener('click',()=>{ocrSt.textContent=OCRDEF});
 const EX=[
  ['SMS de Correos','Hola,\n\nTu envío PQ9L9B0492336990138010R remitido por M4CO, tiene prevista su entrega hoy 04/12/2026 antes de las 22:00 en el domicilio indicado.\nPara más información, pincha aquí http://www.correos.es/comun/localizador/track.asp?numero=PQ9L9B0492336990138010R'],
  ['Pago de aduanas','Correos: Su paquete está retenido en aduanas. Para reprogramar la entrega debe abonar la tasa de 1,99 € en las próximas 24 horas: https://correos-es.envios-pago.top/seguimiento'],
@@ -242,7 +409,39 @@ $('check').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');
 $('go').addEventListener('click',render);
 $('clear').addEventListener('click',()=>{$('msg').value='';render();$('msg').focus()});
 let tm;$('msg').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(render,250)});
-$('msg').value=EX[1][1];render();
+const SITE=/(^|\.)esuntimo\.es$|github\.io$/.test(location.hostname)?location.origin+location.pathname.replace(/index\.html$/,''):'https://esuntimo.es';
+const canSpeak='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
+let lastR=null;
+const plain=t=>t.replace(/\s+/g,' ').trim();
+function updActs(R){
+  lastR=R;
+  if(!R.v){$('acts').hidden=true;return}
+  $('acts').hidden=false;
+  $('speak').hidden=!canSpeak;
+  const top=R.reasons.filter(r=>(r.lvl==='r'||r.lvl==='a')&&!/[a-z0-9-]+\.[a-z]{2,}/i.test(r.t)).slice(0,2).map(r=>'• '+r.t).join('\n');
+  const fakeLink=R.reasons.some(r=>r.lvl==='r'&&/enlace/.test(r.t));
+  const head=R.v==='r'?'⚠️ Me ha llegado un mensaje que es muy probablemente un TIMO.':R.v==='a'?'⚠️ Me ha llegado un mensaje sospechoso, ojo si te llega algo parecido.':'Me ha llegado este mensaje y lo he comprobado.';
+  const name=R.mentioned&&R.mentioned.length?' Se hace pasar por '+NAME[R.mentioned[0]]+'.':'';
+  const txt=head+name+(fakeLink?' El enlace lleva a una web falsa.':'')+'\n'+(top?top+'\n':'')+'No pinches en enlaces de mensajes así. Si te llega uno raro, compruébalo aquí: '+SITE;
+  $('wa').href='https://wa.me/?text='+encodeURIComponent(txt);
+}
+$('speak').addEventListener('click',()=>{
+  if(!canSpeak||!lastR||!lastR.v)return;
+  try{
+    speechSynthesis.cancel();
+    const parts=[VERD[lastR.v][0]+'. '+VERD[lastR.v][1]].concat(lastR.reasons.filter(r=>r.lvl!=='n').slice(0,4).map(r=>plain(r.t)));
+    const u=new SpeechSynthesisUtterance(parts.join('. '));
+    u.lang='es-ES';u.rate=0.95;
+    const v=speechSynthesis.getVoices().find(x=>/^es(-|_)ES/i.test(x.lang))||speechSynthesis.getVoices().find(x=>/^es/i.test(x.lang));
+    if(v)u.voice=v;
+    speechSynthesis.speak(u);
+  }catch(err){}
+});
+let shared='';
+try{const q=new URLSearchParams(location.search);shared=[q.get('title'),q.get('text'),q.get('url')].filter(Boolean).join('\n').trim()}catch(err){}
+if(shared){$('msg').value=shared;render();try{history.replaceState(null,'',location.pathname)}catch(err){}}
+else{$('msg').value=EX[1][1];render();}
+if('serviceWorker' in navigator&&/^https:/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(err){}}
 }
 </script>
 </body>
