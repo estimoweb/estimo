@@ -1,1 +1,41 @@
+name: Actualizar listas de phishing
 
+on:
+  schedule:
+    - cron: '17 4 * * *'   # cada día a las 4:17 (hora UTC)
+  workflow_dispatch:        # botón para lanzarlo a mano desde la pestaña Actions
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: listas
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Descargar listas
+        run: python tools/actualizar_listas.py
+      - name: Guardar cambios
+        run: |
+          git config user.name "esuntimo-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add listas/dominios.json listas/fuentes.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios"
+          else
+            git commit -m "Listas de phishing actualizadas $(date -u +%Y-%m-%d)"
+            git push
+            # Los cambios hechos por este proceso no publican la web solos: se pide a GitHub Pages que la vuelva a publicar
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "No se pudo pedir la publicación, se hará en el próximo cambio"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
