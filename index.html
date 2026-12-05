@@ -64,7 +64,7 @@ button.main{background:var(--ink);color:var(--panel)}
     </div>
     <span class="priv">Se analiza en tu móvil. El mensaje no se envía a ningún sitio.</span>
   </div>
-  <nav class="wrap nav scroll" aria-label="Secciones"><a href="#detector">Analizar un mensaje</a><a href="#circulan">Timos que circulan ahora</a><a href="#picado">Ya he picado, ¿qué hago?</a><a href="#reglas">Reglas de oro</a><a href="#empresas">Para empresas</a><a href="#empleados">Protocolo para empleados</a><a href="#como">Cómo funciona</a></nav>
+  <nav class="wrap nav scroll" aria-label="Secciones"><a href="#detector">Analizar un mensaje</a><a href="#circulan">Timos que circulan ahora</a><a href="#picado">Ya he picado, ¿qué hago?</a><a href="#reglas">Reglas de oro</a><a href="empresas.html">Para empresas</a><a href="#como">Cómo funciona</a></nav>
 </header>
 
 <style>
@@ -241,137 +241,17 @@ footer{font-size:14px;color:var(--soft)}
   </div>
 </section>
 
-<section class="band sec keep" id="empresas" style="padding-top:0">
+<section class="band" style="padding-top:0">
   <div class="wrap">
-    <h2>Para empresas y autónomos</h2>
-    <p class="lead">A una empresa no la timan con un SMS de 1,99 €. La timan con una factura con otra cuenta bancaria, un correo urgente del jefe o un adjunto que parece un pedido. Estos son los protocolos mínimos. Ponlos por escrito y que todo el equipo los conozca.</p>
-    <div class="acc">
-      <details><summary>Un proveedor te dice que ha cambiado de cuenta bancaria</summary><ol>
-        <li>Es el fraude que más dinero cuesta a las pymes. El correo puede venir de la dirección real del proveedor si le han entrado en el correo.</li>
-        <li>Nunca cambies una cuenta solo porque lo diga un correo, un PDF o un WhatsApp.</li>
-        <li>Llama al proveedor a un teléfono que ya tuvieras, el de tu ficha o un contrato, nunca al que venga en ese mensaje.</li>
-        <li>Que el cambio lo apruebe una segunda persona y quede apuntado quién lo comprobó y cuándo.</li>
-        <li>Después del cambio, vigila el primer pago o haz uno pequeño de prueba.</li>
-      </ol></details>
-      <details><summary>El jefe pide una transferencia urgente y secreta</summary><ol>
-        <li>Se conoce como el fraude del CEO. Llega por correo, WhatsApp o incluso con una llamada que imita su voz.</li>
-        <li>Las señales son la prisa, la confidencialidad, que no se le pueda llamar y que se salte el procedimiento normal.</li>
-        <li>La norma tiene que ser clara. Ningún pago fuera de lo habitual sin confirmarlo por otro canal, aunque lo pida el director.</li>
-        <li>El que confirma llama él, al número de siempre. Si la persona es real, lo entenderá.</li>
-      </ol></details>
-      <details><summary>Llega un correo con una factura, un pedido o un documento</summary><ol>
-        <li>Desconfía de adjuntos que no esperabas, sobre todo comprimidos, documentos de Office que piden activar macros o enlaces para descargar una factura.</li>
-        <li>Mira la dirección completa del remitente, no solo el nombre que se ve.</li>
-        <li>Si dudas, pregunta al remitente por otra vía antes de abrir nada.</li>
-        <li>Que el equipo tenga una forma fácil de avisar de un correo raro sin miedo a quedar mal.</li>
-      </ol></details>
-      <details><summary>Alojamientos turísticos y reservas</summary><ol>
-        <li>Hay timos que suplantan a hoteles o plataformas de reservas para pedir al huésped que confirme la reserva o pague por un enlace. Avisa a tus huéspedes de que nunca les pedirás datos de tarjeta por mensaje.</li>
-        <li>Si un huésped te pide pagar fuera de la plataforma o te manda enlaces raros, no los abras.</li>
-        <li>Protege con doble factor tu cuenta de Booking, Airbnb y tu gestor de reservas. Si entran, pueden escribir a tus huéspedes en tu nombre.</li>
-      </ol></details>
-      <details><summary>Lo básico que toda empresa debería tener</summary><ol>
-        <li>Verificación en dos pasos en el correo, el banco y las cuentas importantes.</li>
-        <li>Un gestor de contraseñas, y que nadie repita contraseñas.</li>
-        <li>Copias de seguridad automáticas, y al menos una desconectada de la red. Comprueba de vez en cuando que se pueden recuperar.</li>
-        <li>Equipos, móviles y programas actualizados.</li>
-        <li>Cada persona con su propio usuario y solo con los permisos que necesita.</li>
-        <li>Una charla corta con el equipo cada pocos meses con ejemplos reales.</li>
-      </ol></details>
-      <details><summary>Si ya ha pasado algo</summary><ol>
-        <li>Si un equipo está infectado o secuestrado, desconéctalo de la red y del wifi, pero no lo borres. Las pruebas importan.</li>
-        <li>Si se ha hecho un pago, llama al banco de inmediato para intentar pararlo.</li>
-        <li>Cambia las contraseñas afectadas desde un equipo limpio y cierra sesiones abiertas.</li>
-        <li>Llama gratis al <b>017</b>, la línea de ayuda de INCIBE, que también atiende a empresas.</li>
-        <li>Denuncia en la Policía Nacional o la Guardia Civil con todas las pruebas.</li>
-        <li>Si se han visto afectados datos personales de clientes o empleados, puede que tengas que notificarlo a la Agencia Española de Protección de Datos en un plazo de 72 horas.</li>
-      </ol></details>
-    </div>
-    <div id="proto">
-    <h3 class="emp" id="empleados">Si ves algo raro en el trabajo, protocolo para empleados</h3>
-    <p class="lead">Imprímelo con el teléfono de tu informática y ponlo a la vista. Nadie se mete en un lío por avisar, el problema es callarse.</p>
-    <label class="tel-it">Teléfono de informática de tu empresa<input id="itTel" inputmode="tel" placeholder="Escríbelo aquí y saldrá en el protocolo"></label>
-    <h4 class="fase">Fase 1. Si ves algo raro, aunque no hayas tocado nada</h4>
-    <ol class="pasos">
-      <li><b>No pinches, no abras adjuntos, no escanees el código QR</b> y no respondas ni llames al número que trae.</li>
-      <li><b>No investigues tú.</b> No abras el enlace en otro navegador ni en el móvil para ver qué es.</li>
-      <li><b>Si es una llamada</b> que te pide instalar un programa, dar un código o hacer un pago, cuelga.</li>
-      <li><b>Si te llega un aviso de inicio de sesión o un código que no has pedido,</b> no lo apruebes nunca. Así entran aunque tengas doble factor.</li>
-      <li><b>Avisa a informática aunque no hayas pinchado.</b> Usa el botón Notificar phishing de tu correo si lo tienes, o reenvíaselo como adjunto. Así lo bloquean para todos. No lo reenvíes a compañeros.</li>
-    </ol>
-    <h4 class="fase">Fase 2. Si ya has pinchado, abierto, escrito datos o instalado algo</h4>
-    <ol class="pasos" start="6">
-      <li><b>Desconecta el equipo de internet,</b> cable y wifi. No lo apagues ni borres nada, salvo que informática te lo diga. No le conectes memorias USB ni entres desde él en otras cuentas.</li>
-      <li><b>Llama ya a informática<span class="itn"></span>,</b> por teléfono o en persona. No les escribas desde ese equipo.</li>
-      <li><b>Si escribiste una contraseña,</b> cámbiala desde otro equipo limpio, también en los sitios donde la repitas. <b>Si diste datos bancarios o pagaste,</b> avisa a tu responsable y llamen al banco de inmediato.</li>
-    </ol>
-    <h4 class="fase">Fase 3. Después</h4>
-    <ol class="pasos" start="9">
-      <li><b>Deja constancia.</b> Apunta la hora a la que llegó y a la que lo abriste, haz capturas o fotos con el móvil donde se vea el remitente completo y el enlace, y rellena la ficha de aquí abajo.</li>
-      <li><b>No vuelvas a usar el equipo hasta que informática lo diga.</b> Si la empresa no tiene informática, llama gratis al 017 de INCIBE.</li>
-    </ol>
-    <div class="row"><button type="button" id="pPrint">Imprimir protocolo</button></div>
-    </div>
-
-    <form class="ficha card" id="ficha" autocomplete="off">
-      <h3>Ficha de incidente para informática</h3>
-      <p class="small">Esta ficha no se envía a ningún sitio. Cuando la rellenes, cópiala, descárgala o imprímela y mándala a informática con tus capturas.</p>
-      <div class="fgrid">
-        <label>Tu nombre<input name="nombre"></label>
-        <label>Departamento<input name="dpto"></label>
-        <label>Equipo afectado<input name="equipo" placeholder="Ordenador de recepción, móvil de empresa…"></label>
-        <label>Cómo llegó<select name="via"><option>Correo electrónico</option><option>SMS</option><option>WhatsApp u otra app de mensajes</option><option>Llamada de teléfono</option><option>Página web</option><option>Memoria USB o archivo</option><option>Otro</option></select></label>
-        <label>Fecha y hora en que llegó<span class="hr"><input name="llego" placeholder="05/12/2026 09:14"><button type="button" data-now="llego">Ahora</button></span></label>
-        <label>Fecha y hora en que lo abriste o pinchaste<span class="hr"><input name="abri" placeholder="Si no lo abriste, déjalo vacío"><button type="button" data-now="abri">Ahora</button></span></label>
-        <label class="full">Remitente completo, dirección de correo o número<input name="rem"></label>
-        <label class="full">Asunto o primeras palabras del mensaje<input name="asunto"></label>
-        <label class="full">Enlace o nombre del adjunto, copiado tal cual y sin pinchar<input name="enlace"></label>
-      </div>
-      <fieldset><legend>Qué hiciste</legend>
-        <label class="ck"><input type="checkbox" name="hice" value="Nada, solo lo vi">Nada, solo lo vi</label>
-        <label class="ck"><input type="checkbox" name="hice" value="Pinché el enlace">Pinché el enlace</label>
-        <label class="ck"><input type="checkbox" name="hice" value="Abrí o descargué un adjunto">Abrí o descargué un adjunto</label>
-        <label class="ck"><input type="checkbox" name="hice" value="Escribí mi usuario y contraseña">Escribí mi usuario y contraseña</label>
-        <label class="ck"><input type="checkbox" name="hice" value="Di datos bancarios o hice un pago">Di datos bancarios o hice un pago</label>
-        <label class="ck"><input type="checkbox" name="hice" value="Instalé algo o dejé que me controlaran el equipo">Instalé algo o dejé que me controlaran el equipo</label>
-        <label class="ck"><input type="checkbox" name="hice" value="Respondí al mensaje o llamé">Respondí al mensaje o llamé</label>
-      </fieldset>
-      <fieldset><legend>Lo que ya has hecho</legend>
-        <label class="ck"><input type="checkbox" name="ya" value="Desconecté el equipo de internet">Desconecté el equipo de internet</label>
-        <label class="ck"><input type="checkbox" name="ya" value="Hice capturas o fotos">Hice capturas o fotos</label>
-        <label class="ck"><input type="checkbox" name="ya" value="Avisé a informática por teléfono o en persona">Avisé a informática por teléfono o en persona</label>
-        <label class="ck"><input type="checkbox" name="ya" value="Cambié la contraseña desde otro equipo">Cambié la contraseña desde otro equipo</label>
-      </fieldset>
-      <label class="full">Algo más que deba saber informática<textarea name="obs" rows="3"></textarea></label>
-      <div class="row">
-        <button class="main" type="button" id="fCopy">Copiar ficha</button>
-        <button type="button" id="fDown">Descargar ficha</button>
-        <button type="button" id="fPrint">Imprimir</button>
-        <button type="reset">Vaciar</button>
-      </div>
-      <p class="small" id="fSt" aria-live="polite"></p>
-    </form>
+    <a class="empcta" href="empresas.html"><b>¿Tienes una empresa o trabajas en una?</b><span>Protocolos contra el cambio de cuenta de un proveedor, el fraude del CEO y las facturas falsas, qué hacer si ves algo raro y una ficha para avisar a informática.</span><i>Ver la página para empresas</i></a>
   </div>
 </section>
-
 <style>
-.emp{font-size:clamp(22px,3vw,28px);margin:32px 0 8px}
-.fase{font-size:18px;margin:18px 0 8px;font-family:"Inter Tight",Inter,sans-serif}
-.tel-it{display:flex;flex-direction:column;gap:4px;font-weight:600;max-width:420px;margin-bottom:8px}
-.tel-it input{font:16px/1.4 Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bubble);color:var(--ink)}
-.pasos{margin:0 0 12px;padding-left:24px;display:grid;gap:8px;max-width:80ch}
-.ficha h3{font-size:22px;margin-bottom:6px}
-.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px}
-.ficha label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:15px}
-.ficha .full{grid-column:1/-1;margin-top:12px}
-.fgrid .full{margin-top:0}
-.ficha input:not([type=checkbox]),.ficha select,.ficha textarea{font:16px/1.4 Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bubble);color:var(--ink);width:100%}
-.ficha .hr{display:flex;gap:6px}.ficha .hr button{flex:none;min-height:44px;font-size:14px;padding:0 12px}
-.ficha fieldset{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:4px 16px}
-.ficha legend{font-weight:700;padding:0 6px}
-.ficha .ck{flex-direction:row;align-items:center;gap:10px;font-weight:500;min-height:40px}
-.ficha .ck input{width:20px;height:20px;flex:none}
-@media print{body.printficha>*:not(.keep){display:none!important}body.printficha .keep>.wrap>*:not(#ficha){display:none!important}body.printficha #ficha .row,body.printficha #fSt{display:none}body.printproto>*:not(.keep){display:none!important}body.printproto .keep>.wrap>*:not(#proto){display:none!important}body.printproto #proto .row,body.printproto #proto .tel-it{display:none}}
+.empcta{display:grid;gap:6px;text-decoration:none;background:var(--panel);border:2px solid var(--ink);border-radius:16px;padding:20px 22px}
+.empcta b{font:800 clamp(20px,2.6vw,26px)/1.15 "Inter Tight",Inter,sans-serif}
+.empcta span{color:var(--soft);max-width:75ch}
+.empcta i{font-style:normal;font-weight:700;color:var(--red)}
+.empcta:hover{border-color:var(--red)}
 </style>
 
 <style>
@@ -397,7 +277,6 @@ footer{font-size:14px;color:var(--soft)}
       <ul>
         <li>El mensaje y las capturas se analizan dentro de tu móvil u ordenador. No se envían a ningún sitio.</li>
         <li>No hay cookies, ni registro, ni estadísticas de visitas, ni publicidad.</li>
-        <li>El teléfono de informática que escribas en el protocolo se guarda solo en tu navegador, para que no tengas que repetirlo.</li>
         <li>Para leer capturas, la primera vez se descarga un lector de texto gratuito desde un servidor público. Tu imagen no viaja con él.</li>
         <li>La web está alojada en GitHub Pages. Como cualquier servidor, registra datos técnicos de las visitas por seguridad. Nosotros no los vemos ni los guardamos.</li>
       </ul></div>
@@ -578,26 +457,6 @@ $('check').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');
 $('go').addEventListener('click',render);
 $('clear').addEventListener('click',()=>{$('msg').value='';render();$('msg').focus()});
 let tm;$('msg').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(render,250)});
-const F=$('ficha');const fSt=$('fSt');
-const pad=n=>String(n).padStart(2,'0');
-const nowStr=()=>{const d=new Date();return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
-F.addEventListener('click',e=>{const b=e.target.closest('[data-now]');if(b)F.elements[b.dataset.now].value=nowStr()});
-function fichaTxt(){
-  const v=n=>(F.elements[n].value||'').trim()||'—';
-  const ch=n=>[...F.querySelectorAll('input[name="'+n+'"]:checked')].map(x=>'  - '+x.value).join('\n')||'  —';
-  return ['FICHA DE INCIDENTE PARA INFORMÁTICA','Rellenada el '+nowStr(),'',
-  'Nombre: '+v('nombre'),'Departamento: '+v('dpto'),'Equipo afectado: '+v('equipo'),'Cómo llegó: '+v('via'),
-  'Llegó el: '+v('llego'),'Lo abrí o pinché el: '+v('abri'),'Remitente: '+v('rem'),'Asunto o primeras palabras: '+v('asunto'),
-  'Enlace o adjunto: '+v('enlace'),'','Qué hice:',ch('hice'),'','Lo que ya he hecho:',ch('ya'),'','Observaciones: '+v('obs'),'','Adjunto mis capturas de pantalla.'].join('\n');
-}
-$('fCopy').addEventListener('click',()=>{const t=fichaTxt();try{navigator.clipboard.writeText(t).then(()=>{fSt.textContent='Ficha copiada. Pégala en un correo o mensaje para informática y adjunta tus capturas.'},()=>{fSt.textContent='No se ha podido copiar. Usa Descargar ficha.'})}catch(err){fSt.textContent='No se ha podido copiar. Usa Descargar ficha.'}});
-$('fDown').addEventListener('click',()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([fichaTxt()],{type:'text/plain;charset=utf-8'}));const d=new Date();a.download='ficha-incidente-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())+'.txt';document.body.appendChild(a);a.click();a.remove();fSt.textContent='Ficha descargada. Mándala a informática con tus capturas.'}catch(err){fSt.textContent='No se ha podido descargar. Usa Copiar ficha.'}});
-$('fPrint').addEventListener('click',()=>{try{document.body.classList.add('printficha');window.print()}catch(err){}setTimeout(()=>document.body.classList.remove('printficha'),500)});
-F.addEventListener('reset',()=>{fSt.textContent=''});
-const itTel=$('itTel');const setIt=()=>{const v=itTel.value.trim();document.querySelectorAll('.itn').forEach(x=>{x.textContent=v?' al '+v:''})};
-try{itTel.value=localStorage.getItem('esuntimo-ittel')||''}catch(err){}setIt();
-itTel.addEventListener('input',()=>{setIt();try{localStorage.setItem('esuntimo-ittel',itTel.value.trim())}catch(err){}});
-$('pPrint').addEventListener('click',()=>{try{document.body.classList.add('printproto');window.print()}catch(err){}setTimeout(()=>document.body.classList.remove('printproto'),500)});
 const SITE=/(^|\.)esuntimo\.es$|github\.io$/.test(location.hostname)?location.origin+location.pathname.replace(/index\.html$/,''):'https://esuntimo.es';
 const canSpeak='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
 let lastR=null;

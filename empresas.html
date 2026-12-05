@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Es timo? para empresas</title>
+<meta name="description" content="Protocolos contra los fraudes que más dinero cuestan a empresas y autónomos, protocolo para empleados en tres fases y ficha de incidente para informática. Gratis.">
+<link rel="canonical" href="https://estimoweb.github.io/estimo/empresas.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="¿Es timo?">
+<meta property="og:title" content="¿Es timo? para empresas. Protocolos y ficha de incidente">
+<meta property="og:description" content="Cambio de cuenta de un proveedor, fraude del CEO, facturas falsas y qué debe hacer un empleado que ve algo raro. Con ficha de incidente para informática.">
+<meta property="og:url" content="https://estimoweb.github.io/estimo/empresas.html">
+<meta property="og:image" content="https://estimoweb.github.io/estimo/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un SMS falso con lo sospechoso marcado y un sello rojo que dice Muy probable timo">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#d81f14">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* VOICE everyday, calm and clear for anyone, from a teenager to a grandmother
+   IDEA a postal inspection desk: the message laid on the counter and stamped with a verdict
+   PICTURE the pasted message as a phone bubble with the suspicious parts marked, and a big rubber stamp
+   COLOUR steel panel, black ink, white paper, alarm red; amber and green for the other two stamps
+   TYPE Inter Tight 800 for titles and stamp, Inter for text
+   LAYOUT laptop: message and stamp left, reasons right; phone: title, message, stamp, reasons, actions */
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#ffffff,#22272b);--ink:light-dark(#0d0f11,#eef1f3);--soft:light-dark(#4a5560,#a9b3bc);--line:light-dark(#b9c2ca,#38414a);--red:light-dark(#d81f14,#ff5a4f);--amber:light-dark(#a86a00,#f2b13a);--green:light-dark(#1b7a43,#4cc77f);--bubble:light-dark(#eef1f4,#2c3237);--redbg:light-dark(#ffe1de,#4a1f1c);--ambbg:light-dark(#fff0c9,#46381a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+a{color:inherit}
+button{font:600 16px/1 Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.main{background:var(--ink);color:var(--panel)}
+.btn{display:inline-flex;align-items:center;font:600 16px/1 Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+.btn:focus-within,.btn:hover{outline:3px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{display:flex;gap:8px;margin-top:18px;padding-bottom:2px}
+.nav a{flex:none;font-weight:600;font-size:15px;text-decoration:none;padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.nav a:hover{border-color:var(--ink)}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px}
+.top h1{font-size:clamp(36px,6vw,52px);font-weight:800}
+.top p{margin:8px 0 0;max-width:58ch;color:var(--soft)}
+.priv{font-size:14px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--panel)}
+</style>
+<header class="band" style="padding-bottom:0">
+  <div class="wrap top">
+    <div>
+      <h1>¿Es timo? para empresas</h1>
+      <p>Los fraudes que más dinero cuestan a empresas y autónomos, qué debe hacer un empleado cuando ve algo raro y una ficha para avisar a informática.</p>
+    </div>
+    <a class="priv" href="./">Comprobar un mensaje sospechoso</a>
+  </div>
+  <nav class="wrap nav scroll" aria-label="Secciones"><a href="#empresas">Protocolos para empresas</a><a href="#empleados">Protocolo para empleados</a><a href="#ficha">Ficha de incidente</a><a href="./">Volver al detector</a></nav>
+</header>
+
+<style>
+.desk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){.desk{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,24px)}
+label.lab{display:block;font-weight:600;margin-bottom:8px}
+textarea{width:100%;min-height:120px;font:16px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bubble);color:var(--ink);resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ex{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;font-size:14px;color:var(--soft)}
+.ex button{min-height:36px;font-size:14px;font-weight:500;padding:0 12px;border-color:var(--line)}
+.view{position:relative;margin-top:20px;padding-top:8px}
+.phone{background:var(--bubble);border-radius:18px 18px 18px 4px;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:560px;min-height:80px}
+.phone:empty::before{content:"Aquí verás el mensaje con lo sospechoso marcado.";color:var(--soft)}
+mark{border-radius:4px;padding:0 2px;color:inherit}
+mark.r{background:var(--redbg);box-shadow:inset 0 -2px 0 var(--red)}
+mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
+.stamp{display:inline-block;margin-top:18px;border:5px double currentColor;border-radius:12px;padding:10px 18px 12px;transform:rotate(-4deg);font-family:"Inter Tight",sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1;animation:hit .35s ease-out}
+.stamp b{display:block;font-size:clamp(28px,5vw,40px)}
+.stamp span{display:block;font-size:15px;font-weight:600;margin-top:6px;font-family:Inter,sans-serif}
+.stamp.r{color:var(--red)}.stamp.a{color:var(--amber)}.stamp.g{color:var(--green)}
+@keyframes hit{from{transform:rotate(-4deg) scale(1.6);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}
+.why h2{font-size:24px;margin-bottom:12px}
+.why ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.why li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;align-items:start}
+.why li i{width:14px;height:14px;border-radius:50%;margin-top:5px;background:var(--soft)}
+.why li.r i{background:var(--red)}.why li.a i{background:var(--amber)}.why li.g i{background:var(--green)}
+.why li code{font:500 14px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;background:var(--bubble);padding:1px 5px;border-radius:4px}
+.check{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.check h3{font-size:19px;margin-bottom:10px}
+.trk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.trk code{font:600 15px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.trk a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--ink);color:var(--panel);text-decoration:none;font-weight:600}
+.small{font-size:14px;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.acts button{border-color:var(--line)}
+.wa{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#1f8a4c;color:#fff;font-weight:600;text-decoration:none}
+.wa:hover{background:#176b3b}
+</style>
+<style>
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.rules h2{font-size:clamp(26px,3.6vw,34px);grid-column:1/-1}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.rule h3{font-size:18px;margin-bottom:6px}
+.rule p{margin:0;color:var(--soft)}
+.rule.alert{border-color:var(--red)}
+.rule.alert h3{color:var(--red)}
+.tel{font:800 28px "Inter Tight",sans-serif;white-space:nowrap;color:var(--ink)}
+.sites{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sites a{font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:var(--bubble)}
+footer{font-size:14px;color:var(--soft)}
+</style>
+<style>
+.sec h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
+.sec .lead{margin:0 0 20px;color:var(--soft);max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.timo{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.timo h3{font-size:19px}
+.timo .sms{background:var(--bubble);border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.timo p{margin:0}
+.timo .src{font-size:14px;color:var(--soft)}
+.timo button{align-self:flex-start;min-height:40px;font-size:15px}
+.tip{margin-top:16px;background:var(--ambbg);border-radius:14px;padding:14px 18px}
+.acc{display:grid;gap:10px}
+.acc details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 18px}
+.acc summary{cursor:pointer;font:700 18px/1.3 "Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px 0;list-style-position:outside}
+.acc details[open] summary{border-bottom:1px solid var(--line)}
+.acc ol{margin:12px 0 16px;padding-left:22px;display:grid;gap:6px}
+.always{margin-top:16px;border:2px solid var(--red);border-radius:14px;padding:16px 18px;background:var(--panel)}
+.always h3{color:var(--red);font-size:19px;margin-bottom:6px}
+.always ul{margin:0;padding-left:20px}
+</style>
+<style>
+.emp{font-size:clamp(22px,3vw,28px);margin:32px 0 8px}
+.fase{font-size:18px;margin:18px 0 8px;font-family:"Inter Tight",Inter,sans-serif}
+.tel-it{display:flex;flex-direction:column;gap:4px;font-weight:600;max-width:420px;margin-bottom:8px}
+.tel-it input{font:16px/1.4 Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bubble);color:var(--ink)}
+.pasos{margin:0 0 12px;padding-left:24px;display:grid;gap:8px;max-width:80ch}
+.ficha h3{font-size:22px;margin-bottom:6px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px}
+.ficha label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:15px}
+.ficha .full{grid-column:1/-1;margin-top:12px}
+.fgrid .full{margin-top:0}
+.ficha input:not([type=checkbox]),.ficha select,.ficha textarea{font:16px/1.4 Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bubble);color:var(--ink);width:100%}
+.ficha .hr{display:flex;gap:6px}.ficha .hr button{flex:none;min-height:44px;font-size:14px;padding:0 12px}
+.ficha fieldset{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:4px 16px}
+.ficha legend{font-weight:700;padding:0 6px}
+.ficha .ck{flex-direction:row;align-items:center;gap:10px;font-weight:500;min-height:40px}
+.ficha .ck input{width:20px;height:20px;flex:none}
+@media print{body.printficha>*:not(.keep){display:none!important}body.printficha .keep>.wrap>*:not(#ficha){display:none!important}body.printficha #ficha .row,body.printficha #fSt{display:none}body.printproto>*:not(.keep){display:none!important}body.printproto .keep>.wrap>*:not(#proto){display:none!important}body.printproto #proto .row,body.printproto #proto .tel-it{display:none}}
+</style>
+<style>
+.como{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.como h2{grid-column:1/-1;font-size:clamp(26px,3.6vw,34px)}
+.como .rule ul{margin:8px 0 0;padding-left:20px;color:var(--soft)}
+.como .rule li{margin-bottom:4px}
+</style>
+<section class="band sec keep" id="empresas" style="padding-top:24px">
+  <div class="wrap">
+    <h2>Protocolos para empresas y autónomos</h2>
+    <p class="lead">A una empresa no la timan con un SMS de 1,99 €. La timan con una factura con otra cuenta bancaria, un correo urgente del jefe o un adjunto que parece un pedido. Estos son los protocolos mínimos. Ponlos por escrito y que todo el equipo los conozca.</p>
+    <div class="acc">
+      <details><summary>Un proveedor te dice que ha cambiado de cuenta bancaria</summary><ol>
+        <li>Es el fraude que más dinero cuesta a las pymes. El correo puede venir de la dirección real del proveedor si le han entrado en el correo.</li>
+        <li>Nunca cambies una cuenta solo porque lo diga un correo, un PDF o un WhatsApp.</li>
+        <li>Llama al proveedor a un teléfono que ya tuvieras, el de tu ficha o un contrato, nunca al que venga en ese mensaje.</li>
+        <li>Que el cambio lo apruebe una segunda persona y quede apuntado quién lo comprobó y cuándo.</li>
+        <li>Después del cambio, vigila el primer pago o haz uno pequeño de prueba.</li>
+      </ol></details>
+      <details><summary>El jefe pide una transferencia urgente y secreta</summary><ol>
+        <li>Se conoce como el fraude del CEO. Llega por correo, WhatsApp o incluso con una llamada que imita su voz.</li>
+        <li>Las señales son la prisa, la confidencialidad, que no se le pueda llamar y que se salte el procedimiento normal.</li>
+        <li>La norma tiene que ser clara. Ningún pago fuera de lo habitual sin confirmarlo por otro canal, aunque lo pida el director.</li>
+        <li>El que confirma llama él, al número de siempre. Si la persona es real, lo entenderá.</li>
+      </ol></details>
+      <details><summary>Llega un correo con una factura, un pedido o un documento</summary><ol>
+        <li>Desconfía de adjuntos que no esperabas, sobre todo comprimidos, documentos de Office que piden activar macros o enlaces para descargar una factura.</li>
+        <li>Mira la dirección completa del remitente, no solo el nombre que se ve.</li>
+        <li>Si dudas, pregunta al remitente por otra vía antes de abrir nada.</li>
+        <li>Que el equipo tenga una forma fácil de avisar de un correo raro sin miedo a quedar mal.</li>
+      </ol></details>
+      <details><summary>Alojamientos turísticos y reservas</summary><ol>
+        <li>Hay timos que suplantan a hoteles o plataformas de reservas para pedir al huésped que confirme la reserva o pague por un enlace. Avisa a tus huéspedes de que nunca les pedirás datos de tarjeta por mensaje.</li>
+        <li>Si un huésped te pide pagar fuera de la plataforma o te manda enlaces raros, no los abras.</li>
+        <li>Protege con doble factor tu cuenta de Booking, Airbnb y tu gestor de reservas. Si entran, pueden escribir a tus huéspedes en tu nombre.</li>
+      </ol></details>
+      <details><summary>Lo básico que toda empresa debería tener</summary><ol>
+        <li>Verificación en dos pasos en el correo, el banco y las cuentas importantes.</li>
+        <li>Un gestor de contraseñas, y que nadie repita contraseñas.</li>
+        <li>Copias de seguridad automáticas, y al menos una desconectada de la red. Comprueba de vez en cuando que se pueden recuperar.</li>
+        <li>Equipos, móviles y programas actualizados.</li>
+        <li>Cada persona con su propio usuario y solo con los permisos que necesita.</li>
+        <li>Una charla corta con el equipo cada pocos meses con ejemplos reales.</li>
+      </ol></details>
+      <details><summary>Si ya ha pasado algo</summary><ol>
+        <li>Si un equipo está infectado o secuestrado, desconéctalo de la red y del wifi, pero no lo borres. Las pruebas importan.</li>
+        <li>Si se ha hecho un pago, llama al banco de inmediato para intentar pararlo.</li>
+        <li>Cambia las contraseñas afectadas desde un equipo limpio y cierra sesiones abiertas.</li>
+        <li>Llama gratis al <b>017</b>, la línea de ayuda de INCIBE, que también atiende a empresas.</li>
+        <li>Denuncia en la Policía Nacional o la Guardia Civil con todas las pruebas.</li>
+        <li>Si se han visto afectados datos personales de clientes o empleados, puede que tengas que notificarlo a la Agencia Española de Protección de Datos en un plazo de 72 horas.</li>
+      </ol></details>
+    </div>
+    <div id="proto">
+    <h3 class="emp" id="empleados">Si ves algo raro en el trabajo, protocolo para empleados</h3>
+    <p class="lead">Imprímelo con el teléfono de tu informática y ponlo a la vista. Nadie se mete en un lío por avisar, el problema es callarse.</p>
+    <label class="tel-it">Teléfono de informática de tu empresa<input id="itTel" inputmode="tel" placeholder="Escríbelo aquí y saldrá en el protocolo"></label>
+    <p class="small" style="margin:-2px 0 8px">Se guarda solo en este navegador. No se envía a ningún sitio.</p>
+    <h4 class="fase">Fase 1. Si ves algo raro, aunque no hayas tocado nada</h4>
+    <ol class="pasos">
+      <li><b>No pinches, no abras adjuntos, no escanees el código QR</b> y no respondas ni llames al número que trae.</li>
+      <li><b>No investigues tú.</b> No abras el enlace en otro navegador ni en el móvil para ver qué es.</li>
+      <li><b>Si es una llamada</b> que te pide instalar un programa, dar un código o hacer un pago, cuelga.</li>
+      <li><b>Si te llega un aviso de inicio de sesión o un código que no has pedido,</b> no lo apruebes nunca. Así entran aunque tengas doble factor.</li>
+      <li><b>Avisa a informática aunque no hayas pinchado.</b> Usa el botón Notificar phishing de tu correo si lo tienes, o reenvíaselo como adjunto. Así lo bloquean para todos. No lo reenvíes a compañeros.</li>
+    </ol>
+    <h4 class="fase">Fase 2. Si ya has pinchado, abierto, escrito datos o instalado algo</h4>
+    <ol class="pasos" start="6">
+      <li><b>Desconecta el equipo de internet,</b> cable y wifi. No lo apagues ni borres nada, salvo que informática te lo diga. No le conectes memorias USB ni entres desde él en otras cuentas.</li>
+      <li><b>Llama ya a informática<span class="itn"></span>,</b> por teléfono o en persona. No les escribas desde ese equipo.</li>
+      <li><b>Si escribiste una contraseña,</b> cámbiala desde otro equipo limpio, también en los sitios donde la repitas. <b>Si diste datos bancarios o pagaste,</b> avisa a tu responsable y llamen al banco de inmediato.</li>
+    </ol>
+    <h4 class="fase">Fase 3. Después</h4>
+    <ol class="pasos" start="9">
+      <li><b>Deja constancia.</b> Apunta la hora a la que llegó y a la que lo abriste, haz capturas o fotos con el móvil donde se vea el remitente completo y el enlace, y rellena la ficha de aquí abajo.</li>
+      <li><b>No vuelvas a usar el equipo hasta que informática lo diga.</b> Si la empresa no tiene informática, llama gratis al 017 de INCIBE.</li>
+    </ol>
+    <div class="row"><button type="button" id="pPrint">Imprimir protocolo</button></div>
+    </div>
+
+    <form class="ficha card" id="ficha" autocomplete="off">
+      <h3>Ficha de incidente para informática</h3>
+      <p class="small">Esta ficha no se envía a ningún sitio. Cuando la rellenes, cópiala, descárgala o imprímela y mándala a informática con tus capturas.</p>
+      <div class="fgrid">
+        <label>Tu nombre<input name="nombre"></label>
+        <label>Departamento<input name="dpto"></label>
+        <label>Equipo afectado<input name="equipo" placeholder="Ordenador de recepción, móvil de empresa…"></label>
+        <label>Cómo llegó<select name="via"><option>Correo electrónico</option><option>SMS</option><option>WhatsApp u otra app de mensajes</option><option>Llamada de teléfono</option><option>Página web</option><option>Memoria USB o archivo</option><option>Otro</option></select></label>
+        <label>Fecha y hora en que llegó<span class="hr"><input name="llego" placeholder="05/12/2026 09:14"><button type="button" data-now="llego">Ahora</button></span></label>
+        <label>Fecha y hora en que lo abriste o pinchaste<span class="hr"><input name="abri" placeholder="Si no lo abriste, déjalo vacío"><button type="button" data-now="abri">Ahora</button></span></label>
+        <label class="full">Remitente completo, dirección de correo o número<input name="rem"></label>
+        <label class="full">Asunto o primeras palabras del mensaje<input name="asunto"></label>
+        <label class="full">Enlace o nombre del adjunto, copiado tal cual y sin pinchar<input name="enlace"></label>
+      </div>
+      <fieldset><legend>Qué hiciste</legend>
+        <label class="ck"><input type="checkbox" name="hice" value="Nada, solo lo vi">Nada, solo lo vi</label>
+        <label class="ck"><input type="checkbox" name="hice" value="Pinché el enlace">Pinché el enlace</label>
+        <label class="ck"><input type="checkbox" name="hice" value="Abrí o descargué un adjunto">Abrí o descargué un adjunto</label>
+        <label class="ck"><input type="checkbox" name="hice" value="Escribí mi usuario y contraseña">Escribí mi usuario y contraseña</label>
+        <label class="ck"><input type="checkbox" name="hice" value="Di datos bancarios o hice un pago">Di datos bancarios o hice un pago</label>
+        <label class="ck"><input type="checkbox" name="hice" value="Instalé algo o dejé que me controlaran el equipo">Instalé algo o dejé que me controlaran el equipo</label>
+        <label class="ck"><input type="checkbox" name="hice" value="Respondí al mensaje o llamé">Respondí al mensaje o llamé</label>
+      </fieldset>
+      <fieldset><legend>Lo que ya has hecho</legend>
+        <label class="ck"><input type="checkbox" name="ya" value="Desconecté el equipo de internet">Desconecté el equipo de internet</label>
+        <label class="ck"><input type="checkbox" name="ya" value="Hice capturas o fotos">Hice capturas o fotos</label>
+        <label class="ck"><input type="checkbox" name="ya" value="Avisé a informática por teléfono o en persona">Avisé a informática por teléfono o en persona</label>
+        <label class="ck"><input type="checkbox" name="ya" value="Cambié la contraseña desde otro equipo">Cambié la contraseña desde otro equipo</label>
+      </fieldset>
+      <label class="full">Algo más que deba saber informática<textarea name="obs" rows="3"></textarea></label>
+      <div class="row">
+        <button class="main" type="button" id="fCopy">Copiar ficha</button>
+        <button type="button" id="fDown">Descargar ficha</button>
+        <button type="button" id="fPrint">Imprimir</button>
+        <button type="reset">Vaciar</button>
+      </div>
+      <p class="small" id="fSt" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="band" style="padding-top:0">
+  <div class="wrap">Esta herramienta busca señales típicas de estafa, pero no puede garantizar que un mensaje sea seguro. Ante la duda, no pinches y ve tú a la web oficial. Los ejemplos son mensajes de estafa reales o típicos, con fines didácticos.</div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const F=$('ficha');const fSt=$('fSt');
+const pad=n=>String(n).padStart(2,'0');
+const nowStr=()=>{const d=new Date();return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+F.addEventListener('click',e=>{const b=e.target.closest('[data-now]');if(b)F.elements[b.dataset.now].value=nowStr()});
+function fichaTxt(){
+  const v=n=>(F.elements[n].value||'').trim()||'—';
+  const ch=n=>[...F.querySelectorAll('input[name="'+n+'"]:checked')].map(x=>'  - '+x.value).join('\n')||'  —';
+  return ['FICHA DE INCIDENTE PARA INFORMÁTICA','Rellenada el '+nowStr(),'',
+  'Nombre: '+v('nombre'),'Departamento: '+v('dpto'),'Equipo afectado: '+v('equipo'),'Cómo llegó: '+v('via'),
+  'Llegó el: '+v('llego'),'Lo abrí o pinché el: '+v('abri'),'Remitente: '+v('rem'),'Asunto o primeras palabras: '+v('asunto'),
+  'Enlace o adjunto: '+v('enlace'),'','Qué hice:',ch('hice'),'','Lo que ya he hecho:',ch('ya'),'','Observaciones: '+v('obs'),'','Adjunto mis capturas de pantalla.'].join('\n');
+}
+$('fCopy').addEventListener('click',()=>{const t=fichaTxt();try{navigator.clipboard.writeText(t).then(()=>{fSt.textContent='Ficha copiada. Pégala en un correo o mensaje para informática y adjunta tus capturas.'},()=>{fSt.textContent='No se ha podido copiar. Usa Descargar ficha.'})}catch(err){fSt.textContent='No se ha podido copiar. Usa Descargar ficha.'}});
+$('fDown').addEventListener('click',()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([fichaTxt()],{type:'text/plain;charset=utf-8'}));const d=new Date();a.download='ficha-incidente-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())+'.txt';document.body.appendChild(a);a.click();a.remove();fSt.textContent='Ficha descargada. Mándala a informática con tus capturas.'}catch(err){fSt.textContent='No se ha podido descargar. Usa Copiar ficha.'}});
+$('fPrint').addEventListener('click',()=>{try{document.body.classList.add('printficha');window.print()}catch(err){}setTimeout(()=>document.body.classList.remove('printficha'),500)});
+F.addEventListener('reset',()=>{fSt.textContent=''});
+const itTel=$('itTel');const setIt=()=>{const v=itTel.value.trim();document.querySelectorAll('.itn').forEach(x=>{x.textContent=v?' al '+v:''})};
+try{itTel.value=localStorage.getItem('esuntimo-ittel')||''}catch(err){}setIt();
+itTel.addEventListener('input',()=>{setIt();try{localStorage.setItem('esuntimo-ittel',itTel.value.trim())}catch(err){}});
+$('pPrint').addEventListener('click',()=>{try{document.body.classList.add('printproto');window.print()}catch(err){}setTimeout(()=>document.body.classList.remove('printproto'),500)});
+}
+</script>
+</body>
+</html>
