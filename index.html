@@ -47,6 +47,22 @@ button.main{background:var(--ink);color:var(--panel)}
 </head>
 <body>
 <style>
+.envia{margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 20px;align-items:start;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:clamp(18px,2.6vw,26px)}
+.envia .ico{width:58px;height:58px;display:grid;place-items:center;border-radius:16px;background:var(--redbg);font-size:30px;line-height:1}
+.envia h3{font-size:clamp(21px,2.8vw,26px);margin-bottom:6px}
+.envia .sub{margin:0 0 14px;color:var(--soft);max-width:62ch}
+.envia .btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mailbtn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;background:var(--ink);color:var(--panel);font-weight:700;font-size:17px;text-decoration:none;overflow-wrap:anywhere}
+.mailbtn:hover{filter:brightness(1.08)}
+.envia ol{list-style:none;counter-reset:n;padding:0;margin:18px 0 0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));grid-column:1/-1}
+.envia li{counter-increment:n;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;background:var(--bubble);border-radius:14px;padding:14px}
+.envia li::before{content:counter(n);width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--panel);display:grid;place-items:center;font:800 15px "Inter Tight",Inter,sans-serif}
+.envia li b{display:block;margin-bottom:2px}
+.envia li span{color:var(--soft);font-size:15px}
+.envia .note{grid-column:1/-1;margin:4px 0 0;font-size:14px;color:var(--soft)}
+@media(max-width:560px){.envia{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
 .aviso{background:var(--red);color:#fff;padding:12px max(5vw,16px)}
 .aviso .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .aviso p{margin:0;max-width:90ch}
@@ -214,6 +230,20 @@ footer{font-size:14px;color:var(--soft)}
     <p class="lead">Timos que siguen circulando, cada uno con el aviso de INCIBE que lo describe. Revisado en diciembre de 2026. Los mensajes de ejemplo están escritos por nosotros imitando a los reales.</p>
     <div class="grid" id="timos"></div>
     <p class="tip"><b>Ojo con este truco.</b> A veces el SMS falso aparece dentro de la misma conversación que los mensajes de verdad de tu banco o de Hacienda. Los timadores pueden falsificar el nombre del remitente. Que salga en el hilo de siempre no significa que sea real.</p>
+    <div class="envia">
+      <div class="ico" aria-hidden="true">📨</div>
+      <div>
+        <h3>¿Te ha llegado un timo nuevo? Mándanoslo</h3>
+        <p class="sub">Con tu aviso lo añadimos a la web y alertamos a más gente antes de que pique.</p>
+        <div class="btns"><a class="mailbtn" href="mailto:avisos@esuntimo.es?subject=Nuevo%20timo">✉️ avisos@esuntimo.es</a><button type="button" data-mail="avisos@esuntimo.es" data-ok="¡Copiada!">Copiar dirección</button></div>
+      </div>
+      <ol>
+        <li><div><b>Borra tus datos</b><span>Quita o tapa tu nombre, teléfono, DNI o número de cuenta.</span></div></li>
+        <li><div><b>No pulses nada</b><span>Reenvía el mensaje o manda una captura, sin abrir enlaces ni adjuntos.</span></div></li>
+        <li><div><b>Avisa también a INCIBE</b><span>Llama gratis al 017 o escríbeles desde incibe.es.</span></div></li>
+      </ol>
+      <p class="note">Leemos todos los avisos, aunque no siempre podamos contestar.</p>
+    </div>
   </div>
 </section>
 
@@ -324,12 +354,13 @@ footer{font-size:14px;color:var(--soft)}
       <p>Abre esta web en el navegador del móvil y elige <b>Añadir a pantalla de inicio</b> o <b>Instalar aplicación</b>. En Android, después podrás mantener pulsado un SMS sospechoso, tocar <b>Compartir</b> y elegir <b>¿Es timo?</b>, sin copiar ni pegar.</p></div>
     <div class="rule"><h3>Quién la hace</h3>
       <p>Es un proyecto independiente y de código abierto. No pertenece a ninguna empresa ni a ningún organismo oficial, tampoco a INCIBE, aunque usamos sus avisos como fuente. El código es público para que cualquiera pueda revisar que hace lo que dice. Es gratuita y no pide nada a cambio.</p>
-      <p style="margin-top:10px"><b>Una web sin financiación.</b> No tiene publicidad ni patrocinadores, y nunca te pedirá nada para usarla. Se mantiene gracias a donativos voluntarios de quien quiera apoyarla.</p></div>
+      <p style="margin-top:10px"><b>Una web sin financiación.</b> No tiene publicidad ni patrocinadores, y nunca te pedirá nada para usarla. Se mantiene gracias a donativos voluntarios de quien quiera apoyarla.</p>
+      <p style="margin-top:10px"><b>Contacto:</b> <a href="mailto:contacto@esuntimo.es">contacto@esuntimo.es</a></p></div>
   </div>
 </section>
 
 <footer class="band" style="padding-top:0">
-  <div class="wrap">Esta herramienta busca señales típicas de estafa, pero no puede garantizar que un mensaje sea seguro. Ante la duda, no pinches y ve tú a la web oficial. Los ejemplos son mensajes de estafa reales o típicos, con fines didácticos.</div>
+  <div class="wrap">Esta herramienta busca señales típicas de estafa, pero no puede garantizar que un mensaje sea seguro. Ante la duda, no pinches y ve tú a la web oficial. Los ejemplos son mensajes de estafa reales o típicos, con fines didácticos. Contacto: <a href="mailto:contacto@esuntimo.es">contacto@esuntimo.es</a></div>
 </footer>
 
 <script>
@@ -533,6 +564,7 @@ $('speak').addEventListener('click',()=>{
   }catch(err){}
 });
 $('bkTry').addEventListener('click',()=>{$('msg').value=$('bkMsg').textContent;render();$('msg').scrollIntoView({behavior:'smooth',block:'center'})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mail]');if(!b)return;const t=b.textContent;try{navigator.clipboard.writeText(b.dataset.mail).then(()=>{b.textContent=b.dataset.ok;setTimeout(()=>b.textContent=t,2000)},()=>{})}catch(err){}});
 let shared='';
 try{const q=new URLSearchParams(location.search);shared=[q.get('title'),q.get('text'),q.get('url')].filter(Boolean).join('\n').trim()}catch(err){}
 if(shared){$('msg').value=shared;render();try{history.replaceState(null,'',location.pathname)}catch(err){}}
