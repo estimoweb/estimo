@@ -275,20 +275,31 @@ footer{font-size:14px;color:var(--soft)}
         <li>Si se han visto afectados datos personales de clientes o empleados, puede que tengas que notificarlo a la Agencia Española de Protección de Datos en un plazo de 72 horas.</li>
       </ol></details>
     </div>
+    <div id="proto">
     <h3 class="emp" id="empleados">Si ves algo raro en el trabajo, protocolo para empleados</h3>
-    <p class="lead">Imprímelo y ponlo a la vista. Lo importante es avisar rápido. Nadie se mete en un lío por avisar, el problema es callarse.</p>
+    <p class="lead">Imprímelo con el teléfono de tu informática y ponlo a la vista. Nadie se mete en un lío por avisar, el problema es callarse.</p>
+    <label class="tel-it">Teléfono de informática de tu empresa<input id="itTel" inputmode="tel" placeholder="Escríbelo aquí y saldrá en el protocolo"></label>
+    <h4 class="fase">Fase 1. Si ves algo raro, aunque no hayas tocado nada</h4>
     <ol class="pasos">
-      <li><b>No pinches, no abras el adjunto y no respondas.</b> Tampoco llames al teléfono que venga en el mensaje.</li>
-      <li><b>Si ya has pinchado o abierto algo, desconecta el equipo de internet.</b> Quita el cable de red y apaga el wifi. No apagues el ordenador ni borres nada, informática necesita ver qué ha pasado.</li>
-      <li><b>Apunta la hora.</b> La hora a la que llegó el mensaje y la hora a la que lo abriste o pinchaste, si lo hiciste.</li>
-      <li><b>Haz capturas de pantalla</b> del mensaje entero, que se vea el remitente completo, el asunto y el enlace. Si el ordenador ya está desconectado o hace cosas raras, hazle una foto a la pantalla con el móvil.</li>
-      <li><b>No borres el mensaje y no lo reenvíes a compañeros.</b> Déjalo donde está hasta que informática te diga qué hacer con él.</li>
-      <li><b>Llama a informática por teléfono o avísales en persona.</b> No uses el correo de ese equipo, puede estar comprometido.</li>
-      <li><b>Rellena la ficha de aquí abajo</b> y mándasela a informática junto con tus capturas, desde otro dispositivo si el tuyo está desconectado.</li>
-      <li><b>Si escribiste tu contraseña,</b> díselo a informática y cámbiala desde otro equipo limpio. Si la usas en más sitios, cámbiala también allí.</li>
-      <li><b>Si diste datos bancarios o hiciste un pago,</b> avisa a tu responsable y llamad al banco de inmediato para intentar pararlo.</li>
-      <li><b>No vuelvas a conectar el equipo hasta que informática te lo diga.</b> Si la empresa no tiene informática, llamad gratis al 017 de INCIBE.</li>
+      <li><b>No pinches, no abras adjuntos, no escanees el código QR</b> y no respondas ni llames al número que trae.</li>
+      <li><b>No investigues tú.</b> No abras el enlace en otro navegador ni en el móvil para ver qué es.</li>
+      <li><b>Si es una llamada</b> que te pide instalar un programa, dar un código o hacer un pago, cuelga.</li>
+      <li><b>Si te llega un aviso de inicio de sesión o un código que no has pedido,</b> no lo apruebes nunca. Así entran aunque tengas doble factor.</li>
+      <li><b>Avisa a informática aunque no hayas pinchado.</b> Usa el botón Notificar phishing de tu correo si lo tienes, o reenvíaselo como adjunto. Así lo bloquean para todos. No lo reenvíes a compañeros.</li>
     </ol>
+    <h4 class="fase">Fase 2. Si ya has pinchado, abierto, escrito datos o instalado algo</h4>
+    <ol class="pasos" start="6">
+      <li><b>Desconecta el equipo de internet,</b> cable y wifi. No lo apagues ni borres nada, salvo que informática te lo diga. No le conectes memorias USB ni entres desde él en otras cuentas.</li>
+      <li><b>Llama ya a informática<span class="itn"></span>,</b> por teléfono o en persona. No les escribas desde ese equipo.</li>
+      <li><b>Si escribiste una contraseña,</b> cámbiala desde otro equipo limpio, también en los sitios donde la repitas. <b>Si diste datos bancarios o pagaste,</b> avisa a tu responsable y llamen al banco de inmediato.</li>
+    </ol>
+    <h4 class="fase">Fase 3. Después</h4>
+    <ol class="pasos" start="9">
+      <li><b>Deja constancia.</b> Apunta la hora a la que llegó y a la que lo abriste, haz capturas o fotos con el móvil donde se vea el remitente completo y el enlace, y rellena la ficha de aquí abajo.</li>
+      <li><b>No vuelvas a usar el equipo hasta que informática lo diga.</b> Si la empresa no tiene informática, llama gratis al 017 de INCIBE.</li>
+    </ol>
+    <div class="row"><button type="button" id="pPrint">Imprimir protocolo</button></div>
+    </div>
 
     <form class="ficha card" id="ficha" autocomplete="off">
       <h3>Ficha de incidente para informática</h3>
@@ -333,7 +344,10 @@ footer{font-size:14px;color:var(--soft)}
 
 <style>
 .emp{font-size:clamp(22px,3vw,28px);margin:32px 0 8px}
-.pasos{margin:0 0 20px;padding-left:24px;display:grid;gap:8px;max-width:80ch}
+.fase{font-size:18px;margin:18px 0 8px;font-family:"Inter Tight",Inter,sans-serif}
+.tel-it{display:flex;flex-direction:column;gap:4px;font-weight:600;max-width:420px;margin-bottom:8px}
+.tel-it input{font:16px/1.4 Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bubble);color:var(--ink)}
+.pasos{margin:0 0 12px;padding-left:24px;display:grid;gap:8px;max-width:80ch}
 .ficha h3{font-size:22px;margin-bottom:6px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px}
 .ficha label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:15px}
@@ -345,7 +359,7 @@ footer{font-size:14px;color:var(--soft)}
 .ficha legend{font-weight:700;padding:0 6px}
 .ficha .ck{flex-direction:row;align-items:center;gap:10px;font-weight:500;min-height:40px}
 .ficha .ck input{width:20px;height:20px;flex:none}
-@media print{body.printficha>*:not(.keep){display:none!important}body.printficha .keep>.wrap>*:not(#ficha){display:none!important}body.printficha #ficha .row,body.printficha #fSt{display:none}}
+@media print{body.printficha>*:not(.keep){display:none!important}body.printficha .keep>.wrap>*:not(#ficha){display:none!important}body.printficha #ficha .row,body.printficha #fSt{display:none}body.printproto>*:not(.keep){display:none!important}body.printproto .keep>.wrap>*:not(#proto){display:none!important}body.printproto #proto .row,body.printproto #proto .tel-it{display:none}}
 </style>
 
 <style>
@@ -371,6 +385,7 @@ footer{font-size:14px;color:var(--soft)}
       <ul>
         <li>El mensaje y las capturas se analizan dentro de tu móvil u ordenador. No se envían a ningún sitio.</li>
         <li>No hay cookies, ni registro, ni estadísticas de visitas, ni publicidad.</li>
+        <li>El teléfono de informática que escribas en el protocolo se guarda solo en tu navegador, para que no tengas que repetirlo.</li>
         <li>Para leer capturas, la primera vez se descarga un lector de texto gratuito desde un servidor público. Tu imagen no viaja con él.</li>
         <li>La web está alojada en GitHub Pages. Como cualquier servidor, registra datos técnicos de las visitas por seguridad. Nosotros no los vemos ni los guardamos.</li>
       </ul></div>
@@ -567,6 +582,10 @@ $('fCopy').addEventListener('click',()=>{const t=fichaTxt();try{navigator.clipbo
 $('fDown').addEventListener('click',()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([fichaTxt()],{type:'text/plain;charset=utf-8'}));const d=new Date();a.download='ficha-incidente-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())+'.txt';document.body.appendChild(a);a.click();a.remove();fSt.textContent='Ficha descargada. Mándala a informática con tus capturas.'}catch(err){fSt.textContent='No se ha podido descargar. Usa Copiar ficha.'}});
 $('fPrint').addEventListener('click',()=>{try{document.body.classList.add('printficha');window.print()}catch(err){}setTimeout(()=>document.body.classList.remove('printficha'),500)});
 F.addEventListener('reset',()=>{fSt.textContent=''});
+const itTel=$('itTel');const setIt=()=>{const v=itTel.value.trim();document.querySelectorAll('.itn').forEach(x=>{x.textContent=v?' al '+v:''})};
+try{itTel.value=localStorage.getItem('esuntimo-ittel')||''}catch(err){}setIt();
+itTel.addEventListener('input',()=>{setIt();try{localStorage.setItem('esuntimo-ittel',itTel.value.trim())}catch(err){}});
+$('pPrint').addEventListener('click',()=>{try{document.body.classList.add('printproto');window.print()}catch(err){}setTimeout(()=>document.body.classList.remove('printproto'),500)});
 const SITE=/(^|\.)esuntimo\.es$|github\.io$/.test(location.hostname)?location.origin+location.pathname.replace(/index\.html$/,''):'https://esuntimo.es';
 const canSpeak='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
 let lastR=null;
