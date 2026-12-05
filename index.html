@@ -103,6 +103,8 @@ mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
 .acts button{border-color:var(--line)}
 .wa{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#1f8a4c;color:#fff;font-weight:600;text-decoration:none}
 .wa:hover{background:#176b3b}
+.extag{display:inline-block;margin:0 0 8px;font-size:14px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--ambbg)}
+.extag[hidden]{display:none}
 </style>
 <main class="band" id="detector">
   <div class="wrap desk">
@@ -119,6 +121,7 @@ mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
       <p class="small"><b>Si es un correo,</b> toca antes el nombre del remitente para que se vea su dirección completa y sale en la captura. Es la pista que más delata.</p>
       <div class="ex" id="ex"><span>Probar con un ejemplo:</span></div>
       <div class="view">
+        <p class="extag" id="exTag" hidden>Esto es un ejemplo. Borra el recuadro y pega tu mensaje para comprobarlo.</p>
         <div class="phone" id="out" aria-live="polite"></div>
         <div id="stamp"></div>
         <div class="acts" id="acts" hidden>
@@ -283,7 +286,8 @@ footer{font-size:14px;color:var(--soft)}
     <div class="rule"><h3>Instálala en tu móvil</h3>
       <p>Abre esta web en el navegador del móvil y elige <b>Añadir a pantalla de inicio</b> o <b>Instalar aplicación</b>. En Android, después podrás mantener pulsado un SMS sospechoso, tocar <b>Compartir</b> y elegir <b>¿Es timo?</b>, sin copiar ni pegar.</p></div>
     <div class="rule"><h3>Quién la hace</h3>
-      <p>Es un proyecto independiente y de código abierto. No pertenece a ninguna empresa ni a ningún organismo oficial, tampoco a INCIBE, aunque usamos sus avisos como fuente. El código es público para que cualquiera pueda revisar que hace lo que dice. Es gratuita y no pide nada a cambio.</p></div>
+      <p>Es un proyecto independiente y de código abierto. No pertenece a ninguna empresa ni a ningún organismo oficial, tampoco a INCIBE, aunque usamos sus avisos como fuente. El código es público para que cualquiera pueda revisar que hace lo que dice. Es gratuita y no pide nada a cambio.</p>
+      <p style="margin-top:10px"><b>Una web sin financiación.</b> No tiene publicidad ni patrocinadores, y nunca te pedirá nada para usarla. Se mantiene gracias a donativos voluntarios de quien quiera apoyarla.</p></div>
   </div>
 </section>
 
@@ -401,6 +405,7 @@ $('sites').innerHTML=SITES.map(([n,u])=>'<a href="'+u+'" rel="noopener noreferre
 const VERD={r:['Muy probable timo','No pinches. Bórralo.'],a:['Sospechoso','Compruébalo antes de hacer nada.'],g:['Sin señales claras','Aun así, compruébalo tú en la web oficial.']};
 function render(){
   const text=$('msg').value;const R=analyze(text);
+  try{$('exTag').hidden=!(EX.some(e=>e[1]===text)||TIMOS.some(t=>t.m===text))}catch(err){}
   const ms=R.marks.filter(m=>m.c).sort((a,b)=>a.s-b.s||b.e-a.e);let html='',pos=0;
   for(const m of ms){if(m.s<pos)continue;html+=esc(text.slice(pos,m.s))+'<mark class="'+m.c+'">'+esc(text.slice(m.s,m.e))+'</mark>';pos=m.e}
   html+=esc(text.slice(pos));$('out').innerHTML=text.trim()?html:'';
