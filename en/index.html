@@ -46,6 +46,22 @@ button.main{background:var(--ink);color:var(--panel)}
 </head>
 <body>
 <style>
+.envia{margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 20px;align-items:start;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:clamp(18px,2.6vw,26px)}
+.envia .ico{width:58px;height:58px;display:grid;place-items:center;border-radius:16px;background:var(--redbg);font-size:30px;line-height:1}
+.envia h3{font-size:clamp(21px,2.8vw,26px);margin-bottom:6px}
+.envia .sub{margin:0 0 14px;color:var(--soft);max-width:62ch}
+.envia .btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mailbtn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;background:var(--ink);color:var(--panel);font-weight:700;font-size:17px;text-decoration:none;overflow-wrap:anywhere}
+.mailbtn:hover{filter:brightness(1.08)}
+.envia ol{list-style:none;counter-reset:n;padding:0;margin:18px 0 0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));grid-column:1/-1}
+.envia li{counter-increment:n;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;background:var(--bubble);border-radius:14px;padding:14px}
+.envia li::before{content:counter(n);width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--panel);display:grid;place-items:center;font:800 15px "Inter Tight",Inter,sans-serif}
+.envia li b{display:block;margin-bottom:2px}
+.envia li span{color:var(--soft);font-size:15px}
+.envia .note{grid-column:1/-1;margin:4px 0 0;font-size:14px;color:var(--soft)}
+@media(max-width:560px){.envia{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
 .aviso{background:var(--red);color:#fff;padding:12px max(5vw,16px)}
 .aviso .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .aviso p{margin:0;max-width:90ch}
@@ -184,8 +200,27 @@ footer{font-size:14px;color:var(--soft)}
   </div>
 </section>
 
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="envia" style="margin-top:0">
+      <div class="ico" aria-hidden="true">📨</div>
+      <div>
+        <h3>Got a new scam? Send it to us</h3>
+        <p class="sub">With your report we can add it to the site and warn more people before they fall for it.</p>
+        <div class="btns"><a class="mailbtn" href="mailto:avisos@esuntimo.es?subject=New%20scam">✉️ avisos@esuntimo.es</a><button type="button" data-mail="avisos@esuntimo.es" data-ok="Copied!">Copy address</button></div>
+      </div>
+      <ol>
+        <li><div><b>Remove your details</b><span>Delete or cover your name, phone, ID or account numbers.</span></div></li>
+        <li><div><b>Don’t tap anything</b><span>Forward the message or send a screenshot, without opening links or attachments.</span></div></li>
+        <li><div><b>Report it locally too</b><span>In Spain, call INCIBE free on 017. Elsewhere, tell your national fraud or cybersecurity service.</span></div></li>
+      </ol>
+      <p class="note">We read every report, even if we can’t always reply.</p>
+    </div>
+  </div>
+</section>
+
 <footer class="band" style="padding-top:0">
-  <div class="wrap">This tool looks for common scam signs, but it can’t promise a message is safe. When in doubt, don’t tap, and go to the official website yourself. The examples are real or typical scam messages, shown for learning.</div>
+  <div class="wrap">This tool looks for common scam signs, but it can’t promise a message is safe. When in doubt, don’t tap, and go to the official website yourself. The examples are real or typical scam messages, shown for learning. Contact: <a href="mailto:contacto@esuntimo.es">contacto@esuntimo.es</a></div>
 </footer>
 
 <script>
@@ -338,6 +373,7 @@ $('msg').addEventListener('drop',e=>{const f=[...(e.dataTransfer&&e.dataTransfer
 $('clear').addEventListener('click',()=>{ocrSt.textContent=OCRDEF});
 $('go').addEventListener('click',render);
 $('clear').addEventListener('click',()=>{$('msg').value='';render();$('msg').focus()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mail]');if(!b)return;const t=b.textContent;try{navigator.clipboard.writeText(b.dataset.mail).then(()=>{b.textContent=b.dataset.ok;setTimeout(()=>b.textContent=t,2000)},()=>{})}catch(err){}});
 let tm;$('msg').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(render,250)});
 $('bkTry').addEventListener('click',()=>{$('msg').value=$('bkMsg').textContent;render();$('msg').scrollIntoView({behavior:'smooth',block:'center'})});
 render();
