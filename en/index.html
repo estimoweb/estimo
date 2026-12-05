@@ -321,6 +321,7 @@ footer{font-size:14px;color:var(--soft)}
         <li>The usual excuses in scams going around, like a held parcel, a fine or an unpaid toll.</li>
         <li>In emails, who really sent it. If it claims to be a company and the address isn’t theirs, it’s a scam.</li>
         <li>Tracking numbers, so you can check them yourself on the official site.</li>
+        <li>Whether the link is on public lists of active phishing sites, updated every day, or on our own list of new scams. To check, the site downloads those lists to your device. Your message never leaves it.</li>
       </ul>
       <p style="margin-top:10px">It looks for signs, it doesn’t guess. A well-made scam can slip through, which is why we always tell you how to check it yourself.</p></div>
     <div class="rule"><h3>Your privacy</h3>
@@ -346,6 +347,8 @@ footer{font-size:14px;color:var(--soft)}
 <script>
 {
 /*CORE*/
+let BAD=null,NEWD=[],NEWF=[],listsState='';
+const listed=h=>{h=h.replace(/^www\./,'');if(BAD&&BAD.has(h))return 'b';for(const d of NEWD){if(h===d||h.endsWith('.'+d))return 'n'}return ''};
 const OFF={usps:['usps.com'],ups:['ups.com'],fedex:['fedex.com'],dhl:['dhl.com','dhl.de','dhl.co.uk'],royalmail:['royalmail.com'],evri:['evri.com'],canadapost:['canadapost-postescanada.ca','canadapost.ca'],auspost:['auspost.com.au'],anpost:['anpost.com','anpost.ie'],correos:['correos.es','correos.com'],amazon:['amazon.com','amazon.co.uk','amazon.es','amazon.de','amazon.ca','amazon.com.au'],irs:['irs.gov'],hmrc:['hmrc.gov.uk','gov.uk'],chase:['chase.com'],bankofamerica:['bankofamerica.com'],wellsfargo:['wellsfargo.com'],hsbc:['hsbc.com','hsbc.co.uk'],barclays:['barclays.co.uk','barclays.com'],lloyds:['lloydsbank.com'],santander:['santander.co.uk','santander.com','bancosantander.es'],paypal:['paypal.com'],venmo:['venmo.com'],zelle:['zellepay.com'],booking:['booking.com'],airbnb:['airbnb.com','airbnb.co.uk'],netflix:['netflix.com'],apple:['apple.com','icloud.com'],microsoft:['microsoft.com','live.com'],google:['google.com'],whatsapp:['whatsapp.com'],ezpass:['e-zpassny.com','ezpassnj.com','ezpassva.com']};
 const NAME={usps:'USPS',ups:'UPS',fedex:'FedEx',dhl:'DHL',royalmail:'Royal Mail',evri:'Evri',canadapost:'Canada Post',auspost:'Australia Post',anpost:'An Post',correos:'Correos',amazon:'Amazon',irs:'the IRS',hmrc:'HMRC',chase:'Chase',bankofamerica:'Bank of America',wellsfargo:'Wells Fargo',hsbc:'HSBC',barclays:'Barclays',lloyds:'Lloyds',santander:'Santander',paypal:'PayPal',venmo:'Venmo',zelle:'Zelle',booking:'Booking.com',airbnb:'Airbnb',netflix:'Netflix',apple:'Apple',microsoft:'Microsoft',google:'Google',whatsapp:'WhatsApp',ezpass:'E-ZPass'};
 const MENTION=[[/\bUSPS\b|postal service/i,'usps'],[/\bUPS\b/,'ups'],[/fedex/i,'fedex'],[/\bDHL\b/i,'dhl'],[/royal\s?mail/i,'royalmail'],[/\bevri\b|\bhermes\b/i,'evri'],[/canada\s?post/i,'canadapost'],[/aus(?:tralia)?\s?post/i,'auspost'],[/\ban\s?post\b/i,'anpost'],[/\bcorreos\b/i,'correos'],[/\bamazon\b/i,'amazon'],[/\bIRS\b/,'irs'],[/\bHMRC\b/i,'hmrc'],[/\bchase\b/i,'chase'],[/bank of america|\bBofA\b/i,'bankofamerica'],[/wells\s?fargo/i,'wellsfargo'],[/\bhsbc\b/i,'hsbc'],[/barclays/i,'barclays'],[/lloyds/i,'lloyds'],[/santander/i,'santander'],[/paypal/i,'paypal'],[/venmo/i,'venmo'],[/\bzelle\b/i,'zelle'],[/booking\.com|\bbooking\b/i,'booking'],[/airbnb/i,'airbnb'],[/netflix/i,'netflix'],[/\bapple\b|icloud/i,'apple'],[/microsoft|outlook/i,'microsoft'],[/\bgoogle\b|gmail/i,'google'],[/whatsapp/i,'whatsapp'],[/e-?z\s?pass/i,'ezpass']];
@@ -406,6 +409,7 @@ function analyze(text){
   let strong=false;
   for(const u of urls){
     const off=officialOf(u.reg);const mk=marks.find(x=>x.u===u);
+    const lst=off?'':listed(u.host);if(lst){add('r',8,lst==='b'?'This website is on public lists of active phishing sites, checked every day. Don’t open it.':'This website is on our list of new scams, built from reports sent to us. Don’t open it.');mk.c='r';strong=true;continue}
     if(/^\d{1,3}(?:\.\d{1,3}){3}$/.test(u.host)){add('r',5,'The link is a bare IP address, '+u.host+', not a website name. Real companies don’t do that.');mk.c='r';strong=true;continue}
     if(u.host.includes('xn--')){add('r',5,'The address uses look-alike letters from other alphabets, '+u.host+'.');mk.c='r';strong=true;continue}
     if(u.at){add('r',4,'The link hides the real website behind an @. It actually goes to '+u.host+'.');mk.c='r'}
@@ -426,6 +430,7 @@ function analyze(text){
     if(BADTLD.includes(tld)){add('a',2,'It ends in .'+tld+', an ending often used by scam sites.');mk.c='r'}
     if(u.http)add('a',1,'It uses http rather than https.');
   }
+  for(const f of NEWF){const lo=text.toLowerCase();let i=lo.indexOf(f.q),hit=false;while(i>=0){hit=true;marks.push({s:i,e:i+f.q.length,c:'r'});i=lo.indexOf(f.q,i+f.q.length)}if(hit){add('r',5,f.why);strong=true}}
   for(const s of SIG){if(s.skip&&s.skip.test(text)&&!urls.length)continue;let hit=false;for(const m of text.matchAll(s.re)){hit=true;marks.push({s:m.index,e:m.index+m[0].length,c:s.lvl})}if(hit)add(s.lvl,s.p,s.t)}
   if(/tap|click|visit|go to|log ?in/i.test(text)&&urls.length)pts+=1;
   {const bk=/reservation|booking|\bstay\b|\bhotel|apartment|check-?in|\bguest|airbnb|reserva|alojamiento/i;
@@ -447,8 +452,13 @@ const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&q
 const SITES=[['USPS','https://www.usps.com'],['UPS','https://www.ups.com'],['FedEx','https://www.fedex.com'],['DHL','https://www.dhl.com'],['Royal Mail','https://www.royalmail.com'],['Evri','https://www.evri.com'],['Canada Post','https://www.canadapost-postescanada.ca'],['Australia Post','https://auspost.com.au'],['An Post','https://www.anpost.com'],['Correos (Spain)','https://www.correos.es'],['Amazon','https://www.amazon.com']];
 $('sites').innerHTML=SITES.map(([n,u])=>'<a href="'+u+'" rel="noopener noreferrer">'+esc(n)+'</a>').join('');
 const VERD={r:['Very likely a scam','Don’t tap. Delete it.'],a:['Suspicious','Check it before you do anything.'],g:['No clear warning signs','Still, check it yourself on the official site.']};
+function loadLists(){if(listsState)return;listsState='loading';
+  const again=()=>{if($('msg').value.trim())render()};
+  fetch('../listas/dominios.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.d){BAD=new Set(j.d);again()}}).catch(()=>{});
+  fetch('../listas/timos-nuevos.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(tx=>{for(const l of tx.split(/\r?\n/)){const m=l.match(/^\s*(dominio|frase)\s*:\s*(.+)$/i);if(!m)continue;if(m[1].toLowerCase()==='dominio'){const d=m[2].trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[\/\s]/)[0];if(/^[a-z0-9.-]+\.[a-z0-9-]{2,}$/.test(d))NEWD.push(d)}else{const [q,why]=m[2].split('|');if(q&&q.trim().split(/\s+/).length>=4)NEWF.push({q:q.trim().toLowerCase(),why:(why||'').trim()||'It contains a phrase from a scam reported to us.'})}}again()}).catch(()=>{});
+}
 function render(){
-  const text=$('msg').value;const R=analyze(text);
+  const text=$('msg').value;if(text.trim()&&/[a-z0-9-]\.[a-z]{2,}|@/i.test(text))loadLists();const R=analyze(text);
   const ms=R.marks.filter(m=>m.c).sort((a,b)=>a.s-b.s||b.e-a.e);let html='',pos=0;
   for(const m of ms){if(m.s<pos)continue;html+=esc(text.slice(pos,m.s))+'<mark class="'+m.c+'">'+esc(text.slice(m.s,m.e))+'</mark>';pos=m.e}
   html+=esc(text.slice(pos));$('out').innerHTML=text.trim()?html:'';
