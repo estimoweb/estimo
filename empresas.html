@@ -154,7 +154,7 @@ footer{font-size:14px;color:var(--soft)}
 .ficha legend{font-weight:700;padding:0 6px}
 .ficha .ck{flex-direction:row;align-items:center;gap:10px;font-weight:500;min-height:40px}
 .ficha .ck input{width:20px;height:20px;flex:none}
-@media print{body.printficha>*:not(.keep){display:none!important}body.printficha .keep>.wrap>*:not(#ficha){display:none!important}body.printficha #ficha .row,body.printficha #fSt{display:none}body.printproto>*:not(.keep){display:none!important}body.printproto .keep>.wrap>*:not(#proto){display:none!important}body.printproto #proto .row,body.printproto #proto .tel-it,body.printproto #proto .row+.small{display:none}}
+@media print{body.printficha>*:not(.keep){display:none!important}body.printficha .keep>.wrap>*:not(#ficha){display:none!important}body.printficha #ficha .row,body.printficha #ficha .row+.small,body.printficha #fSt{display:none}body.printproto>*:not(.keep){display:none!important}body.printproto .keep>.wrap>*:not(#proto){display:none!important}body.printproto #proto .row,body.printproto #proto .tel-it,body.printproto #proto .row+.small{display:none}}
 </style>
 <style>
 .como{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
@@ -238,7 +238,7 @@ footer{font-size:14px;color:var(--soft)}
 
     <form class="ficha card" id="ficha" autocomplete="off">
       <h3>Ficha de incidente para informática</h3>
-      <p class="small">Esta ficha no se envía a ningún sitio. Cuando la rellenes, cópiala, descárgala o imprímela y mándala a informática con tus capturas.</p>
+      <p class="small">Esta ficha no se envía a ningún sitio. Cuando la rellenes, guárdala en PDF o cópiala y mándala a informática con tus capturas.</p>
       <div class="fgrid">
         <label>Tu nombre<input name="nombre"></label>
         <label>Departamento<input name="dpto"></label>
@@ -267,11 +267,11 @@ footer{font-size:14px;color:var(--soft)}
       </fieldset>
       <label class="full">Algo más que deba saber informática<textarea name="obs" rows="3"></textarea></label>
       <div class="row">
-        <button class="main" type="button" id="fCopy">Copiar ficha</button>
-        <button type="button" id="fDown">Descargar ficha</button>
-        <button type="button" id="fPrint">Imprimir o guardar en PDF</button>
+        <button class="main" type="button" id="fPrint">Guardar en PDF o imprimir</button>
+        <button type="button" id="fCopy">Copiar ficha</button>
         <button type="reset">Vaciar</button>
       </div>
+      <p class="small">Para el PDF, en la ventana que se abre elige <b>Guardar como PDF</b> en lugar de una impresora. En iPhone, toca Compartir y luego Guardar en Archivos.</p>
       <p class="small" id="fSt" aria-live="polite"></p>
     </form>
   </div>
@@ -296,8 +296,7 @@ function fichaTxt(){
   'Llegó el: '+v('llego'),'Lo abrí o pinché el: '+v('abri'),'Remitente: '+v('rem'),'Asunto o primeras palabras: '+v('asunto'),
   'Enlace o adjunto: '+v('enlace'),'','Qué hice:',ch('hice'),'','Lo que ya he hecho:',ch('ya'),'','Observaciones: '+v('obs'),'','Adjunto mis capturas de pantalla.'].join('\n');
 }
-$('fCopy').addEventListener('click',()=>{const t=fichaTxt();try{navigator.clipboard.writeText(t).then(()=>{fSt.textContent='Ficha copiada. Pégala en un correo o mensaje para informática y adjunta tus capturas.'},()=>{fSt.textContent='No se ha podido copiar. Usa Descargar ficha.'})}catch(err){fSt.textContent='No se ha podido copiar. Usa Descargar ficha.'}});
-$('fDown').addEventListener('click',()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([fichaTxt()],{type:'text/plain;charset=utf-8'}));const d=new Date();a.download='ficha-incidente-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())+'.txt';document.body.appendChild(a);a.click();a.remove();fSt.textContent='Ficha descargada. Mándala a informática con tus capturas.'}catch(err){fSt.textContent='No se ha podido descargar. Usa Copiar ficha.'}});
+$('fCopy').addEventListener('click',()=>{const t=fichaTxt();try{navigator.clipboard.writeText(t).then(()=>{fSt.textContent='Ficha copiada. Pégala en un correo o mensaje para informática y adjunta tus capturas.'},()=>{fSt.textContent='No se ha podido copiar. Usa Guardar en PDF.'})}catch(err){fSt.textContent='No se ha podido copiar. Usa Guardar en PDF.'}});
 $('fPrint').addEventListener('click',()=>{try{document.body.classList.add('printficha');window.print()}catch(err){}setTimeout(()=>document.body.classList.remove('printficha'),500)});
 F.addEventListener('reset',()=>{fSt.textContent=''});
 const itTel=$('itTel');const setIt=()=>{const v=itTel.value.trim();document.querySelectorAll('.itn').forEach(x=>{x.textContent=v?' al '+v:''})};
