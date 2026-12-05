@@ -46,6 +46,37 @@ button.main{background:var(--ink);color:var(--panel)}
 </head>
 <body>
 <style>
+.nav{display:flex;gap:8px;margin-top:18px;padding-bottom:6px;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;font-weight:600;font-size:15px;text-decoration:none;padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.nav a:hover{border-color:var(--ink)}
+</style>
+<style>
+.sec h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
+.sec .lead{margin:0 0 20px;color:var(--soft);max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.timo{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.timo h3{font-size:19px}
+.timo .sms{background:var(--bubble);border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.timo p{margin:0}
+.timo .src{font-size:14px;color:var(--soft)}
+.timo button{align-self:flex-start;min-height:40px;font-size:15px}
+.tip{margin-top:16px;background:var(--ambbg);border-radius:14px;padding:14px 18px}
+.acc{display:grid;gap:10px}
+.acc details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 18px}
+.acc summary{cursor:pointer;font:700 18px/1.3 "Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px 0;list-style-position:outside}
+.acc details[open] summary{border-bottom:1px solid var(--line)}
+.acc ol{margin:12px 0 16px;padding-left:22px;display:grid;gap:6px}
+.always{margin-top:16px;border:2px solid var(--red);border-radius:14px;padding:16px 18px;background:var(--panel)}
+.always h3{color:var(--red);font-size:19px;margin-bottom:6px}
+.always ul{margin:0;padding-left:20px}
+</style>
+<style>
+.como{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.como h2{grid-column:1/-1;font-size:clamp(26px,3.6vw,34px)}
+.como .rule ul{margin:8px 0 0;padding-left:20px;color:var(--soft)}
+.como .rule li{margin-bottom:4px}
+</style>
+<style>
 .envia{margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 20px;align-items:start;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:clamp(18px,2.6vw,26px)}
 .envia .ico{width:58px;height:58px;display:grid;place-items:center;border-radius:16px;background:var(--redbg);font-size:30px;line-height:1}
 .envia h3{font-size:clamp(21px,2.8vw,26px);margin-bottom:6px}
@@ -92,6 +123,7 @@ button.main{background:var(--ink);color:var(--panel)}
     </div>
     <span class="priv">Checked on your device. Your message is never sent anywhere.</span>
   </div>
+  <nav class="wrap nav" aria-label="Sections"><a href="#detector">Check a message</a><a href="#bookings">Booking scams</a><a href="#scams">Scams in Spain now</a><a href="#fell">Already fell for it?</a><a href="#rules">Golden rules</a><a href="#how">How it works</a><a href="../">Español</a></nav>
 </header>
 
 <style>
@@ -127,7 +159,7 @@ mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
 .trk a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--ink);color:var(--panel);text-decoration:none;font-weight:600}
 .small{font-size:14px;color:var(--soft)}
 </style>
-<main class="band">
+<main class="band" id="detector">
   <div class="wrap desk">
     <section class="card" aria-label="Message">
       <label class="lab" for="msg">The message you received</label>
@@ -188,7 +220,67 @@ mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
 .sites a{font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:var(--bubble)}
 footer{font-size:14px;color:var(--soft)}
 </style>
-<section class="band" style="padding-top:0">
+<section class="band sec" id="scams" style="padding-top:0">
+  <div class="wrap">
+    <h2>Scams going around in Spain now</h2>
+    <p class="lead">If you live in Spain or are visiting, these are scams that keep circulating, each with the INCIBE alert that describes it. INCIBE is Spain’s national cybersecurity institute, and its alerts are in Spanish. Reviewed in December 2026. The example messages are written by us, copying real ones.</p>
+    <div class="grid" id="timos"></div>
+    <p class="tip"><b>Watch out for this trick.</b> Sometimes the fake text shows up in the same conversation as genuine messages from your bank or the tax office. Scammers can fake the sender name. Seeing it in the usual thread doesn’t mean it’s real.</p>
+  </div>
+</section>
+
+<section class="band sec" id="fell" style="padding-top:0">
+  <div class="wrap">
+    <h2>Already fell for it? What to do</h2>
+    <p class="lead">Don’t be embarrassed, it happens to a lot of people. What matters is acting fast. Pick what happened to you.</p>
+    <div class="acc">
+      <details><summary>I gave my card details</summary><ol>
+        <li>Call your bank now and ask them to block the card. Use the number on the back of the card or in their app, never one from the message.</li>
+        <li>Check your latest transactions and note any you don’t recognise.</li>
+        <li>Report it to the police with screenshots of the message. You’ll need the report to claim your money back.</li>
+      </ol></details>
+      <details><summary>I made a bank transfer or an instant payment</summary><ol>
+        <li>Call your bank immediately. If very little time has passed, it can sometimes be stopped.</li>
+        <li>Keep the receipt, the account or number you sent money to, and screenshots of the conversation.</li>
+        <li>Report it to the police with all of that.</li>
+        <li>Block the number and warn your family in case they get contacted too.</li>
+      </ol></details>
+      <details><summary>I called the number or gave a code over the phone</summary><ol>
+        <li>Hang up and don’t call that number again.</li>
+        <li>Call your bank yourself on its official number and tell them which codes or details you gave.</li>
+        <li>Change your online banking passwords from the official app.</li>
+        <li>Remember, your bank never asks for codes or passwords over the phone.</li>
+      </ol></details>
+      <details><summary>I typed my password on the linked website</summary><ol>
+        <li>Go to the official website or app and change that password now.</li>
+        <li>Change it anywhere else you use the same one.</li>
+        <li>Turn on two-step verification if the service offers it.</li>
+        <li>Sign out of other devices, usually in the security settings.</li>
+      </ol></details>
+      <details><summary>I installed an app or let someone control my phone</summary><ol>
+        <li>Put the phone in airplane mode to cut the connection.</li>
+        <li>Don’t open your bank from that phone. Call the bank from another phone.</li>
+        <li>Uninstall the app they made you install.</li>
+        <li>If in doubt, back up your photos and reset the phone to factory settings.</li>
+      </ol></details>
+      <details><summary>I gave my ID or other personal details</summary><ol>
+        <li>Report it to the police so there’s a record, in case someone uses your identity.</li>
+        <li>Be wary of calls or messages that use those details to seem trustworthy.</li>
+        <li>Watch your accounts and any loan or sign-up you didn’t request.</li>
+      </ol></details>
+    </div>
+    <div class="always">
+      <h3>In every case</h3>
+      <ul>
+        <li>Keep screenshots, numbers and links before deleting anything.</li>
+        <li>In Spain, call INCIBE’s free cybersecurity helpline on <b>017</b>. Elsewhere, contact your national fraud or cybersecurity service.</li>
+        <li>Then block the sender and delete the message.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="rules">
   <div class="wrap rules">
     <h2>Rules for any message</h2>
     <div class="rule"><h3>Don’t tap the link</h3><p>Even if it looks real. Type the official address yourself or open the official app, and look for the parcel, fine or notice there.</p></div>
@@ -216,6 +308,34 @@ footer{font-size:14px;color:var(--soft)}
       </ol>
       <p class="note">We read every report, even if we can’t always reply.</p>
     </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="how">
+  <div class="wrap como">
+    <h2>How it works and your privacy</h2>
+    <div class="rule"><h3>What the checker looks at</h3>
+      <ul>
+        <li>Whether the link goes to the official website or to one that imitates it, with swapped letters, dashes or odd endings like .top.</li>
+        <li>Whether it asks for money, details, passwords or codes, or rushes you.</li>
+        <li>The usual excuses in scams going around, like a held parcel, a fine or an unpaid toll.</li>
+        <li>In emails, who really sent it. If it claims to be a company and the address isn’t theirs, it’s a scam.</li>
+        <li>Tracking numbers, so you can check them yourself on the official site.</li>
+      </ul>
+      <p style="margin-top:10px">It looks for signs, it doesn’t guess. A well-made scam can slip through, which is why we always tell you how to check it yourself.</p></div>
+    <div class="rule"><h3>Your privacy</h3>
+      <ul>
+        <li>Your message and screenshots are checked on your own phone or computer. They’re never sent anywhere.</li>
+        <li>No cookies, no sign-up, no visitor tracking and no ads.</li>
+        <li>To read screenshots, a free text reader is downloaded from a public server the first time. Your image doesn’t travel with it.</li>
+        <li>The site is hosted on GitHub Pages. Like any server, it logs technical visit data for security. We don’t see or keep it.</li>
+      </ul></div>
+    <div class="rule"><h3>Install it on your phone</h3>
+      <p>Open this site in your phone’s browser and choose <b>Add to Home screen</b> or <b>Install app</b>. On Android you can then long-press a suspicious text, tap <b>Share</b> and pick <b>Is it a scam?</b>, without copying and pasting.</p></div>
+    <div class="rule"><h3>Who makes it</h3>
+      <p>It’s an independent, open-source project. It doesn’t belong to any company or official body, including INCIBE, although we use its alerts as a source. The code is public so anyone can check it does what it says. It’s free and asks for nothing in return.</p>
+      <p style="margin-top:10px"><b>A site with no funding.</b> No ads and no sponsors, and it will never ask you for anything to use it. It’s kept going by voluntary donations from anyone who wants to support it. Very soon you’ll be able to do that from here.</p>
+      <p style="margin-top:10px"><b>Contact:</b> <a href="mailto:contacto@esuntimo.es">contacto@esuntimo.es</a></p></div>
   </div>
 </section>
 
@@ -374,6 +494,16 @@ $('clear').addEventListener('click',()=>{ocrSt.textContent=OCRDEF});
 $('go').addEventListener('click',render);
 $('clear').addEventListener('click',()=>{$('msg').value='';render();$('msg').focus()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mail]');if(!b)return;const t=b.textContent;try{navigator.clipboard.writeText(b.dataset.mail).then(()=>{b.textContent=b.dataset.ok;setTimeout(()=>b.textContent=t,2000)},()=>{})}catch(err){}});
+const TIMOS=[
+ {t:'Parcel with an incomplete address',m:'Correos: your parcel could not be delivered because the house number is missing. Update your address and pay 1.79 € at correos-deliveries.top',q:'Your personal and card details, using a small payment as the excuse.',f:'INCIBE, December 2025',u:'https://www.incibe.es/ciudadania/avisos/campana-de-smishing-que-suplanta-empresas-de-paqueteria-con-la-excusa-de-que'},
+ {t:'The tax office has a notice for you',m:'AEAT: you have a pending notification about your tax return. View the document here within 48 hours: agencia-tributaria-notifications.com',q:'Your personal and bank details.',f:'INCIBE, May 2026',u:'https://www.incibe.es/ciudadania/avisos/la-agencia-tributaria-no-ha-emitido-ninguna-comunicacion-dirigida-usted'},
+ {t:'Renew your health card',m:'Social Security: your health card expires this month. Renew it at the following link to keep your cover: segsocial-card.info',q:'Personal details and sometimes your bank card.',f:'INCIBE, October 2025',u:'https://www.incibe.es/ciudadania/avisos/el-ministerio-de-sanidad-no-esta-solicitando-la-renovacion-de-tu-tarjeta'},
+ {t:'Unpaid traffic fine',m:'DGT: you have an unpaid traffic fine. Pay today with a discount to avoid a surcharge: dgt-fines.online/pay',q:'Your name, number plate and card details.',f:'INCIBE, September 2026',u:'https://www.incibe.es/ciudadania/avisos/correos-y-sms-suplantan-la-dgt-para-robar-tus-datos-con-falsas-multas'},
+ {t:'Your bank asks you to call',m:'Bank: we have blocked a suspicious transaction on your account. If you did not make it, call us urgently on 911 234 567.',q:'That you give your passwords or codes over the phone, or move your money to a “safe account”.',f:'INCIBE',u:'https://www.incibe.es/ciudadania/avisos/campana-de-smishing-que-suplanta-entidades-bancarias-solicitando-que-les-llames'},
+ {t:'Child with a new number',m:'Hi Mum, I broke my phone and this is my new number. I need you to send me some money urgently, I’ll pay you back later.',q:'That you send an instant payment or a transfer.',f:'INCIBE, May 2025',u:'https://www.incibe.es/ciudadania/avisos/has-recibido-un-mensaje-desde-un-numero-desconocido-que-dice-ser-tu-hijo'}
+];
+$('timos').innerHTML=TIMOS.map((x,i)=>'<article class="timo"><h3>'+esc(x.t)+'</h3><div class="sms">'+esc(x.m)+'</div><p><b>What they’re after:</b> '+esc(x.q)+'</p><p class="src">Source: <a href="'+esc(x.u)+'" rel="noopener noreferrer">'+esc(x.f)+'</a> (Spanish)</p><button type="button" data-t="'+i+'">Try it in the checker</button></article>').join('');
+$('timos').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;$('msg').value=TIMOS[+b.dataset.t].m;render();$('detector').scrollIntoView({behavior:'smooth'})});
 let tm;$('msg').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(render,250)});
 $('bkTry').addEventListener('click',()=>{$('msg').value=$('bkMsg').textContent;render();$('msg').scrollIntoView({behavior:'smooth',block:'center'})});
 render();
