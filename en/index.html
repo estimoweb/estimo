@@ -153,14 +153,15 @@ const WEBMAIL=['gmail.com','googlemail.com','hotmail.com','hotmail.co.uk','outlo
 const FREE=['pp.ua','eu.org','duckdns.org','ddns.net','ngrok.io','ngrok-free.app','web.app','firebaseapp.com','pages.dev','workers.dev','glitch.me','weebly.com','wixsite.com','000webhostapp.com','netlify.app','vercel.app','github.io','blogspot.com','square.site','r2.dev'];
 const SIG=[
  {re:/\b(?:pay(?:ment)?|fee|customs|duty|duties|charge|settle|outstanding balance|unpaid|paiement|payer|r[eè]glement|frais|douan(?:e|es|iers?|i[eè]res?)|pag(?:ar|ue|o)|tasa|aduanas?)\b/gi,lvl:'a',p:2,t:'It asks you to pay something. Real delivery, toll and tax services don’t collect fees through a link in a text.'},
- {re:/[$£€]\s?\d+(?:[.,]\d{2})?|\d+[.,]\d{2}\s?(?:usd|gbp|eur|dollars|pounds|euros)\b/gi,lvl:'r',p:3,t:'A small amount of money appears. It’s the classic trick: pay a little so they can steal your card.'},
+ {re:/[$£€]\s?\d+(?:[.,]\d{2})?|\d+[.,]\d{2}\s?(?:usd|gbp|eur|dollars|pounds|euros)\b/gi,lvl:'a',p:2,t:'A small amount of money appears. It’s the classic trick: pay a little so they can steal your card.'},
  {re:/urgent|final notice|last (?:notice|warning)|immediately|within (?:24|48) ?h(?:ours)?|expires?|today only|act now|deadline|\b(?:24|48|72)\s?(?:h|hrs?|hours|heures|horas)\b|dans un d[ée]lai|imm[ée]diatement|urgente/gi,lvl:'a',p:2,t:'It rushes you. They want you to act before you think.'},
  {re:/\b(?:locked|suspended|disabled|blocked|restricted|deactivated|frozen)\b/gi,lvl:'a',p:2,t:'It threatens to lock or close something of yours.'},
- {re:/(?:verify|update|confirm|validate)\s+(?:your|the)\s+(?:details|information|info|identity|account)|password|\bPIN\b|\bCVV\b|card (?:number|details)|(?:verification|security|one-time) code/gi,lvl:'r',p:4,t:'It asks for details, passwords or codes. No real company asks for those by message.'},
+ {re:/(?:verify|update|confirm|validate)\s+(?:your|the)\s+(?:details|information|info|identity|account)|password|\bPIN\b|\bCVV\b|card (?:number|details)|(?:verification|security|one-time) code/gi,lvl:'r',p:4,skip:/(?:don.t|do not|never) share/i,t:'It asks for details, passwords or codes. No real company asks for those by message.'},
  {re:/\bprize\b|you(?:’ve|'ve| have) won|\brefund\b|\breward\b|free gift|you are eligible|claim (?:your|now)/gi,lvl:'a',p:2,t:'It promises a prize, a gift or a refund.'},
  {re:/\bhi (?:mum|mom|dad)\b|(?:new|changed my) (?:number|phone)|(?:lost|dropped|broke) my phone/gi,lvl:'r',p:5,t:'It’s the “Hi Mum, new number” scam. Call your child on their usual number before doing anything.'},
  {re:/on hold|could not be delivered|unable to deliver|delivery (?:attempt|failed)|incomplete address|incorrect address|reschedule (?:your )?delivery|redelivery|return(?:ed)? to (?:the )?sender|held at customs|retourn\w*\s+(?:\w+\s+)?(?:à|a)\s+l.exp[ée]diteur|centre de tri|retenid[oa]/gi,lvl:'a',p:2,t:'It says your parcel is on hold, couldn’t be delivered or will be sent back. That’s the favourite excuse.'},
  {re:/\bfine\b|penalty|unpaid toll|\btoll\b|tax refund|tax return/gi,lvl:'a',p:2,t:'It mentions fines, tolls or tax. Those are sent through official channels, not random texts.'},
+ {re:/if (?:you )?(?:did not|didn.t|do not|don.t) (?:recogni[sz]e|authori[sz]e|make)[^.\n]{0,60}call/gi,lvl:'r',p:5,t:'It warns you about a charge or payment and asks you to call if you don’t recognise it. It’s the most common bank scam. Call the number on your card or in the official app, never the one in the message.'},
  {re:/\b(?:hello|hi|dear|bonjour|hola|cher|ch[eè]re|estimad[oa])\s+[a-z][a-z._-]*\d{2,}\b/gi,lvl:'a',p:2,t:'It greets you by your email username instead of your name. They took it from your address, they don’t know you.'}
 ];
 const NORM=s=>s.replace(/0/g,'o').replace(/1/g,'l').replace(/3/g,'e').replace(/4/g,'a').replace(/5/g,'s').replace(/rn/g,'m').replace(/vv/g,'w');
@@ -220,14 +221,14 @@ function analyze(text){
     if(BADTLD.includes(tld)){add('a',2,'It ends in .'+tld+', an ending often used by scam sites.');mk.c='r'}
     if(u.http)add('a',1,'It uses http rather than https.');
   }
-  for(const s of SIG){let hit=false;for(const m of text.matchAll(s.re)){hit=true;marks.push({s:m.index,e:m.index+m[0].length,c:s.lvl})}if(hit)add(s.lvl,s.p,s.t)}
+  for(const s of SIG){if(s.skip&&s.skip.test(text)&&!urls.length)continue;let hit=false;for(const m of text.matchAll(s.re)){hit=true;marks.push({s:m.index,e:m.index+m[0].length,c:s.lvl})}if(hit)add(s.lvl,s.p,s.t)}
   if(/tap|click|visit|go to|log ?in/i.test(text)&&urls.length)pts+=1;
   const trk=[];const seen=new Set();
   for(const m of text.matchAll(/\b(P[A-Z0-9]{22})\b/g)){if(!seen.has(m[1])){seen.add(m[1]);trk.push({n:m[1],k:'correos'})}}
   for(const m of text.matchAll(/\b(?:(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-Z0-9]{10,30}|\d{18,34})\b/g)){if(!seen.has(m[0])){seen.add(m[0]);trk.push({n:m[0],k:''})}}
   for(const m of text.matchAll(/(?:tracking|shipment|parcel|package|waybill|suivi|colis|seguimiento)[^\d\n]{0,25}(\d{9,22})\b/gi)){if(!seen.has(m[1])){seen.add(m[1]);trk.push({n:m[1],k:''})}}
-  if(trk.length)add('a',2,'It’s a delivery notice with a tracking number, the most common hook. If you are expecting something, make sure the number matches the one the shop gave you, and look it up yourself on the official site.');
-  const v=!text.trim()?'':(strong||pts>=6)?'r':pts>=2?'a':'g';
+  if(trk.length)add('n',1,'It’s a delivery notice with a tracking number, the most common hook. If you are expecting something, make sure the number matches the one the shop gave you, and look it up yourself on the official site.');
+  const v=!text.trim()?'':(strong||pts>=6)?'r':pts>=3?'a':'g';
   return {v,pts,reasons,marks,trk,mentioned};
 }
 /*END*/
