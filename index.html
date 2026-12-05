@@ -1,12 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Is it a scam?</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>¿Es timo?</title>
+<meta name="description" content="Pega el SMS, WhatsApp o correo sospechoso y te decimos si tiene pinta de timo y cómo comprobarlo sin pinchar en nada. Gratis y sin enviar tus datos a ningún sitio.">
+<meta name="theme-color" content="#d81f14">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 /* VOICE everyday, calm and clear for anyone, from a teenager to a grandmother
    IDEA a postal inspection desk: the message laid on the counter and stamped with a verdict
@@ -18,8 +20,8 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
 .band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
 a{color:inherit}
@@ -34,6 +36,9 @@ button.main{background:var(--ink);color:var(--panel)}
 <body>
 
 <style>
+.nav{display:flex;gap:8px;margin-top:18px;padding-bottom:2px}
+.nav a{flex:none;font-weight:600;font-size:15px;text-decoration:none;padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.nav a:hover{border-color:var(--ink)}
 .top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px}
 .top h1{font-size:clamp(36px,6vw,52px);font-weight:800}
 .top p{margin:8px 0 0;max-width:58ch;color:var(--soft)}
@@ -42,11 +47,12 @@ button.main{background:var(--ink);color:var(--panel)}
 <header class="band" style="padding-bottom:0">
   <div class="wrap top">
     <div>
-      <h1>Is it a scam?</h1>
-      <p>Paste the text, WhatsApp or email you got. We highlight what looks suspicious and show you how to check it without clicking anything.</p>
+      <h1>¿Es timo?</h1>
+      <p>Pega aquí el SMS, WhatsApp o correo que te ha llegado. Te marcamos lo sospechoso y te decimos cómo comprobarlo sin pinchar en nada.</p>
     </div>
-    <span class="priv">Checked on your device. Your message is never sent anywhere.</span>
+    <span class="priv">Se analiza en tu móvil. El mensaje no se envía a ningún sitio.</span>
   </div>
+  <nav class="wrap nav scroll" aria-label="Secciones"><a href="#detector">Analizar un mensaje</a><a href="#circulan">Timos que circulan ahora</a><a href="#picado">Ya he picado, ¿qué hago?</a><a href="#reglas">Reglas de oro</a><a href="#como">Cómo funciona</a></nav>
 </header>
 
 <style>
@@ -60,7 +66,7 @@ textarea{width:100%;min-height:120px;font:16px/1.5 Inter,sans-serif;padding:12px
 .ex button{min-height:36px;font-size:14px;font-weight:500;padding:0 12px;border-color:var(--line)}
 .view{position:relative;margin-top:20px;padding-top:8px}
 .phone{background:var(--bubble);border-radius:18px 18px 18px 4px;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:560px;min-height:80px}
-.phone:empty::before{content:"Your message will appear here with the suspicious parts marked.";color:var(--soft)}
+.phone:empty::before{content:"Aquí verás el mensaje con lo sospechoso marcado.";color:var(--soft)}
 mark{border-radius:4px;padding:0 2px;color:inherit}
 mark.r{background:var(--redbg);box-shadow:inset 0 -2px 0 var(--red)}
 mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
@@ -81,28 +87,36 @@ mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
 .trk code{font:600 15px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 .trk a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--ink);color:var(--panel);text-decoration:none;font-weight:600}
 .small{font-size:14px;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.acts button{border-color:var(--line)}
+.wa{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#1f8a4c;color:#fff;font-weight:600;text-decoration:none}
+.wa:hover{background:#176b3b}
 </style>
-<main class="band">
+<main class="band" id="detector">
   <div class="wrap desk">
-    <section class="card" aria-label="Message">
-      <label class="lab" for="msg">The message you received</label>
-      <textarea id="msg" spellcheck="false" placeholder="Paste the whole message here, including any link"></textarea>
+    <section class="card" aria-label="Mensaje">
+      <label class="lab" for="msg">El mensaje que te ha llegado</label>
+      <textarea id="msg" spellcheck="false" placeholder="Pega aquí el mensaje completo, con el enlace si lo tiene"></textarea>
       <div class="row">
-        <button class="main" id="go" type="button">Check it</button>
-        <label class="btn" for="img">Check a screenshot</label>
+        <button class="main" id="go" type="button">Analizar</button>
+        <label class="btn" for="img">Analizar una captura</label>
         <input type="file" id="img" accept="image/*" hidden>
-        <button id="clear" type="button">Clear</button>
+        <button id="clear" type="button">Borrar</button>
       </div>
-      <p class="small" id="ocrSt">Can’t copy the message? Take a screenshot and upload it, or drag it here. It’s read on your device, the image is never sent anywhere.</p>
-      <p class="small"><b>If it’s an email,</b> tap the sender’s name first so the full address shows in the screenshot. It’s the clue that gives most scams away.</p>
-      <div class="ex" id="ex"><span>Try an example:</span></div>
+      <p class="small" id="ocrSt">¿No sabes copiar el mensaje? Haz una captura de pantalla y súbela, o arrástrala aquí. Se lee en tu móvil, la imagen no se envía a ningún sitio.</p>
+      <p class="small"><b>Si es un correo,</b> toca antes el nombre del remitente para que se vea su dirección completa y sale en la captura. Es la pista que más delata.</p>
+      <div class="ex" id="ex"><span>Probar con un ejemplo:</span></div>
       <div class="view">
         <div class="phone" id="out" aria-live="polite"></div>
         <div id="stamp"></div>
+        <div class="acts" id="acts" hidden>
+          <button type="button" id="speak">🔊 Leer en voz alta</button>
+          <a id="wa" class="wa" href="#" target="_blank" rel="noopener noreferrer">Avisar a mi familia por WhatsApp</a>
+        </div>
       </div>
     </section>
-    <section class="card why" aria-label="Result">
-      <h2 id="whyT">Why</h2>
+    <section class="card why" aria-label="Resultado">
+      <h2 id="whyT">Por qué</h2>
       <ul id="why"></ul>
       <div class="check" id="check"></div>
     </section>
@@ -122,50 +136,168 @@ mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
 .sites a{font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:var(--bubble)}
 footer{font-size:14px;color:var(--soft)}
 </style>
-<section class="band" style="padding-top:0">
+<style>
+.sec h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
+.sec .lead{margin:0 0 20px;color:var(--soft);max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.timo{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.timo h3{font-size:19px}
+.timo .sms{background:var(--bubble);border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.timo p{margin:0}
+.timo .src{font-size:14px;color:var(--soft)}
+.timo button{align-self:flex-start;min-height:40px;font-size:15px}
+.tip{margin-top:16px;background:var(--ambbg);border-radius:14px;padding:14px 18px}
+.acc{display:grid;gap:10px}
+.acc details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 18px}
+.acc summary{cursor:pointer;font:700 18px/1.3 "Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px 0;list-style-position:outside}
+.acc details[open] summary{border-bottom:1px solid var(--line)}
+.acc ol{margin:12px 0 16px;padding-left:22px;display:grid;gap:6px}
+.always{margin-top:16px;border:2px solid var(--red);border-radius:14px;padding:16px 18px;background:var(--panel)}
+.always h3{color:var(--red);font-size:19px;margin-bottom:6px}
+.always ul{margin:0;padding-left:20px}
+</style>
+<section class="band sec" id="circulan" style="padding-top:0">
+  <div class="wrap">
+    <h2>Timos que circulan ahora</h2>
+    <p class="lead">Los más repetidos según los avisos de INCIBE de 2026. Actualizado en diciembre de 2026. Los mensajes de ejemplo están escritos por nosotros imitando a los reales.</p>
+    <div class="grid" id="timos"></div>
+    <p class="tip"><b>Ojo con este truco.</b> A veces el SMS falso aparece dentro de la misma conversación que los mensajes de verdad de tu banco o de Hacienda. Los timadores pueden falsificar el nombre del remitente. Que salga en el hilo de siempre no significa que sea real.</p>
+  </div>
+</section>
+
+<section class="band sec" id="picado" style="padding-top:0">
+  <div class="wrap">
+    <h2>Ya he picado, ¿qué hago?</h2>
+    <p class="lead">Que no te dé vergüenza, le pasa a muchísima gente. Lo importante es actuar rápido. Elige lo que te ha pasado.</p>
+    <div class="acc">
+      <details><summary>Di los datos de mi tarjeta</summary><ol>
+        <li>Llama a tu banco ahora y pide que bloqueen la tarjeta. Usa el teléfono de la parte de atrás de la tarjeta o el de su app, nunca uno que venga en el mensaje.</li>
+        <li>Revisa los últimos movimientos y apunta los que no reconozcas.</li>
+        <li>Pon una denuncia en la Policía Nacional o la Guardia Civil con capturas del mensaje. La necesitarás para reclamar el dinero.</li>
+        <li>Si el banco no te devuelve lo robado, puedes reclamar ante el Banco de España.</li>
+      </ol></details>
+      <details><summary>Hice un Bizum o una transferencia</summary><ol>
+        <li>Llama a tu banco inmediatamente. Si ha pasado muy poco tiempo, a veces se puede frenar.</li>
+        <li>Guarda el justificante, el número al que enviaste el dinero y las capturas de la conversación.</li>
+        <li>Pon una denuncia con todo eso.</li>
+        <li>Bloquea al número y avisa a tu familia por si les escriben a ellos.</li>
+      </ol></details>
+      <details><summary>Llamé al número que venía o di un código por teléfono</summary><ol>
+        <li>Cuelga y no vuelvas a llamar a ese número.</li>
+        <li>Llama tú a tu banco desde su teléfono oficial y cuéntales qué códigos o datos diste.</li>
+        <li>Cambia las claves de tu banca online desde la app oficial.</li>
+        <li>Recuerda que tu banco nunca te pide códigos ni claves por teléfono.</li>
+      </ol></details>
+      <details><summary>Puse mi contraseña en la web del enlace</summary><ol>
+        <li>Entra en la web o app oficial y cambia esa contraseña ya.</li>
+        <li>Cámbiala también en cualquier otro sitio donde uses la misma.</li>
+        <li>Activa la verificación en dos pasos si el servicio la tiene.</li>
+        <li>Cierra las sesiones abiertas en otros dispositivos, suele estar en ajustes de seguridad.</li>
+      </ol></details>
+      <details><summary>Instalé una app o dejé que me controlaran el móvil</summary><ol>
+        <li>Pon el móvil en modo avión para cortar la conexión.</li>
+        <li>No entres en tu banco desde ese móvil. Llama al banco desde otro teléfono.</li>
+        <li>Desinstala la app que te hicieron instalar.</li>
+        <li>Pide ayuda gratis al 017. Si tienes dudas, restablece el móvil de fábrica después de guardar tus fotos.</li>
+      </ol></details>
+      <details><summary>Di mi DNI u otros datos personales</summary><ol>
+        <li>Pon una denuncia para que conste, por si alguien usa tu identidad.</li>
+        <li>Desconfía de llamadas o mensajes que usen esos datos para parecer de fiar.</li>
+        <li>Vigila tus cuentas y cualquier préstamo o alta que no hayas pedido.</li>
+      </ol></details>
+    </div>
+    <div class="always">
+      <h3>En todos los casos</h3>
+      <ul>
+        <li>Guarda capturas, números y enlaces antes de borrar nada.</li>
+        <li>Llama gratis al <b>017</b>, la línea de ayuda en ciberseguridad de INCIBE.</li>
+        <li>Después, bloquea al remitente y borra el mensaje.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="reglas">
   <div class="wrap rules">
-    <h2>Rules for any message</h2>
-    <div class="rule"><h3>Don’t tap the link</h3><p>Even if it looks real. Type the official address yourself or open the official app, and look for the parcel, fine or notice there.</p></div>
-    <div class="rule"><h3>Nobody bills you by text</h3><p>Postal services, banks, tax offices and toll companies don’t ask you to pay a small fee or enter card details through a link in a message.</p></div>
-    <div class="rule"><h3>Check the number</h3><p>If you are expecting a parcel, compare the tracking number with the one the shop gave you. If the official site can’t find it, be suspicious.</p></div>
-    <div class="rule"><h3>A relative calls asking for money?</h3><p>A voice can now be copied from a few seconds of audio. If they ask for money in a hurry, hang up and call them back on their usual number. And agree on a family code word only you know.</p></div>
-    <div class="rule alert"><h3>Already tapped and typed details?</h3><p>Call your bank now to block the card. If you entered a password, change it. You can forward scam texts to</p><p class="tel">7726</p><p>in the US, UK and several other countries. In Spain, call 017.</p></div>
-    <div class="rule" style="grid-column:1/-1"><h3>Official delivery websites</h3><p>Open one from here and paste your tracking number into its search box.</p><div class="sites" id="sites"></div></div>
+    <h2>Lo que vale para cualquier mensaje</h2>
+    <div class="rule"><h3>No pinches el enlace</h3><p>Aunque parezca de verdad. Entra tú en la web o la app oficial escribiendo la dirección, y busca allí el envío, la multa o el aviso.</p></div>
+    <div class="rule"><h3>Nadie cobra por SMS</h3><p>Correos, los bancos, Hacienda o la DGT no te piden pagar 1,99 € ni tus datos de tarjeta con un enlace en un mensaje.</p></div>
+    <div class="rule"><h3>Comprueba el número</h3><p>Si esperas un paquete, compara el número de seguimiento con el que te dio la tienda. Si no aparece en la web oficial, desconfía.</p></div>
+    <div class="rule"><h3>¿Te llama un familiar pidiendo dinero?</h3><p>Hoy se puede copiar una voz con unos segundos de audio. Si te pide dinero con prisa, cuelga y llámale tú a su número de siempre. Y ten en familia una palabra clave que solo sepan ustedes.</p></div>
+    <div class="rule alert"><h3>¿Ya pinchaste y diste datos?</h3><p>Llama a tu banco ahora para bloquear la tarjeta. Si diste una contraseña, cámbiala. Y pide ayuda gratis a INCIBE en el</p><p class="tel">017</p></div>
+    <div class="rule" style="grid-column:1/-1"><h3>Webs oficiales de paquetería</h3><p>Entra desde aquí y pega tu número de seguimiento en su buscador.</p><div class="sites" id="sites"></div></div>
+  </div>
+</section>
+
+<style>
+.como{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.como h2{grid-column:1/-1;font-size:clamp(26px,3.6vw,34px)}
+.como .rule ul{margin:8px 0 0;padding-left:20px;color:var(--soft)}
+.como .rule li{margin-bottom:4px}
+</style>
+<section class="band" style="padding-top:0" id="como">
+  <div class="wrap como">
+    <h2>Cómo funciona y tu privacidad</h2>
+    <div class="rule"><h3>Qué mira el detector</h3>
+      <ul>
+        <li>Si el enlace lleva a la web oficial o a una que la imita, con letras cambiadas, guiones o finales raros como .top.</li>
+        <li>Si te pide dinero, datos, claves o códigos, o te mete prisa.</li>
+        <li>Las excusas típicas de los timos que circulan, como el paquete retenido, la multa o la tarjeta sanitaria.</li>
+        <li>En los correos, quién lo envía de verdad. Si dice ser de una empresa y la dirección no es suya, es timo.</li>
+        <li>Mensajes en otros idiomas, como francés o inglés.</li>
+        <li>Los números de seguimiento, para que los compruebes tú en la web oficial.</li>
+      </ul>
+      <p style="margin-top:10px">Busca señales, no adivina. Un timo bien hecho puede pasar desapercibido, por eso siempre te decimos cómo comprobarlo tú.</p></div>
+    <div class="rule"><h3>Tu privacidad</h3>
+      <ul>
+        <li>El mensaje y las capturas se analizan dentro de tu móvil u ordenador. No se envían a ningún sitio.</li>
+        <li>No hay cookies, ni registro, ni estadísticas de visitas, ni publicidad.</li>
+        <li>Para leer capturas, la primera vez se descarga un lector de texto gratuito desde un servidor público. Tu imagen no viaja con él.</li>
+        <li>La web está alojada en GitHub Pages. Como cualquier servidor, registra datos técnicos de las visitas por seguridad. Nosotros no los vemos ni los guardamos.</li>
+      </ul></div>
+    <div class="rule"><h3>Instálala en tu móvil</h3>
+      <p>Abre esta web en el navegador del móvil y elige <b>Añadir a pantalla de inicio</b> o <b>Instalar aplicación</b>. En Android, después podrás mantener pulsado un SMS sospechoso, tocar <b>Compartir</b> y elegir <b>¿Es timo?</b>, sin copiar ni pegar.</p></div>
+    <div class="rule"><h3>Código abierto</h3>
+      <p>El código de la web es público, para que cualquiera pueda revisar que hace lo que dice. Es gratuita y no pide nada a cambio.</p></div>
   </div>
 </section>
 
 <footer class="band" style="padding-top:0">
-  <div class="wrap">This tool looks for common scam signs, but it can’t promise a message is safe. When in doubt, don’t tap, and go to the official website yourself. The examples are real or typical scam messages, shown for learning.</div>
+  <div class="wrap">Esta herramienta busca señales típicas de estafa, pero no puede garantizar que un mensaje sea seguro. Ante la duda, no pinches y ve tú a la web oficial. Los ejemplos son mensajes de estafa reales o típicos, con fines didácticos.</div>
 </footer>
 
 <script>
 {
 /*CORE*/
-const OFF={usps:['usps.com'],ups:['ups.com'],fedex:['fedex.com'],dhl:['dhl.com','dhl.de','dhl.co.uk'],royalmail:['royalmail.com'],evri:['evri.com'],canadapost:['canadapost-postescanada.ca','canadapost.ca'],auspost:['auspost.com.au'],anpost:['anpost.com','anpost.ie'],correos:['correos.es','correos.com'],amazon:['amazon.com','amazon.co.uk','amazon.es','amazon.de','amazon.ca','amazon.com.au'],irs:['irs.gov'],hmrc:['hmrc.gov.uk','gov.uk'],chase:['chase.com'],bankofamerica:['bankofamerica.com'],wellsfargo:['wellsfargo.com'],hsbc:['hsbc.com','hsbc.co.uk'],barclays:['barclays.co.uk','barclays.com'],lloyds:['lloydsbank.com'],santander:['santander.co.uk','santander.com','bancosantander.es'],paypal:['paypal.com'],venmo:['venmo.com'],zelle:['zellepay.com'],booking:['booking.com'],airbnb:['airbnb.com','airbnb.co.uk'],netflix:['netflix.com'],apple:['apple.com','icloud.com'],microsoft:['microsoft.com','live.com'],google:['google.com'],whatsapp:['whatsapp.com'],ezpass:['e-zpassny.com','ezpassnj.com','ezpassva.com']};
-const NAME={usps:'USPS',ups:'UPS',fedex:'FedEx',dhl:'DHL',royalmail:'Royal Mail',evri:'Evri',canadapost:'Canada Post',auspost:'Australia Post',anpost:'An Post',correos:'Correos',amazon:'Amazon',irs:'the IRS',hmrc:'HMRC',chase:'Chase',bankofamerica:'Bank of America',wellsfargo:'Wells Fargo',hsbc:'HSBC',barclays:'Barclays',lloyds:'Lloyds',santander:'Santander',paypal:'PayPal',venmo:'Venmo',zelle:'Zelle',booking:'Booking.com',airbnb:'Airbnb',netflix:'Netflix',apple:'Apple',microsoft:'Microsoft',google:'Google',whatsapp:'WhatsApp',ezpass:'E-ZPass'};
-const MENTION=[[/\bUSPS\b|postal service/i,'usps'],[/\bUPS\b/,'ups'],[/fedex/i,'fedex'],[/\bDHL\b/i,'dhl'],[/royal\s?mail/i,'royalmail'],[/\bevri\b|\bhermes\b/i,'evri'],[/canada\s?post/i,'canadapost'],[/aus(?:tralia)?\s?post/i,'auspost'],[/\ban\s?post\b/i,'anpost'],[/\bcorreos\b/i,'correos'],[/\bamazon\b/i,'amazon'],[/\bIRS\b/,'irs'],[/\bHMRC\b/i,'hmrc'],[/\bchase\b/i,'chase'],[/bank of america|\bBofA\b/i,'bankofamerica'],[/wells\s?fargo/i,'wellsfargo'],[/\bhsbc\b/i,'hsbc'],[/barclays/i,'barclays'],[/lloyds/i,'lloyds'],[/santander/i,'santander'],[/paypal/i,'paypal'],[/venmo/i,'venmo'],[/\bzelle\b/i,'zelle'],[/booking\.com|\bbooking\b/i,'booking'],[/airbnb/i,'airbnb'],[/netflix/i,'netflix'],[/\bapple\b|icloud/i,'apple'],[/microsoft|outlook/i,'microsoft'],[/\bgoogle\b|gmail/i,'google'],[/whatsapp/i,'whatsapp'],[/e-?z\s?pass/i,'ezpass']];
-const SHORT=['bit.ly','tinyurl.com','t.co','cutt.ly','is.gd','shorturl.at','rb.gy','t.ly','ow.ly','s.id','goo.gl','tiny.cc','bit.do','rebrand.ly','short.gy','urlz.fr','l.ead.me'];
+const OFF={correos:['correos.es','correos.com'],correosexpress:['correosexpress.com'],seur:['seur.com'],gls:['gls-spain.es','gls-group.eu','gls-group.com'],mrw:['mrw.es'],dhl:['dhl.es','dhl.com'],ups:['ups.com'],fedex:['fedex.com'],nacex:['nacex.es'],cttexpress:['cttexpress.com'],inpost:['inpost.es'],amazon:['amazon.es','amazon.com'],agenciatributaria:['agenciatributaria.gob.es','agenciatributaria.es'],dgt:['dgt.es','dgt.gob.es'],segsocial:['seg-social.es','seg-social.gob.es'],bbva:['bbva.es','bbva.com'],ing:['ing.es'],santander:['bancosantander.es','santander.es','santander.com'],caixabank:['caixabank.es','caixabank.com'],sabadell:['bancsabadell.com'],unicaja:['unicajabanco.es'],bizum:['bizum.es'],paypal:['paypal.com','paypal.es'],booking:['booking.com'],airbnb:['airbnb.es','airbnb.com'],netflix:['netflix.com'],movistar:['movistar.es'],vodafone:['vodafone.es'],orange:['orange.es'],iberdrola:['iberdrola.es'],endesa:['endesa.com','endesaclientes.com'],naturgy:['naturgy.es'],apple:['apple.com','icloud.com'],microsoft:['microsoft.com','live.com'],google:['google.com']};
+const NAME={correos:'Correos',correosexpress:'Correos Express',seur:'SEUR',gls:'GLS',mrw:'MRW',dhl:'DHL',ups:'UPS',fedex:'FedEx',nacex:'Nacex',cttexpress:'CTT Express',inpost:'InPost',amazon:'Amazon',agenciatributaria:'Hacienda',dgt:'la DGT',segsocial:'la Seguridad Social',bbva:'BBVA',ing:'ING',santander:'Santander',caixabank:'CaixaBank',sabadell:'Sabadell',unicaja:'Unicaja',bizum:'Bizum',paypal:'PayPal',booking:'Booking',airbnb:'Airbnb',netflix:'Netflix',movistar:'Movistar',vodafone:'Vodafone',orange:'Orange',iberdrola:'Iberdrola',endesa:'Endesa',naturgy:'Naturgy',apple:'Apple',microsoft:'Microsoft',google:'Google'};
+const MENTION=[[/correos\s+express/i,'correosexpress'],[/\bcorreos\b/i,'correos'],[/\bseur\b/i,'seur'],[/\bGLS\b/,'gls'],[/\bMRW\b/,'mrw'],[/\bDHL\b/i,'dhl'],[/\bUPS\b/,'ups'],[/\bfedex\b/i,'fedex'],[/\bnacex\b/i,'nacex'],[/\bctt\b/i,'cttexpress'],[/\binpost\b/i,'inpost'],[/\bamazon\b/i,'amazon'],[/hacienda|agencia tributaria|\bAEAT\b/i,'agenciatributaria'],[/\bDGT\b|tr[aá]fico/i,'dgt'],[/seguridad social|tarjeta sanitaria/i,'segsocial'],[/\bbbva\b/i,'bbva'],[/\bING\b/,'ing'],[/santander/i,'santander'],[/caixabank|la caixa/i,'caixabank'],[/sabadell/i,'sabadell'],[/unicaja/i,'unicaja'],[/\bbizum\b/i,'bizum'],[/paypal/i,'paypal'],[/booking/i,'booking'],[/airbnb/i,'airbnb'],[/netflix/i,'netflix'],[/movistar/i,'movistar'],[/vodafone/i,'vodafone'],[/\borange\b/i,'orange'],[/iberdrola/i,'iberdrola'],[/endesa/i,'endesa'],[/naturgy/i,'naturgy'],[/\bapple\b|icloud/i,'apple'],[/microsoft|outlook/i,'microsoft'],[/\bgoogle\b|gmail/i,'google']];
+const SHORT=['bit.ly','tinyurl.com','t.co','cutt.ly','is.gd','shorturl.at','rb.gy','t.ly','ow.ly','s.id','goo.gl','tiny.cc','bit.do','rebrand.ly','short.gy','urlz.fr','acortar.link','l.ead.me'];
 const BADTLD=['top','xyz','info','click','online','site','live','icu','buzz','shop','vip','cc','cn','ru','sbs','cfd','bond','rest','monster','lat','tk','ml','ga','cf','gq','pw','club','fun','space','website','support','help','services','world','life','store','ws','cyou','mom','beauty','autos'];
-const TLD='com|net|org|gov|uk|ca|au|ie|us|es|eu|info|top|xyz|online|site|live|icu|click|shop|vip|cc|io|me|app|link|ly|gl|to|at|gd|id|co|de|pt|fr|ru|cn|bond|cfd|sbs|rest|monster|buzz|lat|life|world|store|support|help|services|pro|biz|ws|tk|ml|ga|cf|gq|pw|club|fun|space|website|tech|digital|cyou|mom|beauty|autos|ua|pl|br|mx|ar|nl|ch|vn|ph|tr|ro|hu|cz|bg|ir|kz|by|su|ng|za|tw|hk|sg|th|kr|jp|dev|xin|work|today|email|zone|ai|lead\\.me';
+const TLD='es|com|net|org|eu|info|top|xyz|online|site|live|icu|click|shop|vip|cc|io|me|app|link|ly|gl|to|at|gd|id|co|de|pt|fr|uk|us|ru|cn|bond|cfd|sbs|rest|monster|buzz|lat|life|world|store|support|help|services|pro|biz|ws|tk|ml|ga|cf|gq|pw|club|fun|space|website|tech|digital|cyou|mom|beauty|autos|ua|pl|br|mx|ar|nl|ch|vn|ph|tr|ro|hu|cz|bg|ir|kz|by|su|ng|za|tw|hk|sg|th|kr|jp|au|dev|xin|work|today|email|zone|ai|lead\\.me';
 const URLRE=new RegExp("\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\/[^\\s<>\"']*|(?:https?:\\/\\/|www\\.)[^\\s<>\"']+|\\b[a-z0-9][a-z0-9-]*(?:\\.[a-z0-9-]+)*\\.(?:"+TLD+")\\b(?:\\/[^\\s<>\"']*)?","gi");
 const EMRE=/(^|[^\/\w.%+-])([a-z0-9._%+-]+@([a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,24}))\b/gi;
-const WEBMAIL=['gmail.com','googlemail.com','hotmail.com','hotmail.co.uk','outlook.com','yahoo.com','yahoo.co.uk','icloud.com','me.com','live.com','msn.com','protonmail.com','proton.me','gmx.com','aol.com','mail.com'];
+const WEBMAIL=['gmail.com','googlemail.com','hotmail.com','hotmail.es','outlook.com','outlook.es','yahoo.com','yahoo.es','icloud.com','me.com','live.com','msn.com','protonmail.com','proton.me','gmx.com','gmx.es','aol.com','telefonica.net'];
 const FREE=['pp.ua','eu.org','duckdns.org','ddns.net','ngrok.io','ngrok-free.app','web.app','firebaseapp.com','pages.dev','workers.dev','glitch.me','weebly.com','wixsite.com','000webhostapp.com','netlify.app','vercel.app','github.io','blogspot.com','square.site','r2.dev'];
 const SIG=[
- {re:/\b(?:pay(?:ment)?|fee|customs|duty|duties|charge|settle|outstanding balance|unpaid|paiement|payer|r[eè]glement|frais|douan(?:e|es|iers?|i[eè]res?)|pag(?:ar|ue|o)|tasa|aduanas?)\b/gi,lvl:'a',p:2,t:'It asks you to pay something. Real delivery, toll and tax services don’t collect fees through a link in a text.'},
- {re:/[$£€]\s?\d+(?:[.,]\d{2})?|\d+[.,]\d{2}\s?(?:usd|gbp|eur|dollars|pounds|euros)\b/gi,lvl:'r',p:3,t:'A small amount of money appears. It’s the classic trick: pay a little so they can steal your card.'},
- {re:/urgent|final notice|last (?:notice|warning)|immediately|within (?:24|48) ?h(?:ours)?|expires?|today only|act now|deadline|\b(?:24|48|72)\s?(?:h|hrs?|hours|heures|horas)\b|dans un d[ée]lai|imm[ée]diatement|urgente/gi,lvl:'a',p:2,t:'It rushes you. They want you to act before you think.'},
- {re:/\b(?:locked|suspended|disabled|blocked|restricted|deactivated|frozen)\b/gi,lvl:'a',p:2,t:'It threatens to lock or close something of yours.'},
- {re:/(?:verify|update|confirm|validate)\s+(?:your|the)\s+(?:details|information|info|identity|account)|password|\bPIN\b|\bCVV\b|card (?:number|details)|(?:verification|security|one-time) code/gi,lvl:'r',p:4,t:'It asks for details, passwords or codes. No real company asks for those by message.'},
- {re:/\bprize\b|you(?:’ve|'ve| have) won|\brefund\b|\breward\b|free gift|you are eligible|claim (?:your|now)/gi,lvl:'a',p:2,t:'It promises a prize, a gift or a refund.'},
- {re:/\bhi (?:mum|mom|dad)\b|(?:new|changed my) (?:number|phone)|(?:lost|dropped|broke) my phone/gi,lvl:'r',p:5,t:'It’s the “Hi Mum, new number” scam. Call your child on their usual number before doing anything.'},
- {re:/on hold|could not be delivered|unable to deliver|delivery (?:attempt|failed)|incomplete address|incorrect address|reschedule (?:your )?delivery|redelivery|return(?:ed)? to (?:the )?sender|held at customs|retourn\w*\s+(?:\w+\s+)?(?:à|a)\s+l.exp[ée]diteur|centre de tri|retenid[oa]/gi,lvl:'a',p:2,t:'It says your parcel is on hold, couldn’t be delivered or will be sent back. That’s the favourite excuse.'},
- {re:/\bfine\b|penalty|unpaid toll|\btoll\b|tax refund|tax return/gi,lvl:'a',p:2,t:'It mentions fines, tolls or tax. Those are sent through official channels, not random texts.'},
- {re:/\b(?:hello|hi|dear|bonjour|hola|cher|ch[eè]re|estimad[oa])\s+[a-z][a-z._-]*\d{2,}\b/gi,lvl:'a',p:2,t:'It greets you by your email username instead of your name. They took it from your address, they don’t know you.'}
+ {re:/\b(?:pag(?:a|ar|ue|o)|abon(?:a|ar|e)|tasa|arancel(?:es)?|aduanas?|gastos de (?:env[ií]o|gesti[oó]n|reenv[ií]o)|paiement|payer|r[eè]glement|frais|douan(?:e|es|iers?|i[eè]res?)|customs|dut(?:y|ies)|fees?|payment|pay|pagamento|zoll\w*)\b/gi,lvl:'a',p:2,t:'Te pide pagar algo. Ni Correos ni las empresas serias cobran por SMS o correo con un enlace.'},
+ {re:/\d+[.,]\d{2}\s?(?:€|eur\b|euros)|€\s?\d+(?:[.,]\d{2})?/gi,lvl:'r',p:3,t:'Aparece una cantidad de dinero pequeña. Es el truco más típico, pagar poco para robarte la tarjeta.'},
+ {re:/urgente|[uú]ltimo aviso|inmediatamente|en (?:las pr[oó]ximas )?(?:24|48) ?h(?:oras)?|caduca|expira|hoy mismo|plazo|\b(?:24|48|72)\s?(?:h|hrs?|horas|heures|hours|ore|stunden)\b|dans un d[ée]lai|imm[ée]diatement|immediately|\burgent\b|final notice|dernier (?:avis|rappel)/gi,lvl:'a',p:2,t:'Mete prisa. Quieren que actúes sin pensar.'},
+ {re:/bloquead[oa]|suspendid[oa]|desactivad[oa]|cancelad[oa]|restringid[oa]|bloqu[ée]e?s?\b|suspendue?\b|suspended|locked|blocked/gi,lvl:'a',p:2,t:'Amenaza con bloquear o cancelar algo tuyo.'},
+ {re:/(?:actuali[zc]|verifi[cq]|confirm|valid)\w*\s+(?:tus|sus|los)\s+datos|contrase[ñn]a|\bclave\b|\bPIN\b|\bCVV\b|n[uú]mero de (?:la )?tarjeta|c[oó]digo (?:de verificaci[oó]n|que te llegue|por sms)|mot de passe|password|coordonn[ée]es bancaires|card details|datos bancarios/gi,lvl:'r',p:4,t:'Pide datos, claves o códigos. Nadie legítimo te los pide por un mensaje.'},
+ {re:/premio|has (?:sido )?ganad|reembolso|devoluci[oó]n de|te corresponde|regalo/gi,lvl:'a',p:2,t:'Promete un premio, un regalo o una devolución.'},
+ {re:/hola (?:mam[aá]|pap[aá])|(?:he cambiado|cambi[eé]) de (?:n[uú]mero|m[oó]vil|tel[eé]fono)|(?:este es|es) mi nuevo n[uú]mero|se me ha (?:ca[ií]do|roto) el m[oó]vil/gi,lvl:'r',p:5,t:'Es el timo del hijo o la hija con número nuevo. Llama al número de siempre antes de hacer nada.'},
+ {re:/retenid[oa]|no (?:se ha podido|hemos podido|pudimos) entregar|direcci[oó]n (?:incorrecta|incompleta)|reprogramar (?:la )?entrega|retourn\w*\s+(?:\w+\s+)?(?:à|a)\s+l.exp[ée]diteur|return(?:ed)? to (?:the )?sender|devuel\w+ al remitente|centre de tri|held at customs/gi,lvl:'a',p:2,t:'Dice que tu paquete está retenido, no se pudo entregar o lo van a devolver. Es la excusa favorita.'},
+ {re:/\bmulta\b|sanci[oó]n|embargo/gi,lvl:'a',p:2,t:'Habla de multas o sanciones. La DGT y Hacienda notifican por sus canales oficiales.'},
+ {re:/(?:renov\w*|actualiz\w*|caduc\w*)\s+(?:de\s+|su\s+|tu\s+|la\s+)*tarjeta sanitaria|tarjeta sanitaria\s+(?:caduca|ha caducado|vence)/gi,lvl:'r',p:4,t:'Pide renovar la tarjeta sanitaria por un enlace. Es un timo que suplanta a la Seguridad Social, la tarjeta no se renueva así.'},
+ {re:/(?:falta|no consta|sin)\s+(?:el\s+)?n[uú]mero de (?:casa|portal|vivienda|puerta)/gi,lvl:'a',p:2,t:'Dice que falta el número de tu casa. Es la excusa de una campaña de timos de paquetería detectada por INCIBE.'},
+ {re:/ll[aá]m(?:e|a|enos|anos|ar)\s+(?:al|a este|urgentemente al)\s*(?:n[uú]mero|tel[eé]fono)?|contacte?\s+(?:con nosotros\s+)?(?:en el|al)\s+\d/gi,lvl:'a',p:2,t:'Te pide que llames a un número. Si dudas, llama tú al teléfono oficial que aparece en su web o en tu tarjeta, nunca al del mensaje.'},
+ {re:/\b(?:\+34\s?)?(?:80[367]|905)[\s.-]?\d{3}[\s.-]?\d{3}\b/g,lvl:'r',p:4,t:'Aparece un número de tarificación especial (803, 806, 807 o 905). Llamar ahí cuesta mucho dinero.'},
+ {re:/\b(?:hola|hello|hi|dear|bonjour|cher|ch[eè]re|estimad[oa]|querid[oa])\s+[a-z][a-z._-]*\d{2,}\b/gi,lvl:'a',p:2,t:'Te saluda con el nombre de usuario de tu correo y no con tu nombre. Lo han sacado de tu dirección, no te conocen.'}
 ];
 const NORM=s=>s.replace(/0/g,'o').replace(/1/g,'l').replace(/3/g,'e').replace(/4/g,'a').replace(/5/g,'s').replace(/rn/g,'m').replace(/vv/g,'w');
 const lev=(a,b)=>{const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]};
-const reg=h=>{const l=h.split('.');const n=/^(?:gob|gov|com|org|edu|co|net|ac|pp|in)$/.test(l[l.length-2]||'')&&l.length>2?3:2;return l.slice(-n).join('.')};
+const reg=h=>{const l=h.split('.');const n=/^(?:gob|com|org|edu|co|net|gov|ac|pp|in)$/.test(l[l.length-2]||'')&&l.length>2?3:2;return l.slice(-n).join('.')};
 const officialOf=r=>Object.keys(OFF).find(k=>OFF[k].includes(r));
 function parseUrl(raw){
   let u=raw.replace(/[.,;:!?)\]»”]+$/,'');
@@ -176,8 +308,11 @@ function parseUrl(raw){
   host=host.replace(/:\d+$/,'').toLowerCase();
   return {raw:u,host,at,http:/^http:\/\//i.test(u),reg:reg(host)};
 }
+const LEGIT=['amazonaws.com','googleusercontent.com','googleapis.com','microsoftonline.com','office.com','applecdn.com'];
 function lookalike(host,r){
   const out=[];
+  if(LEGIT.includes(r))return out;
+  const compact=NORM(host.split('.').slice(0,-1).join('').replace(/-/g,''));
   const toks=host.split(/[.\-]/).filter(Boolean);
   toks.pop();
   for(const k of Object.keys(OFF)){
@@ -187,6 +322,7 @@ function lookalike(host,r){
       const hit=k.length<4?t===k:(t===k||(k.length>=5&&t.includes(k))||(k.length>=5&&t.length>=5&&lev(t,k)<=1));
       if(hit){out.push(k);break}
     }
+    if(!out.includes(k)&&k.length>=6&&compact.includes(k))out.push(k);
   }
   return out;
 }
@@ -200,42 +336,43 @@ function analyze(text){
   let strong=false;
   for(const u of urls){
     const off=officialOf(u.reg);const mk=marks.find(x=>x.u===u);
-    if(/^\d{1,3}(?:\.\d{1,3}){3}$/.test(u.host)){add('r',5,'The link is a bare IP address, '+u.host+', not a website name. Real companies don’t do that.');mk.c='r';strong=true;continue}
-    if(u.host.includes('xn--')){add('r',5,'The address uses look-alike letters from other alphabets, '+u.host+'.');mk.c='r';strong=true;continue}
-    if(u.at){add('r',4,'The link hides the real website behind an @. It actually goes to '+u.host+'.');mk.c='r'}
-    if(SHORT.includes(u.reg)||SHORT.includes(u.host)){add('a',3,'It’s a shortened link ('+u.host+'). You can’t see where it really goes.');continue}
-    if(u.mail&&WEBMAIL.includes(u.reg)){const k=mentioned.find(x=>!['google','microsoft','apple'].includes(x));if(k){add('r',5,'It claims to be from '+NAME[k]+', but it was sent from a free email account, '+u.reg+'. Companies don’t do that.');mk.c='r';strong=true}else mk.c='';continue}
+    if(/^\d{1,3}(?:\.\d{1,3}){3}$/.test(u.host)){add('r',5,'El enlace es una dirección IP, '+u.host+', no el nombre de una web. Las empresas no hacen eso.');mk.c='r';strong=true;continue}
+    if(u.host.includes('xn--')){add('r',5,'La dirección usa letras de otros alfabetos disfrazadas, '+u.host+'.');mk.c='r';strong=true;continue}
+    if(u.at){add('r',4,'El enlace lleva una @ para esconder la web de verdad, que es '+u.host+'.');mk.c='r'}
+    if(SHORT.includes(u.reg)||SHORT.includes(u.host)){add('a',3,'Es un enlace acortado ('+u.host+'). No se ve adónde lleva en realidad.');continue}
+    if(u.mail&&WEBMAIL.includes(u.reg)){const k=mentioned.find(x=>!['google','microsoft','apple'].includes(x));if(k){add('r',5,'Dice ser de '+NAME[k]+', pero te escribe desde una cuenta de correo gratuita, '+u.reg+'. Una empresa no hace eso.');mk.c='r';strong=true}else mk.c='';continue}
     const fake=lookalike(u.host,u.reg);
-    if(fake.length){add('r',6,u.mail?'The sender imitates '+NAME[fake[0]]+', but the email comes from '+u.reg+', which isn’t theirs.':'The link imitates '+NAME[fake[0]]+', but the real website is '+u.reg+', which isn’t theirs.');mk.c='r';strong=true;continue}
-    if(off){if(u.mail)add('n',0,'The email says it comes from '+u.reg+', the '+NAME[off]+' domain. Careful, the sender can be faked. Check it yourself on their site or app.');else add('g',0,'The link is on the official '+NAME[off]+' domain ('+u.reg+'). A good sign, but not enough. Check it yourself on their site, without tapping.');mk.c='';
-      if(u.http)add('n',0,'It uses http rather than https. Official sites usually use https.');continue}
+    if(fake.length){add('r',6,u.mail?'El remitente imita a '+NAME[fake[0]]+', pero el correo viene de '+u.reg+', que no es suyo.':'El enlace imita a '+NAME[fake[0]]+', pero la web de verdad es '+u.reg+', que no es suya.');mk.c='r';strong=true;continue}
+    if(off){if(u.mail)add('n',0,'El correo dice venir de '+u.reg+', el dominio de '+NAME[off]+'. Ojo, el remitente se puede falsificar. Compruébalo tú en su web o su app.');else add('g',0,'El enlace es del dominio oficial de '+NAME[off]+' ('+u.reg+'). Buena señal, pero no basta. Compruébalo tú en su web, sin pinchar.');mk.c='';
+      if(u.http)add('n',0,'Va por http y no por https. Las webs oficiales suelen usar https.');continue}
     const tld=u.host.split('.').pop();
-    if(mentioned.length){add('r',5,'It claims to be from '+NAME[mentioned[0]]+(u.mail?', but the email comes from '+u.reg+', which isn’t theirs.':', but the link goes to '+u.reg+', which isn’t their official site.'));mk.c='r';strong=true}
+    if(mentioned.length){add('r',5,'Dice ser de '+NAME[mentioned[0]]+(u.mail?', pero el correo viene de '+u.reg+', que no es suyo.':', pero el enlace va a '+u.reg+', que no es su web oficial.'));mk.c='r';strong=true}
     else if(u.mail)mk.c='';
-    else add('a',2,'The link goes to '+u.reg+'. It isn’t a well-known site, look at it closely.');
+    else add('a',2,'El enlace va a '+u.reg+'. No es una web conocida, mírala con lupa.');
     const fr=FREE.find(f=>u.host===f||u.host.endsWith('.'+f));
-    if(fr){add('a',2,'It uses '+fr+', where anyone can get a website or domain for free. Real companies don’t.');mk.c='r'}
+    if(fr){add('a',2,'Usa '+fr+', un sitio donde cualquiera consigue una web o un dominio gratis. Las empresas no hacen eso.');mk.c='r'}
     const gib=u.host.split('.').find(l=>l.length>=8&&/[bcdfghjklmnpqrstvwxz]{5}/.test(l));
-    if(gib){add('a',2,'Part of the address, '+gib+', is random letters. Companies don’t use names like that.');mk.c='r'}
-    if(BADTLD.includes(tld)){add('a',2,'It ends in .'+tld+', an ending often used by scam sites.');mk.c='r'}
-    if(u.http)add('a',1,'It uses http rather than https.');
+    if(gib){add('a',2,'Una parte de la dirección, '+gib+', son letras puestas al azar. Las empresas no usan nombres así.');mk.c='r'}
+    if(BADTLD.includes(tld)){add('a',2,'Termina en .'+tld+', un final muy usado en webs de estafa.');mk.c='r'}
+    if(u.http)add('a',1,'Va por http y no por https.');
   }
   for(const s of SIG){let hit=false;for(const m of text.matchAll(s.re)){hit=true;marks.push({s:m.index,e:m.index+m[0].length,c:s.lvl})}if(hit)add(s.lvl,s.p,s.t)}
-  if(/tap|click|visit|go to|log ?in/i.test(text)&&urls.length)pts+=1;
+  if(mentioned.length&&/\b(?:votre|vous|colis|bonjour|your|parcel|dear|delivery|livraison|pacote|sendung)\b/i.test(text))add('a',1,'Está escrito en otro idioma. Si no esperas nada del extranjero, es otra cosa rara.');
+  if(/pinch|haz clic|pulsa|accede|entra en/i.test(text)&&urls.length)pts+=1;
   const trk=[];const seen=new Set();
-  for(const m of text.matchAll(/\b(P[A-Z0-9]{22})\b/g)){if(!seen.has(m[1])){seen.add(m[1]);trk.push({n:m[1],k:'correos'})}}
-  for(const m of text.matchAll(/\b(?:(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-Z0-9]{10,30}|\d{18,34})\b/g)){if(!seen.has(m[0])){seen.add(m[0]);trk.push({n:m[0],k:''})}}
-  for(const m of text.matchAll(/(?:tracking|shipment|parcel|package|waybill|suivi|colis|seguimiento)[^\d\n]{0,25}(\d{9,22})\b/gi)){if(!seen.has(m[1])){seen.add(m[1]);trk.push({n:m[1],k:''})}}
-  if(trk.length)add('a',2,'It’s a delivery notice with a tracking number, the most common hook. If you are expecting something, make sure the number matches the one the shop gave you, and look it up yourself on the official site.');
+  for(const m of text.matchAll(/\b(P[A-Z0-9]{22}|[A-Z]{2}\d{9}[A-Z]{2})\b/g)){if(!seen.has(m[1])){seen.add(m[1]);trk.push({n:m[1],k:'correos'})}}
+  for(const m of text.matchAll(/\b(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-Z0-9]{10,30}\b/g)){if(!seen.has(m[0])){seen.add(m[0]);trk.push({n:m[0],k:''})}}
+  for(const m of text.matchAll(/(?:seguimiento|suivi|tracking|env[ií]o|colis|parcel|shipment|waybill)[^\d\n]{0,25}(\d{9,22})\b/gi)){if(!seen.has(m[1])){seen.add(m[1]);trk.push({n:m[1],k:''})}}
+  if(trk.length)add('a',2,'Es un aviso de paquete con número de seguimiento, el gancho más usado. Si esperas algo, mira que el número sea el que te dio la tienda y búscalo tú en la web oficial.');
   const v=!text.trim()?'':(strong||pts>=6)?'r':pts>=2?'a':'g';
   return {v,pts,reasons,marks,trk,mentioned};
 }
 /*END*/
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const SITES=[['USPS','https://www.usps.com'],['UPS','https://www.ups.com'],['FedEx','https://www.fedex.com'],['DHL','https://www.dhl.com'],['Royal Mail','https://www.royalmail.com'],['Evri','https://www.evri.com'],['Canada Post','https://www.canadapost-postescanada.ca'],['Australia Post','https://auspost.com.au'],['An Post','https://www.anpost.com'],['Correos (Spain)','https://www.correos.es'],['Amazon','https://www.amazon.com']];
+const SITES=[['Correos','https://www.correos.es'],['Correos Express','https://www.correosexpress.com'],['SEUR','https://www.seur.com'],['GLS','https://www.gls-spain.es'],['MRW','https://www.mrw.es'],['DHL','https://www.dhl.com/es-es'],['UPS','https://www.ups.com/es'],['Nacex','https://www.nacex.es'],['CTT Express','https://www.cttexpress.com'],['InPost','https://inpost.es'],['Amazon (tus pedidos)','https://www.amazon.es/gp/css/order-history']];
 $('sites').innerHTML=SITES.map(([n,u])=>'<a href="'+u+'" rel="noopener noreferrer">'+esc(n)+'</a>').join('');
-const VERD={r:['Very likely a scam','Don’t tap. Delete it.'],a:['Suspicious','Check it before you do anything.'],g:['No clear warning signs','Still, check it yourself on the official site.']};
+const VERD={r:['Muy probable timo','No pinches. Bórralo.'],a:['Sospechoso','Compruébalo antes de hacer nada.'],g:['Sin señales claras','Aun así, compruébalo tú en la web oficial.']};
 function render(){
   const text=$('msg').value;const R=analyze(text);
   const ms=R.marks.filter(m=>m.c).sort((a,b)=>a.s-b.s||b.e-a.e);let html='',pos=0;
@@ -244,46 +381,89 @@ function render(){
   $('stamp').innerHTML=R.v?'<div class="stamp '+R.v+'" role="status"><b>'+VERD[R.v][0]+'</b><span>'+VERD[R.v][1]+'</span></div>':'';
   const order={r:0,a:1,g:2,n:3};
   const rs=R.reasons.slice().sort((a,b)=>order[a.lvl]-order[b.lvl]);
-  $('whyT').textContent=R.v?'Why':'Paste a message to start';
-  $('why').innerHTML=R.v?(rs.length?rs:[{lvl:'g',t:'We found no odd links and no requests for money or details.'}]).map(r=>'<li class="'+r.lvl+'"><i></i><span>'+esc(r.t)+'</span></li>').join(''):'<li><i></i><span>Copy the whole message, link included, and paste it in the box.</span></li>';
+  $('whyT').textContent=R.v?'Por qué':'Pega un mensaje para empezar';
+  $('why').innerHTML=R.v?(rs.length?rs:[{lvl:'g',t:'No hemos encontrado enlaces raros, peticiones de pago ni de datos.'}]).map(r=>'<li class="'+r.lvl+'"><i></i><span>'+esc(r.t)+'</span></li>').join(''):'<li><i></i><span>Copia el mensaje entero, con el enlace, y pégalo en el recuadro.</span></li>';
   let ck='';
-  if(R.trk.length){ck='<h3>Check it yourself, without their link</h3>'+R.trk.slice(0,3).map(t=>'<div class="trk"><code>'+esc(t.n)+'</code>'+(t.k==='correos'?'<a href="https://www.correos.es/es/es/herramientas/localizador/envios/detalle?tracking-number='+encodeURIComponent(t.n)+'" rel="noopener noreferrer">Search on Correos</a>':'<button type="button" data-copy="'+esc(t.n)+'">Copy number</button>')+'</div>').join('')+'<p class="small">'+(R.trk.some(t=>t.k==='correos')?'This button opens the official Correos site, not the link in the message. If it finds nothing, be suspicious.':'Copy the number and paste it on the official site of your delivery company, listed below.')+'</p>'}
-  else if(R.mentioned.length){const k=R.mentioned[0];ck='<h3>Check it yourself, without their link</h3><p class="small">Type the official address of '+esc(NAME[k])+' yourself, <b>'+esc(OFF[k][0])+'</b>, or open their app.</p>'}
+  if(R.trk.length){ck='<h3>Compruébalo tú, sin usar su enlace</h3>'+R.trk.slice(0,3).map(t=>'<div class="trk"><code>'+esc(t.n)+'</code>'+(t.k==='correos'?'<a href="https://www.correos.es/es/es/herramientas/localizador/envios/detalle?tracking-number='+encodeURIComponent(t.n)+'" rel="noopener noreferrer">Buscar en Correos</a>':'<button type="button" data-copy="'+esc(t.n)+'">Copiar número</button>')+'</div>').join('')+'<p class="small">'+(R.trk.some(t=>t.k==='correos')?'Este botón abre la web oficial de Correos, no el enlace del mensaje. Si sale “No encontramos resultados”, desconfía.':'Copia el número y pégalo en la web oficial de tu empresa de paquetería, más abajo.')+'</p>'}
+  else if(R.mentioned.length){const k=R.mentioned[0];ck='<h3>Compruébalo tú, sin usar su enlace</h3><p class="small">Escribe tú la dirección oficial de '+esc(NAME[k])+' en el navegador, <b>'+esc(OFF[k][0])+'</b>, o entra en su app.</p>'}
   $('check').innerHTML=ck;$('check').style.display=ck?'':'none';
+  try{updActs(R)}catch(err){}
 }
-const EX=[
- ['Parcel fee','USPS: Your package is on hold due to an incomplete address. To reschedule delivery, pay the $1.99 redelivery fee within 24 hours: https://usps.redeliver-track.top/home'],
- ['Unpaid toll','Final notice: you have an unpaid toll of $6.95. Pay today to avoid a penalty: ezpass-tollpay.xyz/pay'],
- ['Bank locked','HSBC: We detected unusual activity and your account has been suspended. Verify your details immediately at bit.ly/hsbc-secure'],
- ['Hi Mum','Hi Mum, I dropped my phone and this is my new number. Save it. Can you do me an urgent favour?'],
- ['Fake DHL email','DHL Express <notice@xkqvzrtp-parcels.pp.ua>\nDear jsmith84,\nYour parcel is held at customs. A customs fee of $2.99 must be paid within 24 hours or it will be returned to sender.\nPAY NOW']
+const TIMOS=[
+ {t:'Paquete con dirección incompleta',m:'Correos: su paquete no ha podido ser entregado porque falta el número de casa. Actualice su dirección y abone 1,79 € en correos-entregas.top',q:'Datos personales y de tu tarjeta con la excusa de un pago pequeño.',f:'INCIBE, campaña de paquetería'},
+ {t:'Hacienda tiene una comunicación para ti',m:'AEAT: tiene una notificación pendiente sobre su declaración. Consulte el documento aquí antes de 48 horas: agencia-tributaria-notificaciones.com',q:'Tus datos personales y bancarios.',f:'INCIBE, mayo de 2026'},
+ {t:'Renovar la tarjeta sanitaria',m:'Seguridad Social: su tarjeta sanitaria caduca este mes. Renuévela en el siguiente enlace para no perder la cobertura: segsocial-tarjeta.info',q:'Datos personales y, a veces, de la tarjeta bancaria.',f:'INCIBE, agosto de 2026'},
+ {t:'Multa de tráfico pendiente',m:'DGT: tiene una multa pendiente de pago. Abónela hoy con descuento para evitar el recargo: dgt-sanciones.online/pago',q:'Nombre, matrícula y datos de la tarjeta.',f:'INCIBE'},
+ {t:'Tu banco te pide que llames',m:'Banco: hemos bloqueado una operación sospechosa en su cuenta. Si no la reconoce, llame urgentemente al 911 234 567.',q:'Que des por teléfono tus claves o códigos, o que muevas tu dinero a una "cuenta segura".',f:'INCIBE'},
+ {t:'Hijo o hija con número nuevo',m:'Hola mamá, se me ha roto el móvil y este es mi número nuevo. Necesito que me hagas un Bizum urgente, luego te lo devuelvo.',q:'Que hagas un Bizum o una transferencia.',f:'INCIBE'}
 ];
-$('ex').insertAdjacentHTML('beforeend',EX.map((e,i)=>'<button type="button" data-ex="'+i+'">'+esc(e[0])+'</button>').join(''));
-$('ex').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;$('msg').value=EX[+b.dataset.ex][1];render()});
-$('check').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const n=b.dataset.copy;try{navigator.clipboard.writeText(n).then(()=>{b.textContent='Copied'},()=>{b.textContent='Press and hold the number to copy it'})}catch(err){b.textContent='Press and hold the number to copy it'}});
+$('timos').innerHTML=TIMOS.map((x,i)=>'<article class="timo"><h3>'+esc(x.t)+'</h3><div class="sms">'+esc(x.m)+'</div><p><b>Qué buscan:</b> '+esc(x.q)+'</p><p class="src">Fuente: '+esc(x.f)+'</p><button type="button" data-t="'+i+'">Probar en el detector</button></article>').join('');
+$('timos').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;$('msg').value=TIMOS[+b.dataset.t].m;render();$('detector').scrollIntoView({behavior:'smooth'})});
 const ocrSt=$('ocrSt');const OCRDEF=ocrSt.textContent;
 const loadTess=()=>new Promise((res,rej)=>{if(window.Tesseract)return res();const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
 async function readImg(file){
   if(!file||!/^image\//.test(file.type))return;
-  ocrSt.textContent='Getting the screenshot reader ready. The first time takes a moment…';
+  ocrSt.textContent='Preparando el lector de capturas. La primera vez tarda un poco…';
   try{
     await loadTess();
-    const r=await window.Tesseract.recognize(file,'eng+spa',{logger:m=>{if(m.status==='recognizing text')ocrSt.textContent='Reading the screenshot… '+Math.round(m.progress*100)+' %';}});
+    const r=await window.Tesseract.recognize(file,'spa+eng',{logger:m=>{if(m.status==='recognizing text')ocrSt.textContent='Leyendo la captura… '+Math.round(m.progress*100)+' %';}});
     const t=(r.data&&r.data.text||'').trim();
-    if(!t){ocrSt.textContent='We found no text in the image. Try a sharper screenshot.';return}
+    if(!t){ocrSt.textContent='No hemos encontrado texto en la imagen. Prueba con una captura más nítida.';return}
     $('msg').value=t;render();
-    ocrSt.textContent='Done. Check the text we read, sometimes a letter comes out wrong.';
-  }catch(err){ocrSt.textContent='We couldn’t read the screenshot. Try copying and pasting the text instead.'}
+    ocrSt.textContent='Listo. Revisa el texto leído, a veces se cuela alguna letra mal.';
+  }catch(err){ocrSt.textContent='No se ha podido leer la captura. Prueba a copiar y pegar el texto del mensaje.'}
 }
 $('img').addEventListener('change',e=>{readImg(e.target.files[0]);e.target.value=''});
-$('msg').addEventListener('paste',e=>{const f=[...(e.clipboardData&&e.clipboardData.files||[])].find(x=>/^image\//.test(x.type));if(f){e.preventDefault();readImg(f)}});
 $('msg').addEventListener('dragover',e=>{e.preventDefault()});
 $('msg').addEventListener('drop',e=>{const f=[...(e.dataTransfer&&e.dataTransfer.files||[])].find(x=>/^image\//.test(x.type));if(f){e.preventDefault();readImg(f)}});
+$('msg').addEventListener('paste',e=>{const f=[...(e.clipboardData&&e.clipboardData.files||[])].find(x=>/^image\//.test(x.type));if(f){e.preventDefault();readImg(f)}});
 $('clear').addEventListener('click',()=>{ocrSt.textContent=OCRDEF});
+const EX=[
+ ['SMS de Correos','Hola,\n\nTu envío PQ9L9B0492336990138010R remitido por M4CO, tiene prevista su entrega hoy 04/12/2026 antes de las 22:00 en el domicilio indicado.\nPara más información, pincha aquí http://www.correos.es/comun/localizador/track.asp?numero=PQ9L9B0492336990138010R'],
+ ['Pago de aduanas','Correos: Su paquete está retenido en aduanas. Para reprogramar la entrega debe abonar la tasa de 1,99 € en las próximas 24 horas: https://correos-es.envios-pago.top/seguimiento'],
+ ['Banco bloqueado','BBVA: Hemos detectado un acceso no autorizado y su cuenta ha sido bloqueada. Verifique sus datos inmediatamente en bit.ly/bbva-seguro'],
+ ['Hijo con número nuevo','Hola mamá, se me ha caído el móvil al agua y este es mi nuevo número. Guárdalo. ¿Me puedes hacer un favor urgente?'],
+ ['Correo falso de DHL','DHL Express <aviso@xkqvzrtp-envios.pp.ua>\nBonjour,\nVotre colis est retenu au centre de tri. Les frais de douane de 2,99 € doivent être réglés sous 24 heures, sinon il sera retourné à l\'expéditeur.\nPAYER MAINTENANT']
+];
+$('ex').insertAdjacentHTML('beforeend',EX.map((e,i)=>'<button type="button" data-ex="'+i+'">'+esc(e[0])+'</button>').join(''));
+$('ex').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;$('msg').value=EX[+b.dataset.ex][1];render()});
+$('check').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const n=b.dataset.copy;try{navigator.clipboard.writeText(n).then(()=>{b.textContent='Copiado'},()=>{b.textContent='Mantén pulsado el número para copiarlo'})}catch(err){b.textContent='Mantén pulsado el número para copiarlo'}});
 $('go').addEventListener('click',render);
 $('clear').addEventListener('click',()=>{$('msg').value='';render();$('msg').focus()});
 let tm;$('msg').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(render,250)});
-$('msg').value=EX[1][1];render();
+const SITE=/(^|\.)esuntimo\.es$|github\.io$/.test(location.hostname)?location.origin+location.pathname.replace(/index\.html$/,''):'https://esuntimo.es';
+const canSpeak='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
+let lastR=null;
+const plain=t=>t.replace(/\s+/g,' ').trim();
+function updActs(R){
+  lastR=R;
+  if(!R.v){$('acts').hidden=true;return}
+  $('acts').hidden=false;
+  $('speak').hidden=!canSpeak;
+  const top=R.reasons.filter(r=>(r.lvl==='r'||r.lvl==='a')&&!/[a-z0-9-]+\.[a-z]{2,}/i.test(r.t)).slice(0,2).map(r=>'• '+r.t).join('\n');
+  const fakeLink=R.reasons.some(r=>r.lvl==='r'&&/enlace/.test(r.t));
+  const head=R.v==='r'?'⚠️ Me ha llegado un mensaje que es muy probablemente un TIMO.':R.v==='a'?'⚠️ Me ha llegado un mensaje sospechoso, ojo si te llega algo parecido.':'Me ha llegado este mensaje y lo he comprobado.';
+  const name=R.mentioned&&R.mentioned.length?' Se hace pasar por '+NAME[R.mentioned[0]]+'.':'';
+  const txt=head+name+(fakeLink?' El enlace lleva a una web falsa.':'')+'\n'+(top?top+'\n':'')+'No pinches en enlaces de mensajes así. Si te llega uno raro, compruébalo aquí: '+SITE;
+  $('wa').href='https://wa.me/?text='+encodeURIComponent(txt);
+}
+$('speak').addEventListener('click',()=>{
+  if(!canSpeak||!lastR||!lastR.v)return;
+  try{
+    speechSynthesis.cancel();
+    const parts=[VERD[lastR.v][0]+'. '+VERD[lastR.v][1]].concat(lastR.reasons.filter(r=>r.lvl!=='n').slice(0,4).map(r=>plain(r.t)));
+    const u=new SpeechSynthesisUtterance(parts.join('. '));
+    u.lang='es-ES';u.rate=0.95;
+    const v=speechSynthesis.getVoices().find(x=>/^es(-|_)ES/i.test(x.lang))||speechSynthesis.getVoices().find(x=>/^es/i.test(x.lang));
+    if(v)u.voice=v;
+    speechSynthesis.speak(u);
+  }catch(err){}
+});
+let shared='';
+try{const q=new URLSearchParams(location.search);shared=[q.get('title'),q.get('text'),q.get('url')].filter(Boolean).join('\n').trim()}catch(err){}
+if(shared){$('msg').value=shared;render();try{history.replaceState(null,'',location.pathname)}catch(err){}}
+else{$('msg').value=EX[1][1];render();}
+if('serviceWorker' in navigator&&/^https:/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(err){}}
 }
 </script>
 </body>
