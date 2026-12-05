@@ -1,1 +1,22 @@
+# TIMOS NUEVOS · lo que vas añadiendo cada semana
+#
+# Las líneas que empiezan por # son notas y la web no las lee.
+#
+# Para añadir una web falsa, escribe una línea así:
+#   dominio: correos-avisos.top
+# Pon solo el dominio, sin https:// ni barras. Marcará también todo lo que vaya delante,
+# por ejemplo pago.correos-avisos.top
+#
+# Para añadir una frase típica de un timo nuevo, escribe una línea así:
+#   frase: su paquete está en espera | Frase de una campaña de timos de paquetería vista en diciembre de 2026
+# A la izquierda de la barra | va el trozo de texto que se busca en el mensaje.
+# A la derecha, lo que verá la persona como explicación.
+# Usa frases de al menos 4 palabras, para no marcar mensajes normales por error.
+#
+# Cuando acabes, pulsa Commit changes. En un par de minutos estará en la web.
+
+# ---- Dominios ----
+
+
+# ---- Frases ----
 
