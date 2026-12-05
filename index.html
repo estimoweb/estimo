@@ -46,6 +46,22 @@ button.main{background:var(--ink);color:var(--panel)}
 </style>
 </head>
 <body>
+<style>
+.aviso{background:var(--red);color:#fff;padding:12px max(5vw,16px)}
+.aviso .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.aviso p{margin:0;max-width:90ch}
+.aviso a{color:#fff;font-weight:700;white-space:nowrap;text-underline-offset:3px}
+.bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.bk h2{grid-column:1/-1;font-size:clamp(28px,4vw,40px)}
+.bk .gold{grid-column:1/-1;border:2px solid var(--red);border-radius:14px;padding:16px 18px;background:var(--panel);font-size:18px}
+.bk .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.bk .box h3{font-size:19px;margin-bottom:8px}
+.bk .box p{margin:0 0 10px}
+.bk .box ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.bk .sms{background:var(--bubble);border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:10px}
+.bk .src{font-size:14px;color:var(--soft)}
+</style>
+<div class="aviso" role="note"><div class="wrap"><p>⚠️ <b>Aviso importante.</b> Circulan mensajes falsos que se hacen pasar por tu hotel o apartamento. Usan tu nombre y los datos reales de tu reserva para pedirte la tarjeta.</p><a href="#reservas">Cómo reconocerlo →</a></div></div>
 
 <style>
 .nav{display:flex;gap:8px;margin-top:18px;padding-bottom:2px}
@@ -64,7 +80,7 @@ button.main{background:var(--ink);color:var(--panel)}
     </div>
     <span class="priv">Se analiza en tu móvil. El mensaje no se envía a ningún sitio.</span>
   </div>
-  <nav class="wrap nav scroll" aria-label="Secciones"><a href="#detector">Analizar un mensaje</a><a href="#circulan">Timos que circulan ahora</a><a href="#picado">Ya he picado, ¿qué hago?</a><a href="#reglas">Reglas de oro</a><a href="empresas.html">Para empresas</a><a href="#como">Cómo funciona</a></nav>
+  <nav class="wrap nav scroll" aria-label="Secciones"><a href="#detector">Analizar un mensaje</a><a href="#reservas">Reservas de alojamiento</a><a href="#circulan">Timos que circulan ahora</a><a href="#picado">Ya he picado, ¿qué hago?</a><a href="#reglas">Reglas de oro</a><a href="empresas.html">Para empresas</a><a href="#como">Cómo funciona</a></nav>
 </header>
 
 <style>
@@ -137,6 +153,27 @@ mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
     </section>
   </div>
 </main>
+
+<section class="band" style="padding-top:0" id="reservas">
+  <div class="wrap bk">
+    <h2>Aunque sepa tu nombre y tu reserva, puede ser un timo</h2>
+    <p class="gold"><b>Regla de oro: ni Booking ni Airbnb te piden la tarjeta por WhatsApp, SMS o correo. Si tu alojamiento te pide pagar fuera de la app, compruébalo siempre en la app oficial antes de hacer nada.</b></p>
+    <div class="box"><h3>¿Qué pasó?</h3>
+      <p>El 13 de abril de 2026, Booking.com confirmó que alguien había accedido sin permiso a datos de reservas de parte de sus clientes: nombre, correo, teléfono, dirección y detalles de la estancia. La empresa asegura que no se vieron afectados los datos bancarios ni las contraseñas, y cambió los códigos PIN de las reservas por precaución. No ha explicado cuántas personas se vieron afectadas ni cómo se produjo el acceso.</p>
+      <p>Desde entonces, los estafadores usan esos datos para escribir a los huéspedes haciéndose pasar por el hotel o el apartamento, por WhatsApp, SMS o correo. INCIBE ha publicado varios avisos sobre estas campañas en España y en Europa. Como el mensaje lleva tu nombre y tus fechas reales, es muy fácil creérselo. Y el mismo truco puede llegar con cualquier plataforma.</p>
+      <p class="src">Fuentes: <a href="https://www.incibe.es/incibe-cert/publicaciones/bitacora-de-seguridad/deteccion-de-un-acceso-no-autorizado-datos-de-usuarios-de-booking" rel="noopener noreferrer">INCIBE-CERT, mayo de 2026</a> · <a href="https://www.incibe.es/ciudadania/avisos/suplantan-hoteles-traves-de-whatsapp-y-otros-medios-para-solicitar-la" rel="noopener noreferrer">aviso de INCIBE, julio de 2026</a> · comunicado de Booking.com, abril de 2026.</p></div>
+    <div class="box"><h3>Así suelen ser</h3>
+      <div class="sms" id="bkMsg">Hola María, le escribimos de Apartamentos Mar Azul por su reserva del 12 al 19 de enero. Su pago no se ha podido verificar. Confirme su tarjeta en las próximas 24 horas o la reserva se cancelará: marazul-reservas.top/pago</div>
+      <p class="src">Ejemplo inventado por nosotros, imitando a los reales.</p>
+      <button type="button" id="bkTry">Probar en el detector</button></div>
+    <div class="box"><h3>Si te llega algo así</h3><ol>
+      <li>No pulses el enlace.</li>
+      <li>Abre tú la app oficial de Booking o Airbnb. Si allí no hay ningún aviso de pago, es falso.</li>
+      <li>¿Dudas? Llama al alojamiento al teléfono de tu reserva, no al del mensaje.</li></ol></div>
+    <div class="box"><h3>¿Ya metiste la tarjeta?</h3>
+      <p>Llama a tu banco y bloquéala ahora. Luego cambia la contraseña de la app, guarda capturas y denuncia. En España tienes la línea gratuita <b>017</b> de INCIBE.</p></div>
+  </div>
+</section>
 
 <style>
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
@@ -389,6 +426,11 @@ function analyze(text){
   for(const s of SIG){if(s.skip&&s.skip.test(text)&&!urls.length)continue;let hit=false;for(const m of text.matchAll(s.re)){hit=true;marks.push({s:m.index,e:m.index+m[0].length,c:s.lvl})}if(hit)add(s.lvl,s.p,s.t)}
   if(mentioned.length&&/\b(?:votre|vous|colis|bonjour|your|parcel|dear|delivery|livraison|pacote|sendung)\b/i.test(text))add('a',1,'Está escrito en otro idioma. Si no esperas nada del extranjero, es otra cosa rara.');
   if(/pinch|haz clic|pulsa|accede|entra en/i.test(text)&&urls.length)pts+=1;
+  {const bk=/\breserva|estancia|alojamiento|\bhotel|apartamento|check-?in|hu[eé]sped|booking|airbnb|reservation|booking/i;
+   const pay=/tarjeta|datos (?:de pago|bancarios)|\bpago\b|cobro|\bcargo\b|\bcard\b|payment/i;
+   const push=/\b(?:24|48|72)\s?h|cancelar[aá]|se cancela|urgente|inmediat|plazo/i;
+   const allOff=urls.length&&urls.every(u=>officialOf(u.reg));
+   if(bk.test(text)&&pay.test(text)&&(urls.length||push.test(text))&&!allOff){add('r',5,'Habla de tu reserva y te pide la tarjeta o un pago fuera de la app. Es el timo de las reservas de alojamiento sobre el que avisa INCIBE. Abre tú la app oficial de Booking o Airbnb y mira si de verdad hay algo pendiente.');strong=true}}
   const trk=[];const seen=new Set();
   for(const m of text.matchAll(/\b(P[A-Z0-9]{22}|[A-Z]{2}\d{9}[A-Z]{2})\b/g)){if(!seen.has(m[1])){seen.add(m[1]);trk.push({n:m[1],k:'correos'})}}
   for(const m of text.matchAll(/\b(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-Z0-9]{10,30}\b/g)){if(!seen.has(m[0])){seen.add(m[0]);trk.push({n:m[0],k:''})}}
@@ -490,10 +532,11 @@ $('speak').addEventListener('click',()=>{
     speechSynthesis.speak(u);
   }catch(err){}
 });
+$('bkTry').addEventListener('click',()=>{$('msg').value=$('bkMsg').textContent;render();$('msg').scrollIntoView({behavior:'smooth',block:'center'})});
 let shared='';
 try{const q=new URLSearchParams(location.search);shared=[q.get('title'),q.get('text'),q.get('url')].filter(Boolean).join('\n').trim()}catch(err){}
 if(shared){$('msg').value=shared;render();try{history.replaceState(null,'',location.pathname)}catch(err){}}
-else{$('msg').value=EX[1][1];render();}
+else{render();}
 if('serviceWorker' in navigator&&/^https:/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(err){}}
 }
 </script>
