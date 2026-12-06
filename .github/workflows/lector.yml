@@ -1,0 +1,32 @@
+name: Traer el lector de capturas
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  traer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar y copiar
+        run: |
+          set -e
+          T=$(mktemp -d)
+          npm install --prefix "$T" --ignore-scripts --no-audit --no-fund tesseract.js@5.1.1 tesseract.js-core@5.1.1 @tesseract.js-data/spa @tesseract.js-data/eng
+          N="$T/node_modules"
+          mkdir -p lector
+          cp "$N/tesseract.js/dist/tesseract.min.js" "$N/tesseract.js/dist/worker.min.js" lector/
+          cp "$N/tesseract.js-core/tesseract-core-lstm.wasm.js" "$N/tesseract.js-core/tesseract-core-simd-lstm.wasm.js" lector/
+          cp "$N/@tesseract.js-data/spa/4.0.0_best_int/spa.traineddata.gz" "$N/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz" lector/
+          cp "$N/tesseract.js/LICENSE.md" lector/LICENSE.md
+          ls -la lector
+      - name: Guardar
+        run: |
+          git config user.name "esuntimo-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lector
+          git diff --cached --quiet || (git commit -m "Lector de capturas alojado en la propia web" && git push)
