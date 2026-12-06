@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8OSdWyo81uXBrm+U3kaC4hF9MkpThTStcGWItWqaYe4=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uDgZK6WqRYVvE0/kc1RDrv5zQuijJ/ElUWz9ETyDHhQ=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Es timo? Detector gratis de SMS, WhatsApp y correos falsos</title>
@@ -400,7 +400,7 @@ const EMRE=/(^|[^\/\w.%+-])([a-z0-9._%+-]+@([a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2
 const WEBMAIL=['gmail.com','googlemail.com','hotmail.com','hotmail.es','outlook.com','outlook.es','yahoo.com','yahoo.es','icloud.com','me.com','live.com','msn.com','protonmail.com','proton.me','gmx.com','gmx.es','aol.com','telefonica.net'];
 const FREE=['pp.ua','eu.org','duckdns.org','ddns.net','ngrok.io','ngrok-free.app','web.app','firebaseapp.com','pages.dev','workers.dev','glitch.me','weebly.com','wixsite.com','000webhostapp.com','netlify.app','vercel.app','github.io','blogspot.com','square.site','r2.dev'];
 const SIG=[
- {re:/\b(?:pag(?:a|ar|ue|o)|abon(?:a|ar|e)|tasa|arancel(?:es)?|aduanas?|gastos de (?:env[ií]o|gesti[oó]n|reenv[ií]o)|paiement|payer|r[eè]glement|frais|douan(?:e|es|iers?|i[eè]res?)|customs|dut(?:y|ies)|fees?|payment|pay|pagamento|zoll\w*)\b/gi,lvl:'a',p:2,t:'Habla de un pago. No pagues desde un enlace, entra tú en la web o la app oficial y mira si es verdad.'},
+ {re:/\b(?:pag(?:a|ar|ue|o)|abon(?:a|ar|e)|tasa|arancel(?:es)?|aduanas?|gastos de (?:env[ií]o|gesti[oó]n|reenv[ií]o)|paiement|payer|r[eè]glement|frais|douan(?:e|es|iers?|i[eè]res?)|customs|dut(?:y|ies)|fees?|payment|pay|pagamento|zoll\w*)\b/gi,lvl:'a',p:2,skip:/\b(?:pago|compra|cargo|operacion)\b[^.\n]{0,50}\b(?:aprobad|realizad|procesad|aceptad|recibid)[oa]/i,t:'Habla de un pago. No pagues desde un enlace, entra tú en la web o la app oficial y mira si es verdad.'},
  {re:/\d+[.,]\d{2}\s?(?:€|eur\b|euros)|€\s?\d+(?:[.,]\d{2})?/gi,lvl:'a',p:2,t:'Aparece una cantidad de dinero pequeña. Es el truco más típico, pagar poco para robarte la tarjeta.'},
  {re:/urgente|[uú]ltimo aviso|inmediatamente|en (?:las pr[oó]ximas )?(?:24|48) ?h(?:oras)?|caduca|expira|hoy mismo|plazo|\b(?:24|48|72)\s?(?:h|hrs?|horas|heures|hours|ore|stunden)\b|dans un d[ée]lai|imm[ée]diatement|immediately|\burgent\b|final notice|dernier (?:avis|rappel)/gi,lvl:'a',p:2,t:'Mete prisa. Quieren que actúes sin pensar.'},
  {re:/bloquead[oa]|limitad[oa]\b(?! por)|reactiv\w+ (?:su|tu|la) (?:cuenta|tarjeta|acceso)|suspendid[oa]|desactivad[oa]|cancelad[oa]|restringid[oa]|bloqu[ée]e?s?\b|suspendue?\b|suspended|locked|blocked/gi,lvl:'a',p:2,t:'Amenaza con bloquear o cancelar algo tuyo.'},
@@ -450,6 +450,10 @@ const COMBO=[
  {all:[/reclut|buscando|buscamos|contrat|empleados|colaborador/i,/tiempo parcial|media jornada|desde casa|por horas|sin horario|horario flexible|minutos al dia/i],lvl:'a',p:4,t:'Oferta de trabajo que no has pedido. Muchas son falsas y acaban pidiéndote dinero. Busca la empresa tú y pregunta por su web oficial.'},
  {all:[/trabajo para|represento a|en nombre de|soy reclutador|mi nombre es|me llamo/i,/oportunidad|nuestro programa|interrumpirte|unos minutos|colaborar con|ingresos/i],lvl:'a',p:3,t:'Un desconocido que se presenta y quiere ofrecerte algo. Así empiezan muchas ofertas de trabajo e inversiones falsas. No hace falta que contestes.'},
  {all:[/(?:ingresad|abonad|cobrad|pagad|transferid)\w*[^.\n]{0,25}de mas\b/i,/devolver\w*|devoluci|devuelv|reintegr/i],lvl:'a',p:4,t:'Dice que te han pagado de más y quiere que lo devuelvas. Mira primero en la app de tu banco si es verdad.'},
+ {all:[/\b(?:amor|cari[ñn]o|cielo|mi vida|coraz[oó]n|guap[oa])\b/i,/hospital|billete|visado|aduana|bloquead|atrapad|barco|misi[oó]n|plataforma|extranjero|aeropuerto/i,/dinero|prest|transfer|env[ií]a(?:me|rme)|m[aá]nda(?:me|rme)|\d\s?(?:€|euros)/i],lvl:'a',p:4,t:'Habla con cariño y luego pide ayuda. Es la estafa del amor. No envíes dinero a quien no has visto en persona.'},
+ {all:[/pillad|contenido ilegal|sabemos lo que|comprometid|pornogr|p[aá]ginas de adultos/i,/\bpag(?:a|ue|ar|o)\b|cripto|bitcoin|multa/i,/avis|familia|contactos|polic|public|denunci|difund/i],lvl:'r',p:7,t:'Te acusa o te amenaza y te exige un pago. Es un chantaje que se manda a miles de personas. No pagues ni contestes.'},
+ {all:[/he comprado tu|comprar tu|tu (?:art[ií]culo|anuncio|producto)/i,/mensajer|transportista|confirm|liberar|recoger/i,/tarjeta|\bpago\b|comisi[oó]n/i],lvl:'r',p:6,t:'Un comprador quiere tu tarjeta para mandarte el dinero. Para cobrar nunca hace falta dar tu tarjeta. Míralo dentro de la app.'},
+ {all:[/elegid[oa]|seleccionad[oa]|ganador|ha ganado|has ganado|te ha tocado|le ha tocado|premio|sorteo/i,/\bpag(?:a|ue|ar|as)\b|abon|cubrir/i,/tasa|gastos|env[ií]o|impuesto|seguro|comisi[oó]n/i],lvl:'r',p:6,t:'Dice que te ha tocado algo, pero antes tienes que pagar. Los premios de verdad no funcionan así.'},
  {all:[/recuper\w+/i,/dinero|fondos|inversi[oó]n|cripto|estafa/i,/adelanto|comisi[oó]n|abogad|tasa|honorarios|garantiz/i],lvl:'r',p:6,t:'Promete recuperar dinero perdido. Es un segundo timo a quien ya ha sido estafado.'},
  {all:[/\b(?:gan(?:ar|a|e|as|ar[aá]s)|cobra|cobrar|ingresa)\s+(?:hasta |entre |m[aá]s de |unos )?\d[\d.,]*\s?(?:€|euros?|eur)?/i],lvl:'a',p:4,t:'Te promete ganar una cantidad de dinero. Es el gancho de muchas ofertas de trabajo e inversiones falsas.'},
  {all:[/\b[\w-]+\.(?:zip|rar|7z|iso|exe|apk|js|scr|html?|docm|xlsm)\b|adjunt[oa]\w*/i,/factura|recargo|pendiente|impag|multa|denuncia|citaci[oó]n|[aá]br[ae]|descarg/i],lvl:'a',p:4,t:'Quiere que abras un archivo. Si no lo esperabas, no lo abras, puede llevar un virus.'},
@@ -538,7 +542,7 @@ const FLAT={á:'a',é:'e',í:'i',ó:'o',ú:'u',ü:'u',à:'a',è:'e',ì:'i',ò:'o
 const flat=x=>x.replace(/[áéíóúüàèìòùïÁÉÍÓÚÜÀÈÌÒÙÏ]/g,c=>FLAT[c]);
 const MAXT=12000;
 function analyze(raw){
-  const text=clean(raw.slice(0,MAXT).normalize('NFC')),plano=flat(text);
+  const text=clean(raw.slice(0,MAXT).normalize('NFC')),vacio=x=>' '.repeat(x.length),plano=flat(text).replace(/(?:contrasena|contraseña|clave|codigo) (?:del |de la |de )?wi-?fi|wi-?fi[^.\n]{0,10}(?:contraseña|clave|codigo)/gi,vacio).replace(/\b(?:manana|mañana|luego|ahora|despues|esta (?:tarde|noche)|el \w+) te (?:lo |los |la |las )?(?:mando|envio|hago|pago|paso|doy|devuelvo)\b/gi,vacio);
   const marks=[],reasons=[];let pts=0;const add=(lvl,p,t)=>{reasons.push({lvl,t});pts+=p};
   for(const t of tricks(raw))add('r',t.startsWith('Mezcla')?6:4,t);
   const urls=[],spans=[];
