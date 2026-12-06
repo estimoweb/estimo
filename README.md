@@ -33,9 +33,15 @@ En los mensajes de conversación normal quedan 10 timos sin detectar, y se ven a
 
 La web en español lleva una IA pequeña hecha por nosotros, en `listas/ia.json`. Es un clasificador de texto que se calcula dentro del móvil. No usa ningún servicio de fuera y el mensaje no se envía a ningún sitio. Solo puede añadir un aviso, nunca quitar lo que encuentran las reglas.
 
-Ha aprendido con 950 mensajes de ejemplo, que están en `tools/casos.json`, `tools/parejas.txt` y `tools/mas-mensajes.txt`. Se entrena con `python3 tools/entrenar.py`.
+Ha aprendido con 990 mensajes de ejemplo, que están en `tools/casos.json`, `tools/parejas.txt` y `tools/mas-mensajes.txt`. Se entrena con `python3 tools/entrenar.py`. No entiende una conversación como una persona. Mira qué palabras se usan y cómo se combinan.
 
-La medimos en diez partes, examinándola siempre de mensajes que no había visto. En 146 timos y 239 mensajes normales escritos para entrenarla, las reglas solas marcaron 27 timos con 4 falsas alarmas. Con la IA, 91 timos con 9 falsas alarmas. Los escribió la misma IA que ayuda a hacer la web, así que con mensajes de otra gente puede acertar menos. Las notas de la tabla de arriba son de antes de añadirla.
+Se mide con `python3 tools/medir.py`, examinándola siempre de mensajes que no ha visto. Ella sola, sin las reglas, detecta 266 de 417 timos y da 19 falsas alarmas en 573 mensajes normales. Casi todos los escribieron otras IA, así que con mensajes reales puede acertar menos.
+
+Los mensajes de `casos.json` se usan para que aprenda, así que no sirven para ponerle nota. Las tandas cuyo nombre empieza por `examen` quedan fuera del aprendizaje para siempre. Las notas de la tabla de arriba son de antes de añadir la IA.
+
+## Los códigos QR
+
+Se leen dentro del móvil con [jsQR](https://github.com/cozmo/jsQR) 1.4.0, de código abierto con licencia Apache 2.0. Está copiado en `lector/jsqr.js`. La web enseña adónde lleva el código sin abrirlo.
 
 ## Repetir las pruebas
 

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jufVEPDMunQYztf0RnqadIudOB8in2C2Dzb2o62/Bnw=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nCkZ6j2WR93etWKhL5lPzp33UW1xMkhEzxwJSbZh1VM=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Es timo? Detector gratis de SMS, WhatsApp y correos falsos</title>
@@ -150,10 +150,13 @@ mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
         <button class="main" id="go" type="button">Analizar</button>
         <label class="btn" for="img">Analizar una captura</label>
         <input type="file" id="img" accept="image/*" hidden>
+        <label class="btn" for="qrimg">Comprobar un código QR</label>
+        <input type="file" id="qrimg" accept="image/*" capture="environment" hidden>
         <button id="clear" type="button">Borrar</button>
       </div>
       <noscript><p class="small" style="margin:12px 0 0"><b>El detector necesita JavaScript y tu navegador lo tiene desactivado. Actívalo para analizar mensajes. El resto de la web puedes leerlo igual.</b></p></noscript>
       <p class="small" id="ocrSt">¿No sabes copiar el mensaje? Haz una captura de pantalla y súbela, o arrástrala aquí. Se lee en tu móvil, la imagen no se envía a ningún sitio.</p>
+      <p class="small"><b>¿Un código QR en un parquímetro, una carta o un cartel?</b> No lo escanees. Toca <b>Comprobar un código QR</b> y hazle una foto. Te decimos adónde lleva sin abrirlo. Si el QR está en una imagen guardada, usa <b>Analizar una captura</b>.</p>
       <p class="small"><b>Si es un correo,</b> toca antes el nombre del remitente para que se vea su dirección completa y sale en la captura. Es la pista que más delata.</p>
       <div class="ex" id="ex"><span>Probar con un ejemplo:</span></div>
       <div class="view">
@@ -350,10 +353,11 @@ footer{font-size:14px;color:var(--soft)}
         <li>En los correos, si la dirección que se ve del remitente es de la empresa que dice ser. No podemos comprobar si esa dirección está falsificada, así que una dirección correcta tampoco es garantía.</li>
         <li><b>Una IA pequeña hecha por nosotros.</b> Ha aprendido con unos mil mensajes de ejemplo y mira cómo está escrito el texto. Ayuda con los timos que hablan como una persona normal. Funciona dentro de tu móvil y solo puede añadir un aviso, nunca quitarlo. Es nueva y todavía se equivoca.</li>
         <li>Mensajes en otros idiomas, como francés o inglés. La IA solo entiende español.</li>
+        <li>Los códigos QR que salgan en una captura. Leemos la dirección que esconden, sin abrirla.</li>
         <li>Los números de seguimiento, para que los compruebes tú en la web oficial.</li>
         <li>Si el enlace aparece en listas públicas de webs de phishing activas, que se actualizan cada día, o en nuestra lista de timos nuevos. Para comprobarlo, la web descarga esas listas a tu móvil. Tu mensaje no sale de él.</li>
       </ul>
-      <p style="margin-top:10px">No abre los enlaces ni ve la página a la que llevan. Mira la dirección y el texto. Una web normal que hayan pirateado puede no dar ninguna señal. Busca señales, no adivina. Un timo bien hecho puede pasar desapercibido, por eso siempre te decimos cómo comprobarlo tú.</p></div>
+      <p style="margin-top:10px">No abre los enlaces ni ve la página a la que llevan. Mira la dirección y el texto. Una web normal que hayan pirateado puede no dar ninguna señal. Tampoco puede saber si un SMS lo manda de verdad tu banco, porque el remitente se puede falsificar. Busca señales, no adivina. Un timo bien hecho puede pasar desapercibido, por eso siempre te decimos cómo comprobarlo tú.</p></div>
     <div class="rule"><h3>Tu privacidad</h3>
       <ul>
         <li>El mensaje y las capturas se analizan dentro de tu móvil u ordenador. No se envían a ningún sitio.</li>
@@ -478,6 +482,7 @@ const COMBO=[
  {all:[/ganaste|has ganado|te ha tocado|le ha tocado|encuesta/i,/\bportes?\b|env[ií]o|gastos/i],lvl:'r',p:6,t:'Dice que has ganado algo y te pide pagar el envío. Los premios de verdad no funcionan así.'},
  {all:[/\b(?:soy|somos|le habla|te habla|le llamo|te llamo|le escribo|te escribo|llamamos|escribimos)\b[^.\n]{0,40}\b(?:bbva|santander|caixabank|sabadell|bankinter|unicaja|ibercaja|kutxabank|abanca|cajamar|openbank|ING|caja rural|banco(?! de (?:alimentos|sangre|tiempo|libros))|polic[ií]a|guardia civil|juzgado|hacienda|agencia tributaria|seguridad social|microsoft|amazon|bizum)\b/i,/\bhablar\b|disponible|un (?:momento|minuto)|cu[aá]ndo (?:puede|podr)|a qu[eé] hora|contactar|responda a este/i],lvl:'a',p:4,t:'Dice ser de un banco, la policía o una empresa conocida y quiere hablar contigo. Muchos timos empiezan así, sin pedir nada todavía. No sigas por aquí, llama tú al teléfono oficial y pregunta.'},
  {all:[/wallapop|vinted|milanuncios|a la venta|en venta|anuncio|me l[oa]s? quedo|te l[oa]s? compro/i,/(?:datos|n[uú]mero) de (?:tu|la|su) tarjeta|met\w+[^.\n]{0,15}tarjeta/i],no:/nunca|no (?:des|metas|pongas)/i,lvl:'r',p:7,t:'Un comprador quiere que metas tu tarjeta para cobrar. Para cobrar nunca hace falta. Míralo dentro de la app.'},
+ {all:[/\b(?:bitcoin|ethereum|litecoin|tron|solana|monero):[a-z0-9]{20,}/i],lvl:'r',p:6,t:'Es una orden de pago con criptomonedas. Ese dinero no se puede recuperar.'},
  {all:[/no (?:te )?puedo (?:hablar|llamar|coger)|no me llames/i,/\bnecesito\b|que me ayud|ay[uú]d[ae]me|\bfavor\b/i],lvl:'a',p:4,t:'Te pide algo y dice que no puede hablar por teléfono. Es la excusa para que no le reconozcas la voz. Llama tú a su número de siempre.'},
  {all:[/\b(?:me han (?:bloqueado|robado|hackeado)|he perdido|me han quitado)\b[^.\n]{0,25}(?:cuenta|tarjeta|cartera|m[oó]vil|tel[eé]fono)/i,/necesito que|hagas un favor|prest|hacerme un|dejarme/i],lvl:'a',p:4,t:'Dice que ha perdido el acceso a algo y te pide un favor. Antes de ayudar, llama tú a esa persona a su número de siempre.'},
  {all:[/servicio t[eé]cnico|soporte|atenci[oó]n al cliente|departamento|(?:su|tu) banco/i,/problema|incidencia|\berror\b|actividad|anomal/i,/(?:comprobar|verificar|confirmar|validar|revisar)[^.\n]{0,20}(?:datos|identidad|cuenta)/i],lvl:'a',p:5,t:'Dice que hay un problema y quiere comprobar tus datos. Es la forma más común de sacarlos. No contestes y entra tú en la app oficial.'},
@@ -674,18 +679,21 @@ $('sites').innerHTML=SITES.map(([n,u])=>'<a href="'+u+'" rel="noopener noreferre
 const VERD={r:['Muy probable timo','No pinches. Bórralo.'],a:['Sospechoso','Compruébalo antes de hacer nada.'],g:['Sin señales claras','Eso no significa que sea seguro. Compruébalo tú.']};
 let lstAsk=false;function showLst(){if(!lstAsk)return;const e=$('lstSt');if(listsState==='loading'||!listsState){e.textContent='Consultando…';return}if(listsState==='fail'){e.textContent='No se han podido consultar las listas ahora mismo.';return}const t=Date.parse(listsDate),d=isNaN(t)?'?':new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});e.textContent=(Date.now()-t<7*864e5?'Al día. Última actualización de las listas, #D. Tienen #N webs.':'Atrasadas. Última actualización, #D. Tenlo en cuenta al analizar un enlace.').replace('#D',d).replace('#N',BAD.size.toLocaleString('es-ES'))}
 $('lstBtn').addEventListener('click',()=>{lstAsk=true;loadLists();showLst()});
-function loadLists(){if(listsState)return;listsState='loading';
+let lstT=0;
+function loadLists(){if(listsState&&!(listsState==='fail'&&Date.now()-lstT>5000))return;listsState='loading';
   const again=()=>{if($('msg').value.trim())render();showLst()};
-  fetch('listas/dominios.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.d)||j.d.length<100)throw 0;BAD=new Set(j.d);listsDate=String(j.actualizado||'');listsState='ok';again()}).catch(()=>{listsState='fail';again()});
-  fetch('listas/timos-nuevos.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(tx=>{for(const l of tx.split(/\r?\n/)){const m=l.match(/^\s*(dominio|frase)\s*:\s*(.+)$/i);if(!m)continue;if(m[1].toLowerCase()==='dominio'){const d=m[2].trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[\/\s]/)[0];if(/^[a-z0-9.-]+\.[a-z0-9-]{2,}$/.test(d))NEWD.push(d)}else{const [q,why]=m[2].split('|');if(q&&q.trim().split(/\s+/).length>=4)NEWF.push({q:q.trim().toLowerCase(),why:(why||'').trim()||'Contiene una frase de un timo que nos han reportado.'})}}again()}).catch(()=>{});
+  fetch('listas/dominios.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.d)||j.d.length<100)throw 0;BAD=new Set(j.d);listsDate=String(j.actualizado||'');listsState='ok';again()}).catch(()=>{listsState='fail';lstT=Date.now();again()});
+  fetch('listas/timos-nuevos.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(tx=>{NEWD.length=0;NEWF.length=0;for(const l of tx.split(/\r?\n/)){const m=l.match(/^\s*(dominio|frase)\s*:\s*(.+)$/i);if(!m)continue;if(m[1].toLowerCase()==='dominio'){const d=m[2].trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[\/\s]/)[0];if(/^[a-z0-9.-]+\.[a-z0-9-]{2,}$/.test(d))NEWD.push(d)}else{const [q,why]=m[2].split('|');if(q&&q.trim().split(/\s+/).length>=4)NEWF.push({q:q.trim().toLowerCase(),why:(why||'').trim()||'Contiene una frase de un timo que nos han reportado.'})}}again()}).catch(()=>{});
 }
 /* Lo que el texto no puede decir lo sabe quien lo ha recibido. Sus respuestas cambian el resultado y no salen del móvil */
 const YOU={r:['Trátalo como un timo','No contestes, no pagues y no des nada.','Por lo que has marcado, tiene la forma de un timo aunque el texto parezca normal. Si crees que puede ser verdad, llama tú a un teléfono que ya tengas, nunca al del mensaje.'],a:['Ten cuidado','Compruébalo antes de hacer nada.','Con lo que has marcado, no hagas nada hasta hablar con esa persona o empresa por un teléfono que ya tengas.']};
 let ans=new Set(),ansT='';
 function you(){const h=k=>ans.has(k);if(!ans.size)return '';return (h('p')&&ans.size>1)||(h('d')&&(h('s')||h('o')))||(h('s')&&h('o'))?'r':'a'}
 $('ask').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const k=b.dataset.q;if(ans.has(k))ans.delete(k);else ans.add(k);render()});
-let iaPide=false;
-function loadIA(){if(iaPide)return;iaPide=true;fetch('listas/ia.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{IA=iaListo(j);if(IA&&$('msg').value.trim())render()}).catch(()=>{})}
+let iaSt='',iaT=0;
+/* Si la IA no se puede descargar, se avisa y se vuelve a intentar más tarde */
+function loadIA(){if(IA||iaSt==='loading'||(iaSt==='fail'&&Date.now()-iaT<5000))return;iaSt='loading';const fin=x=>{iaSt=x;iaT=Date.now();if($('msg').value.trim())render()};
+  fetch('listas/ia.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{IA=iaListo(j);if(!IA)throw 0}).then(()=>fin('ok'),()=>fin('fail'))}
 $('msg').addEventListener('focus',loadIA);
 function render(){
   let text=$('msg').value;if(text.trim()&&/[a-z0-9-]\.[a-z]{2,}|@/i.test(text))loadLists();if(text.trim())loadIA();const R=analyze(text);
@@ -707,6 +715,7 @@ function render(){
   $('why').innerHTML=R.v?(rs.length?rs:[{lvl:'g',t:'No hemos encontrado enlaces raros, peticiones de pago ni de datos.'}]).map(r=>'<li class="'+r.lvl+'"><i></i><span>'+esc(r.t)+'</span></li>').join(''):'<li><i></i><span>Copia el mensaje entero, con el enlace, y pégalo en el recuadro.</span></li>';
   if(R.v&&R.marks.some(m=>m.u)){const old=listsState==='ok'&&!(Date.now()-Date.parse(listsDate)<7*864e5);
     if(listsState==='fail'||old)$('why').innerHTML+='<li class="a"><i></i><span>'+(old?'Nuestras listas de webs de phishing llevan más de una semana sin actualizarse.':'Ahora mismo no hemos podido consultar las listas de webs de phishing.')+' El enlace puede ser malo aunque no lo marquemos.</span></li>'}
+  if(iaSt==='fail'&&(R.v==='g'||R.v==='a'))$('why').innerHTML+='<li class="a"><i></i><span>Ahora mismo no hemos podido cargar la IA. El resultado es solo de las reglas. Pulsa Analizar otra vez dentro de un momento.</span></li>';
   if($('msg').value.length>MAXT)$('why').innerHTML+='<li class="a"><i></i><span>El texto es muy largo y solo hemos analizado el principio. Pega la parte que te parezca sospechosa.</span></li>';
   let ck='';
   if(R.trk.length){ck='<h3>Compruébalo tú, sin usar su enlace</h3>'+R.trk.slice(0,3).map(t=>'<div class="trk"><code>'+esc(t.n)+'</code>'+(t.k==='correos'?'<a href="https://www.correos.es/es/es/herramientas/localizador/envios/detalle?tracking-number='+encodeURIComponent(t.n)+'" rel="noopener noreferrer">Buscar en Correos</a>':'<button type="button" data-copy="'+esc(t.n)+'">Copiar número</button>')+'</div>').join('')+'<p class="small">'+(R.trk.some(t=>t.k==='correos')?'Este botón abre la web oficial de Correos, no el enlace del mensaje. Si sale “No encontramos resultados”, desconfía.':'Copia el número y pégalo en la web oficial de tu empresa de paquetería, más abajo.')+'</p>'}
@@ -756,20 +765,43 @@ async function safeImg(file){
     const out=await new Promise(res=>c.toBlob(res,'image/png'));c.width=c.height=0;if(!out)throw {};return out;
   }finally{URL.revokeObjectURL(url)}
 }
+/* Saca la dirección que esconde un código QR, sin abrirla */
+async function leeQR(pic){
+  if(!window.jsQR)await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=LEC+'jsqr.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
+  const url=URL.createObjectURL(pic);
+  try{
+    const im=await new Promise((res,rej)=>{const x=new Image();x.onload=()=>res(x);x.onerror=rej;x.src=url}),W=im.naturalWidth,H=im.naturalHeight;
+    const c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});
+    for(const lado of [800,1500]){const k=Math.min(1,lado/Math.max(W,H));c.width=Math.max(1,Math.round(W*k));c.height=Math.max(1,Math.round(H*k));g.drawImage(im,0,0,c.width,c.height);
+      const q=window.jsQR(g.getImageData(0,0,c.width,c.height).data,c.width,c.height);if(q&&q.data&&q.data.trim())return q.data.trim().slice(0,1000);if(k===1)break}
+    return '';
+  }finally{URL.revokeObjectURL(url)}
+}
 async function readImg(file){
   if(!file)return;
   if(!/^image\//.test(file.type)){ocrSt.textContent='Ese archivo no es una imagen.';return}
   ocrSt.textContent='Preparando el lector de capturas. La primera vez tarda un poco…';
   try{
     const pic=await safeImg(file);
-    await loadTess();
-    const r=await window.Tesseract.recognize(pic,'spa+eng',{workerPath:LEC+'worker.min.js',corePath:LEC,langPath:LEC,logger:m=>{if(m.status==='recognizing text')ocrSt.textContent='Leyendo la captura… '+Math.round(m.progress*100)+' %';}});
-    const t=(r.data&&r.data.text||'').trim();
+    let qr='';try{qr=await leeQR(pic)}catch(err){}
+    if(qr){$('msg').value='QR: '+qr;render()}
+    let t='';
+    try{await loadTess();const r=await window.Tesseract.recognize(pic,'spa+eng',{workerPath:LEC+'worker.min.js',corePath:LEC,langPath:LEC,logger:m=>{if(m.status==='recognizing text')ocrSt.textContent='Leyendo la captura… '+Math.round(m.progress*100)+' %';}});t=(r.data&&r.data.text||'').trim()}catch(err){if(!qr)throw err}
+    if(qr)t=(t?t+'\n\n':'')+'QR: '+qr;
     if(!t){ocrSt.textContent='No hemos encontrado texto en la imagen. Prueba con una captura más nítida.';return}
     $('msg').value=t;render();
-    ocrSt.textContent='Listo. Revisa el texto leído, a veces se cuela alguna letra mal.';
+    ocrSt.textContent=qr?'Listo. Hemos leído también el código QR, sin abrirlo. Al final del texto tienes adónde lleva.':'Listo. Revisa el texto leído, a veces se cuela alguna letra mal.';
   }catch(err){ocrSt.textContent=err&&err.msg||'No se ha podido leer la captura. Prueba a copiar y pegar el texto del mensaje.'}
 }
+async function readQR(file){
+  if(!file)return;
+  if(!/^image\//.test(file.type)){ocrSt.textContent='Ese archivo no es una imagen.';return}
+  ocrSt.textContent='Leyendo el código QR…';
+  try{const qr=await leeQR(await safeImg(file));if(!qr){ocrSt.textContent='No hemos podido leer el código QR. Acércate más, con buena luz y sin que salga torcido, y prueba otra vez.';return}
+    $('msg').value='QR: '+qr;render();ocrSt.textContent='Código QR leído, sin abrirlo. Arriba tienes adónde lleva.';$('stamp').scrollIntoView({behavior:'smooth',block:'center'})
+  }catch(err){ocrSt.textContent=err&&err.msg||'No se ha podido leer el código QR. Prueba con otra foto.'}
+}
+$('qrimg').addEventListener('change',e=>{readQR(e.target.files[0]);e.target.value=''});
 $('img').addEventListener('change',e=>{readImg(e.target.files[0]);e.target.value=''});
 $('msg').addEventListener('dragover',e=>{e.preventDefault()});
 $('msg').addEventListener('drop',e=>{const f=[...(e.dataTransfer&&e.dataTransfer.files||[])].find(x=>/^image\//.test(x.type));if(f){e.preventDefault();readImg(f)}});
