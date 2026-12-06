@@ -370,7 +370,7 @@ footer{font-size:14px;color:var(--soft)}
 <script>
 {
 /*CORE*/
-let BAD=null,NEWD=[],NEWF=[],listsState='';
+let BAD=null,NEWD=[],NEWF=[],listsState='',listsDate='';
 const listed=h=>{h=h.replace(/^www\./,'');if(BAD&&BAD.has(h))return 'b';for(const d of NEWD){if(h===d||h.endsWith('.'+d))return 'n'}return ''};
 const OFF={correos:['correos.es','correos.com'],correosexpress:['correosexpress.com'],seur:['seur.com'],gls:['gls-spain.es','gls-group.eu','gls-group.com'],mrw:['mrw.es'],dhl:['dhl.es','dhl.com'],ups:['ups.com'],fedex:['fedex.com'],nacex:['nacex.es'],cttexpress:['cttexpress.com'],inpost:['inpost.es'],amazon:['amazon.es','amazon.com'],agenciatributaria:['agenciatributaria.gob.es','agenciatributaria.es'],dgt:['dgt.es','dgt.gob.es'],segsocial:['seg-social.es','seg-social.gob.es'],bbva:['bbva.es','bbva.com'],ing:['ing.es'],santander:['bancosantander.es','santander.es','santander.com'],caixabank:['caixabank.es','caixabank.com'],sabadell:['bancsabadell.com'],ibercaja:['ibercaja.es'],kutxabank:['kutxabank.es'],abanca:['abanca.com'],openbank:['openbank.es'],bankinter:['bankinter.com'],cajamar:['cajamar.es'],cajarural:['ruralvia.com','cajarural.com'],laboral:['laboralkutxa.com'],unicaja:['unicajabanco.es'],bizum:['bizum.es'],paypal:['paypal.com','paypal.es'],booking:['booking.com'],airbnb:['airbnb.es','airbnb.com'],netflix:['netflix.com'],movistar:['movistar.es'],vodafone:['vodafone.es'],orange:['orange.es'],iberdrola:['iberdrola.es'],endesa:['endesa.com','endesaclientes.com'],naturgy:['naturgy.es'],apple:['apple.com','icloud.com'],microsoft:['microsoft.com','live.com'],google:['google.com']};
 const NAME={correos:'Correos',correosexpress:'Correos Express',seur:'SEUR',gls:'GLS',mrw:'MRW',dhl:'DHL',ups:'UPS',fedex:'FedEx',nacex:'Nacex',cttexpress:'CTT Express',inpost:'InPost',amazon:'Amazon',agenciatributaria:'Hacienda',dgt:'la DGT',segsocial:'la Seguridad Social',bbva:'BBVA',ing:'ING',santander:'Santander',caixabank:'CaixaBank',sabadell:'Sabadell',ibercaja:'Ibercaja',kutxabank:'Kutxabank',abanca:'Abanca',openbank:'Openbank',bankinter:'Bankinter',cajamar:'Cajamar',cajarural:'Caja Rural',laboral:'Laboral Kutxa',unicaja:'Unicaja',bizum:'Bizum',paypal:'PayPal',booking:'Booking',airbnb:'Airbnb',netflix:'Netflix',movistar:'Movistar',vodafone:'Vodafone',orange:'Orange',iberdrola:'Iberdrola',endesa:'Endesa',naturgy:'Naturgy',apple:'Apple',microsoft:'Microsoft',google:'Google'};
@@ -378,7 +378,7 @@ const MENTION=[[/correos\s+express/i,'correosexpress'],[/\bcorreos\b/i,'correos'
 const SHORT=['bit.ly','tinyurl.com','t.co','cutt.ly','is.gd','shorturl.at','rb.gy','t.ly','ow.ly','s.id','goo.gl','tiny.cc','bit.do','rebrand.ly','short.gy','urlz.fr','acortar.link','l.ead.me'];
 const BADTLD=['top','xyz','info','click','online','site','live','icu','buzz','shop','vip','cc','cn','ru','sbs','cfd','bond','rest','monster','lat','tk','ml','ga','cf','gq','pw','club','fun','space','website','support','help','services','world','life','store','ws','cyou','mom','beauty','autos'];
 const TLD='es|com|net|org|eu|info|top|xyz|online|site|live|icu|click|shop|vip|cc|io|me|app|link|ly|gl|to|at|gd|id|co|de|pt|fr|uk|us|ru|cn|bond|cfd|sbs|rest|monster|buzz|lat|life|world|store|support|help|services|pro|biz|ws|tk|ml|ga|cf|gq|pw|club|fun|space|website|tech|digital|cyou|mom|beauty|autos|ua|pl|br|mx|ar|nl|ch|vn|ph|tr|ro|hu|cz|bg|ir|kz|by|su|ng|za|tw|hk|sg|th|kr|jp|au|dev|xin|work|today|email|zone|ai|lol|ink|art|blog|cloud|page|run|pics|quest|skin|hair|makeup|homes|boats|yachts|wiki|win|bid|loan|men|racing|review|stream|trade|download|party|science|best|one|fit|mobi|asia|cat|gal|eus|news|agency|center|company|network|solutions|systems|group|team|plus|cash|money|finance|loans|credit|cards|gold|delivery|express|post|tax|legal|host|press|ltd|direct|social|codes|tools|vin|lt|lv|ee|gr|be|it|fi|dk|at|ie|cl|pe|ma|gg|im|gov|edu|lead\\.me';
-const URLRE=new RegExp("\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\/[^\\s<>\"']*|(?:https?:\\/\\/|www\\.)[^\\s<>\"']+|\\b[a-z0-9][a-z0-9-]*(?:\\.[a-z0-9-]+)*\\.(?:"+TLD+")\\b(?:\\/[^\\s<>\"']*)?","gi");
+const URLRE=new RegExp("\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\/[^\\s<>\"']*|(?:https?:\\/\\/|www\\.)[^\\s<>\"']+|\\b[a-z0-9][a-z0-9\\u00df-\\u024f-]*(?:\\.[a-z0-9\\u00df-\\u024f-]+)*\\.(?:"+TLD+")\\b(?:\\/[^\\s<>\"']*)?","gi");
 const EMRE=/(^|[^\/\w.%+-])([a-z0-9._%+-]+@([a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,24}))\b/gi;
 const WEBMAIL=['gmail.com','googlemail.com','hotmail.com','hotmail.es','outlook.com','outlook.es','yahoo.com','yahoo.es','icloud.com','me.com','live.com','msn.com','protonmail.com','proton.me','gmx.com','gmx.es','aol.com','telefonica.net'];
 const FREE=['pp.ua','eu.org','duckdns.org','ddns.net','ngrok.io','ngrok-free.app','web.app','firebaseapp.com','pages.dev','workers.dev','glitch.me','weebly.com','wixsite.com','000webhostapp.com','netlify.app','vercel.app','github.io','blogspot.com','square.site','r2.dev'];
@@ -427,7 +427,13 @@ const COMBO=[
  {all:[/\b(?:haz(?:me)?|h[aá]game|hacer(?:me)?|haces|hicieras|hagas|manda\w*|m[aá]nd\w*|env[ií]a(?:me|r|rme)?|env[ií]e(?:nos)?|pr[eé]sta\w*|ayud\w+|pag(?:a|ue|ar|ues)|abon(?:a|e|ar)|necesit\w+|ingres(?:a|e|ar)|reserv(?:a|ar)|deposit\w+)\b/i,/bizum|transferencia|\bdinero\b|\d\s?(?:€|euros?\b|eur\b)|western union|fianza|se[ñn]al/i],lvl:'a',p:3,t:'Te pide dinero. Si no estás seguro de quién es, llámale tú al número de siempre antes de pagar.'},
  {all:[/hola,? (?:mam[aá]|pap[aá])/i,/n[uú]mero nuevo|nuevo n[uú]mero|otro n[uú]mero|nuevo (?:m[oó]vil|tel[eé]fono)|(?:m[oó]vil|tel[eé]fono) nuevo/i],lvl:'a',p:2,t:'Escribe desde un número que no conoces diciendo que es de tu familia.'}
 ];
-const NORM=s=>s.replace(/0/g,'o').replace(/1/g,'l').replace(/3/g,'e').replace(/4/g,'a').replace(/5/g,'s').replace(/rn/g,'m').replace(/vv/g,'w');
+/* Traduce xn--... a las letras que se ven en pantalla */
+const puny=l=>{if(!/^xn--/.test(l))return l;try{let i=0,n=128,b=72;const t=l.slice(4),c=t.lastIndexOf('-'),o=c>0?[...t.slice(0,c)].map(x=>x.charCodeAt(0)):[];
+  for(let p=c>0?c+1:0;p<t.length;){const old=i;for(let w=1,k=36;;k+=36){if(p>=t.length)return '';const ch=t.charCodeAt(p++),d=ch>=97&&ch<=122?ch-97:ch>=48&&ch<=57?ch-22:99;if(d>35)return '';i+=d*w;const q=k<=b?1:k>=b+26?26:k-b;if(d<q)break;w*=36-q}
+    const L=o.length+1;let e=i-old;e=old===0?Math.floor(e/700):e>>1;e+=Math.floor(e/L);let k=0;while(e>455){e=Math.floor(e/35);k+=36}b=k+Math.floor(36*e/(e+38));n+=Math.floor(i/L);i%=L;if(n>0x10ffff)return '';o.splice(i++,0,n)}
+  return String.fromCodePoint(...o)}catch(err){return ''}};
+const shown=h=>{const p=h.split('.').map(puny);return p.includes('')?'':p.join('.')};
+const NORM=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/0/g,'o').replace(/1/g,'l').replace(/3/g,'e').replace(/4/g,'a').replace(/5/g,'s').replace(/rn/g,'m').replace(/vv/g,'w');
 const lev=(a,b)=>{const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]};
 const reg=h=>{const l=h.split('.');const n=/^(?:gob|com|org|edu|co|net|gov|ac|pp|in)$/.test(l[l.length-2]||'')&&l.length>2?3:2;return l.slice(-n).join('.')};
 const officialOf=r=>Object.keys(OFF).find(k=>OFF[k].includes(r));
@@ -436,7 +442,8 @@ const HID=/([\p{L}\d.])[​-‍⁠﻿­]+(?=[\p{L}\d.])/gu;
 const SPLIT=/([a-z0-9-])(?:\s?\[\.\]\s?|\s?\(\.\)\s?|\s\.\s)(?=(?:[a-z0-9-]+\.)*(?:com|net|org|es|info|top|xyz|online|site|shop|app|io|eu|me|click|live)\b)/gi;
 const SPELL=/(^|[^\p{L}\d])(\p{L}(?: \p{L}){4,})(?![\p{L}\d])/gu;
 const clean=x=>x.replace(HID,'$1').replace(/[​⁠﻿­]/g,'').replace(/\bhxxp/gi,'http').replace(SPLIT,'$1.').replace(SPELL,(m,a,b)=>a+b.replace(/ /g,''));
-const tricks=x=>{const o=[];if(x.search(HID)>=0)o.push('Tiene letras invisibles metidas entre las palabras. Se usan para esquivar los filtros antifraude.');const y=x.replace(HID,'$1');if(y.search(SPLIT)>=0||/\bhxxp/i.test(y))o.push('La dirección de la web viene partida o disfrazada para que no se reconozca como enlace.');if(y.search(SPELL)>=0)o.push('Separa las letras de algunas palabras para esquivar los filtros antifraude.');return o};
+const MIX=/[a-z][\u0400-\u04ff\u0391-\u039b\u039d-\u03a8\u03b1-\u03bb\u03bd-\u03c8]|[\u0400-\u04ff\u0391-\u039b\u039d-\u03a8\u03b1-\u03bb\u03bd-\u03c8][a-z]|[\u0400-\u04ff]\.(?:com|es|net|org|info|eu|top|app|online)\b/i;
+const tricks=x=>{const o=[];if(MIX.test(x))o.push('Mezcla letras de otro alfabeto que parecen normales, por ejemplo una а rusa en lugar de una a. Es un truco para imitar a empresas y webs de verdad.');if(x.search(HID)>=0)o.push('Tiene letras invisibles metidas entre las palabras. Se usan para esquivar los filtros antifraude.');const y=x.replace(HID,'$1');if(y.search(SPLIT)>=0||/\bhxxp/i.test(y))o.push('La dirección de la web viene partida o disfrazada para que no se reconozca como enlace.');if(y.search(SPELL)>=0)o.push('Separa las letras de algunas palabras para esquivar los filtros antifraude.');return o};
 /* Servicios conocidos donde cualquiera puede colgar un formulario o un archivo */
 const HOSTED=/^(?:https?:\/\/)?(?:www\.)?(?:docs\.google\.[a-z]+\/forms|forms\.gle|sites\.google\.com|script\.google\.com|drive\.google\.com|docs\.google\.com|google\.[a-z.]+\/(?:url|amp)|forms\.office\.com|forms\.cloud\.microsoft|[a-z0-9-]+\.sharepoint\.com|1drv\.ms|onedrive\.live\.com|dropbox\.com|[a-z0-9-]+\.notion\.site|notion\.so|[a-z0-9-]+\.typeform\.com|[a-z0-9.-]*jotform\.com|canva\.(?:com|site)|[a-z0-9-]+\.my\.canva\.site|l\.facebook\.com|l\.instagram\.com|linktr\.ee|youtube\.com\/redirect)/i;
 function parseUrl(raw){
@@ -469,18 +476,24 @@ function lookalike(host,r){
 function analyze(raw){
   const text=clean(raw);
   const marks=[],reasons=[];let pts=0;const add=(lvl,p,t)=>{reasons.push({lvl,t});pts+=p};
-  for(const t of tricks(raw))add('r',4,t);
+  for(const t of tricks(raw))add('r',t.startsWith('Mezcla')?6:4,t);
   const urls=[],spans=[];
-  for(const m of text.matchAll(EMRE)){const s=m.index+m[1].length,host=m[3].toLowerCase(),ds=s+m[2].length-m[3].length;spans.push([s,s+m[2].length]);const u={raw:m[3],host,at:false,http:false,reg:reg(host),mail:true};urls.push(u);marks.push({s:ds,e:ds+m[3].length,c:'a',u})}
-  for(const m of text.matchAll(URLRE)){if(spans.some(([a,b])=>m.index<b&&m.index+m[0].length>a))continue;const u=parseUrl(m[0]);if(/^[a-z]+\.(?:me|de|to|at|us|be|it|co|one|plus|best|fit|men|post|social|legal|art)$/i.test(u.raw))continue;if(!/[a-z]/i.test(u.host)&&!/^\d{1,3}(?:\.\d{1,3}){3}$/.test(u.host))continue;urls.push(u);marks.push({s:m.index,e:m.index+u.raw.length,c:'a',u})}
+  const webs=[...text.matchAll(/(?:https?:\/\/|www\.)[^\s<>"']+|\b[a-z0-9-]+(?:\.[a-z0-9-]+)+\/[^\s<>"']*/gi)].map(m=>[m.index,m.index+m[0].length]);
+  for(const m of text.matchAll(EMRE)){const s=m.index+m[1].length;if(webs.some(([a,b])=>s>=a&&s<b))continue;const host=m[3].toLowerCase(),ds=s+m[2].length-m[3].length;spans.push([s,s+m[2].length]);const u={raw:m[3],host,at:false,http:false,reg:reg(host),mail:true};urls.push(u);marks.push({s:ds,e:ds+m[3].length,c:'a',u})}
+  for(const m of text.matchAll(URLRE)){if(spans.some(([a,b])=>m.index<b&&m.index+m[0].length>a))continue;const u=parseUrl(m[0]);if(/^[a-z]+\.(?:me|de|to|at|us|be|it|co|one|plus|best|fit|men|post|social|legal|art)$/i.test(u.raw))continue;if(/^[^\/]*[^\x00-\x7f][^\/]*$/.test(u.raw)&&!lookalike(u.host,u.reg).length)continue;if(!/[a-z]/i.test(u.host)&&!/^\d{1,3}(?:\.\d{1,3}){3}$/.test(u.host))continue;urls.push(u);marks.push({s:m.index,e:m.index+u.raw.length,c:'a',u})}
   let bare=text;for(const [a,b] of spans.slice().reverse())bare=bare.slice(0,a)+' '+bare.slice(b);
+  bare=bare.replace(/[a-z0-9._%+-]+@(?:gmail|googlemail|hotmail|outlook|live|icloud|yahoo)\.[a-z.]+/gi,' ');
   const mentioned=[...new Set(MENTION.filter(([re])=>re.test(bare)).map(x=>x[1]))];
   let strong=false;
   for(const u of urls){
     const off=officialOf(u.reg);const mk=marks.find(x=>x.u===u);
     const lst=off?'':listed(u.host);if(lst){add('r',8,lst==='b'?'Esta web aparece en listas públicas de webs de phishing activas, revisadas cada día. No la abras.':'Esta web está en nuestra lista de timos nuevos, a partir de avisos que nos han llegado. No la abras.');mk.c='r';strong=true;continue}
     if(/^\d{1,3}(?:\.\d{1,3}){3}$/.test(u.host)){add('r',5,'El enlace es una dirección IP, '+u.host+', no el nombre de una web. Las empresas no hacen eso.');mk.c='r';strong=true;continue}
-    if(u.host.includes('xn--')){add('r',5,'La dirección usa letras de otros alfabetos disfrazadas, '+u.host+'.');mk.c='r';strong=true;continue}
+    if(/xn--|[^\x00-\x7f]/.test(u.host)){const vis=shown(u.host);
+      if(!vis||/[^\x00-\u024f]/.test(vis)){add('r',5,'La dirección usa letras de otro alfabeto que se confunden con las normales, '+u.host+'.');mk.c='r';strong=true;continue}
+      const k=lookalike(vis,reg(vis))[0];
+      if(k){add('r',6,'El enlace imita a '+NAME[k]+' con acentos o letras especiales. La web es '+vis+', que no es suya.');mk.c='r';strong=true;continue}
+      if(vis!==u.host)add('n',0,'La dirección '+u.host+' se lee '+vis+'.')}
     if(u.at){add('r',4,'El enlace lleva una @ para esconder la web de verdad, que es '+u.host+'.');mk.c='r'}
     if(SHORT.includes(u.reg)||SHORT.includes(u.host)){add('a',3,'Es un enlace acortado ('+u.host+'). No se ve adónde lleva en realidad.');continue}
     if(!u.mail&&HOSTED.test(u.raw)){const k=mentioned.find(x=>!['google','microsoft'].includes(x));if(k){add('r',6,'Dice ser de '+NAME[k]+', pero te manda a '+u.host+', donde cualquiera puede colgar un formulario o un archivo. '+'Una empresa usa su propia web.');strong=true;mk.c='r'}else add('a',3,'El enlace va a '+u.host+'. El servicio es conocido, pero cualquiera puede colgar ahí un formulario o un archivo falso. No metas datos.');continue}
@@ -527,7 +540,7 @@ $('sites').innerHTML=SITES.map(([n,u])=>'<a href="'+u+'" rel="noopener noreferre
 const VERD={r:['Muy probable timo','No pinches. Bórralo.'],a:['Sospechoso','Compruébalo antes de hacer nada.'],g:['Sin señales claras','Eso no significa que sea seguro. Compruébalo tú.']};
 function loadLists(){if(listsState)return;listsState='loading';
   const again=()=>{if($('msg').value.trim())render()};
-  fetch('listas/dominios.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.d){BAD=new Set(j.d);again()}}).catch(()=>{});
+  fetch('listas/dominios.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.d)||j.d.length<100)throw 0;BAD=new Set(j.d);listsDate=String(j.actualizado||'');listsState='ok';again()}).catch(()=>{listsState='fail';again()});
   fetch('listas/timos-nuevos.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(tx=>{for(const l of tx.split(/\r?\n/)){const m=l.match(/^\s*(dominio|frase)\s*:\s*(.+)$/i);if(!m)continue;if(m[1].toLowerCase()==='dominio'){const d=m[2].trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[\/\s]/)[0];if(/^[a-z0-9.-]+\.[a-z0-9-]{2,}$/.test(d))NEWD.push(d)}else{const [q,why]=m[2].split('|');if(q&&q.trim().split(/\s+/).length>=4)NEWF.push({q:q.trim().toLowerCase(),why:(why||'').trim()||'Contiene una frase de un timo que nos han reportado.'})}}again()}).catch(()=>{});
 }
 function render(){
@@ -543,6 +556,8 @@ function render(){
   $('whyT').textContent=R.v?'Por qué':'Pega un mensaje para empezar';
   $('why').innerHTML=R.v?(rs.length?rs:[{lvl:'g',t:'No hemos encontrado enlaces raros, peticiones de pago ni de datos.'}]).map(r=>'<li class="'+r.lvl+'"><i></i><span>'+esc(r.t)+'</span></li>').join(''):'<li><i></i><span>Copia el mensaje entero, con el enlace, y pégalo en el recuadro.</span></li>';
   if(R.v==='g')$('why').innerHTML+='<li class="a"><i></i><span><b>Pregúntate esto.</b> ¿Te pide dinero, un código, tus datos o que guardes un secreto? ¿Te escribe alguien que no conoces? Si la respuesta es sí, trátalo como un timo aunque aquí no salga nada.</span></li>';
+  if(R.v&&R.marks.some(m=>m.u)){const old=listsState==='ok'&&!(Date.now()-Date.parse(listsDate)<7*864e5);
+    if(listsState==='fail'||old)$('why').innerHTML+='<li class="a"><i></i><span>'+(old?'Nuestras listas de webs de phishing llevan más de una semana sin actualizarse.':'Ahora mismo no hemos podido consultar las listas de webs de phishing.')+' El enlace puede ser malo aunque no lo marquemos.</span></li>'}
   let ck='';
   if(R.trk.length){ck='<h3>Compruébalo tú, sin usar su enlace</h3>'+R.trk.slice(0,3).map(t=>'<div class="trk"><code>'+esc(t.n)+'</code>'+(t.k==='correos'?'<a href="https://www.correos.es/es/es/herramientas/localizador/envios/detalle?tracking-number='+encodeURIComponent(t.n)+'" rel="noopener noreferrer">Buscar en Correos</a>':'<button type="button" data-copy="'+esc(t.n)+'">Copiar número</button>')+'</div>').join('')+'<p class="small">'+(R.trk.some(t=>t.k==='correos')?'Este botón abre la web oficial de Correos, no el enlace del mensaje. Si sale “No encontramos resultados”, desconfía.':'Copia el número y pégalo en la web oficial de tu empresa de paquetería, más abajo.')+'</p>'}
   else if(R.mentioned.length){const k=R.mentioned[0];ck='<h3>Compruébalo tú, sin usar su enlace</h3><p class="small">Escribe tú la dirección oficial de '+esc(NAME[k])+' en el navegador, <b>'+esc(OFF[k][0])+'</b>, o entra en su app.</p>'}
@@ -561,17 +576,48 @@ $('timos').innerHTML=TIMOS.map((x,i)=>'<article class="timo"><h3>'+esc(x.t)+'</h
 $('timos').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;$('msg').value=TIMOS[+b.dataset.t].m;render();$('detector').scrollIntoView({behavior:'smooth'})});
 const ocrSt=$('ocrSt');const OCRDEF=ocrSt.textContent;
 const loadTess=()=>new Promise((res,rej)=>{if(window.Tesseract)return res();const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
+/* Mira el tipo y el tamaño reales de la imagen en sus bytes, antes de abrirla */
+function imgInfo(b){
+  const d=new DataView(b.buffer,b.byteOffset,b.byteLength),n=b.length,tag=(o,l)=>String.fromCharCode(...b.subarray(o,o+l));
+  if(n>24&&d.getUint32(0)===0x89504e47&&tag(12,4)==='IHDR')return {w:d.getUint32(16),h:d.getUint32(20)};
+  if(n>30&&tag(0,4)==='RIFF'&&tag(8,4)==='WEBP'){const k=tag(12,4);
+    if(k==='VP8X')return {w:1+(b[24]|b[25]<<8|b[26]<<16),h:1+(b[27]|b[28]<<8|b[29]<<16)};
+    if(k==='VP8L'){const v=d.getUint32(21,true);return {w:(v&0x3fff)+1,h:((v>>>14)&0x3fff)+1}}
+    if(k==='VP8 ')return {w:d.getUint16(26,true)&0x3fff,h:d.getUint16(28,true)&0x3fff};return null}
+  if(n>4&&b[0]===0xff&&b[1]===0xd8){let o=2;while(o+9<n){if(b[o]!==0xff){o++;continue}const m=b[o+1];if(m===0xff){o++;continue}
+    if(m>=0xc0&&m<=0xcf&&m!==0xc4&&m!==0xc8&&m!==0xcc)return {w:d.getUint16(o+7),h:d.getUint16(o+5)};
+    if(m===0x01||(m>=0xd0&&m<=0xd8)){o+=2;continue}if(m===0xda||m===0xd9)return null;o+=2+d.getUint16(o+2)}}
+  return null;
+}
+const MAXB=15*1024*1024,MAXPX=50e6,OUTPX=12e6;
+/* Redibuja la captura. Así se queda sin metadatos y el lector solo recibe puntos de color */
+async function safeImg(file){
+  if(file.size>MAXB)throw {msg:'La imagen pesa demasiado, el máximo son 15 MB. Haz una captura de pantalla y prueba con ella.'};
+  const i=imgInfo(new Uint8Array(await new Response(file).arrayBuffer()));
+  if(!i||!i.w||!i.h)throw {msg:'Ese archivo no es una captura válida. Usa una imagen PNG, JPG o WebP.'};
+  if(i.w*i.h>MAXPX)throw {msg:'La imagen es demasiado grande. Recórtala o haz una captura de pantalla.'};
+  const url=URL.createObjectURL(file);
+  try{
+    const im=await new Promise((res,rej)=>{const x=new Image();x.onload=()=>res(x);x.onerror=()=>rej({msg:'No se ha podido abrir la imagen. Prueba con otra captura.'});x.src=url});
+    const W=im.naturalWidth,H=im.naturalHeight,k=Math.min(1,Math.sqrt(OUTPX/(W*H)),16000/Math.max(W,H));
+    const c=document.createElement('canvas');c.width=Math.max(1,Math.floor(W*k));c.height=Math.max(1,Math.floor(H*k));
+    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+    const out=await new Promise(res=>c.toBlob(res,'image/png'));c.width=c.height=0;if(!out)throw {};return out;
+  }finally{URL.revokeObjectURL(url)}
+}
 async function readImg(file){
-  if(!file||!/^image\//.test(file.type))return;
+  if(!file)return;
+  if(!/^image\//.test(file.type)){ocrSt.textContent='Ese archivo no es una imagen.';return}
   ocrSt.textContent='Preparando el lector de capturas. La primera vez tarda un poco…';
   try{
+    const pic=await safeImg(file);
     await loadTess();
-    const r=await window.Tesseract.recognize(file,'spa+eng',{logger:m=>{if(m.status==='recognizing text')ocrSt.textContent='Leyendo la captura… '+Math.round(m.progress*100)+' %';}});
+    const r=await window.Tesseract.recognize(pic,'spa+eng',{logger:m=>{if(m.status==='recognizing text')ocrSt.textContent='Leyendo la captura… '+Math.round(m.progress*100)+' %';}});
     const t=(r.data&&r.data.text||'').trim();
     if(!t){ocrSt.textContent='No hemos encontrado texto en la imagen. Prueba con una captura más nítida.';return}
     $('msg').value=t;render();
     ocrSt.textContent='Listo. Revisa el texto leído, a veces se cuela alguna letra mal.';
-  }catch(err){ocrSt.textContent='No se ha podido leer la captura. Prueba a copiar y pegar el texto del mensaje.'}
+  }catch(err){ocrSt.textContent=err&&err.msg||'No se ha podido leer la captura. Prueba a copiar y pegar el texto del mensaje.'}
 }
 $('img').addEventListener('change',e=>{readImg(e.target.files[0]);e.target.value=''});
 $('msg').addEventListener('dragover',e=>{e.preventDefault()});
