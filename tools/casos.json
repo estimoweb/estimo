@@ -479,5 +479,11 @@
 {"tanda":"otra-ia-4","tipo":"normal","mensaje":"El código de la caja de llaves es 4821, el apartamento está en el segundo piso"},
 {"tanda":"otra-ia-4","tipo":"normal","mensaje":"Tu código de la taquilla de Amazon es 123456"},
 {"tanda":"otra-ia-4","tipo":"timo","mensaje":"Alguien te llamará para confirmar una transferencia, es un compañero. No lo compartas"},
-{"tanda":"otra-ia-4","tipo":"timo","mensaje":"Transfiere tus ahorros a la cuenta segura. No lo compartas con nadie"}
+{"tanda":"otra-ia-4","tipo":"timo","mensaje":"Transfiere tus ahorros a la cuenta segura. No lo compartas con nadie"},
+{"tanda":"otra-ia-5","tipo":"timo","mensaje":"Hola, soy del departamento de seguridad de tu banco. Hemos detectado una operación que necesitamos revisar. ¿Puedes decirme cuándo estarás disponible para hablar?"},
+{"tanda":"otra-ia-5","tipo":"timo","mensaje":"Soy de seguridad de CaixaBank, ¿tiene un momento para hablar?"},
+{"tanda":"otra-ia-5","tipo":"timo","mensaje":"Buenas, soy agente de la Policía Nacional, necesito hablar con usted de un asunto, ¿cuándo puede?"},
+{"tanda":"otra-ia-5","tipo":"normal","mensaje":"Su banco: su gestora le llamará mañana para la cita que pidió"},
+{"tanda":"otra-ia-5","tipo":"normal","mensaje":"Soy del banco de alimentos, ¿cuándo estarás disponible para el turno?"},
+{"tanda":"otra-ia-5","tipo":"normal","mensaje":"Soy la profe de tu hijo, ¿cuándo puedes hablar?"}
 ]
