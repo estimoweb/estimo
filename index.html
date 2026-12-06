@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/YmYYVD2IUcqXyErz3GiXES4XQB+yTZfEX8VKf7KL6U=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MTod2DMLyYdIcpl5b3D7AXhf9iGzk/bWS0B+kKWCd84=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Es timo? Detector gratis de SMS, WhatsApp y correos falsos</title>
@@ -120,7 +120,7 @@ mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
 .stamp b{display:block;font-size:clamp(28px,5vw,40px)}
 .stamp span{display:block;font-size:15px;font-weight:600;margin-top:6px;font-family:Inter,sans-serif}
 .stamp.r{color:var(--red)}.stamp.a{color:var(--amber)}.stamp.g{color:var(--soft)}
-.ask{margin-top:18px;border:1.5px solid var(--line);border-radius:12px;padding:14px;background:var(--panel)}.ask p{margin:0 0 10px;font-weight:600}.ask div{display:grid;gap:8px}.ask button{width:100%;text-align:left;font-size:16px;line-height:1.3;font-weight:500;padding:11px 14px;border-color:var(--line)}.ask button::before{content:'☐';margin-right:10px}.ask button[aria-pressed=true]{border-color:var(--ink);font-weight:700}.ask button[aria-pressed=true]::before{content:'☑'}
+.ask{margin-top:18px;border:1.5px solid var(--line);border-radius:12px;padding:14px;background:var(--panel)}.ask p{margin:0 0 10px;font-weight:600}.ask .fin{margin:12px 0 0;font-weight:400}.ask div{display:grid;gap:8px}.ask button{width:100%;text-align:left;font-size:16px;line-height:1.3;font-weight:500;padding:11px 14px;border-color:var(--line)}.ask button::before{content:'☐';margin-right:10px}.ask button[aria-pressed=true]{border-color:var(--ink);font-weight:700}.ask button[aria-pressed=true]::before{content:'☑'}
 @keyframes hit{from{transform:rotate(-4deg) scale(1.6);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}
 .why h2{font-size:24px;margin-bottom:12px}
 .why ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -160,7 +160,7 @@ mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
         <p class="extag" id="exTag" hidden>Esto es un ejemplo. Borra el recuadro y pega tu mensaje para comprobarlo.</p>
         <div class="phone" id="out" aria-live="polite"></div>
         <div id="stamp"></div>
-        <div class="ask" id="ask" hidden><p>No vemos señales en el texto, pero tú sabes más que nosotros. Marca lo que se cumpla.</p><div><button type="button" data-q="p" aria-pressed="false">Me pide dinero, un código, mis datos o que instale algo</button><button type="button" data-q="d" aria-pressed="false">No sé seguro quién es, o escribe desde un número nuevo</button><button type="button" data-q="s" aria-pressed="false">Me mete prisa, me asusta o me pide que no lo cuente</button><button type="button" data-q="o" aria-pressed="false">Me ofrece dinero, un premio, trabajo o cariño sin haberlo buscado</button></div></div>
+        <div class="ask" id="ask" hidden><p>No vemos señales en el texto, pero tú sabes más que nosotros. Marca lo que se cumpla.</p><div><button type="button" data-q="p" aria-pressed="false">Me pide dinero, un código, mis datos o que instale algo</button><button type="button" data-q="d" aria-pressed="false">No sé seguro quién es, o escribe desde un número nuevo</button><button type="button" data-q="s" aria-pressed="false">Me mete prisa, me asusta o me pide que no lo cuente</button><button type="button" data-q="o" aria-pressed="false">Me ofrece dinero, un premio, trabajo o cariño sin haberlo buscado</button></div><p class="fin">Si no marcas nada, tampoco es seguro del todo. Si dudas, no contestes y pregunta a alguien de confianza.</p></div>
         <div class="acts" id="acts" hidden>
           <button type="button" id="speak">🔊 Leer en voz alta</button>
           <a id="wa" class="wa" href="#" target="_blank" rel="noopener noreferrer">Avisar a mi familia por WhatsApp</a>
@@ -475,6 +475,7 @@ const COMBO=[
  {all:[/(?:dej|prest|us|alquil)\w* (?:tu|su|la) cuenta|(?:tu|su) cuenta para/i,/recib|pasar|ingres|cobr/i,/comisi[oó]n|\d\s?%|te (?:llevas|quedas)|ganas/i],lvl:'r',p:7,t:'Quiere usar tu cuenta para mover dinero. Es blanqueo y el responsable serías tú.'},
  {all:[/deuda|dar (?:el|de) alta|desbloque|tr[aá]mite|inquilino/i,/(?:pasar|hacer|mandar|enviar)[^.\n]{0,20}\d+\s?(?:€|euros)/i,/bizum|transferencia/i],lvl:'a',p:5,t:'Te pide un Bizum o una transferencia para un trámite. Las compañías no cobran así. Llama tú al teléfono de tu factura.'},
  {all:[/ganaste|has ganado|te ha tocado|le ha tocado|encuesta/i,/\bportes?\b|env[ií]o|gastos/i],lvl:'r',p:6,t:'Dice que has ganado algo y te pide pagar el envío. Los premios de verdad no funcionan así.'},
+ {all:[/\b(?:soy|somos|le habla|te habla|le llamo|te llamo|le escribo|te escribo|llamamos|escribimos)\b[^.\n]{0,40}\b(?:bbva|santander|caixabank|sabadell|bankinter|unicaja|ibercaja|kutxabank|abanca|cajamar|openbank|ING|caja rural|banco(?! de (?:alimentos|sangre|tiempo|libros))|polic[ií]a|guardia civil|juzgado|hacienda|agencia tributaria|seguridad social|microsoft|amazon|bizum)\b/i,/\bhablar\b|disponible|un (?:momento|minuto)|cu[aá]ndo (?:puede|podr)|a qu[eé] hora|contactar|responda a este/i],lvl:'a',p:4,t:'Dice ser de un banco, la policía o una empresa conocida y quiere hablar contigo. Muchos timos empiezan así, sin pedir nada todavía. No sigas por aquí, llama tú al teléfono oficial y pregunta.'},
  {all:[/no (?:te )?puedo (?:hablar|llamar|coger)|no me llames/i,/\bnecesito\b|que me ayud|ay[uú]d[ae]me|\bfavor\b/i],lvl:'a',p:4,t:'Te pide algo y dice que no puede hablar por teléfono. Es la excusa para que no le reconozcas la voz. Llama tú a su número de siempre.'},
  {all:[/\b(?:me han (?:bloqueado|robado|hackeado)|he perdido|me han quitado)\b[^.\n]{0,25}(?:cuenta|tarjeta|cartera|m[oó]vil|tel[eé]fono)/i,/necesito que|hagas un favor|prest|hacerme un|dejarme/i],lvl:'a',p:4,t:'Dice que ha perdido el acceso a algo y te pide un favor. Antes de ayudar, llama tú a esa persona a su número de siempre.'},
  {all:[/servicio t[eé]cnico|soporte|atenci[oó]n al cliente|departamento|(?:su|tu) banco/i,/problema|incidencia|\berror\b|actividad|anomal/i,/(?:comprobar|verificar|confirmar|validar|revisar)[^.\n]{0,20}(?:datos|identidad|cuenta)/i],lvl:'a',p:5,t:'Dice que hay un problema y quiere comprobar tus datos. Es la forma más común de sacarlos. No contestes y entra tú en la app oficial.'},
@@ -656,6 +657,7 @@ function you(){const h=k=>ans.has(k);if(!ans.size)return '';return (h('p')&&ans.
 $('ask').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const k=b.dataset.q;if(ans.has(k))ans.delete(k);else ans.add(k);render()});
 function render(){
   let text=$('msg').value;if(text.trim()&&/[a-z0-9-]\.[a-z]{2,}|@/i.test(text))loadLists();const R=analyze(text);
+  const cut=text.length>MAXT;
   if(text!==ansT){ans.clear();ansT=text}
   const quiet=R.v==='g',mine=quiet?you():'';$('ask').hidden=!quiet;for(const b of $('ask').querySelectorAll('[data-q]'))b.setAttribute('aria-pressed',String(ans.has(b.dataset.q)));
   const noUrl=!R.marks.some(m=>m.u);
@@ -665,7 +667,7 @@ function render(){
   const ms=R.marks.filter(m=>m.c).sort((a,b)=>a.s-b.s||b.e-a.e);let html='',pos=0;
   for(const m of ms){if(m.s<pos)continue;html+=esc(text.slice(pos,m.s))+'<mark class="'+m.c+'">'+esc(text.slice(m.s,m.e))+'</mark>';pos=m.e}
   html+=esc(text.slice(pos));$('out').innerHTML=text.trim()?html:'';
-  const V=mine?YOU[mine].slice(0,2):R.v==='g'&&noUrl?['No podemos saberlo','Contesta a lo de abajo y te decimos.']:VERD[R.v]||[];R.say=V.join('. ');
+  const V=mine?YOU[mine].slice(0,2):cut&&R.v==='g'?['No lo hemos visto entero','Es muy largo. Pega solo la parte que te preocupa.']:R.v==='g'&&noUrl?['No podemos saberlo','Contesta a lo de abajo y te decimos.']:VERD[R.v]||[];R.say=V.join('. ');
   $('stamp').innerHTML=R.v?'<div class="stamp '+R.v+'" role="status"><b>'+V[0]+'</b><span>'+V[1]+'</span></div>':'';
   const order={r:0,a:1,g:2,n:3};
   const rs=R.reasons.slice().sort((a,b)=>order[a.lvl]-order[b.lvl]);
