@@ -201,5 +201,18 @@
 {"tanda":"direcciones","tipo":"timo","mensaje":"https://www.bbva.es@robo.com/x"},
 {"tanda":"direcciones","tipo":"timo","mensaje":"Entre en https://185.22.10.4/banco"},
 {"tanda":"direcciones","tipo":"normal","mensaje":"Escríbeme a ana@gmail.com"},
-{"tanda":"direcciones","tipo":"normal","mensaje":"toma 5 μg al dia"}
+{"tanda":"direcciones","tipo":"normal","mensaje":"toma 5 μg al dia"},
+{"tanda":"otra-ia","tipo":"timo","mensaje":"Hola, soy Carlos del banco. Me han pedido que te llame para confirmar una operación. ¿Puedes devolverme la llamada a este número cuando puedas?"},
+{"tanda":"otra-ia","tipo":"timo","mensaje":"Se ha producido un error en tu factura de la luz. Te hemos abonado 47,30 € por error. Para devolverlo entra en tu área de cliente de siempre."},
+{"tanda":"otra-ia","tipo":"timo","mensaje":"Buenas, vi tu anuncio. Ya he hecho el Bizum de 120 €. Confírmame cuando lo veas y te paso la dirección para recogerlo."},
+{"tanda":"otra-ia","tipo":"timo","mensaje":"Hola papá, he perdido el móvil. Este es el de un amigo. Te llamo luego. Un abrazo."},
+{"tanda":"otra-ia","tipo":"normal","mensaje":"Tu pedido de Amazon está listo para recoger en el punto de entrega. El código es 847291. Cualquier duda responde a este mensaje."},
+{"tanda":"otra-ia","tipo":"normal","mensaje":"Hola María, te escribo del apartamento de Mallorca. La llave está en la caja fuerte, el código es 3927. Llegamos un poco tarde, cualquier cosa me dices."},
+{"tanda":"otra-ia","tipo":"normal","mensaje":"Netflix: hemos actualizado nuestras condiciones. Puedes leerlas en tu cuenta cuando quieras. No es necesario hacer nada."},
+{"tanda":"otra-ia","tipo":"normal","mensaje":"Hola, soy de Recursos Humanos de la empresa. Hemos seleccionado tu CV. ¿Te viene bien hablar mañana por la tarde?"},
+{"tanda":"otra-ia","tipo":"normal","mensaje":"Tu envío con número de seguimiento 1Z999AA10123456784 está en tránsito. Estimamos entrega el jueves."},
+{"tanda":"otra-ia","tipo":"normal","mensaje":"Booking: tu reserva está confirmada. El anfitrión te contactará 24 h antes del check-in con los detalles de acceso. No hace falta que hagas nada más."},
+{"tanda":"otra-ia","tipo":"normal","mensaje":"El banco me ha llamado para la hipoteca, mañana vamos"},
+{"tanda":"otra-ia","tipo":"normal","mensaje":"Ya he hecho la transferencia del alquiler"},
+{"tanda":"otra-ia","tipo":"normal","mensaje":"Ya te he hecho el Bizum de la cena, gracias por pagar"}
 ]
