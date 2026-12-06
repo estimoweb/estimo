@@ -14,10 +14,11 @@ const casos = JSON.parse(fs.readFileSync(path.join(__dirname, 'casos.json'), 'ut
 const total = {};
 const fallos = [];
 for (const c of casos) {
-  const aviso = analizar(c.mensaje).v !== 'g';
-  const t = total[c.tanda] = total[c.tanda] || { timos: 0, detectados: 0, normales: 0, falsasAlarmas: 0 };
-  if (c.tipo === 'timo') { t.timos++; if (aviso) t.detectados++; else fallos.push(c); }
-  else { t.normales++; if (aviso) { t.falsasAlarmas++; fallos.push(c); } }
+  const v = analizar(c.mensaje).v;
+  const aviso = v !== 'g';
+  const t = total[c.tanda] = total[c.tanda] || { timos: 0, detectados: 0, enRojo: 0, normales: 0, falsasAlarmas: 0, falsasEnRojo: 0 };
+  if (c.tipo === 'timo') { t.timos++; if (v === 'r') t.enRojo++; if (aviso) t.detectados++; else fallos.push(c); }
+  else { t.normales++; if (v === 'r') t.falsasEnRojo++; if (aviso) { t.falsasAlarmas++; fallos.push(c); } }
 }
 console.table(total);
 for (const f of fallos) console.log((f.tipo === 'timo' ? 'SE ESCAPA   ' : 'FALSA ALARMA') + ' ' + f.mensaje);
