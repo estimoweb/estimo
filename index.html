@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uDgZK6WqRYVvE0/kc1RDrv5zQuijJ/ElUWz9ETyDHhQ=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/YmYYVD2IUcqXyErz3GiXES4XQB+yTZfEX8VKf7KL6U=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Es timo? Detector gratis de SMS, WhatsApp y correos falsos</title>
@@ -120,6 +120,7 @@ mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
 .stamp b{display:block;font-size:clamp(28px,5vw,40px)}
 .stamp span{display:block;font-size:15px;font-weight:600;margin-top:6px;font-family:Inter,sans-serif}
 .stamp.r{color:var(--red)}.stamp.a{color:var(--amber)}.stamp.g{color:var(--soft)}
+.ask{margin-top:18px;border:1.5px solid var(--line);border-radius:12px;padding:14px;background:var(--panel)}.ask p{margin:0 0 10px;font-weight:600}.ask div{display:grid;gap:8px}.ask button{width:100%;text-align:left;font-size:16px;line-height:1.3;font-weight:500;padding:11px 14px;border-color:var(--line)}.ask button::before{content:'☐';margin-right:10px}.ask button[aria-pressed=true]{border-color:var(--ink);font-weight:700}.ask button[aria-pressed=true]::before{content:'☑'}
 @keyframes hit{from{transform:rotate(-4deg) scale(1.6);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}
 .why h2{font-size:24px;margin-bottom:12px}
 .why ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -159,6 +160,7 @@ mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
         <p class="extag" id="exTag" hidden>Esto es un ejemplo. Borra el recuadro y pega tu mensaje para comprobarlo.</p>
         <div class="phone" id="out" aria-live="polite"></div>
         <div id="stamp"></div>
+        <div class="ask" id="ask" hidden><p>No vemos señales en el texto, pero tú sabes más que nosotros. Marca lo que se cumpla.</p><div><button type="button" data-q="p" aria-pressed="false">Me pide dinero, un código, mis datos o que instale algo</button><button type="button" data-q="d" aria-pressed="false">No sé seguro quién es, o escribe desde un número nuevo</button><button type="button" data-q="s" aria-pressed="false">Me mete prisa, me asusta o me pide que no lo cuente</button><button type="button" data-q="o" aria-pressed="false">Me ofrece dinero, un premio, trabajo o cariño sin haberlo buscado</button></div></div>
         <div class="acts" id="acts" hidden>
           <button type="button" id="speak">🔊 Leer en voz alta</button>
           <a id="wa" class="wa" href="#" target="_blank" rel="noopener noreferrer">Avisar a mi familia por WhatsApp</a>
@@ -350,7 +352,7 @@ footer{font-size:14px;color:var(--soft)}
         <li>Los números de seguimiento, para que los compruebes tú en la web oficial.</li>
         <li>Si el enlace aparece en listas públicas de webs de phishing activas, que se actualizan cada día, o en nuestra lista de timos nuevos. Para comprobarlo, la web descarga esas listas a tu móvil. Tu mensaje no sale de él.</li>
       </ul>
-      <p style="margin-top:10px">Busca señales, no adivina. Un timo bien hecho puede pasar desapercibido, por eso siempre te decimos cómo comprobarlo tú.</p></div>
+      <p style="margin-top:10px">No abre los enlaces ni ve la página a la que llevan. Mira la dirección y el texto. Una web normal que hayan pirateado puede no dar ninguna señal. Busca señales, no adivina. Un timo bien hecho puede pasar desapercibido, por eso siempre te decimos cómo comprobarlo tú.</p></div>
     <div class="rule"><h3>Tu privacidad</h3>
       <ul>
         <li>El mensaje y las capturas se analizan dentro de tu móvil u ordenador. No se envían a ningún sitio.</li>
@@ -362,8 +364,8 @@ footer{font-size:14px;color:var(--soft)}
       </ul></div>
     <div class="rule"><h3>Compruébalo tú</h3>
       <ul>
-        <li><b>Cuánto acierta.</b> El 6 de diciembre de 2026 hicimos varias pruebas con mensajes que no habíamos usado para prepararlo. Con 40 mensajes escritos por otra IA, marcó 19 de 20 timos y dio 1 falsa alarma en 20 mensajes normales. Con 52 mensajes nuestros, más difíciles, marcó 18 de 26 timos y dio 1 falsa alarma en 26. Con 16 timos reales publicados por INCIBE, la Policía y la prensa, marcó 12 a la primera. Después corregimos lo que falló.</li>
-        <li><b>Dónde falla más.</b> En los timos que no llevan enlace. Si un mensaje te pide dinero, códigos o datos, desconfía aunque aquí no salga nada.</li>
+        <li><b>Cuánto acierta.</b> El 6 de diciembre de 2026 hicimos varias pruebas con mensajes que no habíamos usado para prepararlo. Con 40 mensajes escritos por otra IA, marcó 19 de 20 timos y dio 1 falsa alarma en 20 mensajes normales. Con 52 mensajes nuestros, más difíciles, marcó 18 de 26 timos y dio 1 falsa alarma en 26. Con 16 timos reales publicados por INCIBE, la Policía y la prensa, marcó 12 a la primera. Después corregimos lo que falló. También escribimos 40 timos sin enlace en tono de conversación normal, muy difíciles, y a la primera <b>solo marcó 7 de 40</b>, sin falsas alarmas en 40 mensajes normales.</li>
+        <li><b>Dónde falla más.</b> En los timos que no llevan enlace. Un timador que habla como una persona normal puede no dejar ninguna pista en el texto. Por eso, cuando no vemos señales, te hacemos cuatro preguntas.</li>
         <li><b>Las pruebas son públicas.</b> Están <a href="https://github.com/estimoweb/estimo/tree/main/tools" rel="noopener noreferrer">en GitHub</a> con el resultado esperado de cada una.</li>
         <li><b>Qué se descarga.</b> La página, el lector de capturas y las listas vienen de esuntimo.es. La web no carga nada de otros sitios y tu navegador tiene orden de bloquear otras conexiones.</li>
         <li><b>De dónde salen las listas.</b> De los proyectos públicos phishunt.io y Phishing.Database, más los timos que añadimos nosotros.</li>
@@ -375,7 +377,7 @@ footer{font-size:14px;color:var(--soft)}
       <p style="margin-top:10px">Si la instalas con <b>Chrome en Android</b>, ábrela una vez. Después podrás mantener pulsado un SMS sospechoso, tocar <b>Compartir</b> y elegir <b>¿Es timo?</b>, sin copiar ni pegar. En iPhone y en otros navegadores, como Brave, puede que no salga al compartir. En ese caso copia el mensaje y pégalo aquí.</p></div>
     <div class="rule"><h3>Quién la hace</h3>
       <p>Es un proyecto independiente y de código público. No pertenece a ninguna empresa ni a ningún organismo oficial, tampoco a INCIBE, aunque usamos sus avisos como fuente. El <a href="https://github.com/estimoweb/estimo" rel="noopener noreferrer">código es público en GitHub</a> para que cualquiera pueda revisar que hace lo que dice. Es gratuita y no pide nada a cambio. No vendemos nada, no hay suscripciones y nunca te cobraremos. Si alguien te cobra en nuestro nombre, es un timo.</p>
-      <p style="margin-top:10px"><b>Una web sin financiación.</b> No tiene publicidad ni patrocinadores, y nunca te pedirá nada para usarla. Se mantiene gracias a donativos voluntarios de quien quiera apoyarla. Muy pronto podrás hacerlo desde aquí.</p>
+      <p style="margin-top:10px"><b>Una web sin financiación.</b> No tiene publicidad ni patrocinadores, y nunca te pedirá nada para usarla. De momento la pagamos nosotros. Más adelante quizá añadamos una forma de apoyarla con un donativo voluntario.</p>
       <p style="margin-top:10px"><b>Contacto:</b> <a href="mailto:contacto@esuntimo.es">contacto@esuntimo.es</a></p></div>
   </div>
 </section>
@@ -400,10 +402,10 @@ const EMRE=/(^|[^\/\w.%+-])([a-z0-9._%+-]+@([a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2
 const WEBMAIL=['gmail.com','googlemail.com','hotmail.com','hotmail.es','outlook.com','outlook.es','yahoo.com','yahoo.es','icloud.com','me.com','live.com','msn.com','protonmail.com','proton.me','gmx.com','gmx.es','aol.com','telefonica.net'];
 const FREE=['pp.ua','eu.org','duckdns.org','ddns.net','ngrok.io','ngrok-free.app','web.app','firebaseapp.com','pages.dev','workers.dev','glitch.me','weebly.com','wixsite.com','000webhostapp.com','netlify.app','vercel.app','github.io','blogspot.com','square.site','r2.dev'];
 const SIG=[
- {re:/\b(?:pag(?:a|ar|ue|o)|abon(?:a|ar|e)|tasa|arancel(?:es)?|aduanas?|gastos de (?:env[ií]o|gesti[oó]n|reenv[ií]o)|paiement|payer|r[eè]glement|frais|douan(?:e|es|iers?|i[eè]res?)|customs|dut(?:y|ies)|fees?|payment|pay|pagamento|zoll\w*)\b/gi,lvl:'a',p:2,skip:/\b(?:pago|compra|cargo|operacion)\b[^.\n]{0,50}\b(?:aprobad|realizad|procesad|aceptad|recibid)[oa]/i,t:'Habla de un pago. No pagues desde un enlace, entra tú en la web o la app oficial y mira si es verdad.'},
- {re:/\d+[.,]\d{2}\s?(?:€|eur\b|euros)|€\s?\d+(?:[.,]\d{2})?/gi,lvl:'a',p:2,t:'Aparece una cantidad de dinero pequeña. Es el truco más típico, pagar poco para robarte la tarjeta.'},
- {re:/urgente|[uú]ltimo aviso|inmediatamente|en (?:las pr[oó]ximas )?(?:24|48) ?h(?:oras)?|caduca|expira|hoy mismo|plazo|\b(?:24|48|72)\s?(?:h|hrs?|horas|heures|hours|ore|stunden)\b|dans un d[ée]lai|imm[ée]diatement|immediately|\burgent\b|final notice|dernier (?:avis|rappel)/gi,lvl:'a',p:2,t:'Mete prisa. Quieren que actúes sin pensar.'},
- {re:/bloquead[oa]|limitad[oa]\b(?! por)|reactiv\w+ (?:su|tu|la) (?:cuenta|tarjeta|acceso)|suspendid[oa]|desactivad[oa]|cancelad[oa]|restringid[oa]|bloqu[ée]e?s?\b|suspendue?\b|suspended|locked|blocked/gi,lvl:'a',p:2,t:'Amenaza con bloquear o cancelar algo tuyo.'},
+ {re:/\b(?:pag(?:a|ar|ue|o)|abon(?:a|ar|e)|tasa|arancel(?:es)?|aduanas?|gastos de (?:env[ií]o|gesti[oó]n|reenv[ií]o)|paiement|payer|r[eè]glement|frais|douan(?:e|es|iers?|i[eè]res?)|customs|dut(?:y|ies)|fees?|payment|pay|pagamento|zoll\w*)\b/gi,f:'d',lvl:'a',p:2,skip:/\b(?:pago|compra|cargo|operacion)\b[^.\n]{0,50}\b(?:aprobad|realizad|procesad|aceptad|recibid)[oa]/i,t:'Habla de un pago. No pagues desde un enlace, entra tú en la web o la app oficial y mira si es verdad.'},
+ {re:/\d+[.,]\d{2}\s?(?:€|eur\b|euros)|€\s?\d+(?:[.,]\d{2})?/gi,f:'d',lvl:'a',p:2,t:'Aparece una cantidad de dinero pequeña. Es el truco más típico, pagar poco para robarte la tarjeta.'},
+ {re:/urgente|[uú]ltimo aviso|inmediatamente|en (?:las pr[oó]ximas )?(?:24|48) ?h(?:oras)?|caduca|expira|hoy mismo|plazo|\b(?:24|48|72)\s?(?:h|hrs?|horas|heures|hours|ore|stunden)\b|dans un d[ée]lai|imm[ée]diatement|immediately|\burgent\b|final notice|dernier (?:avis|rappel)/gi,f:'p',lvl:'a',p:2,t:'Mete prisa. Quieren que actúes sin pensar.'},
+ {re:/bloquead[oa]|limitad[oa]\b(?! por)|reactiv\w+ (?:su|tu|la) (?:cuenta|tarjeta|acceso)|suspendid[oa]|desactivad[oa]|cancelad[oa]|restringid[oa]|bloqu[ée]e?s?\b|suspendue?\b|suspended|locked|blocked/gi,f:'p',lvl:'a',p:2,t:'Amenaza con bloquear o cancelar algo tuyo.'},
  {re:/(?:actuali[zc]|verifi[cq]|confirm|valid)\w*\s+(?:tus|sus|los)\s+datos|contrase[ñn]a|\bclave\b|\bPIN\b|\bCVV\b|n[uú]mero de (?:la )?tarjeta|c[oó]digo (?:de verificaci[oó]n|que te llegue|por sms)|mot de passe|password|coordonn[ée]es bancaires|card details|datos bancarios/gi,lvl:'r',p:4,skip:/no (?:lo |la |se lo |se la )?(?:compartas|comparta|facilites|facilite|des|d[eé]s)\b/i,t:'Pide datos, claves o códigos. Nadie legítimo te los pide por un mensaje.'},
  {re:/premio|has (?:sido )?ganad|reembolso|devoluci[oó]n de|te corresponde|regalo/gi,lvl:'a',p:2,t:'Promete un premio, un regalo o una devolución.'},
  {re:/(?:he cambiado|cambi[eé]) de (?:n[uú]mero|m[oó]vil|tel[eé]fono)|(?:este es|es) mi nuevo n[uú]mero|se me ha (?:ca[ií]do|roto) el m[oó]vil/gi,lvl:'r',p:5,t:'Es el timo del hijo o la hija con número nuevo. Llama al número de siempre antes de hacer nada.'},
@@ -411,7 +413,7 @@ const SIG=[
  {re:/\bmulta\b|sanci[oó]n|embargo/gi,lvl:'a',p:2,t:'Habla de multas o sanciones. La DGT y Hacienda notifican por sus canales oficiales.'},
  {re:/(?:renov\w*|actualiz\w*|caduc\w*)\s+(?:de\s+|su\s+|tu\s+|la\s+)*tarjeta sanitaria|tarjeta sanitaria\s+(?:caduca|ha caducado|vence)/gi,lvl:'r',p:4,t:'Pide renovar la tarjeta sanitaria por un enlace. Es un timo que suplanta a la Seguridad Social, la tarjeta no se renueva así.'},
  {re:/(?:falta|no consta|sin)\s+(?:el\s+|un\s+)?n[uú]mero de (?:casa|portal|vivienda|puerta|calle)/gi,lvl:'a',p:2,t:'Dice que falta el número de tu casa. Es la excusa de una campaña de timos de paquetería detectada por INCIBE.'},
- {re:/ll[aá]m(?:e|a|enos|anos|ar)\s+(?:al|a este|urgentemente al)\s*(?:n[uú]mero|tel[eé]fono)?|contacte?\s+(?:con nosotros\s+)?(?:en el|al)\s+\d/gi,lvl:'a',p:1,t:'Te pide que llames a un número. Si dudas, llama tú al teléfono oficial que aparece en su web o en tu tarjeta, nunca al del mensaje.'},
+ {re:/ll[aá]m(?:e|a|enos|anos|ar)\s+(?:al|a este|urgentemente al)\b\s*(?:n[uú]mero|tel[eé]fono)?|contacte?\s+(?:con nosotros\s+)?(?:en el|al)\s+\d/gi,lvl:'a',p:1,t:'Te pide que llames a un número. Si dudas, llama tú al teléfono oficial que aparece en su web o en tu tarjeta, nunca al del mensaje.'},
  {re:/\b(?:\+34\s?)?(?:80[367]|905)[\s.-]?\d{3}[\s.-]?\d{3}\b/g,lvl:'r',p:4,t:'Aparece un número de tarificación especial (803, 806, 807 o 905). Llamar ahí cuesta mucho dinero.'},
  {re:/si no (?:la |lo )?(?:reconoce|reconoces|la ha realizado|lo ha realizado|ha sido usted|has sido t[uú])[^.\n]{0,60}(?:ll[aá]m|contacte|contacta)/gi,lvl:'r',p:5,t:'Te avisa de un cargo o una operación y te pide que llames si no la reconoces. Es el timo más usado con los bancos. Llama tú al número de tu tarjeta o de la app, nunca al del mensaje.'},
  {re:/\b(?:hola|hello|hi|dear|bonjour|cher|ch[eè]re|estimad[oa]|querid[oa])\s+[a-z][a-z._-]*\d{2,}\b/gi,lvl:'a',p:2,t:'Te saluda con el nombre de usuario de tu correo y no con tu nombre. Lo han sacado de tu dirección, no te conocen.'}
@@ -454,12 +456,36 @@ const COMBO=[
  {all:[/pillad|contenido ilegal|sabemos lo que|comprometid|pornogr|p[aá]ginas de adultos/i,/\bpag(?:a|ue|ar|o)\b|cripto|bitcoin|multa/i,/avis|familia|contactos|polic|public|denunci|difund/i],lvl:'r',p:7,t:'Te acusa o te amenaza y te exige un pago. Es un chantaje que se manda a miles de personas. No pagues ni contestes.'},
  {all:[/he comprado tu|comprar tu|tu (?:art[ií]culo|anuncio|producto)/i,/mensajer|transportista|confirm|liberar|recoger/i,/tarjeta|\bpago\b|comisi[oó]n/i],lvl:'r',p:6,t:'Un comprador quiere tu tarjeta para mandarte el dinero. Para cobrar nunca hace falta dar tu tarjeta. Míralo dentro de la app.'},
  {all:[/elegid[oa]|seleccionad[oa]|ganador|ha ganado|has ganado|te ha tocado|le ha tocado|premio|sorteo/i,/\bpag(?:a|ue|ar|as)\b|abon|cubrir/i,/tasa|gastos|env[ií]o|impuesto|seguro|comisi[oó]n/i],lvl:'r',p:6,t:'Dice que te ha tocado algo, pero antes tienes que pagar. Los premios de verdad no funcionan así.'},
+ {all:[/(?:lea|lee|diga|dime|d[ií]ganos|foto|mand[ae]|env[ií][ae])[^.\n]{0,25}(?:dorso|reverso|parte de atr[aá]s)|(?:dorso|reverso) de la tarjeta/i],lvl:'r',p:7,t:'Te pide los números de detrás de la tarjeta. Con ellos pueden pagar en tu nombre. Nadie de verdad los pide.'},
+ {all:[/te (?:llegar[aá]|va a llegar|ha llegado|llega)[^.\n]{0,25}(?:n[uú]mero|c[oó]digo|SMS)/i,/me (?:lo|los) (?:dices|pasas|mandas|env[ií]as|lees)/i],lvl:'r',p:7,t:'Quiere que le digas un código que te va a llegar. Con él te roban el WhatsApp o la cuenta.'},
+ {all:[/\bIBAN\b|n[uú]mero de cuenta/i,/(?:el otro|la otra|el anterior|la anterior|el de siempre)[^.\n]{0,30}(?:baja|bloquead|cancelad|cerrad|no (?:funciona|vale|va))/i],lvl:'r',p:7,t:'Te da una cuenta nueva porque la otra ya no vale. Antes de pagar, llama a esa persona o empresa al teléfono que ya tenías.'},
+ {all:[/cr[eé]dito|pr[eé]stamo/i,/asnef|apertura|sin aval|sin n[oó]mina|concedid/i,/\d{2,}[^.\n]{0,15}(?:apertura|gastos|gesti[oó]n)|(?:abon|pag|ingres|adelant)\w*/i],lvl:'r',p:6,t:'Te ofrece un préstamo y te pide pagar antes. Un banco de verdad no cobra por adelantado.'},
+ {all:[/renovad[oa]|cobrad[oa]|cargad[oa]/i,/\d\s?(?:€|euros)/i,/ll[aá]m(?:anos|enos|e|a) /i],lvl:'r',p:6,t:'Te avisa de un cobro y quiere que llames para quitarlo. Al otro lado suele haber un timador. Mira tu banco.'},
+ {all:[/inspecci[oó]n|revisi[oó]n/i,/\bgas\b|caldera|\bluz\b|agua/i,/efectivo|en mano/i],lvl:'r',p:6,t:'Una inspección que se paga en efectivo en la puerta. No abras y llama al teléfono de tu factura.'},
+ {all:[/\bsoy yo\b|soy (?:tu|su) (?:niet|hij|sobrin|herman|prim)/i,/adelantar|prestar|dejarme|algo (?:en casa|ahorrado|guardado)/i],lvl:'a',p:5,t:'Dice ser de tu familia y te tantea por si tienes dinero. Cuelga y llama tú a su número de siempre.'},
+ {all:[/bolsa|cripto|inver[st]|trading/i,/dobl[aóo]|multiplic|gan[eéoó]|gan(?:ar|o|as)\b/i,/te (?:lo )?(?:ense[ñn]|ayud|expli|puedo)|me (?:ayud|ense[ñn])/i],lvl:'a',p:5,t:'Alguien te cuenta lo que gana invirtiendo y se ofrece a enseñarte. Así empiezan las inversiones falsas.'},
+ {all:[/caser[oa]|propietari|due[ñn][oa]|\bpiso\b|alquil|apartamento/i,/llaves/i,/ingres|transfer|se[ñn]al|primer mes|fianza|bizum/i],lvl:'r',p:6,t:'Te pide pagar un alquiler antes de darte las llaves. No pagues sin ver el piso y comprobar de quién es.'},
+ {all:[/d[eé]cimo|boleto|loter[ií]a|cup[oó]n/i,/premiad|premio|cobrar/i,/papeles|te quedas|t[uú] pones|no (?:lo )?(?:puedo|puede)/i],lvl:'r',p:6,t:'Es el timo del boleto premiado. Nadie regala un premio a un desconocido.'},
+ {all:[/fallecid|difunt|testamento/i,/pariente|heredero|cliente|apellido|beneficiari/i,/[uú]nico|fondos|millon|contact|londres|extranjero|banco/i],lvl:'r',p:6,t:'Historia de una herencia de alguien que no conoces. Acabarán pidiéndote gastos por adelantado.'},
+ {all:[/discret|confidencial|luego te (?:lo )?explico|no lo coment|entre (?:t[uú] y yo|nosotros)/i,/\bpagos?\b|transferencia|factura/i],lvl:'r',p:6,t:'Te pide un pago en secreto. Es el fraude del jefe. Llama tú a esa persona antes de pagar.'},
+ {all:[/ordenador|\bequipo\b|\bPC\b/i,/errores|\bvirus\b|infect|fallo/i,/siga (?:mis|las|nuestras)|instrucciones|enci[eé]nd|con[eé]ct[ae]/i],lvl:'r',p:6,t:'Dice que tu ordenador falla y te da instrucciones. Microsoft y las compañías no avisan así. Cuelga.'},
+ {all:[/percance|accidente|gr[uú]a|hospital|detenid|aver[ií]a/i,/en mano|efectivo|pasa (?:un|una|a)\b|(?:ir[aá]|va) (?:un|una)\b/i,/pagar|dinero|\beuros\b|€/i],lvl:'r',p:6,t:'Cuenta una urgencia y quiere que pagues en mano a alguien que irá a tu casa. Llama tú a tu familiar.'},
+ {all:[/fondos|donaci|donativo|ayuda|solidari/i,/bitcoin|cripto|monedero|wallet/i],lvl:'r',p:6,t:'Pide donativos en criptomonedas. Si quieres ayudar, entra tú en la web de una ONG que conozcas.'},
+ {all:[/expediente|\borden\b|causa|denuncia|investigaci[oó]n/i,/blanqueo|delito|(?:a su|en su) (?:nombre|contra)/i,/no (?:lo |la )?(?:coment|habl|cuent|dig)|confidencial|secreto|esper[ea] (?:nuestra|mi)/i],lvl:'r',p:7,t:'Dice que te investigan y que no se lo cuentes a nadie. Ni la policía ni los juzgados avisan así. Cuelga y cuéntaselo a alguien.'},
+ {all:[/(?:dej|prest|us|alquil)\w* (?:tu|su|la) cuenta|(?:tu|su) cuenta para/i,/recib|pasar|ingres|cobr/i,/comisi[oó]n|\d\s?%|te (?:llevas|quedas)|ganas/i],lvl:'r',p:7,t:'Quiere usar tu cuenta para mover dinero. Es blanqueo y el responsable serías tú.'},
+ {all:[/deuda|dar (?:el|de) alta|desbloque|tr[aá]mite|inquilino/i,/(?:pasar|hacer|mandar|enviar)[^.\n]{0,20}\d+\s?(?:€|euros)/i,/bizum|transferencia/i],lvl:'a',p:5,t:'Te pide un Bizum o una transferencia para un trámite. Las compañías no cobran así. Llama tú al teléfono de tu factura.'},
+ {all:[/ganaste|has ganado|te ha tocado|le ha tocado|encuesta/i,/\bportes?\b|env[ií]o|gastos/i],lvl:'r',p:6,t:'Dice que has ganado algo y te pide pagar el envío. Los premios de verdad no funcionan así.'},
+ {all:[/no (?:te )?puedo (?:hablar|llamar|coger)|no me llames/i,/\bnecesito\b|que me ayud|ay[uú]d[ae]me|\bfavor\b/i],lvl:'a',p:4,t:'Te pide algo y dice que no puede hablar por teléfono. Es la excusa para que no le reconozcas la voz. Llama tú a su número de siempre.'},
+ {all:[/\b(?:me han (?:bloqueado|robado|hackeado)|he perdido|me han quitado)\b[^.\n]{0,25}(?:cuenta|tarjeta|cartera|m[oó]vil|tel[eé]fono)/i,/necesito que|hagas un favor|prest|hacerme un|dejarme/i],lvl:'a',p:4,t:'Dice que ha perdido el acceso a algo y te pide un favor. Antes de ayudar, llama tú a esa persona a su número de siempre.'},
+ {all:[/servicio t[eé]cnico|soporte|atenci[oó]n al cliente|departamento|(?:su|tu) banco/i,/problema|incidencia|\berror\b|actividad|anomal/i,/(?:comprobar|verificar|confirmar|validar|revisar)[^.\n]{0,20}(?:datos|identidad|cuenta)/i],lvl:'a',p:5,t:'Dice que hay un problema y quiere comprobar tus datos. Es la forma más común de sacarlos. No contestes y entra tú en la app oficial.'},
+ {all:[/operaci[oó]n|\bcargo\b|movimiento|\bcompra\b|transacci[oó]n/i,/no reconoc|sospechos|extra[ñn]|inusual|no autorizad/i,/\bll[aá]m(?:e|enos|anos)\b|\bllama al\b|contact(?:e|a) con/i],lvl:'r',p:6,t:'Te avisa de una operación rara y te pide que llames. Es el timo más usado con los bancos. Llama tú al número que viene en tu tarjeta.'},
+ {all:[/\b(?:te|le) (?:llamar[aá]|va a llamar|contactar[aá])/i,/compa[ñn]er[oa]|agente|gestor|asesor|t[eé]cnico/i,/operaci[oó]n|\bclave|c[oó]digo|verific|seguridad|transferencia|\bcargo\b/i],lvl:'a',p:4,t:'Te avisa de que te llamará alguien por una operación o por seguridad. Así preparan muchas llamadas falsas del banco. Si te llaman, cuelga y llama tú al número de tu tarjeta.'},
  {all:[/recuper\w+/i,/dinero|fondos|inversi[oó]n|cripto|estafa/i,/adelanto|comisi[oó]n|abogad|tasa|honorarios|garantiz/i],lvl:'r',p:6,t:'Promete recuperar dinero perdido. Es un segundo timo a quien ya ha sido estafado.'},
  {all:[/\b(?:gan(?:ar|a|e|as|ar[aá]s)|cobra|cobrar|ingresa)\s+(?:hasta |entre |m[aá]s de |unos )?\d[\d.,]*\s?(?:€|euros?|eur)?/i],lvl:'a',p:4,t:'Te promete ganar una cantidad de dinero. Es el gancho de muchas ofertas de trabajo e inversiones falsas.'},
  {all:[/\b[\w-]+\.(?:zip|rar|7z|iso|exe|apk|js|scr|html?|docm|xlsm)\b|adjunt[oa]\w*/i,/factura|recargo|pendiente|impag|multa|denuncia|citaci[oó]n|[aá]br[ae]|descarg/i],lvl:'a',p:4,t:'Quiere que abras un archivo. Si no lo esperabas, no lo abras, puede llevar un virus.'},
- {all:[/\b(?:haz(?:me)?|h[aá]game|hacer(?:me)?|haces|hicieras|hagas|manda\w*|m[aá]nd\w*|env[ií]a(?:me|r|rme)?|env[ií]e(?:nos)?|pr[eé]sta\w*|ayud\w+|pag(?:a|ue|ar|ues)|abon(?:a|e|ar)|necesit\w+|ingres(?:a|e|ar)|reserv(?:a|ar)|deposit\w+)\b/i,/bizum|transferencia|\bdinero\b|\d\s?(?:€|euros?\b|eur\b)|western union|fianza|se[ñn]al/i],lvl:'a',p:3,t:'Te pide dinero. Si no estás seguro de quién es, llámale tú al número de siempre antes de pagar.'},
- {all:[/\b(?:hola,? )?(?:mama|mami|papa|papi|abuel[oa]|yay[oa])\b/i,/(?:este|otro|nuevo) (?:n[uú]mero|m[oó]vil|tel[eé]fono)|numero (?:nuevo|temporal|provisional)|(?:movil|telefono)[^.\n]{0,15}(?:roto|estrop|perdido|averiad)|es el (?:numero |movil |telefono )?de un amig|(?:cay[oó]|rompi[oó]|perd[ií]|robaron|roto|ca[ií]do)[^.]{0,20}(?:m[oó]vil|tel[eé]fono)/i],lvl:'r',p:5,t:'Es el timo del hijo o la hija con otro teléfono. Llama al número de siempre antes de hacer nada.'},
- {all:[/(?:cambiad[oa]|cambio|nueva|nuevo|otra) (?:de |n[uú]mero de )?(?:banco|cuenta|IBAN)|cuenta nueva/i,/ingres|transf|\bpag(?:a|o|ar|ue|os)\b|alquiler|factura/i],lvl:'r',p:6,t:'Dice que ha cambiado de cuenta bancaria. Antes de pagar, llama a esa persona o empresa al teléfono que ya tenías.'},
+ {all:[/\b(?:haz(?:me)?|h[aá]game|hacer(?:me)?|haces|hicieras|hagas|manda\w*|m[aá]nd\w*|env[ií]a(?:me|r|rme)?|env[ií]e(?:nos)?|pr[eé]sta\w*|ayud\w+|pag(?:a|ue|ar|ues)|abon(?:a|e|ar)|necesit\w+|ingres(?:a|e|ar)|reserv(?:a|ar)|deposit\w+)\b/i,/bizum|transferencia|\bdinero\b|\d\s?(?:€|euros?\b|eur\b)|western union|fianza|se[ñn]al/i],f:'d',lvl:'a',p:3,t:'Te pide dinero. Si no estás seguro de quién es, llámale tú al número de siempre antes de pagar.'},
+ {all:[/\b(?:hola,? )?(?:mama|mami|papa|papi|abuel[oa]|yay[oa])\b/i,/(?:este|otro|nuevo) (?:n[uú]mero|m[oó]vil|tel[eé]fono)|numero (?:nuevo|temporal|provisional)|(?:movil|telefono)[^.\n]{0,15}(?:roto|estrop|perdido|averiad)|es el (?:numero |movil |telefono )?de un amig|(?:cay[oó]|rompi[oó]|perd[ií]|robaron|roto|ca[ií]do)[^.]{0,20}(?:m[oó]vil|tel[eé]fono)/i],no:/(?:numero|telefono) nuevo del? (?:la |el )?(?!amig|mi\b)\w+/i,lvl:'r',p:5,t:'Es el timo del hijo o la hija con otro teléfono. Llama al número de siempre antes de hacer nada.'},
+ {all:[/(?:cambiad[oa]|cambio|nueva|nuevo|otra) (?:de |n[uú]mero de )?(?:banco|cuenta|IBAN)|cuenta nueva|cambia(?:mos|n|r[aá])? (?:de |nuestr[oa] |la |el |mi )(?:n[uú]mero de )?(?:banco|cuenta|IBAN)/i,/ingres|transf|\bpag(?:a|o|ar|ue|os)\b|alquiler|factura/i],lvl:'r',p:6,t:'Dice que ha cambiado de cuenta bancaria. Antes de pagar, llama a esa persona o empresa al teléfono que ya tenías.'},
  {all:[/recib\w+[^.]{0,25}(?:dinero|transferencia)[^.]{0,30}cuenta|en tu cuenta/i,/reenv[ií]|te quedas|comisi[oó]n/i],lvl:'r',p:7,t:'Te propone mover dinero de otros por tu cuenta. Es blanqueo y puedes acabar denunciado tú.'},
  {all:[/asesor|alumnos|te ense[ñn]o|mentor|curso/i,/invers|trading|cripto|\boro\b|forex|ganar/i],lvl:'a',p:4,t:'Alguien se ofrece a enseñarte a ganar dinero. Es el principio de muchas inversiones falsas.'},
  {all:[/me gustas|te quiero|mi amor|cari[ñn]o|enamorad/i,/ayuda|dinero|billete|visado|hospital|videollamada/i],lvl:'a',p:4,t:'Habla de cariño y luego pide ayuda o pone excusas para no verse. Es la estafa del amor. No envíes dinero a quien no has visto en persona.'},
@@ -484,21 +510,21 @@ const WHO=[
  ['tu jefe o un proveedor',/soy (?:el|la) (?:director|jef|gerente|ceo)|proveedor|departamento de contabilidad/i],
  ['una empresa de paquetería',/repartidor|mensajer[ií]a|paqueter[ií]a|\bcorreos\b|\bseur\b|\bdhl\b|\bgls\b|\bmrw\b/i]];
 const ASK=[
- ['un código o una clave',3,/(?:d[ií](?:me|ga|game|ganos|cte)\w*|facil[ií]t\w+|p[aá]s[ae](?!d[oa])\w*|env[ií][ae](?!d[oa])\w*|reenv[ií]\w*|m[aá]nd[ae](?!d[oa])\w*|compart[ae]\w*|confirm\w+|necesit\w+|introdu\w+|l[eé]e(?:me|nos)|ind[ií][cq]\w+|dar(?:me|nos)|respond\w+)[^.\n]{0,60}\b(?:c[oó]digos?|claves?|contrase[ñn]as?|PIN|coordenadas|\d d[ií]gitos|n[uú]meros que)\b/i],
- ['mover tu dinero',3,/(?:transf\w+|traspas\w+|mov(?:er|a|emos)\b|muev[ae]|poner a salvo|proteger|retir[ae]\w*|saqu?[ea]\w*)[^.\n]{0,40}\b(?:dinero|saldo|ahorros|fondos|efectivo)\b/i],
+ ['un código o una clave',3,/(?:d[ií](?:me|ga|game|ganos|cte)\w*|facil[ií]t\w+|p[aá]s[ae](?!d[oa])\w*|env[ií][ae](?!d[oa])\w*|reenv[ií]\w*|m[aá]nd[ae](?!d[oa])\w*|compart[ae]\w*|confirm\w+|necesit\w+|introdu\w+|l[eé]e(?:me|nos)|ind[ií][cq]\w+|dar(?:me|nos)|respond\w+|contest[ae]\w*)[^.\n]{0,60}\b(?:c[oó]digos?|claves?|contrase[ñn]as?|PIN|coordenadas|\d d[ií]gitos|n[uú]meros que|(?:\d+|tres|cuatro|seis|diecis[eé]is) n[uú]meros)\b/i],
+ ['mover tu dinero',3,/(?:transf\w+|traspas\w+|\bpas(?:e|es|a|ar)\b|mov(?:er|a|emos)\b|muev[ae]|poner a salvo|proteger|retir[ae]\w*|saqu?[ea]\w*)[^.\n]{0,40}\b(?:dinero|saldo|ahorros|fondos|efectivo)\b/i],
  ['que instales algo',2,/(?:instal\w+|descarg\w+)[^.\n]{0,40}(?:app|aplicaci[oó]n|programa)\b/i],
  ['que le dejes controlar tu aparato',3,/anydesk|teamviewer|rustdesk|acceso remoto|control(?:ar)? (?:tu|su) (?:ordenador|equipo|m[oó]vil|pantalla)|compart\w+ (?:la |tu |su )?pantalla/i],
- ['tu DNI, tu cuenta o tu tarjeta',2,/(?:d[ií](?:me|ga)\w*|facil[ií]t\w+|p[aá]s[ae](?!d[oa])\w*|env[ií][ae](?!d[oa])\w*|m[aá]nd[ae](?!d[oa])\w*|confirm\w+|verifi\w+|necesit\w+|introdu\w+|ind[ií][cq]\w+|actuali[cz]\w+)[^.\n]{0,50}\b(?:DNI|NIE|IBAN|tarjeta|n[uú]mero de cuenta|datos (?:personales|bancarios)|selfie)\b/i],
+ ['tu DNI, tu cuenta o tu tarjeta',2,/(?:d[ií](?:me|ga)\w*|facil[ií]t\w+|p[aá]s[ae](?!d[oa])\w*|env[ií][ae](?!d[oa])\w*|m[aá]nd[ae](?!d[oa])\w*|confirm\w+|verifi\w+|necesit\w+|introdu\w+|ind[ií][cq]\w+|actuali[cz]\w+|me (?:da|das|des|d[eé])\b)[^.\n]{0,50}\b(?:DNI|NIE|IBAN|tarjeta|n[uú]mero de cuenta|datos (?:personales|bancarios)|selfie)\b/i],
  ['dinero',2,/\b(?:haz(?:me)?|h[aá]gan?me|hacer(?:me)?|env[ií][ae](?!d[oa])\w*|m[aá]nd[ae](?!d[oa])\w*|pr[eé]st[ae]\w*|dej(?:a|as|ar|arme)|pag(?:ue|a|ar|ues)|abon(?:e|a|ar)|ingres(?:e|a|ar)|adelant\w+|necesit\w+|ay[uú]d\w+)\b[^.\n]{0,50}(?:bizum|transferencia|\bdinero\b|\d\s?(?:€|euros?\b)|tarjetas? regalo|efectivo|fianza)/i],
  ['que llames a un número que te da él',1,/(?:ll[aá]m[ea]\w*|contact[ea]\w*|p[oó]ng[aeo]\w* en contacto)[^\n]{0,60}(?:\+?\d[\d\s.-]{7,}\d|este n[uú]mero)/i]];
 const PUSH=[
- ['te mete prisa',/urgent|inmediat|ahora mismo|cuanto antes|hoy mismo|antes de (?:las|que|hoy|ma[ñn]ana)|en (?:las pr[oó]ximas |menos de )?\d+ ?(?:h\b|horas?|min)|[uú]ltim[oa] (?:aviso|oportunidad)|r[aá]pido|me urge/i],
+ ['te mete prisa',/urgent|inmediat|ahora mismo|cuanto antes|hoy mismo|antes de (?:las|que|hoy|ma[ñn]ana)|en (?:las pr[oó]ximas |menos de )?\d+ ?(?:h\b|horas?|min)|[uú]ltim[oa] (?:aviso|oportunidad)|r[aá]pido|me urge|solo hoy/i],
  ['te asusta',/bloque|suspen|cort(?:e|ar|aremos) (?:de |el |la )?(?:luz|suministro|l[ií]nea)|deten(?:id|ci)|denuncia|delito|embarg|c[aá]rcel|multa|consecuencias legales|en peligro|fraudulent|no autorizad|sospechos|virus|accidente|robado/i],
  ['te pide guardar el secreto',/no (?:se )?(?:lo )?(?:digas|diga|cuentes|cuente|comentes|comente|hables|hable)\b|confidencial|secreto|entre nosotros|no cuelgue/i],
  ['te pone un cebo',/premio|regalo|gratis|reembolso|devoluci[oó]n|ayuda de|indemnizaci|beneficios|descuento|te devuelvo|te lo devuelvo/i]];
 const NORM=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/0/g,'o').replace(/1/g,'l').replace(/3/g,'e').replace(/4/g,'a').replace(/5/g,'s').replace(/rn/g,'m').replace(/vv/g,'w');
 const lev=(a,b)=>{const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]};
-const reg=h=>{const l=h.split('.');const n=/^(?:gob|com|org|edu|co|net|gov|ac|pp|in)$/.test(l[l.length-2]||'')&&l.length>2?3:2;return l.slice(-n).join('.')};
+const reg=h=>{const l=h.split('.');const n=(/^(?:gob|com|org|edu|co|net|gov|ac|pp|in)$/.test(l[l.length-2]||'')||/(?:^|\.)(?:(?:mil|nom|or|go|ne|gouv|sch)\.[a-z]{2}|(?:my|biz|web)\.id|(?:me|ltd|plc|nhs)\.uk|eu\.org)$/.test(h))&&l.length>2?3:2;return l.slice(-n).join('.')};
 const officialOf=r=>Object.keys(OFF).find(k=>OFF[k].includes(r));
 /* Deshace los trucos para esconder texto: letras invisibles, dominios partidos y palabras deletreadas */
 const HID=/([\p{L}\d.])[​-‍⁠﻿­]+(?=[\p{L}\d.])/gu;
@@ -543,7 +569,8 @@ const flat=x=>x.replace(/[áéíóúüàèìòùïÁÉÍÓÚÜÀÈÌÒÙÏ]/g,c=
 const MAXT=12000;
 function analyze(raw){
   const text=clean(raw.slice(0,MAXT).normalize('NFC')),vacio=x=>' '.repeat(x.length),plano=flat(text).replace(/(?:contrasena|contraseña|clave|codigo) (?:del |de la |de )?wi-?fi|wi-?fi[^.\n]{0,10}(?:contraseña|clave|codigo)/gi,vacio).replace(/\b(?:manana|mañana|luego|ahora|despues|esta (?:tarde|noche)|el \w+) te (?:lo |los |la |las )?(?:mando|envio|hago|pago|paso|doy|devuelvo)\b/gi,vacio);
-  const marks=[],reasons=[];let pts=0;const add=(lvl,p,t)=>{reasons.push({lvl,t});pts+=p};
+  const marks=[],reasons=[];/* Las señales que dicen lo mismo cuentan una vez. d es dinero y p es presión */
+  let pts=0;const fam={d:0,p:0};const add=(lvl,p,t,f)=>{reasons.push({lvl,t});if(f)fam[f]=Math.max(fam[f],p);else pts+=p};
   for(const t of tricks(raw))add('r',t.startsWith('Mezcla')?6:4,t);
   const urls=[],spans=[];
   const webs=[...text.matchAll(/(?:https?:\/\/|www\.)[^\s<>"']+|\b[a-z0-9-]+(?:\.[a-z0-9-]+)+\/[^\s<>"']*/gi)].map(m=>[m.index,m.index+m[0].length]);
@@ -585,13 +612,13 @@ function analyze(raw){
     if(u.http)add('a',1,'Va por http y no por https.');
   }
   for(const f of NEWF){const lo=text.toLowerCase();let i=lo.indexOf(f.q),hit=false;while(i>=0){hit=true;marks.push({s:i,e:i+f.q.length,c:'r'});i=lo.indexOf(f.q,i+f.q.length)}if(hit){add('r',5,f.why);strong=true}}
-  for(const s of SIG){if(s.skip&&s.skip.test(plano)&&!urls.length)continue;let hit=false;for(const m of plano.matchAll(s.re)){hit=true;marks.push({s:m.index,e:m.index+m[0].length,c:s.lvl})}if(hit)add(s.lvl,s.p,s.t)}
-  {const odd=urls.some(u=>!u.mail&&!officialOf(u.reg)&&!isSafe(u.reg)&&!KNOWN.test(u.host));for(const c of COMBO){if(c.url&&!odd)continue;const ms=c.all.map(re=>re.exec(bare));if(ms.some(m=>!m)||(c.no&&c.no.test(bare)))continue;if(/no (?:se )?(?:lo |la )?(?:compart|facilit|reenv)/i.test(bare)&&c.t.includes('le pases un código'))continue;for(const re of c.all){const m=re.exec(plano);if(m)marks.push({s:m.index,e:m.index+m[0].length,c:c.lvl})}add(c.lvl,c.p,c.t)}}
+  for(const s of SIG){if(s.skip&&s.skip.test(plano)&&!urls.length)continue;let hit=false;for(const m of plano.matchAll(s.re)){hit=true;marks.push({s:m.index,e:m.index+m[0].length,c:s.lvl})}if(hit)add(s.lvl,s.p,s.t,s.f)}
+  {const odd=urls.some(u=>!u.mail&&!officialOf(u.reg)&&!isSafe(u.reg)&&!KNOWN.test(u.host));for(const c of COMBO){if(c.url&&!odd)continue;const ms=c.all.map(re=>re.exec(bare));if(ms.some(m=>!m)||(c.no&&c.no.test(bare)))continue;if(/no (?:se )?(?:lo |la )?(?:compart|facilit|reenv)/i.test(bare)&&c.t.includes('le pases un código'))continue;for(const re of c.all){const m=re.exec(plano);if(m)marks.push({s:m.index,e:m.index+m[0].length,c:c.lvl})}add(c.lvl,c.p,c.t,c.f)}}
   {const g=bare.replace(/[^.\n!?]*(?:no|nunca|jam[aá]s) (?:te |le |se )?(?:lo |la |los |las )?(?:compart|facilit|d[eé]s?\b|dig[ao]|env[ií]|pedi|solicit|reenv)[^.\n!?]*/gi,m=>/no (?:se )?lo dig|no (?:se )?lo cuent/i.test(m)?m:' ');
    const who=WHO.find(x=>x[1].test(bare)),ask=ASK.filter(x=>x[2].test(g)).sort((a,b)=>b[1]-a[1])[0],push=PUSH.filter(x=>x[1].test(bare));
    if(ask){const w=ask[1],n=(who?1:0)+Math.min(2,push.length);const p=w===3?(n?7:4):w===2?(who&&push.length?6:n&&(who||push.length)?4:0):(who&&push.length?4:0);
      if(p){const m=ask[2].exec(plano);if(m)marks.push({s:m.index,e:m.index+m[0].length,c:p>5?'r':'a'});
-       add(p>5?'r':'a',p,(who?'Habla en nombre de '+who[0]+', te':'Te')+' pide '+ask[0]+(push.length?' y '+push.slice(0,2).map(x=>x[0]).join(' y '):'')+'. Esa mezcla es la base de casi todos los timos. Corta y comprueba tú por un teléfono o una app que ya conozcas.')}}}
+       add(p>5?'r':'a',p,(who?'Habla en nombre de '+who[0]+', te':'Te')+' pide '+ask[0]+(push.length?' y '+push.slice(0,2).map(x=>x[0]).join(' y '):'')+'. Esa mezcla es la base de casi todos los timos. Corta y comprueba tú por un teléfono o una app que ya conozcas.',ask[0]==='dinero'&&!who?'d':'')}}}
   if(mentioned.length&&/\b(?:votre|vous|colis|bonjour|your|parcel|dear|delivery|livraison|pacote|sendung)\b/i.test(text))add('a',1,'Está escrito en otro idioma. Si no esperas nada del extranjero, es otra cosa rara.');
   if(/pinch|haz clic|pulsa|accede|entra en/i.test(text)&&urls.length)pts+=1;
   {const bk=/\breserva|estancia|alojamiento|\bhotel|apartamento|check-?in|hu[eé]sped|booking|airbnb|reservation|booking/i;
@@ -604,6 +631,8 @@ function analyze(raw){
   for(const m of text.matchAll(/\b(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-Z0-9]{10,30}\b/g)){if(!seen.has(m[0])){seen.add(m[0]);trk.push({n:m[0],k:''})}}
   for(const m of text.matchAll(/(?:seguimiento|suivi|tracking|env[ií]o|colis|parcel|shipment|waybill)[^\d\n]{0,25}(\d{9,22})\b/gi)){if(!seen.has(m[1])){seen.add(m[1]);trk.push({n:m[1],k:''})}}
   if(trk.length)add('n',1,'Es un aviso de paquete con número de seguimiento, el gancho más usado. Si esperas algo, mira que el número sea el que te dio la tienda y búscalo tú en la web oficial.');
+  if(urls.some(u=>!u.mail&&!officialOf(u.reg)&&!isSafe(u.reg)&&!KNOWN.test(u.host)))pts+=(fam.d+fam.p)/2;
+  pts=pts?pts+fam.d+fam.p:Math.min(5,fam.d+fam.p);
   const v=!text.trim()?'':(strong||pts>=6)?'r':pts>=3?'a':'g';
   return {v,pts,reasons,marks,trk,mentioned,text};
 }
@@ -620,19 +649,28 @@ function loadLists(){if(listsState)return;listsState='loading';
   fetch('listas/dominios.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.d)||j.d.length<100)throw 0;BAD=new Set(j.d);listsDate=String(j.actualizado||'');listsState='ok';again()}).catch(()=>{listsState='fail';again()});
   fetch('listas/timos-nuevos.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(tx=>{for(const l of tx.split(/\r?\n/)){const m=l.match(/^\s*(dominio|frase)\s*:\s*(.+)$/i);if(!m)continue;if(m[1].toLowerCase()==='dominio'){const d=m[2].trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[\/\s]/)[0];if(/^[a-z0-9.-]+\.[a-z0-9-]{2,}$/.test(d))NEWD.push(d)}else{const [q,why]=m[2].split('|');if(q&&q.trim().split(/\s+/).length>=4)NEWF.push({q:q.trim().toLowerCase(),why:(why||'').trim()||'Contiene una frase de un timo que nos han reportado.'})}}again()}).catch(()=>{});
 }
+/* Lo que el texto no puede decir lo sabe quien lo ha recibido. Sus respuestas cambian el resultado y no salen del móvil */
+const YOU={r:['Trátalo como un timo','No contestes, no pagues y no des nada.','Por lo que has marcado, tiene la forma de un timo aunque el texto parezca normal. Si crees que puede ser verdad, llama tú a un teléfono que ya tengas, nunca al del mensaje.'],a:['Ten cuidado','Compruébalo antes de hacer nada.','Con lo que has marcado, no hagas nada hasta hablar con esa persona o empresa por un teléfono que ya tengas.']};
+let ans=new Set(),ansT='';
+function you(){const h=k=>ans.has(k);if(!ans.size)return '';return (h('p')&&ans.size>1)||(h('d')&&(h('s')||h('o')))||(h('s')&&h('o'))?'r':'a'}
+$('ask').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const k=b.dataset.q;if(ans.has(k))ans.delete(k);else ans.add(k);render()});
 function render(){
   let text=$('msg').value;if(text.trim()&&/[a-z0-9-]\.[a-z]{2,}|@/i.test(text))loadLists();const R=analyze(text);
+  if(text!==ansT){ans.clear();ansT=text}
+  const quiet=R.v==='g',mine=quiet?you():'';$('ask').hidden=!quiet;for(const b of $('ask').querySelectorAll('[data-q]'))b.setAttribute('aria-pressed',String(ans.has(b.dataset.q)));
+  const noUrl=!R.marks.some(m=>m.u);
+  if(mine){R.v=mine;R.reasons.push({lvl:mine,t:YOU[mine][2],you:1});R.you=1}
   try{$('exTag').hidden=!(EX.some(e=>e[1]===text)||TIMOS.some(t=>t.m===text))}catch(err){}
   text=R.text;
   const ms=R.marks.filter(m=>m.c).sort((a,b)=>a.s-b.s||b.e-a.e);let html='',pos=0;
   for(const m of ms){if(m.s<pos)continue;html+=esc(text.slice(pos,m.s))+'<mark class="'+m.c+'">'+esc(text.slice(m.s,m.e))+'</mark>';pos=m.e}
   html+=esc(text.slice(pos));$('out').innerHTML=text.trim()?html:'';
-  $('stamp').innerHTML=R.v?'<div class="stamp '+R.v+'" role="status"><b>'+VERD[R.v][0]+'</b><span>'+VERD[R.v][1]+'</span></div>':'';
+  const V=mine?YOU[mine].slice(0,2):R.v==='g'&&noUrl?['No podemos saberlo','Contesta a lo de abajo y te decimos.']:VERD[R.v]||[];R.say=V.join('. ');
+  $('stamp').innerHTML=R.v?'<div class="stamp '+R.v+'" role="status"><b>'+V[0]+'</b><span>'+V[1]+'</span></div>':'';
   const order={r:0,a:1,g:2,n:3};
   const rs=R.reasons.slice().sort((a,b)=>order[a.lvl]-order[b.lvl]);
   $('whyT').textContent=R.v?'Por qué':'Pega un mensaje para empezar';
   $('why').innerHTML=R.v?(rs.length?rs:[{lvl:'g',t:'No hemos encontrado enlaces raros, peticiones de pago ni de datos.'}]).map(r=>'<li class="'+r.lvl+'"><i></i><span>'+esc(r.t)+'</span></li>').join(''):'<li><i></i><span>Copia el mensaje entero, con el enlace, y pégalo en el recuadro.</span></li>';
-  if(R.v==='g')$('why').innerHTML+='<li class="a"><i></i><span><b>Pregúntate esto.</b> ¿Te pide dinero, un código, tus datos o que guardes un secreto? ¿Te escribe alguien que no conoces? Si la respuesta es sí, trátalo como un timo aunque aquí no salga nada.</span></li>';
   if(R.v&&R.marks.some(m=>m.u)){const old=listsState==='ok'&&!(Date.now()-Date.parse(listsDate)<7*864e5);
     if(listsState==='fail'||old)$('why').innerHTML+='<li class="a"><i></i><span>'+(old?'Nuestras listas de webs de phishing llevan más de una semana sin actualizarse.':'Ahora mismo no hemos podido consultar las listas de webs de phishing.')+' El enlace puede ser malo aunque no lo marquemos.</span></li>'}
   if($('msg').value.length>MAXT)$('why').innerHTML+='<li class="a"><i></i><span>El texto es muy largo y solo hemos analizado el principio. Pega la parte que te parezca sospechosa.</span></li>';
@@ -725,9 +763,9 @@ function updActs(R){
   if(!R.v){$('acts').hidden=true;return}
   $('acts').hidden=false;
   $('speak').hidden=!canSpeak;
-  const top=R.reasons.filter(r=>(r.lvl==='r'||r.lvl==='a')&&!/[a-z0-9-]+\.[a-z]{2,}/i.test(r.t)).slice(0,2).map(r=>'• '+r.t).join('\n');
+  const top=R.reasons.filter(r=>!r.you&&(r.lvl==='r'||r.lvl==='a')&&!/[a-z0-9-]+\.[a-z]{2,}/i.test(r.t)).slice(0,2).map(r=>'• '+r.t).join('\n');
   const fakeLink=R.reasons.some(r=>r.lvl==='r'&&/enlace/.test(r.t));
-  const head=R.v==='r'?'⚠️ Me ha llegado un mensaje que es muy probablemente un TIMO.':R.v==='a'?'⚠️ Me ha llegado un mensaje sospechoso, ojo si te llega algo parecido.':'Me ha llegado este mensaje y lo he comprobado.';
+  const head=R.you?'⚠️ Me ha llegado un mensaje que no me da buena espina. Si te escribe alguien pidiendo algo parecido, llama antes a su número de siempre.':R.v==='r'?'⚠️ Me ha llegado un mensaje que es muy probablemente un TIMO.':R.v==='a'?'⚠️ Me ha llegado un mensaje sospechoso, ojo si te llega algo parecido.':'Me ha llegado este mensaje y lo he comprobado.';
   const name=R.mentioned&&R.mentioned.length?' Se hace pasar por '+NAME[R.mentioned[0]]+'.':'';
   const txt=head+name+(fakeLink?' El enlace lleva a una web falsa.':'')+'\n'+(top?top+'\n':'')+'No pinches en enlaces de mensajes así. Si te llega uno raro, compruébalo aquí: '+SITE;
   $('wa').href='https://wa.me/?text='+encodeURIComponent(txt);
@@ -736,7 +774,7 @@ $('speak').addEventListener('click',()=>{
   if(!canSpeak||!lastR||!lastR.v)return;
   try{
     speechSynthesis.cancel();
-    const parts=[VERD[lastR.v][0]+'. '+VERD[lastR.v][1]].concat(lastR.reasons.filter(r=>r.lvl!=='n').slice(0,4).map(r=>plain(r.t)));
+    const parts=[lastR.say].concat(lastR.reasons.filter(r=>r.lvl!=='n').slice(0,4).map(r=>plain(r.t)));
     const u=new SpeechSynthesisUtterance(parts.join('. '));
     u.lang='es-ES';u.rate=0.95;
     const v=speechSynthesis.getVoices().find(x=>/^es(-|_)ES/i.test(x.lang))||speechSynthesis.getVoices().find(x=>/^es/i.test(x.lang));
