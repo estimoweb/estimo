@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xfrYLk1f445ojiiDR0GdoA2Q2F2Y6GtABVv49Bf/I28=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Es timo?</title>
 <meta name="description" content="Pega el SMS, WhatsApp o correo sospechoso y te decimos si tiene pinta de timo y cómo comprobarlo sin pinchar en nada. Gratis y sin enviar tus datos a ningún sitio.">
@@ -350,7 +352,7 @@ footer{font-size:14px;color:var(--soft)}
       <ul>
         <li>El mensaje y las capturas se analizan dentro de tu móvil u ordenador. No se envían a ningún sitio.</li>
         <li>No hay cookies, ni registro, ni estadísticas de visitas, ni publicidad.</li>
-        <li>Para leer capturas, la primera vez se descarga un lector de texto gratuito desde un servidor público. Tu imagen no viaja con él.</li>
+        <li>Para leer capturas, la primera vez se descarga un lector de texto desde esta misma web. Tu imagen no sale de tu móvil.</li>
         <li>La web está alojada en GitHub Pages. Como cualquier servidor, registra datos técnicos de las visitas por seguridad. Nosotros no los vemos ni los guardamos.</li>
         <li>Si nos escribes un correo, lo usamos solo para atenderte y lo borramos en 30 días como máximo, o antes si nos lo pides.</li>
       </ul></div>
@@ -575,7 +577,8 @@ const TIMOS=[
 $('timos').innerHTML=TIMOS.map((x,i)=>'<article class="timo"><h3>'+esc(x.t)+'</h3><div class="sms">'+esc(x.m)+'</div><p><b>Qué buscan:</b> '+esc(x.q)+'</p><p class="src">Fuente: '+(x.u?'<a href="'+esc(x.u)+'" rel="noopener noreferrer">'+esc(x.f)+'</a>':esc(x.f))+'</p><button type="button" data-t="'+i+'">Probar en el detector</button></article>').join('');
 $('timos').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;$('msg').value=TIMOS[+b.dataset.t].m;render();$('detector').scrollIntoView({behavior:'smooth'})});
 const ocrSt=$('ocrSt');const OCRDEF=ocrSt.textContent;
-const loadTess=()=>new Promise((res,rej)=>{if(window.Tesseract)return res();const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
+const LEC=new URL('lector/',document.baseURI).href;
+const loadTess=()=>new Promise((res,rej)=>{if(window.Tesseract)return res();const sc=document.createElement('script');sc.src=LEC+'tesseract.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
 /* Mira el tipo y el tamaño reales de la imagen en sus bytes, antes de abrirla */
 function imgInfo(b){
   const d=new DataView(b.buffer,b.byteOffset,b.byteLength),n=b.length,tag=(o,l)=>String.fromCharCode(...b.subarray(o,o+l));
@@ -612,7 +615,7 @@ async function readImg(file){
   try{
     const pic=await safeImg(file);
     await loadTess();
-    const r=await window.Tesseract.recognize(pic,'spa+eng',{logger:m=>{if(m.status==='recognizing text')ocrSt.textContent='Leyendo la captura… '+Math.round(m.progress*100)+' %';}});
+    const r=await window.Tesseract.recognize(pic,'spa+eng',{workerPath:LEC+'worker.min.js',corePath:LEC,langPath:LEC,logger:m=>{if(m.status==='recognizing text')ocrSt.textContent='Leyendo la captura… '+Math.round(m.progress*100)+' %';}});
     const t=(r.data&&r.data.text||'').trim();
     if(!t){ocrSt.textContent='No hemos encontrado texto en la imagen. Prueba con una captura más nítida.';return}
     $('msg').value=t;render();
