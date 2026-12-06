@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ztPxT8h48xNQIZASU+o5ox8dS6zaC5a8THCmEhYpde8=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uyQDGTZxCwEUyCIqLMenSZEvnbdBz5pyygrKW72QwK4=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is it a scam? Free checker for fake texts, WhatsApps and emails</title>
@@ -144,6 +144,7 @@ mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
 .stamp b{display:block;font-size:clamp(28px,5vw,40px)}
 .stamp span{display:block;font-size:15px;font-weight:600;margin-top:6px;font-family:Inter,sans-serif}
 .stamp.r{color:var(--red)}.stamp.a{color:var(--amber)}.stamp.g{color:var(--soft)}
+.ask{margin-top:18px;border:1.5px solid var(--line);border-radius:12px;padding:14px;background:var(--panel)}.ask p{margin:0 0 10px;font-weight:600}.ask div{display:grid;gap:8px}.ask button{width:100%;text-align:left;font-size:16px;line-height:1.3;font-weight:500;padding:11px 14px;border-color:var(--line)}.ask button::before{content:'☐';margin-right:10px}.ask button[aria-pressed=true]{border-color:var(--ink);font-weight:700}.ask button[aria-pressed=true]::before{content:'☑'}
 @keyframes hit{from{transform:rotate(-4deg) scale(1.6);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}
 .why h2{font-size:24px;margin-bottom:12px}
 .why ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -176,6 +177,7 @@ mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
       <div class="view">
         <div class="phone" id="out" aria-live="polite"></div>
         <div id="stamp"></div>
+        <div class="ask" id="ask" hidden><p>We see no signs in the text, but you know more than we do. Tick what applies.</p><div><button type="button" data-q="p" aria-pressed="false">It asks for money, a code, my details or to install something</button><button type="button" data-q="d" aria-pressed="false">I’m not sure who it is, or it’s from a new number</button><button type="button" data-q="s" aria-pressed="false">It rushes me, scares me or asks me to keep it quiet</button><button type="button" data-q="o" aria-pressed="false">It offers money, a prize, a job or affection out of the blue</button></div></div>
       </div>
     </section>
     <section class="card why" aria-label="Result">
@@ -325,7 +327,7 @@ footer{font-size:14px;color:var(--soft)}
         <li>Tracking numbers, so you can check them yourself on the official site.</li>
         <li>Whether the link is on public lists of active phishing sites, updated every day, or on our own list of new scams. To check, the site downloads those lists to your device. Your message never leaves it.</li>
       </ul>
-      <p style="margin-top:10px">It looks for signs, it doesn’t guess. A well-made scam can slip through, which is why we always tell you how to check it yourself.</p></div>
+      <p style="margin-top:10px">It doesn’t open links or see the page they lead to. It looks at the address and the text. A normal website that has been hacked may show no signs. It looks for signs, it doesn’t guess. A well-made scam can slip through, which is why we always tell you how to check it yourself.</p></div>
     <div class="rule"><h3>Your privacy</h3>
       <ul>
         <li>Your message and screenshots are checked on your own phone or computer. They’re never sent anywhere.</li>
@@ -337,7 +339,7 @@ footer{font-size:14px;color:var(--soft)}
       </ul></div>
     <div class="rule"><h3>Check it yourself</h3>
       <ul>
-        <li><b>How often it’s right.</b> On 6 December 2026 we tested the English checker twice with messages we hadn’t used to prepare it. First, it flagged 7 of 10 scams with no false alarms in 10 normal messages. After extending its rules, it flagged 14 of 20 scams but gave 5 false alarms in 20. We then fixed what failed. We wrote the messages ourselves, so in real life it may do worse. The scams it misses most have no link.</li>
+        <li><b>How often it’s right.</b> On 6 December 2026 we tested the English checker twice with messages we hadn’t used to prepare it. First, it flagged 7 of 10 scams with no false alarms in 10 normal messages. After extending its rules, it flagged 14 of 20 scams but gave 5 false alarms in 20. We then fixed what failed. We wrote the messages ourselves, so in real life it may do worse. The scams it misses most have no link. In Spanish we also wrote 40 very hard ones that sound like normal chat, and the Spanish checker only flagged 7 at first try. Expect the same in English. That’s why we ask you four questions when we see no signs.</li>
         <li><b>What gets downloaded.</b> The page, the screenshot reader and the lists come from esuntimo.es. The site loads nothing from anywhere else, and your browser is told to block other connections.</li>
         <li><b>Where the lists come from.</b> The public projects phishunt.io and Phishing.Database, plus the scams we add ourselves.</li>
       </ul>
@@ -347,7 +349,7 @@ footer{font-size:14px;color:var(--soft)}
       <p>Open this site in your phone’s browser and choose <b>Add to Home screen</b>. You’ll have an icon to open it whenever you need it. Then copy the suspicious message and paste it here.</p></div>
     <div class="rule"><h3>Who makes it</h3>
       <p>It’s an independent project with public code. It doesn’t belong to any company or official body, including INCIBE, although we use its alerts as a source. The <a href="https://github.com/estimoweb/estimo" rel="noopener noreferrer">code is public on GitHub</a> so anyone can check it does what it says. It’s free and asks for nothing in return. We sell nothing, there are no subscriptions and we’ll never charge you. If someone charges you in our name, it’s a scam.</p>
-      <p style="margin-top:10px"><b>A site with no funding.</b> No ads and no sponsors, and it will never ask you for anything to use it. It’s kept going by voluntary donations from anyone who wants to support it. Very soon you’ll be able to do that from here.</p>
+      <p style="margin-top:10px"><b>A site with no funding.</b> No ads and no sponsors, and it will never ask you for anything to use it. For now we pay for it ourselves. Later we may add a way to support it with a voluntary donation.</p>
       <p style="margin-top:10px"><b>Contact:</b> <a href="mailto:contacto@esuntimo.es">contacto@esuntimo.es</a></p></div>
   </div>
 </section>
@@ -372,10 +374,10 @@ const EMRE=/(^|[^\/\w.%+-])([a-z0-9._%+-]+@([a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2
 const WEBMAIL=['gmail.com','googlemail.com','hotmail.com','hotmail.co.uk','outlook.com','yahoo.com','yahoo.co.uk','icloud.com','me.com','live.com','msn.com','protonmail.com','proton.me','gmx.com','aol.com','mail.com'];
 const FREE=['pp.ua','eu.org','duckdns.org','ddns.net','ngrok.io','ngrok-free.app','web.app','firebaseapp.com','pages.dev','workers.dev','glitch.me','weebly.com','wixsite.com','000webhostapp.com','netlify.app','vercel.app','github.io','blogspot.com','square.site','r2.dev'];
 const SIG=[
- {re:/\b(?:pay(?:ment)?|fee|customs|duty|duties|charge|settle|outstanding balance|unpaid|paiement|payer|r[eè]glement|frais|douan(?:e|es|iers?|i[eè]res?)|pag(?:ar|ue|o)|tasa|aduanas?)\b/gi,lvl:'a',p:2,skip:/\b(?:was approved|has been (?:approved|received|processed)|thank you for your payment|payment received)\b/i,t:'It mentions a payment. Don’t pay from a link, open the official site or app yourself and see if it’s true.'},
- {re:/[$£€]\s?\d+(?:[.,]\d{2})?|\d+[.,]\d{2}\s?(?:usd|gbp|eur|dollars|pounds|euros)\b/gi,lvl:'a',p:2,t:'A small amount of money appears. It’s the classic trick: pay a little so they can steal your card.'},
- {re:/urgent|final notice|last (?:notice|warning)|immediately|within (?:24|48) ?h(?:ours)?|expires?|today only|act now|deadline|\b(?:24|48|72)\s?(?:h|hrs?|hours|heures|horas)\b|dans un d[ée]lai|imm[ée]diatement|urgente/gi,lvl:'a',p:2,t:'It rushes you. They want you to act before you think.'},
- {re:/\b(?:locked|suspended|disabled|blocked|restricted|deactivated|frozen|limited)\b(?! (?:edition|time|places))|reactivate your (?:account|card|access)/gi,lvl:'a',p:2,t:'It threatens to lock or close something of yours.'},
+ {re:/\b(?:pay(?:ment)?|fee|customs|duty|duties|charge|settle|outstanding balance|unpaid|paiement|payer|r[eè]glement|frais|douan(?:e|es|iers?|i[eè]res?)|pag(?:ar|ue|o)|tasa|aduanas?)\b/gi,f:'d',lvl:'a',p:2,skip:/\b(?:was approved|has been (?:approved|received|processed)|thank you for your payment|payment received)\b/i,t:'It mentions a payment. Don’t pay from a link, open the official site or app yourself and see if it’s true.'},
+ {re:/[$£€]\s?\d+(?:[.,]\d{2})?|\d+[.,]\d{2}\s?(?:usd|gbp|eur|dollars|pounds|euros)\b/gi,f:'d',lvl:'a',p:2,t:'A small amount of money appears. It’s the classic trick: pay a little so they can steal your card.'},
+ {re:/urgent|final notice|last (?:notice|warning)|immediately|within (?:24|48) ?h(?:ours)?|expires?|today only|act now|deadline|\b(?:24|48|72)\s?(?:h|hrs?|hours|heures|horas)\b|dans un d[ée]lai|imm[ée]diatement|urgente/gi,f:'p',lvl:'a',p:2,t:'It rushes you. They want you to act before you think.'},
+ {re:/\b(?:locked|suspended|disabled|blocked|restricted|deactivated|frozen|limited)\b(?! (?:edition|time|places))|reactivate your (?:account|card|access)/gi,f:'p',lvl:'a',p:2,t:'It threatens to lock or close something of yours.'},
  {re:/(?:verify|update|confirm|validate)\s+(?:your|the)\s+(?:details|information|info|identity|account)|password|\bPIN\b|\bCVV\b|card (?:number|details)|(?:verification|security|one-time) code/gi,lvl:'r',p:4,skip:/(?:don.t|do not|never) share/i,t:'It asks for details, passwords or codes. No real company asks for those by message.'},
  {re:/\bprize\b|you(?:’ve|'ve| have) won|\brefund\b|\breward\b|free gift|you are eligible|claim (?:your|now)/gi,lvl:'a',p:2,t:'It promises a prize, a gift or a refund.'},
  {re:/\bhi (?:mum|mom|dad)\b|(?:new|changed my) number|(?:lost|dropped|broke) my phone/gi,lvl:'r',p:5,t:'It’s the “Hi Mum, new number” scam. Call your child on their usual number before doing anything.'},
@@ -411,17 +413,29 @@ const COMBO=[
  {all:[/\b(?:mum|mom|dad|grandma|grandpa|nan|gran)\b/i,/(?:this|other|new|temporary) (?:number|phone)|phone[^.\n]{0,15}(?:broken|lost|smashed)|(?:broke|lost|dropped|smashed) my phone|friend.s (?:phone|number)/i,/number|text|message|save|money|pay|urgent|favou?r|call/i],lvl:'r',p:5,t:'It’s the scam of a child with a different phone. Call their usual number before doing anything.'},
  {all:[/\b(?:tg|intent|market|itms-services|whatsapp|sms):\/\//i],lvl:'a',p:4,t:'It has a link that opens an app directly, without showing you any website.'},
  {all:[/\b(?:love|honey|darling|my dear|sweetheart|babe)\b/i,/hospital|ticket|\bvisa\b|customs|blocked|stuck|\bship\b|oil rig|deployed|abroad|airport/i,/money|\blend\b|\bwire\b|transfer|send me|[$£€]\s?\d|\d\s?(?:dollars|pounds|euros)/i],lvl:'a',p:4,t:'It talks about affection and then asks for help. It’s the romance scam. Don’t send money to someone you haven’t met in person.'},
- {all:[/(?:account|bank|payment) details (?:have |has )?changed|new (?:bank )?account|changed (?:our|my) bank/i,/\bpay\b|payment|transfer|rent|invoice/i],lvl:'r',p:6,t:'It says the bank account has changed. Before paying, call that person or company on the number you already had.'},
+ {all:[/(?:account|bank|payment) details (?:have |has |are |will )?(?:changed|changing|change)|(?:bank )?account (?:is changing|will change|has changed)|new (?:bank )?account|changed (?:our|my) bank/i,/\bpay\b|payment|transfer|rent|invoice/i],lvl:'r',p:6,t:'It says the bank account has changed. Before paying, call that person or company on the number you already had.'},
  {all:[/caught|illegal content|we know what|compromising|adult (?:sites|content)/i,/\bpay\b|crypto|bitcoin|fine\b/i,/notify|tell|family|contacts|police|publish|share/i],lvl:'r',p:7,t:'It accuses or threatens you and demands payment. It’s blackmail sent to thousands of people. Don’t pay or reply.'},
  {all:[/bought your|buy your|your (?:item|listing|ad)\b/i,/courier|confirm|release|collect/i,/\bcard\b|payment|\bfee\b/i],lvl:'r',p:6,t:'A buyer wants your card to send you the money. You never need to give your card to get paid. Check inside the app.'},
  {all:[/chosen|selected|winner|you(?:.ve| have)? won|prize/i,/cover|\bpay\b|send/i,/tax|\bfees?\b|shipping|charges|deposit/i],lvl:'r',p:6,t:'You’ve supposedly won something, but you have to pay first. Real prizes don’t ask for that.'},
+ {all:[/stocks|crypto|invest|trading/i,/doubl|multipl|\bearn|profit|\bmade\b/i,/(?:show|teach|help) (?:you|me)|explain/i],lvl:'a',p:5,t:'Someone tells you what they earn investing and offers to teach you. That’s how fake investments start.'},
+ {all:[/landlord|owner|\bflat\b|apartment|\brent/i,/\bkeys\b/i,/deposit|transfer|first month|\bpay/i],lvl:'r',p:6,t:'It asks you to pay rent before giving you the keys. Don’t pay without seeing the place and checking who owns it.'},
+ {all:[/deceased|passed away|late client|\bwill\b/i,/next of kin|relative|\bheir|beneficiary|surname/i],lvl:'r',p:6,t:'A story about an inheritance from someone you don’t know. They’ll end up asking you for fees.'},
+ {all:[/discreet|confidential|explain later|between us|don.t mention/i,/\bpayment|transfer|invoice/i],lvl:'r',p:6,t:'It asks you for a secret payment. It’s the fake boss scam. Call that person before paying.'},
+ {all:[/donat|relief|charity|\bfund/i,/bitcoin|crypto|wallet/i],lvl:'r',p:6,t:'It asks for donations in crypto. If you want to help, open the site of a charity you know.'},
+ {all:[/(?:use|rent|lend|borrow)\w* your (?:bank )?account|your account to/i,/receiv|payments|money/i,/commission|\d\s?%|you keep/i],lvl:'r',p:7,t:'It wants to use your account to move money. It’s money laundering and you’d be responsible.'},
+ {all:[/case|warrant|investigat/i,/laundering|crime|in your name|against you/i,/don.t (?:tell|talk|discuss)|do not (?:tell|talk|discuss)|confidential|secret/i],lvl:'r',p:7,t:'It says you’re being investigated and must tell nobody. The police and courts don’t do that. Hang up and tell someone.'},
+ {all:[/(?:can.t|cannot|can not) (?:talk|speak|call)|don.t call me/i,/\bi need\b|help me|\bfavou?r\b/i],lvl:'a',p:4,t:'It asks for something and says they can’t talk on the phone. It’s an excuse so you don’t notice the voice. Call their usual number.'},
+ {all:[/(?:my|lost my|stole my|locked out of my)\b[^.\n]{0,15}(?:account|card|wallet|phone)[^.\n]{0,20}(?:blocked|locked|stolen|hacked|lost)|(?:lost|stole|locked out of) my (?:account|card|wallet|phone)/i,/need you to|a favou?r|\blend\b|borrow/i],lvl:'a',p:4,t:'It says they’ve lost access to something and asks you for a favour. Before helping, call that person on their usual number.'},
+ {all:[/tech(?:nical)? support|support team|customer (?:service|support)|department|your bank/i,/problem|issue|\berror\b|activity/i,/(?:check|verify|confirm|validate|review)[^.\n]{0,20}(?:details|information|identity|account)/i],lvl:'a',p:5,t:'It says there’s a problem and wants to check your details. It’s the most common way to get them. Don’t reply, open the official app yourself.'},
+ {all:[/transaction|\bcharge\b|\bpurchase\b|\bpayment\b|\border\b/i,/don.t recogni[sz]e|not recogni[sz]e|suspicious|unusual|unauthori[sz]ed/i,/\bcall (?:us|the|this|\+?\d)|contact us/i],lvl:'r',p:6,t:'It warns you about an odd transaction and asks you to call. It’s the most common bank scam. Call the number printed on your card instead.'},
+ {all:[/will (?:call|contact|ring) you|going to call you/i,/colleague|agent|advis[oe]r|technician|officer/i,/transaction|\bcode|password|verif|security|transfer|\bcharge\b/i],lvl:'a',p:4,t:'It tells you someone will call about a transaction or security. That’s how many fake bank calls are set up. If they call, hang up and ring the number on your card.'},
  {all:[/recover\w*|get back/i,/money|funds|investment|crypto|scam/i,/upfront|commission|lawyer|\bfees?\b|guarantee\w*|advance/i],lvl:'r',p:6,t:'It promises to recover lost money. It’s a second scam aimed at people who were already scammed.'},
  {all:[/\b(?:earn|make|win)\s+(?:up to |between |over |about )?[$£€]?\s?\d[\d.,]*/i],lvl:'a',p:4,t:'It promises you’ll earn an amount of money. It’s the hook of many fake jobs and investments.'},
  {all:[/\b[\w-]+\.(?:zip|rar|7z|iso|exe|apk|js|scr|html?|docm|xlsm)\b|\battach\w*/i,/invoice|overdue|outstanding|unpaid|fine|complaint|summons|\bopen\b|download/i],lvl:'a',p:4,t:'It wants you to open a file. If you weren’t expecting it, don’t, it could carry a virus.'},
  {all:[/\b(?:need|send|give|tell|provide|confirm|reply with|text)\b/i,/\bIBAN\b|social security|\bSSN\b|passport|driv(?:er.s|ing) licen[sc]e|national insurance|(?:account|card|routing) number|sort code|bank details|\bCVV\b|(?:photo|picture|copy) of your (?:ID|card|passport)/i],no:/(?:don.t|do not|never) (?:share|give|send|provide)/i,lvl:'r',p:5,t:'It asks for your ID, bank account or card. Don’t give them by message. Call the official number yourself and ask if they really need them.'},
  {all:[/\bQR\b/i,/reactivat\w+|verif\w+|your account|\bpay\b|payment|fine|unlock|bank/i],lvl:'a',p:4,t:'It asks you to scan a QR code. It’s a hidden link, you can’t see where it goes until you open it.'},
  {all:[/telegram|whats?app/i,/saw you|like you|your (?:profile|photo|picture)|beautiful|handsome|\bdear\b|honey|date\b/i],lvl:'a',p:4,t:'Someone you don’t know wants to move you to another app to chat. Many romance and investment scams start like this.'},
- {all:[/\b(?:send|lend|transfer|help|pay|need|borrow|wire|deposit)\b/i,/zelle|venmo|cash ?app|bank transfer|wire transfer|\bmoney\b|[$£€]\s?\d|\d\s?(?:dollars|pounds|euros|bucks|quid)\b|western union|moneygram/i],lvl:'a',p:3,t:'It asks for money. If you’re not sure who it is, call them on their usual number before paying.'}
+ {all:[/\b(?:send|lend|transfer|help|pay|need|borrow|wire|deposit)\b/i,/zelle|venmo|cash ?app|bank transfer|wire transfer|\bmoney\b|[$£€]\s?\d|\d\s?(?:dollars|pounds|euros|bucks|quid)\b|western union|moneygram/i],f:'d',lvl:'a',p:3,t:'It asks for money. If you’re not sure who it is, call them on their usual number before paying.'}
 ];
 /* Turns xn--... into the letters you would see */
 const puny=l=>{if(!/^xn--/.test(l))return l;try{let i=0,n=128,b=72;const t=l.slice(4),c=t.lastIndexOf('-'),o=c>0?[...t.slice(0,c)].map(x=>x.charCodeAt(0)):[];
@@ -440,11 +454,11 @@ const WHO=[
  ['your boss or a supplier',/\b(?:CEO|director|your boss|supplier|accounts department)\b/i],
  ['a delivery company',/courier|delivery (?:company|driver)|\busps\b|\bups\b|\bdhl\b|fedex|royal mail|\bevri\b/i]];
 const ASK=[
- ['a code or password',3,/(?:tell|give|send|forward|read|share|confirm|need|enter|text|reply with|provide)\w*[^.\n]{0,50}\b(?:codes?|passwords?|passcode|PIN|\d[- ]digits?)\b/i],
+ ['a code or password',3,/(?:tell|give|send|forward|read|share|confirm|need|enter|text|reply with|provide)\w*[^.\n]{0,50}\b(?:codes?|passwords?|passcode|PIN|\d+[- ]digits?|(?:\d+|three|four|six|sixteen) (?:numbers|digits))\b/i],
  ['to move your money',3,/(?:transfer|move|withdraw|protect|take out)\w*[^.\n]{0,40}\b(?:your (?:money|savings|balance|funds)|the money|all your)\b/i],
  ['to let them control your device',3,/anydesk|teamviewer|rustdesk|remote access|control (?:of )?your (?:computer|phone|screen)|share your screen/i],
  ['to install something',2,/(?:install|download)\w*[^.\n]{0,40}\b(?:app|application|program|software)\b/i],
- ['your ID, account or card',2,/(?:tell|give|send|confirm|verify|need|enter|reply with|provide|update)\w*[^.\n]{0,50}\b(?:SSN|social security|passport|card (?:details|number)|bank details|account number|sort code|selfie|driving licence|driver.s license)\b/i],
+ ['your ID, account or card',2,/(?:tell|give|send|confirm|verify|need|enter|reply with|provide|update)\w*[^.\n]{0,50}\b(?:SSN|social security|passport|card (?:details|number)|bank details|account number|sort code|selfie|ID photo|photo of your ID|driving licence|driver.s license)\b/i],
  ['for money',2,/\b(?:send|lend|transfer|pay|wire|need|deposit|help|borrow)\b[^.\n]{0,50}(?:zelle|venmo|bank transfer|\bmoney\b|[$£€]\s?\d|\d\s?(?:dollars|pounds|euros|quid)|gift cards?|\bcash\b|\bbail\b)/i],
  ['you to call a number they give you',1,/\b(?:call|ring|phone|contact)\b[^\n]{0,60}(?:\+?\d[\d\s().-]{7,}\d|this number)/i]];
 const PUSH=[
@@ -454,7 +468,7 @@ const PUSH=[
  ['dangles a bait',/prize|gift|free\b|refund|rebate|compensation|profits|discount|pay you back/i]];
 const NORM=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/0/g,'o').replace(/1/g,'l').replace(/3/g,'e').replace(/4/g,'a').replace(/5/g,'s').replace(/rn/g,'m').replace(/vv/g,'w');
 const lev=(a,b)=>{const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]};
-const reg=h=>{const l=h.split('.');const n=/^(?:gob|gov|com|org|edu|co|net|ac|pp|in)$/.test(l[l.length-2]||'')&&l.length>2?3:2;return l.slice(-n).join('.')};
+const reg=h=>{const l=h.split('.');const n=(/^(?:gob|gov|com|org|edu|co|net|ac|pp|in)$/.test(l[l.length-2]||'')||/(?:^|\.)(?:(?:mil|nom|or|go|ne|gouv|sch)\.[a-z]{2}|(?:my|biz|web)\.id|(?:me|ltd|plc|nhs)\.uk|eu\.org)$/.test(h))&&l.length>2?3:2;return l.slice(-n).join('.')};
 const officialOf=r=>Object.keys(OFF).find(k=>OFF[k].includes(r));
 /* Undoes tricks that hide text: invisible letters, split domains and spelled-out words */
 const HID=/([\p{L}\d.])[​-‍⁠﻿­]+(?=[\p{L}\d.])/gu;
@@ -493,7 +507,8 @@ const MAXT=12000;
 function analyze(raw){
   const text=clean(raw.slice(0,MAXT).normalize('NFC'));
   const calm=text.replace(/wi-?fi (?:password|code|key)/gi,x=>' '.repeat(x.length)).replace(/\bi(?:.ll| will| can) (?:send|pay|transfer)(?: you)?(?: back)?/gi,x=>' '.repeat(x.length));
-  const marks=[],reasons=[];let pts=0;const add=(lvl,p,t)=>{reasons.push({lvl,t});pts+=p};
+  const marks=[],reasons=[];/* Signals that say the same thing count once. d is money, p is pressure */
+  let pts=0;const fam={d:0,p:0};const add=(lvl,p,t,f)=>{reasons.push({lvl,t});if(f)fam[f]=Math.max(fam[f],p);else pts+=p};
   for(const t of tricks(raw))add('r',t.startsWith('It mixes')?6:4,t);
   const urls=[],spans=[];
   const webs=[...text.matchAll(/(?:https?:\/\/|www\.)[^\s<>"']+|\b[a-z0-9-]+(?:\.[a-z0-9-]+)+\/[^\s<>"']*/gi)].map(m=>[m.index,m.index+m[0].length]);
@@ -535,13 +550,13 @@ function analyze(raw){
     if(u.http)add('a',1,'It uses http rather than https.');
   }
   for(const f of NEWF){const lo=text.toLowerCase();let i=lo.indexOf(f.q),hit=false;while(i>=0){hit=true;marks.push({s:i,e:i+f.q.length,c:'r'});i=lo.indexOf(f.q,i+f.q.length)}if(hit){add('r',5,f.why);strong=true}}
-  for(const s of SIG){if(s.skip&&s.skip.test(text)&&!urls.length)continue;let hit=false;for(const m of calm.matchAll(s.re)){hit=true;marks.push({s:m.index,e:m.index+m[0].length,c:s.lvl})}if(hit)add(s.lvl,s.p,s.t)}
-  {const odd=urls.some(u=>!u.mail&&!officialOf(u.reg)&&!isSafe(u.reg));for(const c of COMBO){if(c.url&&!odd)continue;if(c.all.some(re=>!re.test(bare))||(c.no&&c.no.test(bare)))continue;for(const re of c.all){const m=re.exec(text);if(m)marks.push({s:m.index,e:m.index+m[0].length,c:c.lvl})}add(c.lvl,c.p,c.t)}}
+  for(const s of SIG){if(s.skip&&s.skip.test(text)&&!urls.length)continue;let hit=false;for(const m of calm.matchAll(s.re)){hit=true;marks.push({s:m.index,e:m.index+m[0].length,c:s.lvl})}if(hit)add(s.lvl,s.p,s.t,s.f)}
+  {const odd=urls.some(u=>!u.mail&&!officialOf(u.reg)&&!isSafe(u.reg));for(const c of COMBO){if(c.url&&!odd)continue;if(c.all.some(re=>!re.test(bare))||(c.no&&c.no.test(bare)))continue;for(const re of c.all){const m=re.exec(text);if(m)marks.push({s:m.index,e:m.index+m[0].length,c:c.lvl})}add(c.lvl,c.p,c.t,c.f)}}
   {const g=bare.replace(/[^.\n!?]*(?:don.t|do not|never|will not|won.t) (?:ever )?(?:share|give|send|tell|ask|forward|provide)[^.\n!?]*/gi,m=>/tell (?:mum|mom|dad|any(?:one|body) about)/i.test(m)?m:' ');
    const who=WHO.find(x=>x[1].test(bare)),ask=ASK.filter(x=>x[2].test(g)).sort((a,b)=>b[1]-a[1])[0],push=PUSH.filter(x=>x[1].test(bare));
    if(ask){const w=ask[1],n=(who?1:0)+Math.min(2,push.length);const p=w===3?(n?7:4):w===2?(who&&push.length?6:n?4:0):(who&&push.length?4:0);
      if(p){const m=ask[2].exec(text);if(m)marks.push({s:m.index,e:m.index+m[0].length,c:p>5?'r':'a'});
-       add(p>5?'r':'a',p,(who?'It speaks for '+who[0]+' and asks ':'It asks ')+(/^(?:to|for|you) /.test(ask[0])?(ask[0].startsWith('to ')?'you '+ask[0]:ask[0]):'for '+ask[0])+(push.length?'. It also '+push.slice(0,2).map(x=>x[0]).join(' and '):'')+'. That mix is behind almost every scam. Stop and check for yourself using a number or app you already know.')}}}
+       add(p>5?'r':'a',p,(who?'It speaks for '+who[0]+' and asks ':'It asks ')+(/^(?:to|for|you) /.test(ask[0])?(ask[0].startsWith('to ')?'you '+ask[0]:ask[0]):'for '+ask[0])+(push.length?'. It also '+push.slice(0,2).map(x=>x[0]).join(' and '):'')+'. That mix is behind almost every scam. Stop and check for yourself using a number or app you already know.',ask[0]==='for money'&&!who?'d':'')}}}
   if(/tap|click|visit|go to|log ?in/i.test(text)&&urls.length)pts+=1;
   {const bk=/reservation|booking|\bstay\b|\bhotel|apartment|check-?in|\bguest|airbnb|reserva|alojamiento/i;
    const pay=/\bcard\b|payment|\bpay\b|charge|billing|tarjeta|\bpago\b/i;
@@ -553,6 +568,8 @@ function analyze(raw){
   for(const m of text.matchAll(/\b(?:(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-Z0-9]{10,30}|\d{18,34})\b/g)){if(!seen.has(m[0])){seen.add(m[0]);trk.push({n:m[0],k:''})}}
   for(const m of text.matchAll(/(?:tracking|shipment|parcel|package|waybill|suivi|colis|seguimiento)[^\d\n]{0,25}(\d{9,22})\b/gi)){if(!seen.has(m[1])){seen.add(m[1]);trk.push({n:m[1],k:''})}}
   if(trk.length)add('n',1,'It’s a delivery notice with a tracking number, the most common hook. If you are expecting something, make sure the number matches the one the shop gave you, and look it up yourself on the official site.');
+  if(urls.some(u=>!u.mail&&!officialOf(u.reg)))pts+=(fam.d+fam.p)/2;
+  pts=pts?pts+fam.d+fam.p:Math.min(5,fam.d+fam.p);
   const v=!text.trim()?'':(strong||pts>=6)?'r':pts>=3?'a':'g';
   return {v,pts,reasons,marks,trk,mentioned,text};
 }
@@ -569,18 +586,27 @@ function loadLists(){if(listsState)return;listsState='loading';
   fetch('../listas/dominios.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.d)||j.d.length<100)throw 0;BAD=new Set(j.d);listsDate=String(j.actualizado||'');listsState='ok';again()}).catch(()=>{listsState='fail';again()});
   fetch('../listas/timos-nuevos.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(tx=>{for(const l of tx.split(/\r?\n/)){const m=l.match(/^\s*(dominio|frase)\s*:\s*(.+)$/i);if(!m)continue;if(m[1].toLowerCase()==='dominio'){const d=m[2].trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[\/\s]/)[0];if(/^[a-z0-9.-]+\.[a-z0-9-]{2,}$/.test(d))NEWD.push(d)}else{const [q,why]=m[2].split('|');if(q&&q.trim().split(/\s+/).length>=4)NEWF.push({q:q.trim().toLowerCase(),why:(why||'').trim()||'It contains a phrase from a scam reported to us.'})}}again()}).catch(()=>{});
 }
+/* The person who got the message knows what the text can’t say. Their answers change the result and never leave the device */
+const YOU={r:['Treat it as a scam','Don’t reply, don’t pay and don’t give anything.','From what you ticked, it has the shape of a scam even if the text looks normal. If you think it could be true, call a number you already have, never the one in the message.'],a:['Be careful','Check it before you do anything.','From what you ticked, don’t do anything until you’ve spoken to that person or company on a number you already have.']};
+let ans=new Set(),ansT='';
+function you(){const h=k=>ans.has(k);if(!ans.size)return '';return (h('p')&&ans.size>1)||(h('d')&&(h('s')||h('o')))||(h('s')&&h('o'))?'r':'a'}
+$('ask').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const k=b.dataset.q;if(ans.has(k))ans.delete(k);else ans.add(k);render()});
 function render(){
   let text=$('msg').value;if(text.trim()&&/[a-z0-9-]\.[a-z]{2,}|@/i.test(text))loadLists();const R=analyze(text);
+  if(text!==ansT){ans.clear();ansT=text}
+  const quiet=R.v==='g',mine=quiet?you():'';$('ask').hidden=!quiet;for(const b of $('ask').querySelectorAll('[data-q]'))b.setAttribute('aria-pressed',String(ans.has(b.dataset.q)));
+  const noUrl=!R.marks.some(m=>m.u);
+  if(mine){R.v=mine;R.reasons.push({lvl:mine,t:YOU[mine][2]})}
   text=R.text;
   const ms=R.marks.filter(m=>m.c).sort((a,b)=>a.s-b.s||b.e-a.e);let html='',pos=0;
   for(const m of ms){if(m.s<pos)continue;html+=esc(text.slice(pos,m.s))+'<mark class="'+m.c+'">'+esc(text.slice(m.s,m.e))+'</mark>';pos=m.e}
   html+=esc(text.slice(pos));$('out').innerHTML=text.trim()?html:'';
-  $('stamp').innerHTML=R.v?'<div class="stamp '+R.v+'" role="status"><b>'+VERD[R.v][0]+'</b><span>'+VERD[R.v][1]+'</span></div>':'';
+  const V=mine?YOU[mine]:R.v==='g'&&noUrl?['We can’t tell','Answer the questions below and we’ll tell you.']:VERD[R.v]||[];
+  $('stamp').innerHTML=R.v?'<div class="stamp '+R.v+'" role="status"><b>'+V[0]+'</b><span>'+V[1]+'</span></div>':'';
   const order={r:0,a:1,g:2,n:3};
   const rs=R.reasons.slice().sort((a,b)=>order[a.lvl]-order[b.lvl]);
   $('whyT').textContent=R.v?'Why':'Paste a message to start';
   $('why').innerHTML=R.v?(rs.length?rs:[{lvl:'g',t:'We found no odd links and no requests for money or details.'}]).map(r=>'<li class="'+r.lvl+'"><i></i><span>'+esc(r.t)+'</span></li>').join(''):'<li><i></i><span>Copy the whole message, link included, and paste it in the box.</span></li>';
-  if(R.v==='g')$('why').innerHTML+='<li class="a"><i></i><span><b>Ask yourself this.</b> Does it ask for money, a code, your details or to keep a secret? Is it from someone you don’t know? If so, treat it as a scam even if nothing shows up here.</span></li>';
   if(R.v&&R.marks.some(m=>m.u)){const old=listsState==='ok'&&!(Date.now()-Date.parse(listsDate)<7*864e5);
     if(listsState==='fail'||old)$('why').innerHTML+='<li class="a"><i></i><span>'+(old?'Our lists of phishing sites haven’t been updated for over a week.':'We couldn’t check the lists of phishing sites just now.')+' The link may be bad even if we don’t flag it.</span></li>'}
   if($('msg').value.length>MAXT)$('why').innerHTML+='<li class="a"><i></i><span>The text is very long and we only checked the beginning. Paste the part that looks suspicious.</span></li>';
