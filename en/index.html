@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uyQDGTZxCwEUyCIqLMenSZEvnbdBz5pyygrKW72QwK4=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T8964Ozx/ZmfT4jS54zM18C7VZaLiF5Fq+eADOuwIpI=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is it a scam? Free checker for fake texts, WhatsApps and emails</title>
@@ -144,7 +144,7 @@ mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
 .stamp b{display:block;font-size:clamp(28px,5vw,40px)}
 .stamp span{display:block;font-size:15px;font-weight:600;margin-top:6px;font-family:Inter,sans-serif}
 .stamp.r{color:var(--red)}.stamp.a{color:var(--amber)}.stamp.g{color:var(--soft)}
-.ask{margin-top:18px;border:1.5px solid var(--line);border-radius:12px;padding:14px;background:var(--panel)}.ask p{margin:0 0 10px;font-weight:600}.ask div{display:grid;gap:8px}.ask button{width:100%;text-align:left;font-size:16px;line-height:1.3;font-weight:500;padding:11px 14px;border-color:var(--line)}.ask button::before{content:'☐';margin-right:10px}.ask button[aria-pressed=true]{border-color:var(--ink);font-weight:700}.ask button[aria-pressed=true]::before{content:'☑'}
+.ask{margin-top:18px;border:1.5px solid var(--line);border-radius:12px;padding:14px;background:var(--panel)}.ask p{margin:0 0 10px;font-weight:600}.ask .fin{margin:12px 0 0;font-weight:400}.ask div{display:grid;gap:8px}.ask button{width:100%;text-align:left;font-size:16px;line-height:1.3;font-weight:500;padding:11px 14px;border-color:var(--line)}.ask button::before{content:'☐';margin-right:10px}.ask button[aria-pressed=true]{border-color:var(--ink);font-weight:700}.ask button[aria-pressed=true]::before{content:'☑'}
 @keyframes hit{from{transform:rotate(-4deg) scale(1.6);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}
 .why h2{font-size:24px;margin-bottom:12px}
 .why ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -177,7 +177,7 @@ mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
       <div class="view">
         <div class="phone" id="out" aria-live="polite"></div>
         <div id="stamp"></div>
-        <div class="ask" id="ask" hidden><p>We see no signs in the text, but you know more than we do. Tick what applies.</p><div><button type="button" data-q="p" aria-pressed="false">It asks for money, a code, my details or to install something</button><button type="button" data-q="d" aria-pressed="false">I’m not sure who it is, or it’s from a new number</button><button type="button" data-q="s" aria-pressed="false">It rushes me, scares me or asks me to keep it quiet</button><button type="button" data-q="o" aria-pressed="false">It offers money, a prize, a job or affection out of the blue</button></div></div>
+        <div class="ask" id="ask" hidden><p>We see no signs in the text, but you know more than we do. Tick what applies.</p><div><button type="button" data-q="p" aria-pressed="false">It asks for money, a code, my details or to install something</button><button type="button" data-q="d" aria-pressed="false">I’m not sure who it is, or it’s from a new number</button><button type="button" data-q="s" aria-pressed="false">It rushes me, scares me or asks me to keep it quiet</button><button type="button" data-q="o" aria-pressed="false">It offers money, a prize, a job or affection out of the blue</button></div><p class="fin">If nothing applies, that doesn’t make it safe. If in doubt, don’t reply and ask someone you trust.</p></div>
       </div>
     </section>
     <section class="card why" aria-label="Result">
@@ -424,6 +424,7 @@ const COMBO=[
  {all:[/donat|relief|charity|\bfund/i,/bitcoin|crypto|wallet/i],lvl:'r',p:6,t:'It asks for donations in crypto. If you want to help, open the site of a charity you know.'},
  {all:[/(?:use|rent|lend|borrow)\w* your (?:bank )?account|your account to/i,/receiv|payments|money/i,/commission|\d\s?%|you keep/i],lvl:'r',p:7,t:'It wants to use your account to move money. It’s money laundering and you’d be responsible.'},
  {all:[/case|warrant|investigat/i,/laundering|crime|in your name|against you/i,/don.t (?:tell|talk|discuss)|do not (?:tell|talk|discuss)|confidential|secret/i],lvl:'r',p:7,t:'It says you’re being investigated and must tell nobody. The police and courts don’t do that. Hang up and tell someone.'},
+ {all:[/\b(?:i.m|i am|this is|we are|we.re|calling|writing)\b[^.\n]{0,40}\b(?:chase|hsbc|barclays|lloyds|natwest|wells fargo|bank of america|citi|your bank|the bank|police|FBI|IRS|HMRC|social security|microsoft|amazon|paypal|fraud team)\b/i,/\b(?:talk|speak)\b|available|a (?:moment|minute)|when (?:can|are) you|what time|contact/i],lvl:'a',p:4,t:'It says it’s from a bank, the police or a well-known company and wants to talk to you. Many scams start like this, asking for nothing yet. Don’t carry on here, call the official number yourself and ask.'},
  {all:[/(?:can.t|cannot|can not) (?:talk|speak|call)|don.t call me/i,/\bi need\b|help me|\bfavou?r\b/i],lvl:'a',p:4,t:'It asks for something and says they can’t talk on the phone. It’s an excuse so you don’t notice the voice. Call their usual number.'},
  {all:[/(?:my|lost my|stole my|locked out of my)\b[^.\n]{0,15}(?:account|card|wallet|phone)[^.\n]{0,20}(?:blocked|locked|stolen|hacked|lost)|(?:lost|stole|locked out of) my (?:account|card|wallet|phone)/i,/need you to|a favou?r|\blend\b|borrow/i],lvl:'a',p:4,t:'It says they’ve lost access to something and asks you for a favour. Before helping, call that person on their usual number.'},
  {all:[/tech(?:nical)? support|support team|customer (?:service|support)|department|your bank/i,/problem|issue|\berror\b|activity/i,/(?:check|verify|confirm|validate|review)[^.\n]{0,20}(?:details|information|identity|account)/i],lvl:'a',p:5,t:'It says there’s a problem and wants to check your details. It’s the most common way to get them. Don’t reply, open the official app yourself.'},
@@ -593,6 +594,7 @@ function you(){const h=k=>ans.has(k);if(!ans.size)return '';return (h('p')&&ans.
 $('ask').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const k=b.dataset.q;if(ans.has(k))ans.delete(k);else ans.add(k);render()});
 function render(){
   let text=$('msg').value;if(text.trim()&&/[a-z0-9-]\.[a-z]{2,}|@/i.test(text))loadLists();const R=analyze(text);
+  const cut=text.length>MAXT;
   if(text!==ansT){ans.clear();ansT=text}
   const quiet=R.v==='g',mine=quiet?you():'';$('ask').hidden=!quiet;for(const b of $('ask').querySelectorAll('[data-q]'))b.setAttribute('aria-pressed',String(ans.has(b.dataset.q)));
   const noUrl=!R.marks.some(m=>m.u);
@@ -601,7 +603,7 @@ function render(){
   const ms=R.marks.filter(m=>m.c).sort((a,b)=>a.s-b.s||b.e-a.e);let html='',pos=0;
   for(const m of ms){if(m.s<pos)continue;html+=esc(text.slice(pos,m.s))+'<mark class="'+m.c+'">'+esc(text.slice(m.s,m.e))+'</mark>';pos=m.e}
   html+=esc(text.slice(pos));$('out').innerHTML=text.trim()?html:'';
-  const V=mine?YOU[mine]:R.v==='g'&&noUrl?['We can’t tell','Answer the questions below and we’ll tell you.']:VERD[R.v]||[];
+  const V=mine?YOU[mine]:cut&&R.v==='g'?['We haven’t seen all of it','It’s very long. Paste only the part that worries you.']:R.v==='g'&&noUrl?['We can’t tell','Answer the questions below and we’ll tell you.']:VERD[R.v]||[];
   $('stamp').innerHTML=R.v?'<div class="stamp '+R.v+'" role="status"><b>'+V[0]+'</b><span>'+V[1]+'</span></div>':'';
   const order={r:0,a:1,g:2,n:3};
   const rs=R.reasons.slice().sort((a,b)=>order[a.lvl]-order[b.lvl]);
