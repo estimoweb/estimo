@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HO3X0HS5oUpIRIxGkNTnabSa2MLxbISEvmOxmXp7AY0=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QAHd/rvP9f+MbpmsLzQrnKPjNOcE2BLL0kjzIHTOT4Y=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is it a scam? Free checker for fake texts, WhatsApps and emails</title>
@@ -196,7 +196,7 @@ mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
     <h2>Even if they know your name and booking, it can be a scam</h2>
     <p class="gold"><b>Golden rule: don’t enter your card in a link sent by WhatsApp, text, email or the app’s own chat. Booking says it never asks for card details that way.</b></p>
     <div class="box"><h3>What happened?</h3>
-      <p>On 13 April 2026, Booking.com confirmed that someone had accessed booking data of some of its customers without permission: name, email, phone, address and stay details. The company says bank details and passwords were not affected, and it reset booking PINs as a precaution. It has not said how many people were affected or how the access happened.</p>
+      <p>On 13 April 2026, Booking.com confirmed that someone had accessed booking data of some of its customers without permission: name, email, phone and stay details. The company says bank details, passwords and home addresses were not affected, and it reset booking PINs as a precaution. It has not said how many people were affected or how the access happened.</p>
       <p>Since then, scammers have used this data to contact guests pretending to be their hotel or apartment, by WhatsApp, text or email. INCIBE, Spain’s national cybersecurity institute, has issued several alerts about these campaigns in Spain and across Europe. Because the message includes your real name and dates, it’s very easy to believe. And the same trick can come with any platform.</p>
       <p class="src">Sources: <a href="https://www.incibe.es/en/incibe-cert/publications/cybersecurity-highlights/detection-unauthorized-access-booking-user-data" rel="noopener noreferrer">INCIBE-CERT, May 2026</a> · <a href="https://www.incibe.es/ciudadania/avisos/suplantan-hoteles-traves-de-whatsapp-y-otros-medios-para-solicitar-la" rel="noopener noreferrer">INCIBE alert, July 2026 (Spanish)</a> · Booking.com statement, April 2026.</p></div>
     <div class="box"><h3>What they look like</h3>
@@ -478,13 +478,20 @@ const lev=(a,b)=>{const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;
 const reg=h=>{const l=h.split('.');const n=(/^(?:gob|gov|com|org|edu|co|net|ac|pp|in)$/.test(l[l.length-2]||'')||/(?:^|\.)(?:(?:mil|nom|or|go|ne|gouv|sch)\.[a-z]{2}|(?:my|biz|web)\.id|(?:me|ltd|plc|nhs)\.uk|eu\.org)$/.test(h))&&l.length>2?3:2;return l.slice(-n).join('.')};
 const officialOf=r=>Object.keys(OFF).find(k=>OFF[k].includes(r));
 /* Undoes tricks that hide text: invisible letters, split domains and spelled-out words */
-const HID=/([\p{L}\d.])[​-‍⁠﻿­]+(?=[\p{L}\d.])/gu;
+/* Characters you can’t see. Emojis use some of them, so those are kept */
+const INV='[\\p{Default_Ignorable_Code_Point}\\p{Cf}\\u2800]';
+const HID=new RegExp('([\\p{Script=Latin}\\p{Script=Greek}\\p{Script=Cyrillic}\\d.])'+INV+'+(?=[\\p{Script=Latin}\\p{Script=Greek}\\p{Script=Cyrillic}\\d.])','gu');
+const INVX=new RegExp('(\\p{Extended_Pictographic}\\p{Emoji_Modifier}?[\\ufe0f\\u200d]+)|([0-9#*]\\ufe0f?\\u20e3)|'+INV+'+','gu');
+const noInv=x=>x.replace(INVX,(m,a,b)=>a||b||(/[⠀ㅤﾠ]/.test(m)?' ':''));
+/* Decorative letters, like fake bold or circled ones, turned into normal ones */
+const DECO=/[\u{1d400}-\u{1d7ff}！-～Ⓐ-ⓩ\u{1f130}-\u{1f149}]/gu,SMALL='ᴀʙᴄᴅᴇғɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ';
+const noDeco=x=>x.replace(DECO,c=>c.normalize('NFKC')).replace(/[ᴀʙᴄᴅᴇғɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡʏᴢ]/g,c=>String.fromCharCode(97+[...SMALL].indexOf(c)));
 const SPLIT=/([a-z0-9-])(?:\s?\[\.\]\s?|\s?\(\.\)\s?|\s\.\s)(?=(?:[a-z0-9-]+\.)*(?:com|net|org|es|info|top|xyz|online|site|shop|app|io|eu|me|click|live)\b)/gi;
 const SPELL=/(^|[^\p{L}\d])(\p{L}(?: \p{L}){4,})(?![\p{L}\d])/gu;
 const WDOT=/([a-z0-9-])[\u3002\uff0e\uff61](?=[a-z0-9-])/gi;
-const clean=x=>x.replace(HID,'$1').replace(WDOT,'$1.').replace(/[​⁠﻿­]/g,'').replace(/\bhxxp/gi,'http').replace(SPLIT,'$1.').replace(SPELL,(m,a,b)=>a+b.replace(/ /g,''));
+const clean=x=>noDeco(noInv(x)).replace(WDOT,'$1.').replace(/\bhxxp/gi,'http').replace(SPLIT,'$1.').replace(SPELL,(m,a,b)=>a+b.replace(/ /g,''));
 const MIX=/[a-z][\u0400-\u04ff\u0391-\u039b\u039d-\u03a8\u03b1-\u03bb\u03bd-\u03c8]|[\u0400-\u04ff\u0391-\u039b\u039d-\u03a8\u03b1-\u03bb\u03bd-\u03c8][a-z]|[\u0400-\u04ff]\.(?:com|es|net|org|info|eu|top|app|online)\b/i;
-const tricks=x=>{const o=[];if(MIX.test(x))o.push('It mixes in look-alike letters from another alphabet, such as a Russian а instead of an a. It’s a trick to imitate real companies and websites.');if(x.search(HID)>=0)o.push('It has invisible letters hidden inside words. They’re used to get past anti-fraud filters.');const y=x.replace(HID,'$1');if(y.search(SPLIT)>=0||y.search(WDOT)>=0||/\bhxxp/i.test(y))o.push('The web address is split or disguised so it isn’t recognised as a link.');if(y.search(SPELL)>=0)o.push('It spaces out the letters of some words to get past anti-fraud filters.');return o};
+const tricks=x=>{const o=[];if(MIX.test(x))o.push('It mixes in look-alike letters from another alphabet, such as a Russian а instead of an a. It’s a trick to imitate real companies and websites.');if(x.search(HID)>=0)o.push('It has invisible letters hidden inside words. They’re used to get past anti-fraud filters.');if(/[\u202d\u202e]/.test(x))o.push('It has an invisible character that flips the text. It’s used to make a fake address look like another one.');const y=noInv(x);if(y.search(SPLIT)>=0||y.search(WDOT)>=0||/\bhxxp/i.test(y))o.push('The web address is split or disguised so it isn’t recognised as a link.');if(y.search(SPELL)>=0)o.push('It spaces out the letters of some words to get past anti-fraud filters.');return o};
 /* Well-known services where anyone can host a form or a file */
 const HOSTED=/^(?:https?:\/\/)?(?:www\.)?(?:docs\.google\.[a-z]+\/forms|forms\.gle|sites\.google\.com|script\.google\.com|drive\.google\.com|docs\.google\.com|google\.[a-z.]+\/(?:url|amp)|forms\.office\.com|forms\.cloud\.microsoft|[a-z0-9-]+\.sharepoint\.com|1drv\.ms|onedrive\.live\.com|dropbox\.com|[a-z0-9-]+\.notion\.site|notion\.so|[a-z0-9-]+\.typeform\.com|[a-z0-9.-]*jotform\.com|canva\.(?:com|site)|[a-z0-9-]+\.my\.canva\.site|l\.facebook\.com|l\.instagram\.com|linktr\.ee|youtube\.com\/redirect)/i;
 function parseUrl(raw){
@@ -512,11 +519,12 @@ function lookalike(host,r){
 }
 const MAXT=12000;
 function analyze(raw){
-  const text=clean(raw.slice(0,MAXT).normalize('NFC'));
+  const text=clean(noInv(raw.slice(0,1e5)).slice(0,MAXT).normalize('NFC'));
   const calm=text.replace(/wi-?fi (?:password|code|key)/gi,x=>' '.repeat(x.length)).replace(/\bi(?:.ll| will| can) (?:send|pay|transfer)(?: you)?(?: back)?/gi,x=>' '.repeat(x.length));
   const marks=[],reasons=[];/* Signals that say the same thing count once. d is money, p is pressure */
   let pts=0;const fam={d:0,p:0};const add=(lvl,p,t,f)=>{reasons.push({lvl,t});if(f)fam[f]=Math.max(fam[f],p);else pts+=p};
-  for(const t of tricks(raw))add('r',t.startsWith('It mixes')?6:4,t);
+  for(const t of tricks(raw.slice(0,1e5)))add('r',t.startsWith('It mixes')||t.startsWith('It has an invisible character that')?6:4,t);
+  if((noInv(raw.slice(0,1e5)).match(/[\u{1d400}-\u{1d7ff}\uff21-\uff5a\u24b6-\u24e9\u{1f130}-\u{1f149}ᴀʙᴄᴅᴇɢʜᴊᴋʟᴍɴᴏᴘʀᴛᴜᴠᴡʏᴢ]/gu)||[]).length>5)add('a',2,'It uses decorative letters instead of normal ones. Sometimes it’s just style, but it’s also used to get past filters.');
   const urls=[],spans=[];
   const webs=[...text.matchAll(/(?:https?:\/\/|www\.)[^\s<>"']+|\b[a-z0-9-]+(?:\.[a-z0-9-]+)+\/[^\s<>"']*/gi)].map(m=>[m.index,m.index+m[0].length]);
   for(const m of text.matchAll(EMRE)){const s=m.index+m[1].length;if(webs.some(([a,b])=>s>=a&&s<b))continue;const host=m[3].toLowerCase(),ds=s+m[2].length-m[3].length;spans.push([s,s+m[2].length]);const u={raw:m[3],host,at:false,http:false,reg:reg(host),mail:true};urls.push(u);marks.push({s:ds,e:ds+m[3].length,c:'a',u})}
@@ -594,7 +602,11 @@ let lstT=0;
 function loadLists(){if(listsState&&!(listsState==='fail'&&Date.now()-lstT>5000))return;listsState='loading';
   const again=()=>{if($('msg').value.trim())render();showLst()};
   fetch('../listas/dominios.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.d)||j.d.length<100)throw 0;BAD=new Set(j.d);listsDate=String(j.actualizado||'');listsState='ok';again()}).catch(()=>{listsState='fail';lstT=Date.now();again()});
-  fetch('../listas/timos-nuevos.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(tx=>{NEWD.length=0;NEWF.length=0;for(const l of tx.split(/\r?\n/)){const m=l.match(/^\s*(dominio|frase)\s*:\s*(.+)$/i);if(!m)continue;if(m[1].toLowerCase()==='dominio'){const d=m[2].trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[\/\s]/)[0];if(/^[a-z0-9.-]+\.[a-z0-9-]{2,}$/.test(d))NEWD.push(d)}else{const [q,why]=m[2].split('|');if(q&&q.trim().split(/\s+/).length>=4)NEWF.push({q:q.trim().toLowerCase(),why:(why||'').trim()||'It contains a phrase from a scam reported to us.'})}}again()}).catch(()=>{});
+}
+/* Our own list of new scams. It’s tiny and has phrases too, so it always loads, even with no link */
+let newSt='',newT=0;
+function loadNew(){if(newSt==='ok'||newSt==='loading'||(newSt==='fail'&&Date.now()-newT<5000))return;newSt='loading';
+  fetch('../listas/timos-nuevos.txt',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(tx=>{NEWD.length=0;NEWF.length=0;for(const l of tx.split(/\r?\n/)){const m=l.match(/^\s*(dominio|frase)\s*:\s*(.+)$/i);if(!m)continue;if(m[1].toLowerCase()==='dominio'){const d=m[2].trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[\/\s]/)[0];if(/^[a-z0-9.-]+\.[a-z0-9-]{2,}$/.test(d))NEWD.push(d)}else{const [q,why]=m[2].split('|');if(q&&q.trim().split(/\s+/).length>=4)NEWF.push({q:q.trim().toLowerCase(),why:(why||'').trim()||'It contains a phrase from a scam reported to us.'})}}newSt='ok';if((NEWD.length||NEWF.length)&&$('msg').value.trim())render()}).catch(()=>{newSt='fail';newT=Date.now()});
 }
 /* The person who got the message knows what the text can’t say. Their answers change the result and never leave the device */
 const YOU={r:['Treat it as a scam','Don’t reply, don’t pay and don’t give anything.','From what you ticked, it has the shape of a scam even if the text looks normal. If you think it could be true, call a number you already have, never the one in the message.'],a:['Be careful','Check it before you do anything.','From what you ticked, don’t do anything until you’ve spoken to that person or company on a number you already have.']};
@@ -602,8 +614,8 @@ let ans=new Set(),ansT='';
 function you(){const h=k=>ans.has(k);if(!ans.size)return '';return (h('p')&&ans.size>1)||(h('d')&&(h('s')||h('o')))||(h('s')&&h('o'))?'r':'a'}
 $('ask').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const k=b.dataset.q;if(ans.has(k))ans.delete(k);else ans.add(k);render()});
 function render(){
-  let text=$('msg').value;if(text.trim()&&/[a-z0-9-]\.[a-z]{2,}|@/i.test(text))loadLists();const R=analyze(text);
-  const cut=text.length>MAXT;
+  let text=$('msg').value;if(text.trim())loadNew();if(text.trim()&&/[a-z0-9-]\.[a-z]{2,}|@/i.test(text))loadLists();const R=analyze(text);
+  const cut=text.length>1e5||noInv(text).length>MAXT;
   if(text!==ansT){ans.clear();ansT=text}
   const quiet=R.v==='g',mine=quiet?you():'';$('ask').hidden=!quiet;for(const b of $('ask').querySelectorAll('[data-q]'))b.setAttribute('aria-pressed',String(ans.has(b.dataset.q)));
   const noUrl=!R.marks.some(m=>m.u);
@@ -620,7 +632,7 @@ function render(){
   $('why').innerHTML=R.v?(rs.length?rs:[{lvl:'g',t:'We found no odd links and no requests for money or details.'}]).map(r=>'<li class="'+r.lvl+'"><i></i><span>'+esc(r.t)+'</span></li>').join(''):'<li><i></i><span>Copy the whole message, link included, and paste it in the box.</span></li>';
   if(R.v&&R.marks.some(m=>m.u)){const old=listsState==='ok'&&!(Date.now()-Date.parse(listsDate)<7*864e5);
     if(listsState==='fail'||old)$('why').innerHTML+='<li class="a"><i></i><span>'+(old?'Our lists of phishing sites haven’t been updated for over a week.':'We couldn’t check the lists of phishing sites just now.')+' The link may be bad even if we don’t flag it.</span></li>'}
-  if($('msg').value.length>MAXT)$('why').innerHTML+='<li class="a"><i></i><span>The text is very long and we only checked the beginning. Paste the part that looks suspicious.</span></li>';
+  if(cut)$('why').innerHTML+='<li class="a"><i></i><span>The text is very long and we only checked the beginning. Paste the part that looks suspicious.</span></li>';
   let ck='';
   if(R.trk.length){ck='<h3>Check it yourself, without their link</h3>'+R.trk.slice(0,3).map(t=>'<div class="trk"><code>'+esc(t.n)+'</code>'+(t.k==='correos'?'<a href="https://www.correos.es/es/es/herramientas/localizador/envios/detalle?tracking-number='+encodeURIComponent(t.n)+'" rel="noopener noreferrer">Search on Correos</a>':'<button type="button" data-copy="'+esc(t.n)+'">Copy number</button>')+'</div>').join('')+'<p class="small">'+(R.trk.some(t=>t.k==='correos')?'This button opens the official Correos site, not the link in the message. If it finds nothing, be suspicious.':'Copy the number and paste it on the official site of your delivery company, listed below.')+'</p>'}
   else if(R.mentioned.length){const k=R.mentioned[0];ck='<h3>Check it yourself, without their link</h3><p class="small">Type the official address of '+esc(NAME[k])+' yourself, <b>'+esc(OFF[k][0])+'</b>, or open their app.</p>'}
