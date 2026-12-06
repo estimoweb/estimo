@@ -172,3 +172,44 @@ T El curso te garantiza la plaza, hoy está a mitad de precio y se paga por aqu�
 T Para entregarte la mercancía perdida del aeropuerto, escoge una maleta y paga dos euros
 T Tu hijo me debe dinero y prefiero arreglarlo contigo antes que ir a buscarlo
 T Tengo tu conversación con esa chica y sé quién es tu pareja, tú verás cuánto vale
+# Publicidad y avisos normales, para que no confunda lo molesto con un timo
+N Este fin de semana tienes un 20 % de descuento en toda la tienda. Te esperamos
+N Nueva colección de invierno ya en tiendas y en la web. Ven a probártela
+N Estrena gafas por menos. Segundo par a mitad de precio hasta final de mes
+N Tenemos una oferta para nuevos clientes de fibra y móvil. Infórmate en cualquiera de nuestras tiendas
+N Somos una academia de inglés del barrio. Abrimos matrícula con la primera clase de prueba
+N Como socio del club tienes entrada reducida para el partido del domingo
+N Vuelven los jueves de dos por uno en el cine. Consulta la cartelera en taquilla
+N Tu supermercado cumple diez años y lo celebra con precios especiales toda la semana
+N Abrimos peluquería nueva en la avenida. Durante este mes el corte cuesta 12 euros
+N Con tu próxima compra superior a 40 euros te llevas una bolsa de tela
+N Suscríbete a nuestro boletín y recibe las novedades del museo cada mes
+N Si no quieres recibir más publicidad, dínoslo en tienda o responde BAJA
+N Cambia de compañía de luz cuando quieras. Puedes comparar tarifas en nuestra oficina de la plaza
+N Ofrecemos clases particulares de matemáticas a domicilio. Diez euros la hora
+N Limpiamos alfombras y sofás. Pida presupuesto sin compromiso en nuestro local
+N Empresa de reformas con veinte años de experiencia. Hacemos baños y cocinas, visitamos la obra antes de dar precio
+N Consulte las condiciones de la promoción en su tienda habitual
+N El seguro del hogar le puede salir más barato si lo junta con el del coche. Pregunte en su oficina
+N Su banco le ofrece un depósito nuevo. Puede consultar las condiciones con su gestor en la oficina
+N Hemos registrado una operación con su tarjeta. Puede ver los detalles en la aplicación de siempre
+N Tiene un movimiento nuevo en su cuenta. Entre en su aplicación habitual para consultarlo
+N Se ha añadido un documento a su buzón de la banca electrónica
+N Su extracto mensual ya está disponible en la aplicación del banco
+N Le informamos de un cambio en el contrato de su cuenta. Puede leerlo en la banca electrónica o en la oficina
+N Ha activado los avisos por SMS de su tarjeta. Si quiere quitarlos, hágalo desde la aplicación
+N Hemos recibido su transferencia. Ya está disponible en su cuenta
+N Su recibo ha sido devuelto a petición suya. Puede verlo en los movimientos de la cuenta
+N La compañía del agua le recuerda que puede dar la lectura del contador en la oficina o en su área de cliente
+N Su tarifa de móvil incluye ahora más gigas por el mismo precio
+N Ya puede descargar el certificado de retenciones desde su área personal
+N Hemos actualizado la política de privacidad. Puede consultarla cuando quiera en nuestra web
+N Gracias por contactar con nosotros. Un compañero revisará su consulta y le contestará en este mismo correo
+N Su opinión nos importa. Si lo desea, cuéntenos cómo fue su visita
+N Ha ganado 120 puntos con su compra. Puede usarlos en cualquier tienda
+N Su vale descuento de 5 euros caduca el domingo. Se aplica en caja al pasar la tarjeta de socio
+N Feliz cumpleaños de parte de todo el equipo. Tienes un café gratis en nuestra cafetería
+N El ayuntamiento abre el plazo para apuntarse a los cursos de informática para mayores
+N Se busca voluntariado para el comedor social. Reunión informativa el miércoles a las seis
+N Venta de lotería de la asociación de vecinos en el local, de lunes a viernes por la tarde
+N La farmacia de guardia de esta noche es la de la calle Real

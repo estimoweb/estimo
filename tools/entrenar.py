@@ -32,20 +32,23 @@ def rasgos(t):
             out[pre + k] = x / largo
     return out
 
-def datos():
-    casos = list({x['mensaje']: x for x in json.load(open('tools/casos.json', encoding='utf-8'))}.values())
+def datos(con_grupo=False):
+    # Las tandas que empiezan por "examen" no se usan nunca para aprender. Sirven para ponerle nota
+    casos = list({x['mensaje']: x for x in json.load(open('tools/casos.json', encoding='utf-8')) if not x['tanda'].startswith('examen')}.values())
     m = [x['mensaje'] for x in casos]
     y = [int(x['tipo'] == 'timo') for x in casos]
+    grupo = list(range(len(m)))
     for linea in open('tools/parejas.txt', encoding='utf-8'):
         if ' || ' in linea:
-            timo, normal = linea.strip().split(' || ')
-            m += [timo, normal]
+            grupo += [len(m)] * 2
+            m += linea.strip().split(' || ')
             y += [1, 0]
     for linea in open('tools/mas-mensajes.txt', encoding='utf-8'):
         if linea[:2] in ('N ', 'T '):
+            grupo.append(len(m))
             m.append(linea[2:].strip())
             y.append(int(linea[0] == 'T'))
-    return m, y
+    return (m, y, grupo) if con_grupo else (m, y)
 
 def main():
     import numpy as np
