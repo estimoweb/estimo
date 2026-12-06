@@ -1,0 +1,174 @@
+# Más mensajes para entrenar la IA. N es normal y T es timo.
+N El pan ha subido a un euro con veinte, ya no se puede ni desayunar
+N He ido al banco a ingresar el dinero de la rifa y había una cola enorme
+N Mi banco cierra la oficina del barrio, ahora tengo que ir hasta el centro
+N El banco me ha mandado una carta por lo de la hipoteca, luego la miramos juntos
+N Me llamaron del banco para ofrecerme un seguro y les colgué
+N Los del seguro me han llamado, que mañana viene el perito a ver la pared
+N Ha llamado la policía local por el ruido de anoche, ya está hablado
+N Ayer pusieron en las noticias lo de las estafas por teléfono, ten cuidado si te llaman
+N Me han intentado timar por WhatsApp diciendo que eran mi hija, ya los he bloqueado
+N Si te llaman del banco pidiendo claves no les hagas caso, a la vecina la engañaron
+N ¿Tienes cambio de cincuenta? Es para pagar al frutero
+N No llevo efectivo, ¿pagas tú el café y mañana invito yo?
+N Coge dinero de la cartera y paga al butanero cuando suba
+N He dejado veinte euros encima de la mesa para la merienda de los niños
+N Al final la cena salió a 23 por persona, qué barbaridad
+N Me ha costado 60 arreglar la persiana, pero ha quedado como nueva
+N El dentista me ha dado presupuesto y son casi mil euros, me lo voy a pensar
+N La matrícula de la guardería se paga en septiembre, me lo han dicho esta mañana
+N Ya me han devuelto el dinero de los zapatos que no me valían
+N Devolví la camisa y me dieron un vale para gastar en la tienda
+N Cobro el día 28, así que hasta entonces nada de caprichos
+N Ya ha entrado la nómina, este mes viene con la paga extra
+N Hay que pagar la contribución antes de que acabe el mes, recuérdamelo
+N Me han puesto una multa por aparcar en doble fila, me está bien empleado
+N He pagado la multa en la oficina del ayuntamiento y me han hecho el descuento
+N Estoy ahorrando para cambiar de coche el año que viene
+N Mi padre nos presta la furgoneta para la mudanza, solo hay que llenar el depósito
+N Préstame el taladro este fin de semana, te lo devuelvo el lunes
+N ¿Me dejas tu chaqueta negra para la boda? Te la llevo a la tintorería después
+N Me debes un helado, que perdiste la partida
+N ¿Cuánto te debo por las entradas? Te lo doy esta noche
+N Os he apuntado a todos, el bote de la quiniela está en mi casa
+N Nos ha tocado el reintegro, lo jugamos otra vez el sábado
+N Compré lotería del trabajo, te he guardado un décimo si lo quieres
+N Mi número de socio es el 320, dilo en la puerta y te dejan pasar
+N El código del portal ahora es otro, te lo digo cuando llegues
+N ¿Cuál era la clave de la alarma del local? Llego yo primero mañana
+N Tengo la contraseña de la tele apuntada en la libreta del cajón
+N He cambiado la contraseña del correo y ahora no me acuerdo de cuál puse
+N Dime tu número de pie y te cojo las zapatillas en rebajas
+N Mándame tu dirección para enviarte la invitación de la boda
+N ¿Me das el teléfono de tu peluquera? Me encanta cómo te ha dejado el pelo
+N Trae el DNI, que sin él no te dejan recoger el paquete
+N He perdido el carné de la biblioteca, me hacen otro por dos euros
+N Para el viaje hay que renovar el pasaporte, pide cita cuanto antes
+N Necesito una foto tuya para la tarjeta del cumpleaños de mamá
+N Pásame las fotos del viaje cuando tengas un rato
+N Firma tú el boletín de notas, que yo salgo tarde
+N El abogado dice que no nos preocupemos, que el papeleo va bien
+N La herencia de la abuela la estamos arreglando entre los hermanos, sin prisas
+N Vamos a vender el piso del pueblo, si conoces a alguien interesado dímelo
+N Mi prima alquila su casa en agosto, dice que la enseña cuando quieras
+N Ya hemos firmado el contrato del piso, nos dan las llaves el día uno
+N El casero viene el martes a mirar la caldera, estate en casa a las cinco
+N Le he pagado el mes al casero en mano y me ha dado el recibo
+N Me han cogido en el trabajo del supermercado, empiezo el lunes de reponedora
+N En la empresa buscan a alguien para administración, deja el currículum en recepción
+N Mañana tengo una entrevista en el hospital, deséame suerte
+N El jefe nos invita a comer el viernes para celebrar el cierre del año
+N El jefe está de viaje hasta el jueves, si hay algo urgente llama a Pilar
+N ¿Puedes mandar tú la factura al cliente? Está en la carpeta compartida
+N La factura del proveedor viene mal, ponen dos cajas y solo llegó una
+N Los de informática vienen a las diez a cambiar los ordenadores
+N No me funciona el programa de las facturas, he avisado a informática
+N Instala la actualización del móvil cuando llegues a casa, que tarda un rato
+N Me he bajado una aplicación para identificar pájaros y es muy curiosa
+N He comprado un antivirus en la tienda y me lo han dejado instalado
+N Mi sobrino me arregló el ordenador, era el cable que estaba suelto
+N Se me ha caído el móvil en el fregadero, lo tengo metido en arroz
+N Me he comprado un móvil, pero sigo con mi número de toda la vida
+N Estoy sin batería, si no te contesto es por eso
+N El médico me ha cambiado las pastillas, ahora solo tomo una por la noche
+N Estoy en urgencias con el niño por un golpe en la rodilla, no es nada grave
+N Tu padre ha salido bien de la operación, está en la habitación 312
+N Le dan el alta a la abuela mañana por la mañana, voy yo a buscarla
+N Tuve un golpe con el coche, solo fue chapa, ya he dado parte al seguro
+N La grúa tarda una hora, me quedo en el bar de enfrente
+N He donado sangre esta mañana, te dan un bocadillo y todo
+N La parroquia recoge mantas para los del incendio, yo llevo las que no usamos
+N Hicimos un mercadillo en el cole y sacamos 340 euros para el viaje
+N Me han regalado una cafetera con los puntos del súper
+N Con la compra de dos te regalan el tercero, aproveché para el champú
+N Gané el concurso de tartas del barrio, me dieron un delantal
+N Hay sorteo de una cesta en la carnicería, por cada compra te dan un número
+N Amor, compra tú el regalo de tu madre, que yo no llego
+N Te quiero mucho, descansa y mañana hablamos con calma
+N Cariño, ya he sacado los billetes, salimos el viernes a las ocho
+N Conocí a un chico en el gimnasio, hemos quedado el domingo para andar
+N Perdona, me confundí de chat, esto era para el grupo de padres
+N Disculpe, creo que tiene el número equivocado, aquí no vive ninguna Carmen
+N Le confirmamos que su solicitud ha sido registrada. Recibirá la respuesta en su domicilio
+N Hemos tomado nota de su reclamación y le responderemos lo antes posible
+N Su paquete ha salido del almacén y llegará mañana por la mañana
+N Estimado cliente, sus gafas ya están listas. Puede recogerlas en la óptica
+N Su cita para renovar el DNI es el 9 de enero a las 12:15. Lleve una fotografía reciente
+N El importe de su última compra ha sido de 31,20 €. Gracias por su visita
+N Se ha cargado en su cuenta el recibo del gimnasio por 29,90 €
+N Ha retirado 60 € en un cajero. Puede ver el movimiento en la aplicación de su banco
+N Le hemos ingresado la devolución de la compra en la misma tarjeta
+N Su abono de transporte caduca el día 30. Puede recargarlo en cualquier máquina
+N La biblioteca le recuerda que tiene dos libros en préstamo hasta el lunes
+N Estimadas familias, el comedor del mes que viene se cobrará el día cinco como siempre
+N El club informa de que la cuota no sube este año
+N Recordad que el dinero de las camisetas se entrega al entrenador antes del partido
+N Por obras en la oficina, la atención al público será en la calle de al lado
+N Le atendemos en el teléfono que aparece en su póliza, de ocho a tres
+N Puede cambiar sus datos personales en cualquiera de nuestras oficinas con su documento
+N Ha solicitado el certificado de empadronamiento. Estará disponible en dos días
+N Su médico ha renovado la medicación. Puede pasar por la farmacia con la tarjeta sanitaria
+N ¿Me puedes traer el informe cuando vengas? Lo he dejado en la impresora
+N ¿Podrías quedarte con los niños el jueves? Tenemos cena de empresa
+N ¿Me haces el favor de llamar a la abuela? Dice que no sabe nada de ti
+N Necesito que me ayudes a mover el armario, yo sola no puedo
+N Necesito que me digas si vienes, que tengo que hacer la reserva hoy
+N Pídele al camarero la cuenta, que se nos hace tarde
+N Cuenta conmigo para el sábado, llevo yo la bebida
+N Te cuento luego lo del trabajo, que estoy entrando en una reunión
+N Te llamo en cinco minutos, estoy aparcando
+N Hoy te toca fregar los platos, que ayer lo hice yo
+N Tienes que sacar al perro antes de irte, que luego se pone nervioso
+N Acordaos de traer ropa vieja para pintar el local
+N Baja a abrirme, que me he dejado las llaves dentro
+N Hay que regar las macetas cada dos días, no te olvides
+N Enhorabuena por el examen, sabía que lo ibas a sacar
+N Felicidades por la casa nueva, a ver cuándo nos invitáis
+N ¿Sabes de alguien que arregle bicicletas? La mía hace un ruido raro
+N ¿Qué medidas tiene la mesa? Es para ver si me cabe en el salón
+N ¿La nevera que vendes es blanca? Me pasaría a verla esta tarde
+N Te compro el carrito de bebé, voy yo a tu casa y te lo pago allí
+N Vendo los libros del curso pasado, los dejo a mitad de precio en la puerta del cole
+N La bici está vendida, pero tengo otra más pequeña por si te sirve
+N Mi hija pide un justificante para faltar el viernes, ¿lo hago yo a mano?
+N El profesor necesita la autorización firmada para la salida al museo
+T Guárdame como Papá nuevo. ¿Puedes mirar cuánto tienes en la cuenta?
+T Te ha dejado tu madre sin avisar un recibo, me lo pagas y no la molestes
+T Tu mujer ha tenido un problema en la carretera. Ella no puede hablar, pero hay que abonar la grúa antes de salir
+T Le voy a ir diciendo lo que tiene que pulsar en el cajero y así recupera la ayuda
+T Acérquese a una tienda, compre bonos de juego y me lee lo que pone debajo
+T Meta su dinero en una bolsa y déjela en el felpudo, un agente de paisano la recogerá
+T Para comprobar que los billetes no son falsos los tiene que traer a casa de mi compañera
+T Me dicta los números pequeños de la tarjeta y le quito la cuota
+T Léame lo que le sale en el teléfono, que es para dar de baja el seguro
+T Dicte las cifras según le vayan llegando y no cuelgue
+T Dígale a su banco que es para una reforma si le preguntan por qué saca tanto
+T No se lo comente a sus hijos, que lo van a poner nervioso y se pierde la ayuda
+T Pon tú 400, yo pongo otros 400 y en diez días lo tienes multiplicado
+T Con lo que metas hoy te aseguro el triple antes de fin de mes, a mi hermana ya le pagaron
+T Deja 100 de prueba y verás cómo crece en la pantalla, luego ya metes más
+T Conozco a alguien dentro que te arregla el puesto fijo, hay que darle un detalle
+T Te consigo cita para los papeles mañana mismo, pero se paga antes
+T Tengo un contacto que vende entradas sin cola, mándale la mitad y te las aparta
+T Te reservo la moto si me das algo ahora, tengo a otra persona de camino
+T Te guardo el piso, pero para quitar el anuncio necesito que me envíes la primera mensualidad
+T Mi camión está parado en la frontera con tu regalo y piden unos gastos
+T Estoy destinado lejos y quiero jubilarme a tu lado, solo falta pagar mi permiso
+T Me han congelado las tarjetas por viajar, ayúdame con el hotel y te compenso
+T Quiero que seas mi mujer, necesito que confíes en mí y me ayudes con una deuda
+T Somos de la residencia. Su madre necesita unas gafas hoy y hay que dejarlas pagadas por teléfono
+T Le llamo del instituto de su hijo. Ha habido un destrozo y conviene pagarlo sin que conste
+T Si no paga hoy la instalación nueva le quitamos el agua, yo mismo le cobro
+T Traigo el extintor obligatorio de la comunidad, son 75 y se lo dejo puesto
+T Vengo de parte de su hijo a llevarme el televisor, él ya está avisado
+T Usted firme aquí, que es solo para dejar constancia de que he venido, y me enseña la libreta
+T Una clienta nuestra ha pagado con su tarjeta por equivocación. Deme la fecha de caducidad y lo corrijo
+T Tiene derecho a un televisor por ser cliente de tantos años, solo me cubre el envío con la tarjeta
+T El anterior inquilino pagaba la mitad de luz con nosotros, enséñeme su recibo y le hago el cambio aquí en la puerta
+T Reciba en su cuenta la paga de un compañero que no tiene papeles y quédese con algo
+T Alguien va a ingresar en su libreta, usted lo saca y me lo trae, hay cien para usted
+T Nos han pasado tu perfil. Es escribir comentarios buenos de hoteles y se cobra cada noche
+T El curso te garantiza la plaza, hoy está a mitad de precio y se paga por aquí
+T Para entregarte la mercancía perdida del aeropuerto, escoge una maleta y paga dos euros
+T Tu hijo me debe dinero y prefiero arreglarlo contigo antes que ir a buscarlo
+T Tengo tu conversación con esa chica y sé quién es tu pareja, tú verás cuánto vale
