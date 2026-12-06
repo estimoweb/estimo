@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-m35JaKydmmSGkOlQBhRJFJIShnoBhFsKUSXCFjmSEIw=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HO3X0HS5oUpIRIxGkNTnabSa2MLxbISEvmOxmXp7AY0=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is it a scam? Free checker for fake texts, WhatsApps and emails</title>
@@ -168,10 +168,13 @@ mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
         <button class="main" id="go" type="button">Check it</button>
         <label class="btn" for="img">Check a screenshot</label>
         <input type="file" id="img" accept="image/*" hidden>
+        <label class="btn" for="qrimg">Check a QR code</label>
+        <input type="file" id="qrimg" accept="image/*" capture="environment" hidden>
         <button id="clear" type="button">Clear</button>
       </div>
       <noscript><p class="small" style="margin:12px 0 0"><b>The checker needs JavaScript and your browser has it turned off. Turn it on to check messages. You can still read the rest of the site.</b></p></noscript>
       <p class="small" id="ocrSt">Can’t copy the message? Take a screenshot and upload it, or drag it here. It’s read on your device, the image is never sent anywhere.</p>
+      <p class="small"><b>A QR code on a parking meter, a letter or a poster?</b> Don’t scan it. Tap <b>Check a QR code</b> and take a photo of it. We tell you where it leads without opening it. If the QR is in a saved image, use <b>Check a screenshot</b>.</p>
       <p class="small"><b>If it’s an email,</b> tap the sender’s name first so the full address shows in the screenshot. It’s the clue that gives most scams away.</p>
       <div class="ex" id="ex"><span>Try an example:</span></div>
       <div class="view">
@@ -324,6 +327,7 @@ footer{font-size:14px;color:var(--soft)}
         <li>Whether it asks for money, details, passwords or codes, or rushes you.</li>
         <li>The usual excuses in scams going around, like a held parcel, a fine or an unpaid toll.</li>
         <li>In emails, whether the sender address you see belongs to the company it claims to be. We can’t tell if that address is faked, so a correct address is no guarantee either.</li>
+        <li>QR codes in a screenshot. We read the address they hide, without opening it.</li>
         <li>Tracking numbers, so you can check them yourself on the official site.</li>
         <li>Whether the link is on public lists of active phishing sites, updated every day, or on our own list of new scams. To check, the site downloads those lists to your device. Your message never leaves it.</li>
       </ul>
@@ -426,6 +430,7 @@ const COMBO=[
  {all:[/case|warrant|investigat/i,/laundering|crime|in your name|against you/i,/don.t (?:tell|talk|discuss)|do not (?:tell|talk|discuss)|confidential|secret/i],lvl:'r',p:7,t:'It says you’re being investigated and must tell nobody. The police and courts don’t do that. Hang up and tell someone.'},
  {all:[/\b(?:i.m|i am|this is|we are|we.re|calling|writing)\b[^.\n]{0,40}\b(?:chase|hsbc|barclays|lloyds|natwest|wells fargo|bank of america|citi|your bank|the bank|police|FBI|IRS|HMRC|social security|microsoft|amazon|paypal|fraud team)\b/i,/\b(?:talk|speak)\b|available|a (?:moment|minute)|when (?:can|are) you|what time|contact/i],lvl:'a',p:4,t:'It says it’s from a bank, the police or a well-known company and wants to talk to you. Many scams start like this, asking for nothing yet. Don’t carry on here, call the official number yourself and ask.'},
  {all:[/ebay|vinted|marketplace|for sale|your (?:ad|listing)\b|i.ll (?:take|buy) it/i,/(?:your|the) card (?:details|number)|enter your card/i],no:/never|don.t (?:give|enter)/i,lvl:'r',p:7,t:'A buyer wants you to enter your card to get paid. You never need to. Check inside the app.'},
+ {all:[/\b(?:bitcoin|ethereum|litecoin|tron|solana|monero):[a-z0-9]{20,}/i],lvl:'r',p:6,t:'It’s a payment order in crypto. That money can’t be recovered.'},
  {all:[/(?:can.t|cannot|can not) (?:talk|speak|call)|don.t call me/i,/\bi need\b|help me|\bfavou?r\b/i],lvl:'a',p:4,t:'It asks for something and says they can’t talk on the phone. It’s an excuse so you don’t notice the voice. Call their usual number.'},
  {all:[/(?:my|lost my|stole my|locked out of my)\b[^.\n]{0,15}(?:account|card|wallet|phone)[^.\n]{0,20}(?:blocked|locked|stolen|hacked|lost)|(?:lost|stole|locked out of) my (?:account|card|wallet|phone)/i,/need you to|a favou?r|\blend\b|borrow/i],lvl:'a',p:4,t:'It says they’ve lost access to something and asks you for a favour. Before helping, call that person on their usual number.'},
  {all:[/tech(?:nical)? support|support team|customer (?:service|support)|department|your bank/i,/problem|issue|\berror\b|activity/i,/(?:check|verify|confirm|validate|review)[^.\n]{0,20}(?:details|information|identity|account)/i],lvl:'a',p:5,t:'It says there’s a problem and wants to check your details. It’s the most common way to get them. Don’t reply, open the official app yourself.'},
@@ -585,10 +590,11 @@ $('sites').innerHTML=SITES.map(([n,u])=>'<a href="'+u+'" rel="noopener noreferre
 const VERD={r:['Very likely a scam','Don’t tap. Delete it.'],a:['Suspicious','Check it before you do anything.'],g:['No clear warning signs','That doesn’t mean it’s safe. Check it yourself.']};
 let lstAsk=false;function showLst(){if(!lstAsk)return;const e=$('lstSt');if(listsState==='loading'||!listsState){e.textContent='Checking…';return}if(listsState==='fail'){e.textContent='We couldn’t check the lists just now.';return}const t=Date.parse(listsDate),d=isNaN(t)?'?':new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});e.textContent=(Date.now()-t<7*864e5?'Up to date. Lists last updated on #D. They hold #N sites.':'Out of date. Last updated on #D. Keep that in mind when checking a link.').replace('#D',d).replace('#N',BAD.size.toLocaleString('en-GB'))}
 $('lstBtn').addEventListener('click',()=>{lstAsk=true;loadLists();showLst()});
-function loadLists(){if(listsState)return;listsState='loading';
+let lstT=0;
+function loadLists(){if(listsState&&!(listsState==='fail'&&Date.now()-lstT>5000))return;listsState='loading';
   const again=()=>{if($('msg').value.trim())render();showLst()};
-  fetch('../listas/dominios.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.d)||j.d.length<100)throw 0;BAD=new Set(j.d);listsDate=String(j.actualizado||'');listsState='ok';again()}).catch(()=>{listsState='fail';again()});
-  fetch('../listas/timos-nuevos.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(tx=>{for(const l of tx.split(/\r?\n/)){const m=l.match(/^\s*(dominio|frase)\s*:\s*(.+)$/i);if(!m)continue;if(m[1].toLowerCase()==='dominio'){const d=m[2].trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[\/\s]/)[0];if(/^[a-z0-9.-]+\.[a-z0-9-]{2,}$/.test(d))NEWD.push(d)}else{const [q,why]=m[2].split('|');if(q&&q.trim().split(/\s+/).length>=4)NEWF.push({q:q.trim().toLowerCase(),why:(why||'').trim()||'It contains a phrase from a scam reported to us.'})}}again()}).catch(()=>{});
+  fetch('../listas/dominios.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.d)||j.d.length<100)throw 0;BAD=new Set(j.d);listsDate=String(j.actualizado||'');listsState='ok';again()}).catch(()=>{listsState='fail';lstT=Date.now();again()});
+  fetch('../listas/timos-nuevos.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(tx=>{NEWD.length=0;NEWF.length=0;for(const l of tx.split(/\r?\n/)){const m=l.match(/^\s*(dominio|frase)\s*:\s*(.+)$/i);if(!m)continue;if(m[1].toLowerCase()==='dominio'){const d=m[2].trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[\/\s]/)[0];if(/^[a-z0-9.-]+\.[a-z0-9-]{2,}$/.test(d))NEWD.push(d)}else{const [q,why]=m[2].split('|');if(q&&q.trim().split(/\s+/).length>=4)NEWF.push({q:q.trim().toLowerCase(),why:(why||'').trim()||'It contains a phrase from a scam reported to us.'})}}again()}).catch(()=>{});
 }
 /* The person who got the message knows what the text can’t say. Their answers change the result and never leave the device */
 const YOU={r:['Treat it as a scam','Don’t reply, don’t pay and don’t give anything.','From what you ticked, it has the shape of a scam even if the text looks normal. If you think it could be true, call a number you already have, never the one in the message.'],a:['Be careful','Check it before you do anything.','From what you ticked, don’t do anything until you’ve spoken to that person or company on a number you already have.']};
@@ -662,20 +668,43 @@ async function safeImg(file){
     const out=await new Promise(res=>c.toBlob(res,'image/png'));c.width=c.height=0;if(!out)throw {};return out;
   }finally{URL.revokeObjectURL(url)}
 }
+/* Gets the address hidden in a QR code, without opening it */
+async function leeQR(pic){
+  if(!window.jsQR)await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=LEC+'jsqr.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
+  const url=URL.createObjectURL(pic);
+  try{
+    const im=await new Promise((res,rej)=>{const x=new Image();x.onload=()=>res(x);x.onerror=rej;x.src=url}),W=im.naturalWidth,H=im.naturalHeight;
+    const c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});
+    for(const side of [800,1500]){const k=Math.min(1,side/Math.max(W,H));c.width=Math.max(1,Math.round(W*k));c.height=Math.max(1,Math.round(H*k));g.drawImage(im,0,0,c.width,c.height);
+      const q=window.jsQR(g.getImageData(0,0,c.width,c.height).data,c.width,c.height);if(q&&q.data&&q.data.trim())return q.data.trim().slice(0,1000);if(k===1)break}
+    return '';
+  }finally{URL.revokeObjectURL(url)}
+}
 async function readImg(file){
   if(!file)return;
   if(!/^image\//.test(file.type)){ocrSt.textContent='That file isn’t an image.';return}
   ocrSt.textContent='Getting the screenshot reader ready. The first time takes a moment…';
   try{
     const pic=await safeImg(file);
-    await loadTess();
-    const r=await window.Tesseract.recognize(pic,'eng+spa',{workerPath:LEC+'worker.min.js',corePath:LEC,langPath:LEC,logger:m=>{if(m.status==='recognizing text')ocrSt.textContent='Reading the screenshot… '+Math.round(m.progress*100)+' %';}});
-    const t=(r.data&&r.data.text||'').trim();
+    let qr='';try{qr=await leeQR(pic)}catch(err){}
+    if(qr){$('msg').value='QR: '+qr;render()}
+    let t='';
+    try{await loadTess();const r=await window.Tesseract.recognize(pic,'eng+spa',{workerPath:LEC+'worker.min.js',corePath:LEC,langPath:LEC,logger:m=>{if(m.status==='recognizing text')ocrSt.textContent='Reading the screenshot… '+Math.round(m.progress*100)+' %';}});t=(r.data&&r.data.text||'').trim()}catch(err){if(!qr)throw err}
+    if(qr)t=(t?t+'\n\n':'')+'QR: '+qr;
     if(!t){ocrSt.textContent='We found no text in the image. Try a sharper screenshot.';return}
     $('msg').value=t;render();
-    ocrSt.textContent='Done. Check the text we read, sometimes a letter comes out wrong.';
+    ocrSt.textContent=qr?'Done. We also read the QR code, without opening it. You can see where it leads at the end of the text.':'Done. Check the text we read, sometimes a letter comes out wrong.';
   }catch(err){ocrSt.textContent=err&&err.msg||'We couldn’t read the screenshot. Try copying and pasting the text instead.'}
 }
+async function readQR(file){
+  if(!file)return;
+  if(!/^image\//.test(file.type)){ocrSt.textContent='That file isn’t an image.';return}
+  ocrSt.textContent='Reading the QR code…';
+  try{const qr=await leeQR(await safeImg(file));if(!qr){ocrSt.textContent='We couldn’t read the QR code. Get closer, with good light and without tilting it, and try again.';return}
+    $('msg').value='QR: '+qr;render();ocrSt.textContent='QR code read, without opening it. You can see where it leads above.';$('stamp').scrollIntoView({behavior:'smooth',block:'center'})
+  }catch(err){ocrSt.textContent=err&&err.msg||'The QR code couldn’t be read. Try another photo.'}
+}
+$('qrimg').addEventListener('change',e=>{readQR(e.target.files[0]);e.target.value=''});
 $('img').addEventListener('change',e=>{readImg(e.target.files[0]);e.target.value=''});
 $('msg').addEventListener('paste',e=>{const f=[...(e.clipboardData&&e.clipboardData.files||[])].find(x=>/^image\//.test(x.type));if(f){e.preventDefault();readImg(f)}});
 $('msg').addEventListener('dragover',e=>{e.preventDefault()});
