@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-B39ieBNQheYqfRSP4UhDUibMH9OMrmFTppdMKPaO9XQ=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+3abe007/A7mPv3hydYD/4jYUiesZ3XtKp+lzt53cMc=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Es timo? Detector gratis de SMS, WhatsApp y correos falsos</title>
@@ -370,7 +370,8 @@ footer{font-size:14px;color:var(--soft)}
       <p style="margin-top:10px"><button type="button" id="lstBtn">Ver si las listas están al día</button></p>
       <p class="small" id="lstSt" role="status"></p></div>
     <div class="rule"><h3>Instálala en tu móvil</h3>
-      <p>Abre esta web en el navegador del móvil y elige <b>Añadir a pantalla de inicio</b> o <b>Instalar aplicación</b>. En Android, después podrás mantener pulsado un SMS sospechoso, tocar <b>Compartir</b> y elegir <b>¿Es timo?</b>, sin copiar ni pegar.</p></div>
+      <p>Abre esta web en el navegador del móvil y elige <b>Añadir a pantalla de inicio</b> o <b>Instalar aplicación</b>. Tendrás un icono para abrirla cuando la necesites.</p>
+      <p style="margin-top:10px">Si la instalas con <b>Chrome en Android</b>, ábrela una vez. Después podrás mantener pulsado un SMS sospechoso, tocar <b>Compartir</b> y elegir <b>¿Es timo?</b>, sin copiar ni pegar. En iPhone y en otros navegadores, como Brave, puede que no salga al compartir. En ese caso copia el mensaje y pégalo aquí.</p></div>
     <div class="rule"><h3>Quién la hace</h3>
       <p>Es un proyecto independiente y de código público. No pertenece a ninguna empresa ni a ningún organismo oficial, tampoco a INCIBE, aunque usamos sus avisos como fuente. El <a href="https://github.com/estimoweb/estimo" rel="noopener noreferrer">código es público en GitHub</a> para que cualquiera pueda revisar que hace lo que dice. Es gratuita y no pide nada a cambio. No vendemos nada, no hay suscripciones y nunca te cobraremos. Si alguien te cobra en nuestro nombre, es un timo.</p>
       <p style="margin-top:10px"><b>Una web sin financiación.</b> No tiene publicidad ni patrocinadores, y nunca te pedirá nada para usarla. Se mantiene gracias a donativos voluntarios de quien quiera apoyarla. Muy pronto podrás hacerlo desde aquí.</p>
@@ -436,6 +437,9 @@ const COMBO=[
  {all:[/\b(?:necesit\w+|d[ií]ga\w*|dime|facil[ií]t\w+|ind[ií][cq]\w+|env[ií][ae]\w*|m[aá]nd[ae]\w*|respond[ae]\w*|conteste|p[aá]s[ae]\w*)\b/i,/\bIBAN\b|\bDNI\b|\bNIE\b|n[uú]mero de (?:su |tu |la )?(?:cuenta|tarjeta)|datos (?:personales|bancarios|de (?:su|tu|la) (?:cuenta|tarjeta))|\bCVV\b|foto de (?:su|tu) (?:DNI|tarjeta|documento)/i],no:/no (?:lo |la |los |las )?(?:facilit|compart|env[ií]|d[eé]s?\b|mand)/i,lvl:'r',p:5,t:'Te pide el DNI, la cuenta o la tarjeta. No los des por mensaje. Llama tú al teléfono oficial y pregunta si de verdad los necesitan.'},
  {all:[/\bQR\b/i,/reactiv|verific|su cuenta|tu cuenta|\bpag(?:o|ar|ue|a)\b|multa|desbloque|banco/i],lvl:'a',p:4,t:'Te pide escanear un código QR. Es un enlace escondido, no ves adónde lleva hasta que lo abres.'},
  {all:[/telegram|whats?app/i,/te vi\b|me gustaste|me gustas|tu perfil|tu foto|guap[oa]|cari[ñn]o|cita/i],lvl:'a',p:4,t:'Alguien que no conoces quiere llevarte a otra aplicación para hablar. Así empiezan muchas estafas de amor y de inversiones.'},
+ {all:[/\b(?:soy|somos|le habla|te habla|llamo|llamamos|escribo|escribimos)\b[^.\n]{0,30}\b(?:del?|de (?:tu|su)) (?:el )?banco\b|departamento de (?:fraude|seguridad)/i,/ll[aá]m\w*|devolver\w* la llamada|operaci[oó]n|confirm\w+/i],lvl:'a',p:4,t:'Alguien que dice ser de tu banco quiere que le llames o confirmes algo. No llames a ese número. Llama tú al de tu tarjeta o al de la app.'},
+ {all:[/ya (?:te )?(?:he|hemos) (?:hecho|enviado|mandado|pagado)|te (?:acabo de|he) (?:hacer|hecho|enviar|enviado|pagar|pagado)/i,/bizum|transferencia|\bpago\b/i,/anuncio|art[ií]culo|confirm\w+|direcci[oó]n|recoger|env[ií]o|por error|devu[eé]l/i],lvl:'a',p:4,t:'Dice que ya te ha pagado. No entregues nada ni devuelvas dinero hasta ver el ingreso en la app de tu banco. Una captura o un SMS no sirven.'},
+ {all:[/(?:abonad|ingresad|enviad|pagad|cobrad|transferid)\w*[^.\n]{0,40}por error|por error[^.\n]{0,40}(?:abonad|ingresad|enviad|pagad|transferid)/i,/devolver\w*|devoluci[oó]n|devu[eé]l\w+|reintegr/i],lvl:'a',p:4,t:'Dice que te han pagado por error y quiere que lo devuelvas. Mira primero en la app de tu banco si es verdad y pregunta a tu banco cómo devolverlo.'},
  {all:[/recuper\w+/i,/dinero|fondos|inversi[oó]n|cripto|estafa/i,/adelanto|comisi[oó]n|abogad|tasa|honorarios|garantiz/i],lvl:'r',p:6,t:'Promete recuperar dinero perdido. Es un segundo timo a quien ya ha sido estafado.'},
  {all:[/\b(?:gan(?:ar|a|e|as|ar[aá]s)|cobra|cobrar|ingresa)\s+(?:hasta |entre |m[aá]s de |unos )?\d[\d.,]*\s?(?:€|euros?|eur)?/i],lvl:'a',p:4,t:'Te promete ganar una cantidad de dinero. Es el gancho de muchas ofertas de trabajo e inversiones falsas.'},
  {all:[/\b[\w-]+\.(?:zip|rar|7z|iso|exe|apk|js|scr|html?|docm|xlsm)\b|adjunt[oa]\w*/i,/factura|recargo|pendiente|impag|multa|denuncia|citaci[oó]n|[aá]br[ae]|descarg/i],lvl:'a',p:4,t:'Quiere que abras un archivo. Si no lo esperabas, no lo abras, puede llevar un virus.'},
