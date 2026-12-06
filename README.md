@@ -20,13 +20,14 @@ Medido el 6 de diciembre de 2026 con mensajes que no se habían usado para prepa
 
 | Prueba | Timos marcados | Falsas alarmas |
 |---|---|---|
+| 80 mensajes escritos por otras IA sin conocer el detector, la última prueba | 36 de 40 | 10 de 40 |
 | 40 mensajes escritos por otra IA (ChatGPT) | 19 de 20 | 1 de 20 |
 | 52 mensajes nuestros, más difíciles | 18 de 26 | 1 de 26 |
 | 16 timos reales publicados por INCIBE, la Policía Nacional y la prensa | 12 de 16 | no se midió |
 | 80 mensajes sin enlace, en tono de conversación normal | 7 de 40 | 0 de 40 |
 | 30 mensajes normales difíciles, después de ampliar las reglas | no se midió | 4 de 30 |
 
-En los mensajes de conversación normal quedan 10 timos sin detectar, y se ven al ejecutar las pruebas. Para esos casos la web hace cuatro preguntas a quien recibió el mensaje. En las demás pruebas se corrigió lo que falló, así que esas tandas ya no sirven para medir, solo para comprobar que nada empeora. En los timos reales se sustituyó el enlace original por una web inventada, y sus textos no se incluyen aquí. Los timos sin enlace son los que más se escapan.
+En los mensajes de conversación normal quedan 10 timos sin detectar, y se ven al ejecutar las pruebas. Para esos casos la web hace cuatro preguntas a quien recibió el mensaje. En las demás pruebas se corrigió lo que falló, salvo algunas falsas alarmas de familiares que piden dinero, que siguen saliendo como sospechosas a propósito, así que esas tandas ya no sirven para medir, solo para comprobar que nada empeora. En los timos reales se sustituyó el enlace original por una web inventada, y sus textos no se incluyen aquí. Los timos sin enlace son los que más se escapan.
 
 Para repetir las pruebas hace falta Node.js
 
