@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lWp+BJIB96tRJrsh7dOSukFGpOTh1gqGp0bCsRpQsaU=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wa2FDbks0DVJzuqp96++N6dN7/6LI9Ct03kGv6Vj120=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is it a scam? Free checker for fake texts, WhatsApps and emails</title>
@@ -344,7 +344,7 @@ footer{font-size:14px;color:var(--soft)}
       <p style="margin-top:10px"><button type="button" id="lstBtn">See if the lists are up to date</button></p>
       <p class="small" id="lstSt" role="status"></p></div>
     <div class="rule"><h3>Install it on your phone</h3>
-      <p>Open this site in your phone’s browser and choose <b>Add to Home screen</b> or <b>Install app</b>. On Android you can then long-press a suspicious text, tap <b>Share</b> and pick <b>Is it a scam?</b>, without copying and pasting.</p></div>
+      <p>Open this site in your phone’s browser and choose <b>Add to Home screen</b>. You’ll have an icon to open it whenever you need it. Then copy the suspicious message and paste it here.</p></div>
     <div class="rule"><h3>Who makes it</h3>
       <p>It’s an independent project with public code. It doesn’t belong to any company or official body, including INCIBE, although we use its alerts as a source. The <a href="https://github.com/estimoweb/estimo" rel="noopener noreferrer">code is public on GitHub</a> so anyone can check it does what it says. It’s free and asks for nothing in return. We sell nothing, there are no subscriptions and we’ll never charge you. If someone charges you in our name, it’s a scam.</p>
       <p style="margin-top:10px"><b>A site with no funding.</b> No ads and no sponsors, and it will never ask you for anything to use it. It’s kept going by voluntary donations from anyone who wants to support it. Very soon you’ll be able to do that from here.</p>
@@ -402,6 +402,8 @@ const COMBO=[
  {all:[/inherit\w*|next of kin|beneficiary|soldier|military|army|fortune|diplomat\w*|oil rig/i,/send(?:ing)? you|ship\w*|box|package|transfer|\bpay\b|customs|fees?|million|contact|lawyer/i],lvl:'r',p:5,t:'A story about an inheritance, a soldier or a fortune they want to send you. It’s a classic scam to make you pay in advance.'},
  {all:[/selected|congratulations|winner|giveaway|prize|\bwon\b/i,/\bpay\b|card|shipping|claim|collect|receive/i],url:1,lvl:'r',p:4,t:'It says you’ve won something and sends you to a site we don’t know. Real prizes don’t ask you to pay or enter your card.'},
  {all:[/safe account|secure account|(?:move|transfer) your (?:money|funds|savings|balance)/i,/police|bank|account|danger|risk|security|fraud/i],lvl:'r',p:7,t:'It asks you to move your money to another account to protect it. Neither the police nor your bank ever do that. Hang up and call the number on your card.'},
+ {all:[/\b(?:i.m|i am|this is|we are|we.re|calling)\b[^.\n]{0,30}\bfrom (?:your|the) bank\b|fraud department|security department/i,/\bcall\b|transaction|confirm/i],lvl:'a',p:4,t:'Someone claiming to be from your bank wants you to call or confirm something. Don’t call that number. Call the one on your card or in the app.'},
+ {all:[/(?:i.ve|i have|we.ve|we have|i) (?:already |just )?(?:paid|sent|transferred)/i,/zelle|venmo|transfer|payment|money|[$£€]\s?\d/i,/\bad\b|listing|item|confirm|address|collect|pick(?:ing)? (?:it )?up|by mistake|send it back|return/i],lvl:'a',p:4,t:'They say they’ve already paid you. Don’t hand anything over or send money back until you see it in your bank’s app. A screenshot or a text isn’t proof.'},
  {all:[/recover\w*|get back/i,/money|funds|investment|crypto|scam/i,/upfront|commission|lawyer|\bfees?\b|guarantee\w*|advance/i],lvl:'r',p:6,t:'It promises to recover lost money. It’s a second scam aimed at people who were already scammed.'},
  {all:[/\b(?:earn|make|win)\s+(?:up to |between |over |about )?[$£€]?\s?\d[\d.,]*/i],lvl:'a',p:4,t:'It promises you’ll earn an amount of money. It’s the hook of many fake jobs and investments.'},
  {all:[/\b[\w-]+\.(?:zip|rar|7z|iso|exe|apk|js|scr|html?|docm|xlsm)\b|\battach\w*/i,/invoice|overdue|outstanding|unpaid|fine|complaint|summons|\bopen\b|download/i],lvl:'a',p:4,t:'It wants you to open a file. If you weren’t expecting it, don’t, it could carry a virus.'},
