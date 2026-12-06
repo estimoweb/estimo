@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kCxq9K22L2wZ0bC+cj/TtJuZKVo/wrxKIuAPenug4vM=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jufVEPDMunQYztf0RnqadIudOB8in2C2Dzb2o62/Bnw=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Es timo? Detector gratis de SMS, WhatsApp y correos falsos</title>
@@ -160,7 +160,7 @@ mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
         <p class="extag" id="exTag" hidden>Esto es un ejemplo. Borra el recuadro y pega tu mensaje para comprobarlo.</p>
         <div class="phone" id="out" aria-live="polite"></div>
         <div id="stamp"></div>
-        <div class="ask" id="ask" hidden><p>No vemos señales en el texto, pero tú sabes más que nosotros. Marca lo que se cumpla.</p><div><button type="button" data-q="p" aria-pressed="false">Me pide dinero, un código, mis datos o que instale algo</button><button type="button" data-q="d" aria-pressed="false">No sé seguro quién es, o escribe desde un número nuevo</button><button type="button" data-q="s" aria-pressed="false">Me mete prisa, me asusta o me pide que no lo cuente</button><button type="button" data-q="o" aria-pressed="false">Me ofrece dinero, un premio, trabajo o cariño sin haberlo buscado</button></div><p class="fin">Si no marcas nada, tampoco es seguro del todo. Si dudas, no contestes y pregunta a alguien de confianza.</p></div>
+        <div class="ask" id="ask" hidden><p id="askT">No vemos señales en el texto, pero tú sabes más que nosotros. Marca lo que se cumpla.</p><div><button type="button" data-q="p" aria-pressed="false">Me pide dinero, un código, mis datos o que instale algo</button><button type="button" data-q="d" aria-pressed="false">No sé seguro quién es, o escribe desde un número nuevo</button><button type="button" data-q="s" aria-pressed="false">Me mete prisa, me asusta o me pide que no lo cuente</button><button type="button" data-q="o" aria-pressed="false">Me ofrece dinero, un premio, trabajo o cariño sin haberlo buscado</button></div><p class="fin">Si no marcas nada, tampoco es seguro del todo. Si dudas, no contestes y pregunta a alguien de confianza.</p></div>
         <div class="acts" id="acts" hidden>
           <button type="button" id="speak">🔊 Leer en voz alta</button>
           <a id="wa" class="wa" href="#" target="_blank" rel="noopener noreferrer">Avisar a mi familia por WhatsApp</a>
@@ -348,7 +348,8 @@ footer{font-size:14px;color:var(--soft)}
         <li>Si te pide dinero, datos, claves o códigos, o te mete prisa.</li>
         <li>Las excusas típicas de los timos que circulan, como el paquete retenido, la multa o la tarjeta sanitaria.</li>
         <li>En los correos, si la dirección que se ve del remitente es de la empresa que dice ser. No podemos comprobar si esa dirección está falsificada, así que una dirección correcta tampoco es garantía.</li>
-        <li>Mensajes en otros idiomas, como francés o inglés.</li>
+        <li><b>Una IA pequeña hecha por nosotros.</b> Ha aprendido con unos mil mensajes de ejemplo y mira cómo está escrito el texto. Ayuda con los timos que hablan como una persona normal. Funciona dentro de tu móvil y solo puede añadir un aviso, nunca quitarlo. Es nueva y todavía se equivoca.</li>
+        <li>Mensajes en otros idiomas, como francés o inglés. La IA solo entiende español.</li>
         <li>Los números de seguimiento, para que los compruebes tú en la web oficial.</li>
         <li>Si el enlace aparece en listas públicas de webs de phishing activas, que se actualizan cada día, o en nuestra lista de timos nuevos. Para comprobarlo, la web descarga esas listas a tu móvil. Tu mensaje no sale de él.</li>
       </ul>
@@ -357,17 +358,17 @@ footer{font-size:14px;color:var(--soft)}
       <ul>
         <li>El mensaje y las capturas se analizan dentro de tu móvil u ordenador. No se envían a ningún sitio.</li>
         <li>No hay cookies, ni registro, ni estadísticas de visitas, ni publicidad.</li>
-        <li>Tu navegador guarda una copia de la web, del lector y de las listas para que funcione sin conexión. Tus mensajes y capturas no se guardan. Puedes borrar esa copia en los ajustes del navegador.</li>
+        <li>Tu navegador guarda una copia de la web, del lector, de la IA y de las listas para que funcione sin conexión. Tus mensajes y capturas no se guardan. Puedes borrar esa copia en los ajustes del navegador.</li>
         <li>Para leer capturas, la primera vez se descarga un lector de texto desde esta misma web. Tu imagen no sale de tu móvil.</li>
         <li>La web está alojada en GitHub Pages. Como cualquier servidor, registra datos técnicos de las visitas por seguridad. Nosotros no los vemos ni los guardamos.</li>
         <li>Si nos escribes un correo, lo usamos solo para atenderte y lo borramos en 30 días como máximo, o antes si nos lo pides.</li>
       </ul></div>
     <div class="rule"><h3>Compruébalo tú</h3>
       <ul>
-        <li><b>Cuánto acierta.</b> La última prueba es del 6 de diciembre de 2026. Otras IA escribieron 80 mensajes sin conocer el detector. <b>Marcó 36 de 40 timos y dio 10 falsas alarmas en 40 mensajes normales.</b> Después corregimos parte de lo que falló. En la prueba más difícil, con 40 timos que hablan como una persona normal, solo marcó 7. Los resultados de todas las pruebas están <a href="https://github.com/estimoweb/estimo#readme" rel="noopener noreferrer">en GitHub</a>.</li>
+        <li><b>Cuánto acierta.</b> La última prueba es del 6 de diciembre de 2026. Otras IA escribieron 80 mensajes sin conocer el detector. <b>Marcó 36 de 40 timos y dio 10 falsas alarmas en 40 mensajes normales.</b> Después corregimos parte de lo que falló. En la prueba más difícil, con 40 timos que hablan como una persona normal, solo marcó 7. Esas notas son de antes de añadir la IA. La mediremos con mensajes nuevos y pondremos aquí el resultado. Los resultados de todas las pruebas están <a href="https://github.com/estimoweb/estimo#readme" rel="noopener noreferrer">en GitHub</a>.</li>
         <li><b>Dónde falla más.</b> En los timos que no llevan enlace. Un timador que habla como una persona normal puede no dejar ninguna pista en el texto. Por eso, cuando no vemos señales, te hacemos cuatro preguntas.</li>
         <li><b>Las pruebas son públicas.</b> Están <a href="https://github.com/estimoweb/estimo/tree/main/tools" rel="noopener noreferrer">en GitHub</a> con el resultado esperado de cada una.</li>
-        <li><b>Qué se descarga.</b> La página, el lector de capturas y las listas vienen de esuntimo.es. La web no carga nada de otros sitios y tu navegador tiene orden de bloquear otras conexiones.</li>
+        <li><b>Qué se descarga.</b> La página, el lector de capturas, la IA y las listas vienen de esuntimo.es. La web no carga nada de otros sitios y tu navegador tiene orden de bloquear otras conexiones.</li>
         <li><b>De dónde salen las listas.</b> De los proyectos públicos phishunt.io y Phishing.Database, más los timos que añadimos nosotros.</li>
       </ul>
       <p style="margin-top:10px"><button type="button" id="lstBtn">Ver si las listas están al día</button></p>
@@ -406,7 +407,7 @@ const SIG=[
  {re:/\d+[.,]\d{2}\s?(?:€|eur\b|euros)|€\s?\d+(?:[.,]\d{2})?/gi,f:'d',q:1,lvl:'a',p:2,t:'Aparece una cantidad de dinero pequeña. Es el truco más típico, pagar poco para robarte la tarjeta.'},
  {re:/urgente|[uú]ltimo aviso|inmediatamente|en (?:las pr[oó]ximas )?(?:24|48) ?h(?:oras)?|caduca|expira|hoy mismo|plazo(?! de \d+ a \d+)|\b(?:24|48|72)\s?(?:h|hrs?|horas|heures|hours|ore|stunden)\b(?! antes)|dans un d[ée]lai|imm[ée]diatement|immediately|\burgent\b|final notice|dernier (?:avis|rappel)/gi,f:'p',q:1,lvl:'a',p:2,t:'Mete prisa. Quieren que actúes sin pensar.'},
  {re:/bloquead[oa]|limitad[oa]\b(?! por)|reactiv\w+ (?:su|tu|la) (?:cuenta|tarjeta|acceso)|suspendid[oa]|desactivad[oa]|cancelad[oa]|restringid[oa]|bloqu[ée]e?s?\b|suspendue?\b|suspended|locked|blocked/gi,f:'p',lvl:'a',p:2,t:'Amenaza con bloquear o cancelar algo tuyo.'},
- {re:/(?:actuali[zc]|verifi[cq]|confirm|valid)\w*\s+(?:tus|sus|los)\s+datos|contrase[ñn]a|\bclave\b|\bPIN\b|\bCVV\b|n[uú]mero de (?:la )?tarjeta|c[oó]digo (?:de verificaci[oó]n|que te llegue|por sms)|mot de passe|password|coordonn[ée]es bancaires|card details|datos bancarios/gi,lvl:'r',p:4,skip:/no (?:lo |la |se lo |se la )?(?:compartas|comparta|facilites|facilite|des|d[eé]s)\b/i,t:'Pide datos, claves o códigos. Nadie legítimo te los pide por un mensaje.'},
+ {re:/(?:actuali[zc]|verifi[cq]|confirm|valid)\w*\s+(?:tus|sus|los)\s+datos|contrase[ñn]a|\bclave\b|\bPIN\b|\bCVV\b|n[uú]mero de (?:la )?tarjeta|c[oó]digo (?:de verificaci[oó]n|que te llegue|por sms)|mot de passe|password|coordonn[ée]es bancaires|card details|datos bancarios/gi,lvl:'r',p:4,skip:/(?:tengo|he cambiado|no me acuerdo|cu[aá]l era)\b[^.\n]{0,30}(?:contrase|clave)|(?:contrase|clave)[^.\n]{0,40}(?:est[aá] (?:en|apuntad)|no me acuerdo)|no (?:lo |la |se lo |se la )?(?:compartas|comparta|facilites|facilite|des|d[eé]s)\b/i,t:'Pide datos, claves o códigos. Nadie legítimo te los pide por un mensaje.'},
  {re:/premio|has (?:sido )?ganad|reembolso|devoluci[oó]n de|te corresponde|regalo/gi,q:1,lvl:'a',p:2,t:'Promete un premio, un regalo o una devolución.'},
  {re:/(?:he cambiado|cambi[eé]) de (?:n[uú]mero|m[oó]vil|tel[eé]fono)|(?:este es|es) mi nuevo n[uú]mero|se me ha (?:ca[ií]do|roto) el m[oó]vil/gi,lvl:'r',p:5,t:'Es el timo del hijo o la hija con número nuevo. Llama al número de siempre antes de hacer nada.'},
  {re:/retenid[oa]|no (?:se ha podido|hemos podido|pudimos) entregar|direcci[oó]n (?:incorrecta|incompleta)|reprogramar (?:la )?entrega|retourn\w*\s+(?:\w+\s+)?(?:à|a)\s+l.exp[ée]diteur|return(?:ed)? to (?:the )?sender|devuel\w+ al remitente|centre de tri|held at customs/gi,lvl:'a',p:2,t:'Dice que tu paquete está retenido, no se pudo entregar o lo van a devolver. Es la excusa favorita.'},
@@ -568,6 +569,26 @@ function lookalike(host,r){
 /* Quita las tildes para comparar, letra a letra, así las posiciones no cambian */
 const FLAT={á:'a',é:'e',í:'i',ó:'o',ú:'u',ü:'u',à:'a',è:'e',ì:'i',ò:'o',ù:'u',ï:'i',Á:'A',É:'E',Í:'I',Ó:'O',Ú:'U',Ü:'U',À:'A',È:'E',Ì:'I',Ò:'O',Ù:'U',Ï:'I'};
 const flat=x=>x.replace(/[áéíóúüàèìòùïÁÉÍÓÚÜÀÈÌÒÙÏ]/g,c=>FLAT[c]);
+/* IA pequeña propia. Ha aprendido con mensajes de ejemplo y da una nota de 0 a 1 según cómo está escrito el texto.
+   Se calcula en el móvil. Solo puede añadir un aviso, nunca quitar lo que encuentran las reglas. Se entrena con tools/entrenar.py */
+let IA=null;
+/* Solo opina si el mensaje toca algo que un timador querría */
+const IAQUE=/diner|euro|€|\bpag|cobr|abon[aeo]|ingres|transfer|bizum|cuenta|tarjeta|banc|efectivo|billete|ahorr|libreta|c[oó]digo|clave|contrase|n[uú]mero|cifra|d[ií]gito|\bdni\b|carn[eé]|documento|firm[ae]|papeles|premi|\bgan|gratis|regal|sorteo|inver|cripto|bolsa|prest|adelant|deuda|debe|tasa|gastos|coste|comisi|fianza|se[ñn]al|reserv|instal|programa|aplicaci|pantalla|ordenador|polic|agente|juzg|abogad|comisar|herencia|donati|ayuda|trabaj|empleo|puesto|coloca|alquil|\bpiso|llaves|comprad?[oaer]|vend|paquete|env[ií]|maleta|aduana|seguro|contrato|recibo|factura|multa|\bluz\b|\bgas\b|contador|hospital|accidente|operaci|\bamor|cari[ñn]o|enamor|casar|conoc|foto|v[ií]deo|solo hoy|no (?:se )?lo (?:digas|diga|cuentes|cuente|comentes|comente)|sol[ao]\b|\d{2,}/i;
+const iaListo=j=>{if(!j||!j.pesos||!(j.escala>0)||!isFinite(j.base))return null;return {u:j.umbral,a:j.alto,b:j.base,e:j.escala,p:new Map(Object.entries(j.pesos))}};
+const iaPal=t=>t.toLowerCase().replace(/https?:\/\/\S+|www\.\S+|\S+@\S+|\b[a-z0-9-]+(?:\.[a-z0-9-]+)+\S*/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[0-9]+/g,'0').match(/[a-z]+|0|[?€]/g)||[];
+function iaTrozo(w){
+  const A=new Map(),B=new Map(),mas=(m,k)=>m.set(k,(m.get(k)||0)+1);
+  w.forEach((x,i)=>{mas(A,x);if(i+1<w.length)mas(A,x+' '+w[i+1]);if(x.length>2){const y='_'+x+'_';for(let n=3;n<6;n++)for(let k=0;k+n<=y.length;k++)mas(B,y.slice(k,k+n))}});
+  let z=IA.b;for(const [pre,m] of [['',A],['~',B]]){let q=0,sum=0;for(const [k,n] of m){const v=1+Math.log(n);q+=v*v;sum+=v*(IA.p.get(pre+k)||0)}if(q)z+=sum/IA.e/Math.sqrt(q)}
+  return 1/(1+Math.exp(-z));
+}
+function iaNota(t){
+  if(!IA||!IAQUE.test(t))return 0;const w=iaPal(t);
+  if(w.length<6||w.filter(x=>IA.p.has(x)).length<w.length*.4)return 0;
+  /* En los largos se miran también trozos, para que no se esconda el timo entre relleno */
+  let n=iaTrozo(w);if(w.length>60)for(let i=0;i<w.length;i+=20){const c=w.slice(i,i+40);if(c.length>=20)n=Math.max(n,iaTrozo(c))}
+  return n;
+}
 const MAXT=12000;
 function analyze(raw){
   const text=clean(raw.slice(0,MAXT).normalize('NFC')),vacio=x=>' '.repeat(x.length),plano=flat(text).replace(/(?:contrasena|contraseña|clave|codigo) (?:del |de la |de )?wi-?fi|wi-?fi[^.\n]{0,10}(?:contraseña|clave|codigo)/gi,vacio).replace(/\b(?:manana|mañana|luego|ahora|despues|esta (?:tarde|noche)|el \w+) te (?:lo |los |la |las )?(?:mando|envio|hago|pago|paso|doy|devuelvo)\b/gi,vacio);
@@ -639,8 +660,11 @@ function analyze(raw){
   if(trk.length)add('n',1,'Es un aviso de paquete con número de seguimiento, el gancho más usado. Si esperas algo, mira que el número sea el que te dio la tienda y búscalo tú en la web oficial.');
   if(urls.some(u=>!u.mail&&!officialOf(u.reg)&&!isSafe(u.reg)&&!KNOWN.test(u.host)))pts+=(fam.d+fam.p)/2;
   pts=pts?pts+fam.d+fam.p:Math.min(5,fam.d+fam.p);
-  const v=!text.trim()?'':(strong||pts>=6)?'r':pts>=3?'a':'g';
-  return {v,pts,reasons,marks,trk,mentioned,text};
+  let v=!text.trim()?'':(strong||pts>=6)?'r':pts>=3?'a':'g';
+  const nota=v==='g'||v==='a'?iaNota(text):0;let ai=false;
+  if(v==='g'&&IA&&nota>=IA.u){v='a';ai=true;add('a',0,'Nuestra IA cree que se parece a un timo por cómo está escrito. Puede equivocarse. No hagas lo que te pide hasta comprobarlo tú por un teléfono que ya tengas.')}
+  else if(v==='a'&&IA&&nota>=IA.a){v='r';add('r',0,'Nuestra IA también cree que es un timo por cómo está escrito. Coinciden las dos comprobaciones.')}
+  return {nota,ai,v,pts,reasons,marks,trk,mentioned,text};
 }
 /*END*/
 const $=id=>document.getElementById(id);
@@ -660,11 +684,14 @@ const YOU={r:['Trátalo como un timo','No contestes, no pagues y no des nada.','
 let ans=new Set(),ansT='';
 function you(){const h=k=>ans.has(k);if(!ans.size)return '';return (h('p')&&ans.size>1)||(h('d')&&(h('s')||h('o')))||(h('s')&&h('o'))?'r':'a'}
 $('ask').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const k=b.dataset.q;if(ans.has(k))ans.delete(k);else ans.add(k);render()});
+let iaPide=false;
+function loadIA(){if(iaPide)return;iaPide=true;fetch('listas/ia.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{IA=iaListo(j);if(IA&&$('msg').value.trim())render()}).catch(()=>{})}
+$('msg').addEventListener('focus',loadIA);
 function render(){
-  let text=$('msg').value;if(text.trim()&&/[a-z0-9-]\.[a-z]{2,}|@/i.test(text))loadLists();const R=analyze(text);
+  let text=$('msg').value;if(text.trim()&&/[a-z0-9-]\.[a-z]{2,}|@/i.test(text))loadLists();if(text.trim())loadIA();const R=analyze(text);
   const cut=text.length>MAXT;
   if(text!==ansT){ans.clear();ansT=text}
-  const quiet=R.v==='g',mine=quiet?you():'';$('ask').hidden=!quiet;for(const b of $('ask').querySelectorAll('[data-q]'))b.setAttribute('aria-pressed',String(ans.has(b.dataset.q)));
+  const quiet=R.v==='g'||R.ai,mine=quiet?you():'';$('ask').hidden=!quiet;$('askT').textContent=R.ai?'Ayúdanos a afinar, tú sabes más que nosotros. Marca lo que se cumpla.':'No vemos señales en el texto, pero tú sabes más que nosotros. Marca lo que se cumpla.';for(const b of $('ask').querySelectorAll('[data-q]'))b.setAttribute('aria-pressed',String(ans.has(b.dataset.q)));
   const noUrl=!R.marks.some(m=>m.u);
   if(mine){R.v=mine;R.reasons.push({lvl:mine,t:YOU[mine][2],you:1});R.you=1}
   try{$('exTag').hidden=!(EX.some(e=>e[1]===text)||TIMOS.some(t=>t.m===text))}catch(err){}
@@ -672,7 +699,7 @@ function render(){
   const ms=R.marks.filter(m=>m.c).sort((a,b)=>a.s-b.s||b.e-a.e);let html='',pos=0;
   for(const m of ms){if(m.s<pos)continue;html+=esc(text.slice(pos,m.s))+'<mark class="'+m.c+'">'+esc(text.slice(m.s,m.e))+'</mark>';pos=m.e}
   html+=esc(text.slice(pos));$('out').innerHTML=text.trim()?html:'';
-  const V=mine?YOU[mine].slice(0,2):cut&&R.v==='g'?['No lo hemos visto entero','Es muy largo. Pega solo la parte que te preocupa.']:R.v==='g'&&noUrl?['No podemos saberlo','Contesta a lo de abajo y te decimos.']:VERD[R.v]||[];R.say=V.join('. ');
+  const V=mine?YOU[mine].slice(0,2):cut&&R.v==='g'?['No lo hemos visto entero','Es muy largo. Pega solo la parte que te preocupa.']:R.ai?['Podría ser un timo','Contesta a lo de abajo y afinamos.']:R.v==='g'&&noUrl?['No podemos saberlo','Contesta a lo de abajo y te decimos.']:VERD[R.v]||[];R.say=V.join('. ');
   $('stamp').innerHTML=R.v?'<div class="stamp '+R.v+'" role="status"><b>'+V[0]+'</b><span>'+V[1]+'</span></div>':'';
   const order={r:0,a:1,g:2,n:3};
   const rs=R.reasons.slice().sort((a,b)=>order[a.lvl]-order[b.lvl]);

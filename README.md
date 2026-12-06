@@ -29,6 +29,16 @@ Medido el 6 de diciembre de 2026 con mensajes que no se habían usado para prepa
 
 En los mensajes de conversación normal quedan 10 timos sin detectar, y se ven al ejecutar las pruebas. Para esos casos la web hace cuatro preguntas a quien recibió el mensaje. En las demás pruebas se corrigió lo que falló, salvo algunas falsas alarmas de familiares que piden dinero, que siguen saliendo como sospechosas a propósito, así que esas tandas ya no sirven para medir, solo para comprobar que nada empeora. En los timos reales se sustituyó el enlace original por una web inventada, y sus textos no se incluyen aquí. Los timos sin enlace son los que más se escapan.
 
+## La IA
+
+La web en español lleva una IA pequeña hecha por nosotros, en `listas/ia.json`. Es un clasificador de texto que se calcula dentro del móvil. No usa ningún servicio de fuera y el mensaje no se envía a ningún sitio. Solo puede añadir un aviso, nunca quitar lo que encuentran las reglas.
+
+Ha aprendido con 950 mensajes de ejemplo, que están en `tools/casos.json`, `tools/parejas.txt` y `tools/mas-mensajes.txt`. Se entrena con `python3 tools/entrenar.py`.
+
+La medimos en diez partes, examinándola siempre de mensajes que no había visto. En 146 timos y 239 mensajes normales escritos para entrenarla, las reglas solas marcaron 27 timos con 4 falsas alarmas. Con la IA, 91 timos con 9 falsas alarmas. Los escribió la misma IA que ayuda a hacer la web, así que con mensajes de otra gente puede acertar menos. Las notas de la tabla de arriba son de antes de añadirla.
+
+## Repetir las pruebas
+
 Para repetir las pruebas hace falta Node.js
 
 ```
