@@ -14,8 +14,9 @@
     {"src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ],
   "share_target": {
-    "action": "./",
-    "method": "GET",
+    "action": "./compartir",
+    "method": "POST",
+    "enctype": "multipart/form-data",
     "params": {"title": "title", "text": "text", "url": "url"}
   }
 }

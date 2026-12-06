@@ -1,7 +1,7 @@
 // Guarda la web para que funcione sin conexión. Primero intenta la red; si no hay, usa la copia.
 // Importante: lo que va detrás de ? en la dirección puede ser un mensaje compartido desde el móvil.
 // Nunca se manda al servidor ni se guarda en la copia.
-const CACHE = 'esuntimo-v3';
+const CACHE = 'esuntimo-v4';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -12,9 +12,18 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   const url = new URL(req.url);
+  // Mensaje compartido desde el móvil. Se atiende aquí mismo y se pasa a la página detrás de #,
+  // que es la parte de la dirección que los navegadores nunca envían al servidor.
+  if (req.method === 'POST' && url.origin === location.origin && url.pathname.endsWith('/compartir')) {
+    e.respondWith(req.formData().then(f => {
+      const t = ['title', 'text', 'url'].map(k => f.get(k)).filter(x => typeof x === 'string' && x).join('\n').slice(0, 20000);
+      return Response.redirect(new URL('./', self.registration.scope).href + '#m=' + encodeURIComponent(t), 303);
+    }).catch(() => Response.redirect(self.registration.scope, 303)));
+    return;
+  }
   if (req.method !== 'GET' || url.origin !== location.origin) return;
-  // Si la dirección lleva algo detrás de ?, se pide la misma página sin ello
-  const clean = url.search ? url.origin + url.pathname : req;
+  // Si la dirección lleva algo detrás de ? o de #, se pide y se guarda la misma página sin ello
+  const clean = url.search || url.hash || req.url.includes('#') ? url.origin + url.pathname : req;
   e.respondWith(
     fetch(clean).then(res => {
       if (res.ok) {
