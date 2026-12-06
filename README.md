@@ -16,7 +16,14 @@ Todo se analiza en el navegador de quien la usa. No hay servidor, ni cookies, ni
 
 ## Cuánto acierta
 
-Medido el 6 de diciembre de 2026 con 52 mensajes que no se habían usado para prepararlo. Detectó 18 de 26 timos y dio 1 falsa alarma en 26 mensajes normales. Después se corrigió lo que falló, así que esa tanda ya no sirve para medir, solo para comprobar que nada empeora. Los mensajes están escritos por nosotros imitando a los reales.
+Medido el 6 de diciembre de 2026 con mensajes que no se habían usado para prepararlo.
+
+| Prueba | Timos marcados | Falsas alarmas |
+|---|---|---|
+| 40 mensajes escritos por otra IA (ChatGPT) | 19 de 20 | 1 de 20 |
+| 52 mensajes nuestros, más difíciles | 18 de 26 | 1 de 26 |
+
+Después de cada prueba se corrigió lo que falló, así que esas tandas ya no sirven para medir, solo para comprobar que nada empeora. Ningún mensaje es real. Los timos sin enlace son los que más se escapan.
 
 Para repetir las pruebas hace falta Node.js
 

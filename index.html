@@ -1,28 +1,24 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+3abe007/A7mPv3hydYD/4jYUiesZ3XtKp+lzt53cMc=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wa2FDbks0DVJzuqp96++N6dN7/6LI9Ct03kGv6Vj120=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>¿Es timo? Detector gratis de SMS, WhatsApp y correos falsos</title>
-<meta name="description" content="Pega el SMS, WhatsApp o correo sospechoso y te decimos si tiene pinta de timo y cómo comprobarlo sin pinchar en nada. Gratis y sin enviar tus datos a ningún sitio.">
-<link rel="canonical" href="https://esuntimo.es/">
+<title>Is it a scam? Free checker for fake texts, WhatsApps and emails</title>
+<meta name="description" content="Paste a suspicious text, WhatsApp or email and we highlight what looks wrong and show you how to check it without tapping anything. Free, no sign-up, nothing leaves your device.">
+<link rel="canonical" href="https://esuntimo.es/en/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="¿Es timo?">
-<meta property="og:title" content="¿Es timo? Comprueba si un SMS, WhatsApp o correo es un timo">
-<meta property="og:description" content="Pega el mensaje sospechoso y te marcamos lo raro y cómo comprobarlo sin pinchar nada. Gratis, sin registro y sin enviar tus datos a ningún sitio.">
-<meta property="og:url" content="https://esuntimo.es/">
-<meta property="og:image" content="https://esuntimo.es/og.png">
+<meta property="og:site_name" content="Is it a scam?">
+<meta property="og:title" content="Is it a scam? Check a suspicious text, WhatsApp or email">
+<meta property="og:description" content="Paste a suspicious text, WhatsApp or email and we highlight what looks wrong and show you how to check it without tapping anything. Free, no sign-up, nothing leaves your device.">
+<meta property="og:url" content="https://esuntimo.es/en/">
+<meta property="og:image" content="https://esuntimo.es/og-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Un SMS falso con lo sospechoso marcado y un sello rojo que dice Muy probable timo">
-<meta property="og:locale" content="es_ES">
+<meta property="og:image:alt" content="A fake text message with the suspicious parts marked and a red stamp that says Very likely a scam">
+<meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#d81f14">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 /* VOICE everyday, calm and clear for anyone, from a teenager to a grandmother
    IDEA a postal inspection desk: the message laid on the counter and stamped with a verdict
@@ -34,8 +30,8 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
 .band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
 a{color:inherit}
@@ -48,6 +44,37 @@ button.main{background:var(--ink);color:var(--panel)}
 </style>
 </head>
 <body>
+<style>
+.nav{display:flex;gap:8px;margin-top:18px;padding-bottom:6px;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;font-weight:600;font-size:15px;text-decoration:none;padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.nav a:hover{border-color:var(--ink)}
+</style>
+<style>
+.sec h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
+.sec .lead{margin:0 0 20px;color:var(--soft);max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.timo{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.timo h3{font-size:19px}
+.timo .sms{background:var(--bubble);border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.timo p{margin:0}
+.timo .src{font-size:14px;color:var(--soft)}
+.timo button{align-self:flex-start;min-height:40px;font-size:15px}
+.tip{margin-top:16px;background:var(--ambbg);border-radius:14px;padding:14px 18px}
+.acc{display:grid;gap:10px}
+.acc details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 18px}
+.acc summary{cursor:pointer;font:700 18px/1.3 "Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px 0;list-style-position:outside}
+.acc details[open] summary{border-bottom:1px solid var(--line)}
+.acc ol{margin:12px 0 16px;padding-left:22px;display:grid;gap:6px}
+.always{margin-top:16px;border:2px solid var(--red);border-radius:14px;padding:16px 18px;background:var(--panel)}
+.always h3{color:var(--red);font-size:19px;margin-bottom:6px}
+.always ul{margin:0;padding-left:20px}
+</style>
+<style>
+.como{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.como h2{grid-column:1/-1;font-size:clamp(26px,3.6vw,34px)}
+.como .rule ul{margin:8px 0 0;padding-left:20px;color:var(--soft)}
+.como .rule li{margin-bottom:4px}
+</style>
 <style>
 .envia{margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 20px;align-items:start;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:clamp(18px,2.6vw,26px)}
 .envia .ico{width:58px;height:58px;display:grid;place-items:center;border-radius:16px;background:var(--redbg);font-size:30px;line-height:1}
@@ -79,12 +106,9 @@ button.main{background:var(--ink);color:var(--panel)}
 .bk .sms{background:var(--bubble);border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:10px}
 .bk .src{font-size:14px;color:var(--soft)}
 </style>
-<div class="aviso" role="note"><div class="wrap"><p>⚠️ <b>Aviso importante.</b> Circulan mensajes falsos que se hacen pasar por tu hotel o apartamento. Usan tu nombre y los datos reales de tu reserva para pedirte la tarjeta.</p><a href="#reservas">Cómo reconocerlo →</a></div></div>
+<div class="aviso" role="note"><div class="wrap"><p>⚠️ <b>Important alert.</b> Fake messages pretending to be your hotel or apartment are going around. They use your name and real booking details to ask for your card.</p><a href="#bookings">How to spot it →</a></div></div>
 
 <style>
-.nav{display:flex;gap:8px;margin-top:18px;padding-bottom:6px;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
-.nav a{flex:none;font-weight:600;font-size:15px;text-decoration:none;padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
-.nav a:hover{border-color:var(--ink)}
 .top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px}
 .top h1{font-size:clamp(36px,6vw,52px);font-weight:800}
 .top p{margin:8px 0 0;max-width:58ch;color:var(--soft)}
@@ -93,12 +117,12 @@ button.main{background:var(--ink);color:var(--panel)}
 <header class="band" style="padding-bottom:0">
   <div class="wrap top">
     <div>
-      <h1>¿Es timo?</h1>
-      <p>Pega aquí el SMS, WhatsApp o correo que te ha llegado. Te marcamos lo sospechoso y te decimos cómo comprobarlo sin pinchar en nada.</p>
+      <h1>Is it a scam?</h1>
+      <p>Paste the text, WhatsApp or email you got. We highlight what looks suspicious and show you how to check it without clicking anything.</p>
     </div>
-    <span class="priv">Se analiza en tu móvil. El mensaje no se envía a ningún sitio.</span>
+    <span class="priv">Checked on your device. Your message is never sent anywhere.</span>
   </div>
-  <nav class="wrap nav scroll" aria-label="Secciones"><a href="#detector">Analizar un mensaje</a><a href="#reservas">Reservas de alojamiento</a><a href="#circulan">Timos que circulan ahora</a><a href="#picado">Ya he picado, ¿qué hago?</a><a href="#reglas">Reglas de oro</a><a href="empresas.html">Para empresas</a><a href="#como">Cómo funciona</a><a href="en/">English</a></nav>
+  <nav class="wrap nav" aria-label="Sections"><a href="#detector">Check a message</a><a href="#bookings">Booking scams</a><a href="#scams">Scams in Spain now</a><a href="#fell">Already fell for it?</a><a href="#rules">Golden rules</a><a href="#how">How it works</a><a href="../">Español</a></nav>
 </header>
 
 <style>
@@ -112,7 +136,7 @@ textarea{width:100%;min-height:120px;font:16px/1.5 Inter,sans-serif;padding:12px
 .ex button{min-height:36px;font-size:14px;font-weight:500;padding:0 12px;border-color:var(--line)}
 .view{position:relative;margin-top:20px;padding-top:8px}
 .phone{background:var(--bubble);border-radius:18px 18px 18px 4px;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:560px;min-height:80px}
-.phone:empty::before{content:"Aquí verás el mensaje con lo sospechoso marcado.";color:var(--soft)}
+.phone:empty::before{content:"Your message will appear here with the suspicious parts marked.";color:var(--soft)}
 mark{border-radius:4px;padding:0 2px;color:inherit}
 mark.r{background:var(--redbg);box-shadow:inset 0 -2px 0 var(--red)}
 mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
@@ -133,65 +157,54 @@ mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
 .trk code{font:600 15px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 .trk a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--ink);color:var(--panel);text-decoration:none;font-weight:600}
 .small{font-size:14px;color:var(--soft)}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.acts button{border-color:var(--line)}
-.wa{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#1f8a4c;color:#fff;font-weight:600;text-decoration:none}
-.wa:hover{background:#176b3b}
-.extag{display:inline-block;margin:0 0 8px;font-size:14px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--ambbg)}
-.extag[hidden]{display:none}
 </style>
 <main class="band" id="detector">
   <div class="wrap desk">
-    <section class="card" aria-label="Mensaje">
-      <label class="lab" for="msg">El mensaje que te ha llegado</label>
-      <textarea id="msg" spellcheck="false" placeholder="Pega aquí el mensaje completo, con el enlace si lo tiene"></textarea>
+    <section class="card" aria-label="Message">
+      <label class="lab" for="msg">The message you received</label>
+      <textarea id="msg" spellcheck="false" placeholder="Paste the whole message here, including any link"></textarea>
       <div class="row">
-        <button class="main" id="go" type="button">Analizar</button>
-        <label class="btn" for="img">Analizar una captura</label>
+        <button class="main" id="go" type="button">Check it</button>
+        <label class="btn" for="img">Check a screenshot</label>
         <input type="file" id="img" accept="image/*" hidden>
-        <button id="clear" type="button">Borrar</button>
+        <button id="clear" type="button">Clear</button>
       </div>
-      <noscript><p class="small" style="margin:12px 0 0"><b>El detector necesita JavaScript y tu navegador lo tiene desactivado. Actívalo para analizar mensajes. El resto de la web puedes leerlo igual.</b></p></noscript>
-      <p class="small" id="ocrSt">¿No sabes copiar el mensaje? Haz una captura de pantalla y súbela, o arrástrala aquí. Se lee en tu móvil, la imagen no se envía a ningún sitio.</p>
-      <p class="small"><b>Si es un correo,</b> toca antes el nombre del remitente para que se vea su dirección completa y sale en la captura. Es la pista que más delata.</p>
-      <div class="ex" id="ex"><span>Probar con un ejemplo:</span></div>
+      <noscript><p class="small" style="margin:12px 0 0"><b>The checker needs JavaScript and your browser has it turned off. Turn it on to check messages. You can still read the rest of the site.</b></p></noscript>
+      <p class="small" id="ocrSt">Can’t copy the message? Take a screenshot and upload it, or drag it here. It’s read on your device, the image is never sent anywhere.</p>
+      <p class="small"><b>If it’s an email,</b> tap the sender’s name first so the full address shows in the screenshot. It’s the clue that gives most scams away.</p>
+      <div class="ex" id="ex"><span>Try an example:</span></div>
       <div class="view">
-        <p class="extag" id="exTag" hidden>Esto es un ejemplo. Borra el recuadro y pega tu mensaje para comprobarlo.</p>
         <div class="phone" id="out" aria-live="polite"></div>
         <div id="stamp"></div>
-        <div class="acts" id="acts" hidden>
-          <button type="button" id="speak">🔊 Leer en voz alta</button>
-          <a id="wa" class="wa" href="#" target="_blank" rel="noopener noreferrer">Avisar a mi familia por WhatsApp</a>
-        </div>
       </div>
     </section>
-    <section class="card why" aria-label="Resultado">
-      <h2 id="whyT">Por qué</h2>
+    <section class="card why" aria-label="Result">
+      <h2 id="whyT">Why</h2>
       <ul id="why"></ul>
       <div class="check" id="check"></div>
     </section>
   </div>
 </main>
 
-<section class="band" style="padding-top:0" id="reservas">
+<section class="band" style="padding-top:0" id="bookings">
   <div class="wrap bk">
-    <h2>Aunque sepa tu nombre y tu reserva, puede ser un timo</h2>
-    <p class="gold"><b>Regla de oro: no metas tu tarjeta en un enlace que te llegue por WhatsApp, SMS, correo o el chat de la propia app. Booking dice que nunca pide los datos de la tarjeta por esos medios.</b></p>
-    <div class="box"><h3>¿Qué pasó?</h3>
-      <p>El 13 de abril de 2026, Booking.com confirmó que alguien había accedido sin permiso a datos de reservas de parte de sus clientes: nombre, correo, teléfono, dirección y detalles de la estancia. La empresa asegura que no se vieron afectados los datos bancarios ni las contraseñas, y cambió los códigos PIN de las reservas por precaución. No ha explicado cuántas personas se vieron afectadas ni cómo se produjo el acceso.</p>
-      <p>Desde entonces, los estafadores usan esos datos para escribir a los huéspedes haciéndose pasar por el hotel o el apartamento, por WhatsApp, SMS o correo. INCIBE ha publicado varios avisos sobre estas campañas en España y en Europa. Como el mensaje lleva tu nombre y tus fechas reales, es muy fácil creérselo. Y el mismo truco puede llegar con cualquier plataforma.</p>
-      <p class="src">Fuentes: <a href="https://www.incibe.es/incibe-cert/publicaciones/bitacora-de-seguridad/deteccion-de-un-acceso-no-autorizado-datos-de-usuarios-de-booking" rel="noopener noreferrer">INCIBE-CERT, mayo de 2026</a> · <a href="https://www.incibe.es/ciudadania/avisos/suplantan-hoteles-traves-de-whatsapp-y-otros-medios-para-solicitar-la" rel="noopener noreferrer">aviso de INCIBE, julio de 2026</a> · comunicado de Booking.com, abril de 2026.</p></div>
-    <div class="box"><h3>Así suelen ser</h3>
-      <div class="sms" id="bkMsg">Hola María, le escribimos de Apartamentos Mar Azul por su reserva del 12 al 19 de enero. Su pago no se ha podido verificar. Confirme su tarjeta en las próximas 24 horas o la reserva se cancelará: marazul-reservas.top/pago</div>
-      <p class="src">Ejemplo inventado por nosotros, imitando a los reales.</p>
-      <button type="button" id="bkTry">Probar en el detector</button></div>
-    <div class="box"><h3>Si te llega algo así</h3><ol>
-      <li>No pulses el enlace.</li>
-      <li>Abre tú la app oficial de Booking o Airbnb y mira en tu reserva cómo y cuándo se paga. Si te piden otra cosa, no pagues.</li>
-      <li>Ojo, también puede llegarte por el chat de la app. A veces roban la cuenta del alojamiento y escriben desde ella. Si lleva un enlace para pagar, no lo uses.</li>
-      <li>¿Dudas? Llama al alojamiento a un teléfono que encuentres tú, no al del mensaje, o pregunta a Booking o Airbnb desde su ayuda.</li></ol></div>
-    <div class="box"><h3>¿Ya metiste la tarjeta?</h3>
-      <p>Llama a tu banco y bloquéala ahora. Luego cambia la contraseña de la app, guarda capturas y denuncia. En España tienes la línea gratuita <b>017</b> de INCIBE.</p></div>
+    <h2>Even if they know your name and booking, it can be a scam</h2>
+    <p class="gold"><b>Golden rule: don’t enter your card in a link sent by WhatsApp, text, email or the app’s own chat. Booking says it never asks for card details that way.</b></p>
+    <div class="box"><h3>What happened?</h3>
+      <p>On 13 April 2026, Booking.com confirmed that someone had accessed booking data of some of its customers without permission: name, email, phone, address and stay details. The company says bank details and passwords were not affected, and it reset booking PINs as a precaution. It has not said how many people were affected or how the access happened.</p>
+      <p>Since then, scammers have used this data to contact guests pretending to be their hotel or apartment, by WhatsApp, text or email. INCIBE, Spain’s national cybersecurity institute, has issued several alerts about these campaigns in Spain and across Europe. Because the message includes your real name and dates, it’s very easy to believe. And the same trick can come with any platform.</p>
+      <p class="src">Sources: <a href="https://www.incibe.es/en/incibe-cert/publications/cybersecurity-highlights/detection-unauthorized-access-booking-user-data" rel="noopener noreferrer">INCIBE-CERT, May 2026</a> · <a href="https://www.incibe.es/ciudadania/avisos/suplantan-hoteles-traves-de-whatsapp-y-otros-medios-para-solicitar-la" rel="noopener noreferrer">INCIBE alert, July 2026 (Spanish)</a> · Booking.com statement, April 2026.</p></div>
+    <div class="box"><h3>What they look like</h3>
+      <div class="sms" id="bkMsg">Hi Maria, this is Blue Sea Apartments about your stay from 12 to 19 January. We couldn’t verify your payment. Please confirm your card within 24 hours or your booking will be cancelled: bluesea-bookings.top/pay</div>
+      <p class="src">Made-up example written by us, copying real ones.</p>
+      <button type="button" id="bkTry">Try it in the checker</button></div>
+    <div class="box"><h3>If you get one</h3><ol>
+      <li>Don’t tap the link.</li>
+      <li>Open the official Booking or Airbnb app yourself and check in your booking how and when you pay. If they ask for anything else, don’t pay.</li>
+      <li>Careful, it can also arrive in the app’s chat. Sometimes scammers take over the property’s account and write from it. If it has a payment link, don’t use it.</li>
+      <li>Not sure? Call the property on a number you find yourself, not the one in the message, or ask Booking or Airbnb through their help section.</li></ol></div>
+    <div class="box"><h3>Already entered your card?</h3>
+      <p>Call your bank and block it now. Then change your app password, keep screenshots and report it to the police. In Spain you can call INCIBE’s free helpline on <b>017</b>.</p></div>
   </div>
 </section>
 
@@ -208,179 +221,139 @@ mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
 .sites a{font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:var(--bubble)}
 footer{font-size:14px;color:var(--soft)}
 </style>
-<style>
-.sec h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
-.sec .lead{margin:0 0 20px;color:var(--soft);max-width:70ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
-.timo{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
-.timo h3{font-size:19px}
-.timo .sms{background:var(--bubble);border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
-.timo p{margin:0}
-.timo .src{font-size:14px;color:var(--soft)}
-.timo button{align-self:flex-start;min-height:40px;font-size:15px}
-.tip{margin-top:16px;background:var(--ambbg);border-radius:14px;padding:14px 18px}
-.acc{display:grid;gap:10px}
-.acc details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 18px}
-.acc summary{cursor:pointer;font:700 18px/1.3 "Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px 0;list-style-position:outside}
-.acc details[open] summary{border-bottom:1px solid var(--line)}
-.acc ol{margin:12px 0 16px;padding-left:22px;display:grid;gap:6px}
-.always{margin-top:16px;border:2px solid var(--red);border-radius:14px;padding:16px 18px;background:var(--panel)}
-.always h3{color:var(--red);font-size:19px;margin-bottom:6px}
-.always ul{margin:0;padding-left:20px}
-</style>
-<section class="band sec" id="circulan" style="padding-top:0">
+<section class="band sec" id="scams" style="padding-top:0">
   <div class="wrap">
-    <h2>Timos que circulan ahora</h2>
-    <p class="lead">Timos que siguen circulando, cada uno con el aviso de INCIBE que lo describe. Revisado el 6 de diciembre de 2026. Los mensajes de ejemplo están escritos por nosotros imitando a los reales.</p>
+    <h2>Scams going around in Spain now</h2>
+    <p class="lead">If you live in Spain or are visiting, these are scams that keep circulating, each with the INCIBE alert that describes it. INCIBE is Spain’s national cybersecurity institute, and its alerts are in Spanish. Reviewed on 6 December 2026. The example messages are written by us, copying real ones.</p>
     <div class="grid" id="timos"></div>
-    <p class="tip"><b>Ojo con este truco.</b> A veces el SMS falso aparece dentro de la misma conversación que los mensajes de verdad de tu banco o de Hacienda. Los timadores pueden falsificar el nombre del remitente. Que salga en el hilo de siempre no significa que sea real.</p>
-    <div class="envia">
-      <div class="ico" aria-hidden="true">📨</div>
-      <div>
-        <h3>¿Te ha llegado un timo nuevo? Mándanoslo</h3>
-        <p class="sub">Con tu aviso lo añadimos a la web y alertamos a más gente antes de que pique.</p>
-        <div class="btns"><a class="mailbtn" href="mailto:avisos@esuntimo.es?subject=Nuevo%20timo">✉️ avisos@esuntimo.es</a><button type="button" data-mail="avisos@esuntimo.es" data-ok="¡Copiada!">Copiar dirección</button></div>
-      </div>
-      <ol>
-        <li><div><b>Borra tus datos</b><span>Quita o tapa tu nombre, teléfono, DNI o número de cuenta.</span></div></li>
-        <li><div><b>No pulses nada</b><span>Reenvía el mensaje o manda una captura, sin abrir enlaces ni adjuntos.</span></div></li>
-        <li><div><b>Avisa también a INCIBE</b><span>Llama gratis al 017 o escríbeles desde incibe.es.</span></div></li>
-      </ol>
-      <p class="note">Leemos todos los avisos, aunque no siempre podamos contestar.</p>
-      <p class="note"><b>Tus datos.</b> Usamos tu correo solo para revisar el timo y contestarte si hace falta. Si lo publicamos, va sin tus datos. No se los damos a nadie y borramos los correos en 30 días como máximo. Si quieres que borremos el tuyo antes, escríbenos a contacto@esuntimo.es.</p>
-    </div>
+    <p class="tip"><b>Watch out for this trick.</b> Sometimes the fake text shows up in the same conversation as genuine messages from your bank or the tax office. Scammers can fake the sender name. Seeing it in the usual thread doesn’t mean it’s real.</p>
   </div>
 </section>
 
-<section class="band sec" id="picado" style="padding-top:0">
+<section class="band sec" id="fell" style="padding-top:0">
   <div class="wrap">
-    <h2>Ya he picado, ¿qué hago?</h2>
-    <p class="lead">Que no te dé vergüenza, le pasa a muchísima gente. Lo importante es actuar rápido. Elige lo que te ha pasado.</p>
+    <h2>Already fell for it? What to do</h2>
+    <p class="lead">Don’t be embarrassed, it happens to a lot of people. What matters is acting fast. Pick what happened to you.</p>
     <div class="acc">
-      <details><summary>Di los datos de mi tarjeta</summary><ol>
-        <li>Llama a tu banco ahora y pide que bloqueen la tarjeta. Usa el teléfono de la parte de atrás de la tarjeta o el de su app, nunca uno que venga en el mensaje.</li>
-        <li>Revisa los últimos movimientos y apunta los que no reconozcas.</li>
-        <li>Pon una denuncia en la Policía Nacional o la Guardia Civil con capturas del mensaje. Te ayudará a reclamar el dinero.</li>
-        <li>Si el banco no te devuelve lo robado, reclama por escrito a su servicio de atención al cliente. Si no te contesta en 15 días hábiles o te dice que no, puedes <a href="https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/consultasreclama/comorealizarrecl/" rel="noopener noreferrer">reclamar ante el Banco de España</a>.</li>
+      <details><summary>I gave my card details</summary><ol>
+        <li>Call your bank now and ask them to block the card. Use the number on the back of the card or in their app, never one from the message.</li>
+        <li>Check your latest transactions and note any you don’t recognise.</li>
+        <li>Report it to the police with screenshots of the message. It will help you claim your money back.</li>
       </ol></details>
-      <details><summary>Hice un Bizum o una transferencia</summary><ol>
-        <li>Llama a tu banco inmediatamente. Si ha pasado muy poco tiempo, a veces se puede frenar.</li>
-        <li>Guarda el justificante, el número al que enviaste el dinero y las capturas de la conversación.</li>
-        <li>Pon una denuncia con todo eso.</li>
-        <li>Bloquea al número y avisa a tu familia por si les escriben a ellos.</li>
+      <details><summary>I made a bank transfer or an instant payment</summary><ol>
+        <li>Call your bank immediately. If very little time has passed, it can sometimes be stopped.</li>
+        <li>Keep the receipt, the account or number you sent money to, and screenshots of the conversation.</li>
+        <li>Report it to the police with all of that.</li>
+        <li>Block the number and warn your family in case they get contacted too.</li>
       </ol></details>
-      <details><summary>Llamé al número que venía o di un código por teléfono</summary><ol>
-        <li>Cuelga y no vuelvas a llamar a ese número.</li>
-        <li>Llama tú a tu banco desde su teléfono oficial y cuéntales qué códigos o datos diste.</li>
-        <li>Cambia las claves de tu banca online desde la app oficial.</li>
-        <li>Recuerda que tu banco nunca te pide códigos ni claves por teléfono.</li>
-        <li>Si tu móvil se queda sin cobertura de repente y sin motivo, llama a tu operadora desde otro teléfono. Pueden haber hecho un duplicado de tu SIM.</li>
+      <details><summary>I called the number or gave a code over the phone</summary><ol>
+        <li>Hang up and don’t call that number again.</li>
+        <li>Call your bank yourself on its official number and tell them which codes or details you gave.</li>
+        <li>Change your online banking passwords from the official app.</li>
+        <li>Remember, your bank never asks for codes or passwords over the phone.</li>
       </ol></details>
-      <details><summary>Puse mi contraseña en la web del enlace</summary><ol>
-        <li>Entra en la web o app oficial y cambia esa contraseña ya.</li>
-        <li>Cámbiala también en cualquier otro sitio donde uses la misma.</li>
-        <li>Activa la verificación en dos pasos si el servicio la tiene.</li>
-        <li>Cierra las sesiones abiertas en otros dispositivos, suele estar en ajustes de seguridad.</li>
-        <li>Si era la de tu correo, mira en ajustes que no hayan puesto un reenvío a otra dirección.</li>
+      <details><summary>I typed my password on the linked website</summary><ol>
+        <li>Go to the official website or app and change that password now.</li>
+        <li>Change it anywhere else you use the same one.</li>
+        <li>Turn on two-step verification if the service offers it.</li>
+        <li>Sign out of other devices, usually in the security settings.</li>
       </ol></details>
-      <details><summary>Instalé una app o dejé que me controlaran el móvil</summary><ol>
-        <li>Pon el móvil en modo avión para cortar la conexión.</li>
-        <li>No entres en tu banco desde ese móvil. Llama al banco desde otro teléfono.</li>
-        <li>Desinstala la app que te hicieron instalar. Si no te deja, quítale antes el permiso de accesibilidad en los ajustes del móvil.</li>
-        <li>Pide ayuda gratis al 017. Si te recomiendan restablecer el móvil de fábrica, guarda antes tus fotos.</li>
+      <details><summary>I installed an app or let someone control my phone</summary><ol>
+        <li>Put the phone in airplane mode to cut the connection.</li>
+        <li>Don’t open your bank from that phone. Call the bank from another phone.</li>
+        <li>Uninstall the app they made you install.</li>
+        <li>If an expert advises a factory reset, back up your photos first.</li>
       </ol></details>
-      <details><summary>Di mi DNI u otros datos personales</summary><ol>
-        <li>Pon una denuncia para que conste, por si alguien usa tu identidad.</li>
-        <li>Desconfía de llamadas o mensajes que usen esos datos para parecer de fiar.</li>
-        <li>Vigila tus cuentas y cualquier préstamo o alta que no hayas pedido.</li>
+      <details><summary>I gave my ID or other personal details</summary><ol>
+        <li>Report it to the police so there’s a record, in case someone uses your identity.</li>
+        <li>Be wary of calls or messages that use those details to seem trustworthy.</li>
+        <li>Watch your accounts and any loan or sign-up you didn’t request.</li>
       </ol></details>
     </div>
     <div class="always">
-      <h3>En todos los casos</h3>
+      <h3>In every case</h3>
       <ul>
-        <li>Guarda capturas, números y enlaces antes de borrar nada.</li>
-        <li>Llama gratis al <b>017</b>, la línea de ayuda en ciberseguridad de INCIBE.</li>
-        <li>Después, bloquea al remitente y borra el mensaje.</li>
+        <li>Keep screenshots, numbers and links before deleting anything.</li>
+        <li>In Spain, call INCIBE’s free cybersecurity helpline on <b>017</b>. Elsewhere, contact your national fraud or cybersecurity service.</li>
+        <li>Then block the sender and delete the message.</li>
       </ul>
     </div>
   </div>
 </section>
 
-<section class="band" style="padding-top:0" id="reglas">
+<section class="band" style="padding-top:0" id="rules">
   <div class="wrap rules">
-    <h2>Lo que vale para cualquier mensaje</h2>
-    <div class="rule"><h3>No pinches el enlace</h3><p>Aunque parezca de verdad. Entra tú en la web o la app oficial escribiendo la dirección, y busca allí el envío, la multa o el aviso.</p></div>
-    <div class="rule"><h3>No pagues desde un enlace</h3><p>Desconfía de cualquier mensaje que te pida pagar o dar tu tarjeta con un enlace, aunque sea 1,99 €. Entra tú en la web o la app oficial y mira allí si debes algo.</p></div>
-    <div class="rule"><h3>Comprueba el número</h3><p>Si esperas un paquete, compara el número de seguimiento con el que te dio la tienda. Si no aparece en la web oficial, desconfía.</p></div>
-    <div class="rule"><h3>¿Te llama un familiar pidiendo dinero?</h3><p>Hoy se puede copiar una voz con unos segundos de audio. Si te pide dinero con prisa, cuelga y llámale tú a su número de siempre. Y ten en familia una palabra clave que solo sepan ustedes.</p></div>
-    <div class="rule alert"><h3>¿Ya pinchaste y diste datos?</h3><p>Llama a tu banco ahora para bloquear la tarjeta. Si diste una contraseña, cámbiala. Y pide ayuda gratis a INCIBE en el</p><p class="tel">017</p></div>
-    <div class="rule" style="grid-column:1/-1"><h3>Webs oficiales de paquetería</h3><p>Entra desde aquí y pega tu número de seguimiento en su buscador.</p><div class="sites" id="sites"></div></div>
+    <h2>Rules for any message</h2>
+    <div class="rule"><h3>Don’t tap the link</h3><p>Even if it looks real. Type the official address yourself or open the official app, and look for the parcel, fine or notice there.</p></div>
+    <div class="rule"><h3>Don’t pay from a link</h3><p>Be wary of any message asking you to pay or enter your card through a link, even a small fee. Open the official site or app yourself and see if you owe anything.</p></div>
+    <div class="rule"><h3>Check the number</h3><p>If you are expecting a parcel, compare the tracking number with the one the shop gave you. If the official site can’t find it, be suspicious.</p></div>
+    <div class="rule"><h3>A relative calls asking for money?</h3><p>A voice can now be copied from a few seconds of audio. If they ask for money in a hurry, hang up and call them back on their usual number. And agree on a family code word only you know.</p></div>
+    <div class="rule alert"><h3>Already tapped and typed details?</h3><p>Call your bank now to block the card. If you entered a password, change it. You can forward scam texts to</p><p class="tel">7726</p><p>in the US, UK and several other countries. In Spain, call 017.</p></div>
+    <div class="rule" style="grid-column:1/-1"><h3>Official delivery websites</h3><p>Open one from here and paste your tracking number into its search box.</p><div class="sites" id="sites"></div></div>
   </div>
 </section>
 
 <section class="band" style="padding-top:0">
   <div class="wrap">
-    <a class="empcta" href="empresas.html"><b>¿Tienes una empresa o trabajas en una?</b><span>Protocolos contra el cambio de cuenta de un proveedor, el fraude del CEO y las facturas falsas, qué hacer si ves algo raro y una ficha para avisar a informática.</span><i>Ver la página para empresas</i></a>
+    <div class="envia" style="margin-top:0">
+      <div class="ico" aria-hidden="true">📨</div>
+      <div>
+        <h3>Got a new scam? Send it to us</h3>
+        <p class="sub">With your report we can add it to the site and warn more people before they fall for it.</p>
+        <div class="btns"><a class="mailbtn" href="mailto:avisos@esuntimo.es?subject=New%20scam">✉️ avisos@esuntimo.es</a><button type="button" data-mail="avisos@esuntimo.es" data-ok="Copied!">Copy address</button></div>
+      </div>
+      <ol>
+        <li><div><b>Remove your details</b><span>Delete or cover your name, phone, ID or account numbers.</span></div></li>
+        <li><div><b>Don’t tap anything</b><span>Forward the message or send a screenshot, without opening links or attachments.</span></div></li>
+        <li><div><b>Report it locally too</b><span>In Spain, call INCIBE free on 017. Elsewhere, tell your national fraud or cybersecurity service.</span></div></li>
+      </ol>
+      <p class="note">We read every report, even if we can’t always reply.</p>
+      <p class="note"><b>Your data.</b> We use your email only to look into the scam and reply if needed. If we publish it, your details are left out. We don’t give them to anyone, and we delete emails within 30 days. To have yours deleted sooner, write to contacto@esuntimo.es.</p>
+    </div>
   </div>
 </section>
-<style>
-.empcta{display:grid;gap:6px;text-decoration:none;background:var(--panel);border:2px solid var(--ink);border-radius:16px;padding:20px 22px}
-.empcta b{font:800 clamp(20px,2.6vw,26px)/1.15 "Inter Tight",Inter,sans-serif}
-.empcta span{color:var(--soft);max-width:75ch}
-.empcta i{font-style:normal;font-weight:700;color:var(--red)}
-.empcta:hover{border-color:var(--red)}
-</style>
 
-<style>
-.como{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
-.como h2{grid-column:1/-1;font-size:clamp(26px,3.6vw,34px)}
-.como .rule ul{margin:8px 0 0;padding-left:20px;color:var(--soft)}
-.como .rule li{margin-bottom:4px}
-</style>
-<section class="band" style="padding-top:0" id="como">
+<section class="band" style="padding-top:0" id="how">
   <div class="wrap como">
-    <h2>Cómo funciona y tu privacidad</h2>
-    <div class="rule"><h3>Qué mira el detector</h3>
+    <h2>How it works and your privacy</h2>
+    <div class="rule"><h3>What the checker looks at</h3>
       <ul>
-        <li>Si el enlace lleva a la web oficial o a una que la imita, con letras cambiadas, guiones o finales raros como .top.</li>
-        <li>Si te pide dinero, datos, claves o códigos, o te mete prisa.</li>
-        <li>Las excusas típicas de los timos que circulan, como el paquete retenido, la multa o la tarjeta sanitaria.</li>
-        <li>En los correos, si la dirección que se ve del remitente es de la empresa que dice ser. No podemos comprobar si esa dirección está falsificada, así que una dirección correcta tampoco es garantía.</li>
-        <li>Mensajes en otros idiomas, como francés o inglés.</li>
-        <li>Los números de seguimiento, para que los compruebes tú en la web oficial.</li>
-        <li>Si el enlace aparece en listas públicas de webs de phishing activas, que se actualizan cada día, o en nuestra lista de timos nuevos. Para comprobarlo, la web descarga esas listas a tu móvil. Tu mensaje no sale de él.</li>
+        <li>Whether the link goes to the official website or to one that imitates it, with swapped letters, dashes or odd endings like .top.</li>
+        <li>Whether it asks for money, details, passwords or codes, or rushes you.</li>
+        <li>The usual excuses in scams going around, like a held parcel, a fine or an unpaid toll.</li>
+        <li>In emails, whether the sender address you see belongs to the company it claims to be. We can’t tell if that address is faked, so a correct address is no guarantee either.</li>
+        <li>Tracking numbers, so you can check them yourself on the official site.</li>
+        <li>Whether the link is on public lists of active phishing sites, updated every day, or on our own list of new scams. To check, the site downloads those lists to your device. Your message never leaves it.</li>
       </ul>
-      <p style="margin-top:10px">Busca señales, no adivina. Un timo bien hecho puede pasar desapercibido, por eso siempre te decimos cómo comprobarlo tú.</p></div>
-    <div class="rule"><h3>Tu privacidad</h3>
+      <p style="margin-top:10px">It looks for signs, it doesn’t guess. A well-made scam can slip through, which is why we always tell you how to check it yourself.</p></div>
+    <div class="rule"><h3>Your privacy</h3>
       <ul>
-        <li>El mensaje y las capturas se analizan dentro de tu móvil u ordenador. No se envían a ningún sitio.</li>
-        <li>No hay cookies, ni registro, ni estadísticas de visitas, ni publicidad.</li>
-        <li>Tu navegador guarda una copia de la web, del lector y de las listas para que funcione sin conexión. Tus mensajes y capturas no se guardan. Puedes borrar esa copia en los ajustes del navegador.</li>
-        <li>Para leer capturas, la primera vez se descarga un lector de texto desde esta misma web. Tu imagen no sale de tu móvil.</li>
-        <li>La web está alojada en GitHub Pages. Como cualquier servidor, registra datos técnicos de las visitas por seguridad. Nosotros no los vemos ni los guardamos.</li>
-        <li>Si nos escribes un correo, lo usamos solo para atenderte y lo borramos en 30 días como máximo, o antes si nos lo pides.</li>
+        <li>Your message and screenshots are checked on your own phone or computer. They’re never sent anywhere.</li>
+        <li>No cookies, no sign-up, no visitor tracking and no ads.</li>
+        <li>Your browser may keep a copy of the site, the reader and the lists so it works faster or offline. Your messages and screenshots aren’t saved. You can delete that copy in your browser settings.</li>
+        <li>To read screenshots, a text reader is downloaded from this same site the first time. Your image never leaves your device.</li>
+        <li>The site is hosted on GitHub Pages. Like any server, it logs technical visit data for security. We don’t see or keep it.</li>
+        <li>If you email us, we use it only to help you and delete it within 30 days, or sooner if you ask.</li>
       </ul></div>
-    <div class="rule"><h3>Compruébalo tú</h3>
+    <div class="rule"><h3>Check it yourself</h3>
       <ul>
-        <li><b>Cuánto acierta.</b> El 6 de diciembre de 2026 lo probamos con 52 mensajes que no habíamos usado para prepararlo. Marcó 18 de 26 timos y dio 1 falsa alarma en 26 mensajes normales. Después corregimos lo que falló, y la próxima medida la haremos con mensajes nuevos. Los que más se le escapan son los que no llevan enlace. Los mensajes los escribimos nosotros, así que en la vida real puede acertar menos.</li>
-        <li><b>Las pruebas son públicas.</b> Están <a href="https://github.com/estimoweb/estimo/tree/main/tools" rel="noopener noreferrer">en GitHub</a> con el resultado esperado de cada una.</li>
-        <li><b>Qué se descarga.</b> La página, el lector de capturas y las listas vienen de esuntimo.es. La web no carga nada de otros sitios y tu navegador tiene orden de bloquear otras conexiones.</li>
-        <li><b>De dónde salen las listas.</b> De los proyectos públicos phishunt.io y Phishing.Database, más los timos que añadimos nosotros.</li>
+        <li><b>How often it’s right.</b> On 6 December 2026 we tested the English checker with 20 messages we hadn’t used to prepare it. It flagged 7 of 10 scams and gave no false alarms in 10 normal messages. The ones it misses most have no link. We wrote the messages ourselves, so in real life it may do worse.</li>
+        <li><b>What gets downloaded.</b> The page, the screenshot reader and the lists come from esuntimo.es. The site loads nothing from anywhere else, and your browser is told to block other connections.</li>
+        <li><b>Where the lists come from.</b> The public projects phishunt.io and Phishing.Database, plus the scams we add ourselves.</li>
       </ul>
-      <p style="margin-top:10px"><button type="button" id="lstBtn">Ver si las listas están al día</button></p>
+      <p style="margin-top:10px"><button type="button" id="lstBtn">See if the lists are up to date</button></p>
       <p class="small" id="lstSt" role="status"></p></div>
-    <div class="rule"><h3>Instálala en tu móvil</h3>
-      <p>Abre esta web en el navegador del móvil y elige <b>Añadir a pantalla de inicio</b> o <b>Instalar aplicación</b>. Tendrás un icono para abrirla cuando la necesites.</p>
-      <p style="margin-top:10px">Si la instalas con <b>Chrome en Android</b>, ábrela una vez. Después podrás mantener pulsado un SMS sospechoso, tocar <b>Compartir</b> y elegir <b>¿Es timo?</b>, sin copiar ni pegar. En iPhone y en otros navegadores, como Brave, puede que no salga al compartir. En ese caso copia el mensaje y pégalo aquí.</p></div>
-    <div class="rule"><h3>Quién la hace</h3>
-      <p>Es un proyecto independiente y de código público. No pertenece a ninguna empresa ni a ningún organismo oficial, tampoco a INCIBE, aunque usamos sus avisos como fuente. El <a href="https://github.com/estimoweb/estimo" rel="noopener noreferrer">código es público en GitHub</a> para que cualquiera pueda revisar que hace lo que dice. Es gratuita y no pide nada a cambio. No vendemos nada, no hay suscripciones y nunca te cobraremos. Si alguien te cobra en nuestro nombre, es un timo.</p>
-      <p style="margin-top:10px"><b>Una web sin financiación.</b> No tiene publicidad ni patrocinadores, y nunca te pedirá nada para usarla. Se mantiene gracias a donativos voluntarios de quien quiera apoyarla. Muy pronto podrás hacerlo desde aquí.</p>
-      <p style="margin-top:10px"><b>Contacto:</b> <a href="mailto:contacto@esuntimo.es">contacto@esuntimo.es</a></p></div>
+    <div class="rule"><h3>Install it on your phone</h3>
+      <p>Open this site in your phone’s browser and choose <b>Add to Home screen</b>. You’ll have an icon to open it whenever you need it. Then copy the suspicious message and paste it here.</p></div>
+    <div class="rule"><h3>Who makes it</h3>
+      <p>It’s an independent project with public code. It doesn’t belong to any company or official body, including INCIBE, although we use its alerts as a source. The <a href="https://github.com/estimoweb/estimo" rel="noopener noreferrer">code is public on GitHub</a> so anyone can check it does what it says. It’s free and asks for nothing in return. We sell nothing, there are no subscriptions and we’ll never charge you. If someone charges you in our name, it’s a scam.</p>
+      <p style="margin-top:10px"><b>A site with no funding.</b> No ads and no sponsors, and it will never ask you for anything to use it. It’s kept going by voluntary donations from anyone who wants to support it. Very soon you’ll be able to do that from here.</p>
+      <p style="margin-top:10px"><b>Contact:</b> <a href="mailto:contacto@esuntimo.es">contacto@esuntimo.es</a></p></div>
   </div>
 </section>
 
 <footer class="band" style="padding-top:0">
-  <div class="wrap">Esta herramienta busca señales típicas de estafa, pero no puede garantizar que un mensaje sea seguro. Ante la duda, no pinches y ve tú a la web oficial. Los ejemplos son mensajes de estafa reales o típicos, con fines didácticos. Contacto: <a href="mailto:contacto@esuntimo.es">contacto@esuntimo.es</a></div>
+  <div class="wrap">This tool looks for common scam signs, but it can’t promise a message is safe. When in doubt, don’t tap, and go to the official website yourself. The examples are real or typical scam messages, shown for learning. Contact: <a href="mailto:contacto@esuntimo.es">contacto@esuntimo.es</a></div>
 </footer>
 
 <script>
@@ -388,72 +361,58 @@ footer{font-size:14px;color:var(--soft)}
 /*CORE*/
 let BAD=null,NEWD=[],NEWF=[],listsState='',listsDate='';
 const listed=h=>{h=h.replace(/^www\./,'');if(BAD&&BAD.has(h))return 'b';for(const d of NEWD){if(h===d||h.endsWith('.'+d))return 'n'}return ''};
-const OFF={correos:['correos.es','correos.com'],correosexpress:['correosexpress.com'],seur:['seur.com'],gls:['gls-spain.es','gls-group.eu','gls-group.com'],mrw:['mrw.es'],dhl:['dhl.es','dhl.com'],ups:['ups.com'],fedex:['fedex.com'],nacex:['nacex.es'],cttexpress:['cttexpress.com'],inpost:['inpost.es'],amazon:['amazon.es','amazon.com'],agenciatributaria:['agenciatributaria.gob.es','agenciatributaria.es'],dgt:['dgt.es','dgt.gob.es'],segsocial:['seg-social.es','seg-social.gob.es'],bbva:['bbva.es','bbva.com'],ing:['ing.es'],santander:['bancosantander.es','santander.es','santander.com'],caixabank:['caixabank.es','caixabank.com'],sabadell:['bancsabadell.com'],ibercaja:['ibercaja.es'],kutxabank:['kutxabank.es'],abanca:['abanca.com'],openbank:['openbank.es'],bankinter:['bankinter.com'],cajamar:['cajamar.es'],cajarural:['ruralvia.com','cajarural.com'],laboral:['laboralkutxa.com'],unicaja:['unicajabanco.es'],bizum:['bizum.es'],paypal:['paypal.com','paypal.es'],booking:['booking.com'],airbnb:['airbnb.es','airbnb.com'],netflix:['netflix.com'],movistar:['movistar.es'],vodafone:['vodafone.es'],orange:['orange.es'],iberdrola:['iberdrola.es'],endesa:['endesa.com','endesaclientes.com'],naturgy:['naturgy.es'],apple:['apple.com','icloud.com'],microsoft:['microsoft.com','live.com'],google:['google.com']};
-const NAME={correos:'Correos',correosexpress:'Correos Express',seur:'SEUR',gls:'GLS',mrw:'MRW',dhl:'DHL',ups:'UPS',fedex:'FedEx',nacex:'Nacex',cttexpress:'CTT Express',inpost:'InPost',amazon:'Amazon',agenciatributaria:'Hacienda',dgt:'la DGT',segsocial:'la Seguridad Social',bbva:'BBVA',ing:'ING',santander:'Santander',caixabank:'CaixaBank',sabadell:'Sabadell',ibercaja:'Ibercaja',kutxabank:'Kutxabank',abanca:'Abanca',openbank:'Openbank',bankinter:'Bankinter',cajamar:'Cajamar',cajarural:'Caja Rural',laboral:'Laboral Kutxa',unicaja:'Unicaja',bizum:'Bizum',paypal:'PayPal',booking:'Booking',airbnb:'Airbnb',netflix:'Netflix',movistar:'Movistar',vodafone:'Vodafone',orange:'Orange',iberdrola:'Iberdrola',endesa:'Endesa',naturgy:'Naturgy',apple:'Apple',microsoft:'Microsoft',google:'Google'};
-const MENTION=[[/correos\s+express/i,'correosexpress'],[/\bcorreos\b/i,'correos'],[/\bseur\b/i,'seur'],[/\bGLS\b/,'gls'],[/\bMRW\b/,'mrw'],[/\bDHL\b/i,'dhl'],[/\bUPS\b/,'ups'],[/\bfedex\b/i,'fedex'],[/\bnacex\b/i,'nacex'],[/\bctt\b/i,'cttexpress'],[/\binpost\b/i,'inpost'],[/\bamazon\b/i,'amazon'],[/hacienda|agencia tributaria|\bAEAT\b/i,'agenciatributaria'],[/\bDGT\b|tr[aá]fico/i,'dgt'],[/seguridad social|tarjeta sanitaria/i,'segsocial'],[/\bbbva\b/i,'bbva'],[/\bING\b/,'ing'],[/santander/i,'santander'],[/caixabank|la caixa/i,'caixabank'],[/sabadell/i,'sabadell'],[/ibercaja/i,'ibercaja'],[/kutxabank/i,'kutxabank'],[/abanca/i,'abanca'],[/openbank/i,'openbank'],[/bankinter/i,'bankinter'],[/cajamar/i,'cajamar'],[/caja rural|ruralv[ií]a/i,'cajarural'],[/laboral\s?kutxa/i,'laboral'],[/unicaja/i,'unicaja'],[/\bbizum\b/i,'bizum'],[/paypal/i,'paypal'],[/booking/i,'booking'],[/airbnb/i,'airbnb'],[/netflix/i,'netflix'],[/movistar/i,'movistar'],[/vodafone/i,'vodafone'],[/\borange\b/i,'orange'],[/iberdrola/i,'iberdrola'],[/endesa/i,'endesa'],[/naturgy/i,'naturgy'],[/\bapple\b|icloud/i,'apple'],[/microsoft|outlook/i,'microsoft'],[/\bgoogle\b|gmail/i,'google']];
-const SHORT=['bit.ly','tinyurl.com','t.co','cutt.ly','is.gd','shorturl.at','rb.gy','t.ly','ow.ly','s.id','goo.gl','tiny.cc','bit.do','rebrand.ly','short.gy','urlz.fr','acortar.link','l.ead.me'];
+const OFF={usps:['usps.com'],ups:['ups.com'],fedex:['fedex.com'],dhl:['dhl.com','dhl.de','dhl.co.uk'],royalmail:['royalmail.com'],evri:['evri.com'],canadapost:['canadapost-postescanada.ca','canadapost.ca'],auspost:['auspost.com.au'],anpost:['anpost.com','anpost.ie'],correos:['correos.es','correos.com'],amazon:['amazon.com','amazon.co.uk','amazon.es','amazon.de','amazon.ca','amazon.com.au'],irs:['irs.gov'],hmrc:['hmrc.gov.uk','gov.uk'],chase:['chase.com'],bankofamerica:['bankofamerica.com'],wellsfargo:['wellsfargo.com'],hsbc:['hsbc.com','hsbc.co.uk'],barclays:['barclays.co.uk','barclays.com'],lloyds:['lloydsbank.com'],santander:['santander.co.uk','santander.com','bancosantander.es'],paypal:['paypal.com'],venmo:['venmo.com'],zelle:['zellepay.com'],booking:['booking.com'],airbnb:['airbnb.com','airbnb.co.uk'],netflix:['netflix.com'],apple:['apple.com','icloud.com'],microsoft:['microsoft.com','live.com'],google:['google.com'],whatsapp:['whatsapp.com'],ezpass:['e-zpassny.com','ezpassnj.com','ezpassva.com']};
+const NAME={usps:'USPS',ups:'UPS',fedex:'FedEx',dhl:'DHL',royalmail:'Royal Mail',evri:'Evri',canadapost:'Canada Post',auspost:'Australia Post',anpost:'An Post',correos:'Correos',amazon:'Amazon',irs:'the IRS',hmrc:'HMRC',chase:'Chase',bankofamerica:'Bank of America',wellsfargo:'Wells Fargo',hsbc:'HSBC',barclays:'Barclays',lloyds:'Lloyds',santander:'Santander',paypal:'PayPal',venmo:'Venmo',zelle:'Zelle',booking:'Booking.com',airbnb:'Airbnb',netflix:'Netflix',apple:'Apple',microsoft:'Microsoft',google:'Google',whatsapp:'WhatsApp',ezpass:'E-ZPass'};
+const MENTION=[[/\bUSPS\b|postal service/i,'usps'],[/\bUPS\b/,'ups'],[/fedex/i,'fedex'],[/\bDHL\b/i,'dhl'],[/royal\s?mail/i,'royalmail'],[/\bevri\b|\bhermes\b/i,'evri'],[/canada\s?post/i,'canadapost'],[/aus(?:tralia)?\s?post/i,'auspost'],[/\ban\s?post\b/i,'anpost'],[/\bcorreos\b/i,'correos'],[/\bamazon\b/i,'amazon'],[/\bIRS\b/,'irs'],[/\bHMRC\b/i,'hmrc'],[/\bchase\b/i,'chase'],[/bank of america|\bBofA\b/i,'bankofamerica'],[/wells\s?fargo/i,'wellsfargo'],[/\bhsbc\b/i,'hsbc'],[/barclays/i,'barclays'],[/lloyds/i,'lloyds'],[/santander/i,'santander'],[/paypal/i,'paypal'],[/venmo/i,'venmo'],[/\bzelle\b/i,'zelle'],[/booking\.com|\bbooking\b/i,'booking'],[/airbnb/i,'airbnb'],[/netflix/i,'netflix'],[/\bapple\b|icloud/i,'apple'],[/microsoft|outlook/i,'microsoft'],[/\bgoogle\b|gmail/i,'google'],[/whatsapp/i,'whatsapp'],[/e-?z\s?pass/i,'ezpass']];
+const SHORT=['bit.ly','tinyurl.com','t.co','cutt.ly','is.gd','shorturl.at','rb.gy','t.ly','ow.ly','s.id','goo.gl','tiny.cc','bit.do','rebrand.ly','short.gy','urlz.fr','l.ead.me'];
 const BADTLD=['top','xyz','info','click','online','site','live','icu','buzz','shop','vip','cc','cn','ru','sbs','cfd','bond','rest','monster','lat','tk','ml','ga','cf','gq','pw','club','fun','space','website','support','help','services','world','life','store','ws','cyou','mom','beauty','autos'];
-const TLD='es|com|net|org|eu|info|top|xyz|online|site|live|icu|click|shop|vip|cc|io|me|app|link|ly|gl|to|at|gd|id|co|de|pt|fr|uk|us|ru|cn|bond|cfd|sbs|rest|monster|buzz|lat|life|world|store|support|help|services|pro|biz|ws|tk|ml|ga|cf|gq|pw|club|fun|space|website|tech|digital|cyou|mom|beauty|autos|ua|pl|br|mx|ar|nl|ch|vn|ph|tr|ro|hu|cz|bg|ir|kz|by|su|ng|za|tw|hk|sg|th|kr|jp|au|dev|xin|work|today|email|zone|ai|lol|ink|art|blog|cloud|page|run|pics|quest|skin|hair|makeup|homes|boats|yachts|wiki|win|bid|loan|men|racing|review|stream|trade|download|party|science|best|one|fit|mobi|asia|cat|gal|eus|news|agency|center|company|network|solutions|systems|group|team|plus|cash|money|finance|loans|credit|cards|gold|delivery|express|post|tax|legal|host|press|ltd|direct|social|codes|tools|vin|lt|lv|ee|gr|be|it|fi|dk|at|ie|cl|pe|ma|gg|im|gov|edu|lead\\.me';
+const TLD='com|net|org|gov|uk|ca|au|ie|us|es|eu|info|top|xyz|online|site|live|icu|click|shop|vip|cc|io|me|app|link|ly|gl|to|at|gd|id|co|de|pt|fr|ru|cn|bond|cfd|sbs|rest|monster|buzz|lat|life|world|store|support|help|services|pro|biz|ws|tk|ml|ga|cf|gq|pw|club|fun|space|website|tech|digital|cyou|mom|beauty|autos|ua|pl|br|mx|ar|nl|ch|vn|ph|tr|ro|hu|cz|bg|ir|kz|by|su|ng|za|tw|hk|sg|th|kr|jp|dev|xin|work|today|email|zone|ai|lol|ink|art|blog|cloud|page|run|pics|quest|skin|hair|makeup|homes|boats|yachts|wiki|win|bid|loan|men|racing|review|stream|trade|download|party|science|best|one|fit|mobi|asia|cat|gal|eus|news|agency|center|company|network|solutions|systems|group|team|plus|cash|money|finance|loans|credit|cards|gold|delivery|express|post|tax|legal|host|press|ltd|direct|social|codes|tools|vin|lt|lv|ee|gr|be|it|fi|dk|at|ie|cl|pe|ma|gg|im|gov|edu|lead\\.me';
 const URLRE=new RegExp("\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\/[^\\s<>\"']*|(?:https?:\\/\\/|www\\.)[^\\s<>\"']+|\\b[a-z0-9][a-z0-9\\u00df-\\u024f-]*(?:\\.[a-z0-9\\u00df-\\u024f-]+)*\\.(?:"+TLD+")\\b(?:\\/[^\\s<>\"']*)?","gi");
 const EMRE=/(^|[^\/\w.%+-])([a-z0-9._%+-]+@([a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,24}))\b/gi;
-const WEBMAIL=['gmail.com','googlemail.com','hotmail.com','hotmail.es','outlook.com','outlook.es','yahoo.com','yahoo.es','icloud.com','me.com','live.com','msn.com','protonmail.com','proton.me','gmx.com','gmx.es','aol.com','telefonica.net'];
+const WEBMAIL=['gmail.com','googlemail.com','hotmail.com','hotmail.co.uk','outlook.com','yahoo.com','yahoo.co.uk','icloud.com','me.com','live.com','msn.com','protonmail.com','proton.me','gmx.com','aol.com','mail.com'];
 const FREE=['pp.ua','eu.org','duckdns.org','ddns.net','ngrok.io','ngrok-free.app','web.app','firebaseapp.com','pages.dev','workers.dev','glitch.me','weebly.com','wixsite.com','000webhostapp.com','netlify.app','vercel.app','github.io','blogspot.com','square.site','r2.dev'];
 const SIG=[
- {re:/\b(?:pag(?:a|ar|ue|o)|abon(?:a|ar|e)|tasa|arancel(?:es)?|aduanas?|gastos de (?:env[ií]o|gesti[oó]n|reenv[ií]o)|paiement|payer|r[eè]glement|frais|douan(?:e|es|iers?|i[eè]res?)|customs|dut(?:y|ies)|fees?|payment|pay|pagamento|zoll\w*)\b/gi,lvl:'a',p:2,t:'Habla de un pago. No pagues desde un enlace, entra tú en la web o la app oficial y mira si es verdad.'},
- {re:/\d+[.,]\d{2}\s?(?:€|eur\b|euros)|€\s?\d+(?:[.,]\d{2})?/gi,lvl:'a',p:2,t:'Aparece una cantidad de dinero pequeña. Es el truco más típico, pagar poco para robarte la tarjeta.'},
- {re:/urgente|[uú]ltimo aviso|inmediatamente|en (?:las pr[oó]ximas )?(?:24|48) ?h(?:oras)?|caduca|expira|hoy mismo|plazo|\b(?:24|48|72)\s?(?:h|hrs?|horas|heures|hours|ore|stunden)\b|dans un d[ée]lai|imm[ée]diatement|immediately|\burgent\b|final notice|dernier (?:avis|rappel)/gi,lvl:'a',p:2,t:'Mete prisa. Quieren que actúes sin pensar.'},
- {re:/bloquead[oa]|limitad[oa]\b(?! por)|reactiv\w+ (?:su|tu|la) (?:cuenta|tarjeta|acceso)|suspendid[oa]|desactivad[oa]|cancelad[oa]|restringid[oa]|bloqu[ée]e?s?\b|suspendue?\b|suspended|locked|blocked/gi,lvl:'a',p:2,t:'Amenaza con bloquear o cancelar algo tuyo.'},
- {re:/(?:actuali[zc]|verifi[cq]|confirm|valid)\w*\s+(?:tus|sus|los)\s+datos|contrase[ñn]a|\bclave\b|\bPIN\b|\bCVV\b|n[uú]mero de (?:la )?tarjeta|c[oó]digo (?:de verificaci[oó]n|que te llegue|por sms)|mot de passe|password|coordonn[ée]es bancaires|card details|datos bancarios/gi,lvl:'r',p:4,skip:/no (?:lo |la |se lo |se la )?(?:compartas|comparta|facilites|facilite|des|d[eé]s)\b/i,t:'Pide datos, claves o códigos. Nadie legítimo te los pide por un mensaje.'},
- {re:/premio|has (?:sido )?ganad|reembolso|devoluci[oó]n de|te corresponde|regalo/gi,lvl:'a',p:2,t:'Promete un premio, un regalo o una devolución.'},
- {re:/hola (?:mam[aá]|pap[aá])|(?:he cambiado|cambi[eé]) de (?:n[uú]mero|m[oó]vil|tel[eé]fono)|(?:este es|es) mi nuevo n[uú]mero|se me ha (?:ca[ií]do|roto) el m[oó]vil/gi,lvl:'r',p:5,t:'Es el timo del hijo o la hija con número nuevo. Llama al número de siempre antes de hacer nada.'},
- {re:/retenid[oa]|no (?:se ha podido|hemos podido|pudimos) entregar|direcci[oó]n (?:incorrecta|incompleta)|reprogramar (?:la )?entrega|retourn\w*\s+(?:\w+\s+)?(?:à|a)\s+l.exp[ée]diteur|return(?:ed)? to (?:the )?sender|devuel\w+ al remitente|centre de tri|held at customs/gi,lvl:'a',p:2,t:'Dice que tu paquete está retenido, no se pudo entregar o lo van a devolver. Es la excusa favorita.'},
- {re:/\bmulta\b|sanci[oó]n|embargo/gi,lvl:'a',p:2,t:'Habla de multas o sanciones. La DGT y Hacienda notifican por sus canales oficiales.'},
- {re:/(?:renov\w*|actualiz\w*|caduc\w*)\s+(?:de\s+|su\s+|tu\s+|la\s+)*tarjeta sanitaria|tarjeta sanitaria\s+(?:caduca|ha caducado|vence)/gi,lvl:'r',p:4,t:'Pide renovar la tarjeta sanitaria por un enlace. Es un timo que suplanta a la Seguridad Social, la tarjeta no se renueva así.'},
- {re:/(?:falta|no consta|sin)\s+(?:el\s+|un\s+)?n[uú]mero de (?:casa|portal|vivienda|puerta|calle)/gi,lvl:'a',p:2,t:'Dice que falta el número de tu casa. Es la excusa de una campaña de timos de paquetería detectada por INCIBE.'},
- {re:/ll[aá]m(?:e|a|enos|anos|ar)\s+(?:al|a este|urgentemente al)\s*(?:n[uú]mero|tel[eé]fono)?|contacte?\s+(?:con nosotros\s+)?(?:en el|al)\s+\d/gi,lvl:'a',p:1,t:'Te pide que llames a un número. Si dudas, llama tú al teléfono oficial que aparece en su web o en tu tarjeta, nunca al del mensaje.'},
- {re:/\b(?:\+34\s?)?(?:80[367]|905)[\s.-]?\d{3}[\s.-]?\d{3}\b/g,lvl:'r',p:4,t:'Aparece un número de tarificación especial (803, 806, 807 o 905). Llamar ahí cuesta mucho dinero.'},
- {re:/si no (?:la |lo )?(?:reconoce|reconoces|la ha realizado|lo ha realizado|ha sido usted|has sido t[uú])[^.\n]{0,60}(?:ll[aá]m|contacte|contacta)/gi,lvl:'r',p:5,t:'Te avisa de un cargo o una operación y te pide que llames si no la reconoces. Es el timo más usado con los bancos. Llama tú al número de tu tarjeta o de la app, nunca al del mensaje.'},
- {re:/\b(?:hola|hello|hi|dear|bonjour|cher|ch[eè]re|estimad[oa]|querid[oa])\s+[a-z][a-z._-]*\d{2,}\b/gi,lvl:'a',p:2,t:'Te saluda con el nombre de usuario de tu correo y no con tu nombre. Lo han sacado de tu dirección, no te conocen.'}
+ {re:/\b(?:pay(?:ment)?|fee|customs|duty|duties|charge|settle|outstanding balance|unpaid|paiement|payer|r[eè]glement|frais|douan(?:e|es|iers?|i[eè]res?)|pag(?:ar|ue|o)|tasa|aduanas?)\b/gi,lvl:'a',p:2,t:'It mentions a payment. Don’t pay from a link, open the official site or app yourself and see if it’s true.'},
+ {re:/[$£€]\s?\d+(?:[.,]\d{2})?|\d+[.,]\d{2}\s?(?:usd|gbp|eur|dollars|pounds|euros)\b/gi,lvl:'a',p:2,t:'A small amount of money appears. It’s the classic trick: pay a little so they can steal your card.'},
+ {re:/urgent|final notice|last (?:notice|warning)|immediately|within (?:24|48) ?h(?:ours)?|expires?|today only|act now|deadline|\b(?:24|48|72)\s?(?:h|hrs?|hours|heures|horas)\b|dans un d[ée]lai|imm[ée]diatement|urgente/gi,lvl:'a',p:2,t:'It rushes you. They want you to act before you think.'},
+ {re:/\b(?:locked|suspended|disabled|blocked|restricted|deactivated|frozen|limited)\b(?! (?:edition|time|places))|reactivate your (?:account|card|access)/gi,lvl:'a',p:2,t:'It threatens to lock or close something of yours.'},
+ {re:/(?:verify|update|confirm|validate)\s+(?:your|the)\s+(?:details|information|info|identity|account)|password|\bPIN\b|\bCVV\b|card (?:number|details)|(?:verification|security|one-time) code/gi,lvl:'r',p:4,skip:/(?:don.t|do not|never) share/i,t:'It asks for details, passwords or codes. No real company asks for those by message.'},
+ {re:/\bprize\b|you(?:’ve|'ve| have) won|\brefund\b|\breward\b|free gift|you are eligible|claim (?:your|now)/gi,lvl:'a',p:2,t:'It promises a prize, a gift or a refund.'},
+ {re:/\bhi (?:mum|mom|dad)\b|(?:new|changed my) (?:number|phone)|(?:lost|dropped|broke) my phone/gi,lvl:'r',p:5,t:'It’s the “Hi Mum, new number” scam. Call your child on their usual number before doing anything.'},
+ {re:/on hold|could not be delivered|unable to deliver|delivery (?:attempt|failed)|incomplete address|incorrect address|reschedule (?:your )?delivery|redelivery|return(?:ed)? to (?:the )?sender|held at customs|retourn\w*\s+(?:\w+\s+)?(?:à|a)\s+l.exp[ée]diteur|centre de tri|retenid[oa]/gi,lvl:'a',p:2,t:'It says your parcel is on hold, couldn’t be delivered or will be sent back. That’s the favourite excuse.'},
+ {re:/\bfine\b|penalty|unpaid toll|\btoll\b|tax refund|tax return/gi,lvl:'a',p:2,t:'It mentions fines, tolls or tax. Those are sent through official channels, not random texts.'},
+ {re:/if (?:you )?(?:did not|didn.t|do not|don.t) (?:recogni[sz]e|authori[sz]e|make)[^.\n]{0,60}call/gi,lvl:'r',p:5,t:'It warns you about a charge or payment and asks you to call if you don’t recognise it. It’s the most common bank scam. Call the number on your card or in the official app, never the one in the message.'},
+ {re:/\b(?:hello|hi|dear|bonjour|hola|cher|ch[eè]re|estimad[oa])\s+[a-z][a-z._-]*\d{2,}\b/gi,lvl:'a',p:2,t:'It greets you by your email username instead of your name. They took it from your address, they don’t know you.'}
 ];
-const SAFE=['youtube.com','youtu.be','google.com','google.es','instagram.com','facebook.com','tiktok.com','x.com','linkedin.com','spotify.com','wikipedia.org','elcorteingles.es','zara.com','mercadona.es','ikea.com','decathlon.es','mediamarkt.es','pccomponentes.com','carrefour.es','lidl.es','iberia.com','vueling.com','ryanair.com','renfe.com','aena.es','wallapop.com','vinted.es','milanuncios.com','incibe.es','esuntimo.es','whatsapp.com','elpais.com','rtve.es','mapfre.es'];
-const isSafe=r=>SAFE.includes(r)||/(?:^|\.)gob\.es$/.test(r);
-const KNOWN=/(?:^|\.)(?:wallapop\.com|vinted\.es|vinted\.com|milanuncios\.com)$/;
-/* Timos que se reconocen por la combinación de varias cosas, aunque no lleven enlace */
+const SAFE=['youtube.com','youtu.be','google.com','google.co.uk','instagram.com','facebook.com','tiktok.com','x.com','linkedin.com','spotify.com','wikipedia.org','ebay.com','ebay.co.uk','walmart.com','target.com','bestbuy.com','costco.com','tesco.com','argos.co.uk','ikea.com','zara.com','etsy.com','ryanair.com','easyjet.com','ba.com','britishairways.com','delta.com','united.com','aa.com','uber.com','eventbrite.com','ticketmaster.com','bbc.co.uk','bbc.com','nytimes.com','theguardian.com','incibe.es','esuntimo.es','vinted.co.uk','vinted.com','depop.com','gumtree.com','nhs.uk','reportfraud.ftc.gov'];
+const isSafe=r=>SAFE.includes(r)||/(?:^|\.)(?:gov|gov\.uk|gob\.es|gov\.au|gc\.ca)$/.test(r);
+/* Scams recognised by a combination of things, even without a link */
 const COMBO=[
- {all:[/\b(?:trabaj[aeo]\w*|empleo|vacante|curr[ií]culum|CV|recursos humanos|oferta (?:laboral|de trabajo)|teletrabajo|(?:buscamos|se necesita|se busca|necesitamos) (?:personal|gente|personas)|sin experiencia|ingresos extra|dinero extra|tareas (?:sencillas|f[aá]ciles|online))\b/i,/whats?app|telegram|wa\.me|t\.me|me gusta|\blikes?\b|(?:gan[ae]\w*|cobra\w*|hasta)\s+(?:entre\s+)?\d+|(?:€|euros)?\s?(?:al|por) d[ií]a|diari[oa]s|pag\w+ (?:entre|hasta)/i],lvl:'r',p:5,t:'Oferta de trabajo que te lleva a WhatsApp o Telegram, o que promete dinero fácil. Es un timo muy común. Busca la empresa tú y llama a su teléfono oficial.'},
- {all:[/\b(?:inver(?:tir|si[oó]n|siones|tid|te|ti)\w*|invierte|invierta|trading|cripto\w*|bitcoin|deposita|tu dinero|plataforma)\b/i,/garantizad|sin riesgo|rentabilidad|ganancias|beneficios|al mes|al d[ií]a|a la semana|multiplic|dupli[cq]|plazas limitadas|ingresos (?:pasivos|extra)/i],lvl:'r',p:6,t:'Promete ganar dinero con una inversión. Nadie puede garantizar ganancias. Comprueba la empresa en la web de la CNMV antes de poner un euro.'},
- {all:[/v[ií]deo|c[aá]mara|webcam|te he grabado|grab[eé]|im[aá]genes [ií]ntimas|fotos [ií]ntimas/i,/bitcoin|\bbtc\b|cripto|monedero|(?:tus|sus|todos los) contactos|a tu familia/i,/env[ií]\w*|pag\w+|transf\w+|mand\w+|difund\w+|public\w+/i],lvl:'r',p:7,t:'Te amenaza con publicar un vídeo o fotos si no pagas. Casi siempre es mentira y se manda a miles de personas. No pagues ni contestes. Si conoces a quien te amenaza o tiene imágenes tuyas, guarda pruebas y denuncia.'},
- {all:[/(?:me (?:habr[eé]|he)|creo que me he|perd[oó]n\w*,? me) (?:equivocad\w*|confundid\w*)|me equivoqu[eé]|n[uú]mero equivocado/i,/simp[aá]tic|de d[oó]nde eres|conoce(?:r|rte|rnos)|amig[oa]s?\b|amistad|encantad[oa]|destino|casualidad|a qu[eé] te dedicas/i],lvl:'a',p:4,t:'Un desconocido que se equivoca de número y quiere seguir hablando. Así empiezan muchas estafas de amor y de inversiones. No hace falta que contestes.'},
- {all:[/accidente|detenid[oa]|comisar[ií]a|hospital|fianza|abogad[oa]|urgencias/i,/familiar|\bhij[oa]|\bniet[oa]|\bherman[oa]|sobrin[oa]|\bmadre\b|\bpadre\b/i,/transferencia|fianza|bizum|dinero|\bpag(?:o|ar|ue|a)\b|\beuros?\b|€/i],lvl:'r',p:5,t:'Cuenta que un familiar tiene un problema grave y pide dinero. Llama tú a ese familiar a su número de siempre antes de hacer nada.'},
- {all:[/c[oó]digo|\bPIN\b|unos n[uú]meros|\d\s?(?:cifras|d[ií]gitos)/i,/\bme (?:lo )?(?:puede|podr[ií]a|reenv|pasa|manda|env[ií]a|da|dice)\w*|(?:reenv[ií]a|reenv[ií]e|p[aá]sa|p[aá]se|m[aá]nda|m[aá]nde|env[ií]a|env[ií]e|d[ií]|dic?e|d[ií]ga)(?:me|melos?|noslos?|nos)\b/i,/por error|\bSMS\b|cifras|d[ií]gitos|verificaci[oó]n|whats?app|te (?:ha|va a) llega|te llegar[aá]/i],lvl:'r',p:7,t:'Te pide que le pases un código que te ha llegado. Con ese código te roban el WhatsApp o la cuenta. No se lo des a nadie, ni siquiera a un conocido.'},
- {all:[/ordenador|\bequipo\b|\bPC\b|windows|microsoft|dispositivo|m[oó]vil|tel[eé]fono/i,/infectad|\bvirus\b|hackead|troyano|malware|comprometid/i,/ll[aá]m\w*|soporte|descarg\w*|instal\w*|\b[6-9]\d{2}[\s.]?\d{2,3}[\s.]?\d{2,3}/i],lvl:'r',p:6,t:'Dice que tu aparato tiene un virus y te manda a un teléfono o a instalar algo. Es el timo del falso soporte técnico. No llames ni instales nada.'},
- {all:[/wallapop|vinted|milanuncios|tu anuncio|su anuncio|art[ií]culo|comprador/i,/ya (?:he|est[aá]|ha) pagad|recib\w* (?:el |tu |su )?(?:dinero|pago)|recepci[oó]n del (?:dinero|pago)|confirm\w+ (?:el |la )?(?:pago|venta|cobro)|cobrar/i],url:1,lvl:'r',p:6,t:'Dice que ya ha pagado por algo que vendes y te manda un enlace para cobrar. Para cobrar no hace falta meter tu tarjeta en ningún enlace. Míralo dentro de la app.'},
- {all:[/paquete|env[ií]o|entrega|pedido/i,/en espera|\bfaltan?\b|falta de|incomplet|incorrect|detenid|no (?:se )?(?:ha|hemos|han) pod|no (?:se )?pudo|nueva entrega|program[ea]|complet[ea]\b|actuali[cz]|confirm[ea]|reprogram/i],url:1,lvl:'r',p:4,t:'Dice que hay un problema con un paquete y te manda a una web que no es de ninguna empresa de paquetería conocida.'},
- {all:[/\b(?:soy (?:tu|su) (?:hij|niet|sobrin|prim|herman)|hola,? (?:mam[aá]|pap[aá]|abuel[oa]|t[ií][oa])\b|yay[oa]\b)/i,/dinero|bizum|transferencia|pag(?:ar|o|a|ues?)\b|\beuros?\b|€/i,/problema|urgente|necesito|no se lo digas|no (?:le )?digas|luego te|te lo devuelvo|ay[uú]d/i],lvl:'r',p:5,t:'Alguien que dice ser de tu familia te pide dinero. Llámale tú a su número de siempre antes de mandar nada.'},
- {all:[/tarjetas? (?:de )?regalo|gift ?cards?|steam|google play|paysafecard/i,/compr\w+|c[oó]digos?|mand\w+|env[ií]\w+|rasc\w+/i,/necesito|jef[ea]|director|reuni[oó]n|urgente|soporte|hazme|favor/i],lvl:'r',p:7,t:'Te pide comprar tarjetas regalo y pasarle los códigos. Es un timo, aunque parezca tu jefe o un conocido. Llámale tú para preguntar.'},
- {all:[/herencia|militar|soldado|heredero|beneficiari[oa]|fortuna|diplom[aá]tic|plataforma petrol/i,/enviart?e|env[ií]o|caja|paquete|transferi|abonar|pagar|aduana|comisi[oó]n|gastos|millon|notario|correspond|pariente|contact/i],lvl:'r',p:5,t:'Historia de una herencia, un militar o una fortuna que te quieren enviar. Es un timo clásico para que adelantes dinero.'},
- {all:[/seleccionad[oa]|enhorabuena|felicidades|ganador|sorteo|premiad[oa]/i,/pag\w+|tarjeta|env[ií]o|reclam\w+|recoge\w*|recibir|solicit\w+/i],url:1,lvl:'r',p:4,t:'Dice que te ha tocado algo y te manda a una web que no conocemos. Los premios de verdad no piden que pagues ni que metas tu tarjeta.'},
- {all:[/cuenta (?:segura|de seguridad|protegida)|(?:mov|traspas|transf|pon)\w* (?:su|tu|el) (?:dinero|saldo|ahorros)/i,/polic[ií]a|banco|cuenta|peligro|riesgo|seguridad/i],lvl:'r',p:7,t:'Te pide mover tu dinero a otra cuenta para protegerlo. Ni la policía ni tu banco hacen eso nunca. Cuelga y llama tú al número de tu tarjeta.'},
- {all:[/\b(?:necesit\w+|d[ií]ga\w*|dime|facil[ií]t\w+|ind[ií][cq]\w+|env[ií][ae]\w*|m[aá]nd[ae]\w*|respond[ae]\w*|conteste|p[aá]s[ae]\w*)\b/i,/\bIBAN\b|\bDNI\b|\bNIE\b|n[uú]mero de (?:su |tu |la )?(?:cuenta|tarjeta)|datos (?:personales|bancarios|de (?:su|tu|la) (?:cuenta|tarjeta))|\bCVV\b|foto de (?:su|tu) (?:DNI|tarjeta|documento)/i],no:/no (?:lo |la |los |las )?(?:facilit|compart|env[ií]|d[eé]s?\b|mand)/i,lvl:'r',p:5,t:'Te pide el DNI, la cuenta o la tarjeta. No los des por mensaje. Llama tú al teléfono oficial y pregunta si de verdad los necesitan.'},
- {all:[/\bQR\b/i,/reactiv|verific|su cuenta|tu cuenta|\bpag(?:o|ar|ue|a)\b|multa|desbloque|banco/i],lvl:'a',p:4,t:'Te pide escanear un código QR. Es un enlace escondido, no ves adónde lleva hasta que lo abres.'},
- {all:[/telegram|whats?app/i,/te vi\b|me gustaste|me gustas|tu perfil|tu foto|guap[oa]|cari[ñn]o|cita/i],lvl:'a',p:4,t:'Alguien que no conoces quiere llevarte a otra aplicación para hablar. Así empiezan muchas estafas de amor y de inversiones.'},
- {all:[/\b(?:soy|somos|le habla|te habla|llamo|llamamos|escribo|escribimos)\b[^.\n]{0,30}\b(?:del?|de (?:tu|su)) (?:el )?banco\b|departamento de (?:fraude|seguridad)/i,/ll[aá]m\w*|devolver\w* la llamada|operaci[oó]n|confirm\w+/i],lvl:'a',p:4,t:'Alguien que dice ser de tu banco quiere que le llames o confirmes algo. No llames a ese número. Llama tú al de tu tarjeta o al de la app.'},
- {all:[/ya (?:te )?(?:he|hemos) (?:hecho|enviado|mandado|pagado)|te (?:acabo de|he) (?:hacer|hecho|enviar|enviado|pagar|pagado)/i,/bizum|transferencia|\bpago\b/i,/anuncio|art[ií]culo|confirm\w+|direcci[oó]n|recoger|env[ií]o|por error|devu[eé]l/i],lvl:'a',p:4,t:'Dice que ya te ha pagado. No entregues nada ni devuelvas dinero hasta ver el ingreso en la app de tu banco. Una captura o un SMS no sirven.'},
- {all:[/(?:abonad|ingresad|enviad|pagad|cobrad|transferid)\w*[^.\n]{0,40}por error|por error[^.\n]{0,40}(?:abonad|ingresad|enviad|pagad|transferid)/i,/devolver\w*|devoluci[oó]n|devu[eé]l\w+|reintegr/i],lvl:'a',p:4,t:'Dice que te han pagado por error y quiere que lo devuelvas. Mira primero en la app de tu banco si es verdad y pregunta a tu banco cómo devolverlo.'},
- {all:[/recuper\w+/i,/dinero|fondos|inversi[oó]n|cripto|estafa/i,/adelanto|comisi[oó]n|abogad|tasa|honorarios|garantiz/i],lvl:'r',p:6,t:'Promete recuperar dinero perdido. Es un segundo timo a quien ya ha sido estafado.'},
- {all:[/\b(?:gan(?:ar|a|e|as|ar[aá]s)|cobra|cobrar|ingresa)\s+(?:hasta |entre |m[aá]s de |unos )?\d[\d.,]*\s?(?:€|euros?|eur)?/i],lvl:'a',p:4,t:'Te promete ganar una cantidad de dinero. Es el gancho de muchas ofertas de trabajo e inversiones falsas.'},
- {all:[/\b[\w-]+\.(?:zip|rar|7z|iso|exe|apk|js|scr|html?|docm|xlsm)\b|adjunt[oa]\w*/i,/factura|recargo|pendiente|impag|multa|denuncia|citaci[oó]n|[aá]br[ae]|descarg/i],lvl:'a',p:4,t:'Quiere que abras un archivo. Si no lo esperabas, no lo abras, puede llevar un virus.'},
- {all:[/\b(?:haz(?:me)?|h[aá]game|hacer(?:me)?|haces|hicieras|hagas|manda\w*|m[aá]nd\w*|env[ií]a(?:me|r|rme)?|env[ií]e(?:nos)?|pr[eé]sta\w*|ayud\w+|pag(?:a|ue|ar|ues)|abon(?:a|e|ar)|necesit\w+|ingres(?:a|e|ar)|reserv(?:a|ar)|deposit\w+)\b/i,/bizum|transferencia|\bdinero\b|\d\s?(?:€|euros?\b|eur\b)|western union|fianza|se[ñn]al/i],lvl:'a',p:3,t:'Te pide dinero. Si no estás seguro de quién es, llámale tú al número de siempre antes de pagar.'},
- {all:[/hola,? (?:mam[aá]|mami|pap[aá]|papi)\b/i,/(?:este|otro|nuevo) (?:n[uú]mero|m[oó]vil|tel[eé]fono)|(?:cay[oó]|rompi[oó]|perd[ií]|robaron|roto|ca[ií]do)[^.]{0,20}(?:m[oó]vil|tel[eé]fono)/i],lvl:'r',p:5,t:'Es el timo del hijo o la hija con otro teléfono. Llama al número de siempre antes de hacer nada.'},
- {all:[/(?:cambiad[oa]|cambio|nueva|nuevo|otra) (?:de |n[uú]mero de )?(?:banco|cuenta|IBAN)|cuenta nueva/i,/ingres|transf|\bpag(?:a|o|ar|ue|os)\b|alquiler|factura/i],lvl:'r',p:6,t:'Dice que ha cambiado de cuenta bancaria. Antes de pagar, llama a esa persona o empresa al teléfono que ya tenías.'},
- {all:[/recib\w+[^.]{0,25}(?:dinero|transferencia)[^.]{0,30}cuenta|en tu cuenta/i,/reenv[ií]|te quedas|comisi[oó]n/i],lvl:'r',p:7,t:'Te propone mover dinero de otros por tu cuenta. Es blanqueo y puedes acabar denunciado tú.'},
- {all:[/asesor|alumnos|te ense[ñn]o|mentor|curso/i,/invers|trading|cripto|\boro\b|forex|ganar/i],lvl:'a',p:4,t:'Alguien se ofrece a enseñarte a ganar dinero. Es el principio de muchas inversiones falsas.'},
- {all:[/me gustas|te quiero|mi amor|cari[ñn]o|enamorad/i,/ayuda|dinero|billete|visado|hospital|videollamada/i],lvl:'a',p:4,t:'Habla de cariño y luego pide ayuda o pone excusas para no verse. Es la estafa del amor. No envíes dinero a quien no has visto en persona.'},
- {all:[/transportista|mensajero|gastos de env[ií]o|el transporte|el seguro/i,/paga|abona|solo|adelant/i,/comprar|gratis|adoptar|regalo|te lo devuelvo|anuncio/i],lvl:'a',p:4,t:'Te pide adelantar el envío o el seguro de una compra o un regalo. Es un truco muy usado en anuncios.'},
- {all:[/introdu[cz]\w+|escrib[ae]\b|met[ae]\b|pong[ae]\b/i,/c[oó]digo (?:de |que )|\d\s?(?:cifras|d[ií]gitos)/i],no:/no (?:lo )?(?:compart|facilit)/i,lvl:'r',p:5,t:'Te pide meter un código. Si no lo has pedido tú desde la app oficial, no lo pongas en ningún sitio.'},
- {all:[/hola,? (?:mam[aá]|pap[aá])/i,/n[uú]mero nuevo|nuevo n[uú]mero|otro n[uú]mero|nuevo (?:m[oó]vil|tel[eé]fono)|(?:m[oó]vil|tel[eé]fono) nuevo/i],lvl:'a',p:2,t:'Escribe desde un número que no conoces diciendo que es de tu familia.'}
+ {all:[/\b(?:jobs?|hiring|recruit\w*|vacanc\w+|résumé|resume|CV|HR|remote work|work from home|part[- ]time|side hustle|extra (?:income|cash|money)|simple tasks?|no experience)\b/i,/whats?app|telegram|wa\.me|t\.me|\blikes?\b|(?:earn|make|get|paid|pay)\w*\s+(?:up to |between |over )?[$£€]?\d+|(?:a|per) day|daily|(?:rat|review)ing (?:hotels|products|restaurants)/i],lvl:'r',p:5,t:'A job offer that moves you to WhatsApp or Telegram, or promises easy money. It’s a very common scam. Look the company up yourself and call its official number.'},
+ {all:[/\b(?:invest\w*|trading|crypto\w*|bitcoin|forex|deposit|your money|platform)\b/i,/guarantee\w*|risk[- ]free|no risk|profits?|returns|(?:a|per) (?:month|week|day)|multipl\w+|doubl\w+|limited (?:places|spots)|passive income/i],lvl:'r',p:6,t:'It promises money from an investment. Nobody can guarantee profits. Check the company with your country’s financial regulator before you put any money in.'},
+ {all:[/video|camera|webcam|recorded you|intimate (?:images|photos|pictures)|nudes?\b/i,/bitcoin|\bbtc\b|crypto|wallet|(?:your|all your) contacts|your family/i,/send|pay|transfer|share|publish|release/i],lvl:'r',p:7,t:'It threatens to publish a video or photos unless you pay. It’s almost always a lie sent to thousands of people. Don’t pay or reply. If you know the person or they do have images of you, keep the evidence and report it to the police.'},
+ {all:[/wrong (?:number|person)|got the wrong|mistaken number/i,/\bnice\b|friendly?\b|friends?\b|where are you from|get to know|fate|destiny|meet you|what do you do/i],lvl:'a',p:4,t:'A stranger who got the wrong number and wants to keep chatting. Many romance and investment scams start like this. You don’t have to reply.'},
+ {all:[/accident|arrested|in custody|hospital|\bbail\b|\bjail\b|lawyer|solicitor|emergency/i,/relative|\bson\b|daughter|grand\w+|brother|sister|nephew|niece|mother|father|\bmum\b|\bmom\b|\bdad\b|family member/i,/transfer|\bbail\b|money|\bpay\b|payment|cash|[$£€]\s?\d/i],lvl:'r',p:5,t:'It says a relative is in serious trouble and asks for money. Call that relative on their usual number before doing anything.'},
+ {all:[/\bcodes?\b|\bPIN\b|some numbers|\d[- ]?digits?/i,/(?:send|forward|give|tell|text|read|share)\w*\s+(?:it |them |that |the code )?(?:back )?(?:to )?(?:me|us)\b|(?:can|could|would) you (?:please )?(?:send|forward|give|tell|read)/i,/by mistake|by accident|\bSMS\b|\btext\b|digits?|verification|whats?app|(?:you.ll|you will) (?:get|receive)|locked out/i],no:/(?:don.t|do not|never) (?:share|give|send|forward)/i,lvl:'r',p:7,t:'It asks you to pass on a code you received. That code lets them steal your WhatsApp or account. Don’t give it to anyone, not even someone you know.'},
+ {all:[/computer|\bPC\b|windows|microsoft|device|phone/i,/infected|\bvirus(?:es)?\b|hacked|trojan|malware|compromised/i,/\bcall\b|support|download|install|\+?\d[\d\s().-]{8,}/i],lvl:'r',p:6,t:'It says your device has a virus and sends you to a phone number or an app. It’s the fake tech support scam. Don’t call or install anything.'},
+ {all:[/marketplace|vinted|ebay|depop|gumtree|craigslist|your (?:ad|listing|item)|buyer/i,/(?:already|have|has) paid|(?:receive|get|claim|collect) (?:the |your )?(?:money|payment|funds)|confirm (?:the |your )?(?:payment|sale|receipt)|get paid/i],url:1,lvl:'r',p:6,t:'It says they’ve paid for something you’re selling and sends a link to collect the money. You never need to enter your card in a link to get paid. Check inside the app.'},
+ {all:[/parcel|package|delivery|shipment|\border\b/i,/on hold|missing|incomplete|incorrect|stuck|couldn.t|could not|unable|failed|complete|update|confirm|reschedul\w+|new delivery/i],url:1,lvl:'r',p:4,t:'It says there’s a problem with a parcel and sends you to a site that isn’t any delivery company we know.'},
+ {all:[/\b(?:it.s|this is|i.m|i am) your (?:son|daughter|grand\w+|nephew|niece|cousin|brother|sister)|\b(?:hi|hello|hey),? (?:mum|mom|dad|gran\w*|nan|aunt\w*|uncle|cuz|cousin)\b/i,/money|transfer|\bpay\b|bill|lend|borrow|cash|[$£€]\s?\d/i,/problem|trouble|urgent\w*|need|don.t tell|pay you back|help|stuck/i],lvl:'r',p:5,t:'Someone who says they’re family asks you for money. Call them on their usual number before sending anything.'},
+ {all:[/gift ?cards?|itunes card|steam card|google play/i,/buy|codes?|send|scratch|purchase|\bget\b/i,/need|boss|\bCEO\b|manager|meeting|urgent\w*|support|favou?r/i],lvl:'r',p:7,t:'It asks you to buy gift cards and send the codes. It’s a scam, even if it looks like your boss or a friend. Call them yourself.'},
+ {all:[/inherit\w*|next of kin|beneficiary|soldier|military|army|fortune|diplomat\w*|oil rig/i,/send(?:ing)? you|ship\w*|box|package|transfer|\bpay\b|customs|fees?|million|contact|lawyer/i],lvl:'r',p:5,t:'A story about an inheritance, a soldier or a fortune they want to send you. It’s a classic scam to make you pay in advance.'},
+ {all:[/selected|congratulations|winner|giveaway|prize|\bwon\b/i,/\bpay\b|card|shipping|claim|collect|receive/i],url:1,lvl:'r',p:4,t:'It says you’ve won something and sends you to a site we don’t know. Real prizes don’t ask you to pay or enter your card.'},
+ {all:[/safe account|secure account|(?:move|transfer) your (?:money|funds|savings|balance)/i,/police|bank|account|danger|risk|security|fraud/i],lvl:'r',p:7,t:'It asks you to move your money to another account to protect it. Neither the police nor your bank ever do that. Hang up and call the number on your card.'},
+ {all:[/\b(?:i.m|i am|this is|we are|we.re|calling)\b[^.\n]{0,30}\bfrom (?:your|the) bank\b|fraud department|security department/i,/\bcall\b|transaction|confirm/i],lvl:'a',p:4,t:'Someone claiming to be from your bank wants you to call or confirm something. Don’t call that number. Call the one on your card or in the app.'},
+ {all:[/(?:i.ve|i have|we.ve|we have|i) (?:already |just )?(?:paid|sent|transferred)/i,/zelle|venmo|transfer|payment|money|[$£€]\s?\d/i,/\bad\b|listing|item|confirm|address|collect|pick(?:ing)? (?:it )?up|by mistake|send it back|return/i],lvl:'a',p:4,t:'They say they’ve already paid you. Don’t hand anything over or send money back until you see it in your bank’s app. A screenshot or a text isn’t proof.'},
+ {all:[/recover\w*|get back/i,/money|funds|investment|crypto|scam/i,/upfront|commission|lawyer|\bfees?\b|guarantee\w*|advance/i],lvl:'r',p:6,t:'It promises to recover lost money. It’s a second scam aimed at people who were already scammed.'},
+ {all:[/\b(?:earn|make|win)\s+(?:up to |between |over |about )?[$£€]?\s?\d[\d.,]*/i],lvl:'a',p:4,t:'It promises you’ll earn an amount of money. It’s the hook of many fake jobs and investments.'},
+ {all:[/\b[\w-]+\.(?:zip|rar|7z|iso|exe|apk|js|scr|html?|docm|xlsm)\b|\battach\w*/i,/invoice|overdue|outstanding|unpaid|fine|complaint|summons|\bopen\b|download/i],lvl:'a',p:4,t:'It wants you to open a file. If you weren’t expecting it, don’t, it could carry a virus.'},
+ {all:[/\b(?:need|send|give|tell|provide|confirm|reply with|text)\b/i,/\bIBAN\b|social security|\bSSN\b|passport|driv(?:er.s|ing) licen[sc]e|national insurance|(?:account|card|routing) number|sort code|bank details|\bCVV\b|(?:photo|picture|copy) of your (?:ID|card|passport)/i],no:/(?:don.t|do not|never) (?:share|give|send|provide)/i,lvl:'r',p:5,t:'It asks for your ID, bank account or card. Don’t give them by message. Call the official number yourself and ask if they really need them.'},
+ {all:[/\bQR\b/i,/reactivat\w+|verif\w+|your account|\bpay\b|payment|fine|unlock|bank/i],lvl:'a',p:4,t:'It asks you to scan a QR code. It’s a hidden link, you can’t see where it goes until you open it.'},
+ {all:[/telegram|whats?app/i,/saw you|like you|your (?:profile|photo|picture)|beautiful|handsome|\bdear\b|honey|date\b/i],lvl:'a',p:4,t:'Someone you don’t know wants to move you to another app to chat. Many romance and investment scams start like this.'},
+ {all:[/\b(?:send|lend|transfer|help|pay|need|borrow|wire|deposit)\b/i,/zelle|venmo|cash ?app|bank transfer|wire transfer|\bmoney\b|[$£€]\s?\d|\d\s?(?:dollars|pounds|euros|bucks|quid)\b|western union|moneygram/i],lvl:'a',p:3,t:'It asks for money. If you’re not sure who it is, call them on their usual number before paying.'}
 ];
-/* Traduce xn--... a las letras que se ven en pantalla */
+/* Turns xn--... into the letters you would see */
 const puny=l=>{if(!/^xn--/.test(l))return l;try{let i=0,n=128,b=72;const t=l.slice(4),c=t.lastIndexOf('-'),o=c>0?[...t.slice(0,c)].map(x=>x.charCodeAt(0)):[];
   for(let p=c>0?c+1:0;p<t.length;){const old=i;for(let w=1,k=36;;k+=36){if(p>=t.length)return '';const ch=t.charCodeAt(p++),d=ch>=97&&ch<=122?ch-97:ch>=48&&ch<=57?ch-22:99;if(d>35)return '';i+=d*w;const q=k<=b?1:k>=b+26?26:k-b;if(d<q)break;w*=36-q}
     const L=o.length+1;let e=i-old;e=old===0?Math.floor(e/700):e>>1;e+=Math.floor(e/L);let k=0;while(e>455){e=Math.floor(e/35);k+=36}b=k+Math.floor(36*e/(e+38));n+=Math.floor(i/L);i%=L;if(n>0x10ffff)return '';o.splice(i++,0,n)}
@@ -461,16 +420,16 @@ const puny=l=>{if(!/^xn--/.test(l))return l;try{let i=0,n=128,b=72;const t=l.sli
 const shown=h=>{const p=h.split('.').map(puny);return p.includes('')?'':p.join('.')};
 const NORM=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/0/g,'o').replace(/1/g,'l').replace(/3/g,'e').replace(/4/g,'a').replace(/5/g,'s').replace(/rn/g,'m').replace(/vv/g,'w');
 const lev=(a,b)=>{const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]};
-const reg=h=>{const l=h.split('.');const n=/^(?:gob|com|org|edu|co|net|gov|ac|pp|in)$/.test(l[l.length-2]||'')&&l.length>2?3:2;return l.slice(-n).join('.')};
+const reg=h=>{const l=h.split('.');const n=/^(?:gob|gov|com|org|edu|co|net|ac|pp|in)$/.test(l[l.length-2]||'')&&l.length>2?3:2;return l.slice(-n).join('.')};
 const officialOf=r=>Object.keys(OFF).find(k=>OFF[k].includes(r));
-/* Deshace los trucos para esconder texto: letras invisibles, dominios partidos y palabras deletreadas */
+/* Undoes tricks that hide text: invisible letters, split domains and spelled-out words */
 const HID=/([\p{L}\d.])[​-‍⁠﻿­]+(?=[\p{L}\d.])/gu;
 const SPLIT=/([a-z0-9-])(?:\s?\[\.\]\s?|\s?\(\.\)\s?|\s\.\s)(?=(?:[a-z0-9-]+\.)*(?:com|net|org|es|info|top|xyz|online|site|shop|app|io|eu|me|click|live)\b)/gi;
 const SPELL=/(^|[^\p{L}\d])(\p{L}(?: \p{L}){4,})(?![\p{L}\d])/gu;
 const clean=x=>x.replace(HID,'$1').replace(/[​⁠﻿­]/g,'').replace(/\bhxxp/gi,'http').replace(SPLIT,'$1.').replace(SPELL,(m,a,b)=>a+b.replace(/ /g,''));
 const MIX=/[a-z][\u0400-\u04ff\u0391-\u039b\u039d-\u03a8\u03b1-\u03bb\u03bd-\u03c8]|[\u0400-\u04ff\u0391-\u039b\u039d-\u03a8\u03b1-\u03bb\u03bd-\u03c8][a-z]|[\u0400-\u04ff]\.(?:com|es|net|org|info|eu|top|app|online)\b/i;
-const tricks=x=>{const o=[];if(MIX.test(x))o.push('Mezcla letras de otro alfabeto que parecen normales, por ejemplo una а rusa en lugar de una a. Es un truco para imitar a empresas y webs de verdad.');if(x.search(HID)>=0)o.push('Tiene letras invisibles metidas entre las palabras. Se usan para esquivar los filtros antifraude.');const y=x.replace(HID,'$1');if(y.search(SPLIT)>=0||/\bhxxp/i.test(y))o.push('La dirección de la web viene partida o disfrazada para que no se reconozca como enlace.');if(y.search(SPELL)>=0)o.push('Separa las letras de algunas palabras para esquivar los filtros antifraude.');return o};
-/* Servicios conocidos donde cualquiera puede colgar un formulario o un archivo */
+const tricks=x=>{const o=[];if(MIX.test(x))o.push('It mixes in look-alike letters from another alphabet, such as a Russian а instead of an a. It’s a trick to imitate real companies and websites.');if(x.search(HID)>=0)o.push('It has invisible letters hidden inside words. They’re used to get past anti-fraud filters.');const y=x.replace(HID,'$1');if(y.search(SPLIT)>=0||/\bhxxp/i.test(y))o.push('The web address is split or disguised so it isn’t recognised as a link.');if(y.search(SPELL)>=0)o.push('It spaces out the letters of some words to get past anti-fraud filters.');return o};
+/* Well-known services where anyone can host a form or a file */
 const HOSTED=/^(?:https?:\/\/)?(?:www\.)?(?:docs\.google\.[a-z]+\/forms|forms\.gle|sites\.google\.com|script\.google\.com|drive\.google\.com|docs\.google\.com|google\.[a-z.]+\/(?:url|amp)|forms\.office\.com|forms\.cloud\.microsoft|[a-z0-9-]+\.sharepoint\.com|1drv\.ms|onedrive\.live\.com|dropbox\.com|[a-z0-9-]+\.notion\.site|notion\.so|[a-z0-9-]+\.typeform\.com|[a-z0-9.-]*jotform\.com|canva\.(?:com|site)|[a-z0-9-]+\.my\.canva\.site|l\.facebook\.com|l\.instagram\.com|linktr\.ee|youtube\.com\/redirect)/i;
 function parseUrl(raw){
   let u=raw.replace(/[.,;:!?)\]»”]+$/,'');
@@ -481,11 +440,8 @@ function parseUrl(raw){
   host=host.replace(/:\d+$/,'').toLowerCase();
   return {raw:u,host,at,http:/^http:\/\//i.test(u),reg:reg(host)};
 }
-const LEGIT=['amazonaws.com','googleusercontent.com','googleapis.com','microsoftonline.com','office.com','applecdn.com'];
 function lookalike(host,r){
   const out=[];
-  if(LEGIT.includes(r))return out;
-  const compact=NORM(host.split('.').slice(0,-1).join('').replace(/-/g,''));
   const toks=host.split(/[.\-]/).filter(Boolean);
   toks.pop();
   for(const k of Object.keys(OFF)){
@@ -495,14 +451,13 @@ function lookalike(host,r){
       const hit=k.length<4?t===k:(t===k||(k.length>=5&&t.includes(k))||(k.length>=5&&t.length>=5&&lev(t,k)<=1));
       if(hit){out.push(k);break}
     }
-    if(!out.includes(k)&&k.length>=6&&compact.includes(k))out.push(k);
   }
   return out;
 }
 function analyze(raw){
   const text=clean(raw);
   const marks=[],reasons=[];let pts=0;const add=(lvl,p,t)=>{reasons.push({lvl,t});pts+=p};
-  for(const t of tricks(raw))add('r',t.startsWith('Mezcla')?6:4,t);
+  for(const t of tricks(raw))add('r',t.startsWith('It mixes')?6:4,t);
   const urls=[],spans=[];
   const webs=[...text.matchAll(/(?:https?:\/\/|www\.)[^\s<>"']+|\b[a-z0-9-]+(?:\.[a-z0-9-]+)+\/[^\s<>"']*/gi)].map(m=>[m.index,m.index+m[0].length]);
   for(const m of text.matchAll(EMRE)){const s=m.index+m[1].length;if(webs.some(([a,b])=>s>=a&&s<b))continue;const host=m[3].toLowerCase(),ds=s+m[2].length-m[3].length;spans.push([s,s+m[2].length]);const u={raw:m[3],host,at:false,http:false,reg:reg(host),mail:true};urls.push(u);marks.push({s:ds,e:ds+m[3].length,c:'a',u})}
@@ -513,67 +468,65 @@ function analyze(raw){
   let strong=false;
   for(const u of urls){
     const off=officialOf(u.reg);const mk=marks.find(x=>x.u===u);
-    const lst=off?'':listed(u.host);if(lst){add('r',8,lst==='b'?'Esta web aparece en listas públicas de webs de phishing activas, revisadas cada día. No la abras.':'Esta web está en nuestra lista de timos nuevos, a partir de avisos que nos han llegado. No la abras.');mk.c='r';strong=true;continue}
-    if(/^\d{1,3}(?:\.\d{1,3}){3}$/.test(u.host)){add('r',5,'El enlace es una dirección IP, '+u.host+', no el nombre de una web. Las empresas no hacen eso.');mk.c='r';strong=true;continue}
+    const lst=off?'':listed(u.host);if(lst){add('r',8,lst==='b'?'This website is on public lists of active phishing sites, checked every day. Don’t open it.':'This website is on our list of new scams, built from reports sent to us. Don’t open it.');mk.c='r';strong=true;continue}
+    if(/^\d{1,3}(?:\.\d{1,3}){3}$/.test(u.host)){add('r',5,'The link is a bare IP address, '+u.host+', not a website name. Real companies don’t do that.');mk.c='r';strong=true;continue}
     if(/xn--|[^\x00-\x7f]/.test(u.host)){const vis=shown(u.host);
-      if(!vis||/[^\x00-\u024f]/.test(vis)){add('r',5,'La dirección usa letras de otro alfabeto que se confunden con las normales, '+u.host+'.');mk.c='r';strong=true;continue}
+      if(!vis||/[^\x00-ɏ]/.test(vis)){add('r',5,'The address uses look-alike letters from another alphabet, '+u.host+'.');mk.c='r';strong=true;continue}
       const k=lookalike(vis,reg(vis))[0];
-      if(k){add('r',6,'El enlace imita a '+NAME[k]+' con acentos o letras especiales. La web es '+vis+', que no es suya.');mk.c='r';strong=true;continue}
-      if(vis!==u.host)add('n',0,'La dirección '+u.host+' se lee '+vis+'.')}
-    if(u.at){add('r',4,'El enlace lleva una @ para esconder la web de verdad, que es '+u.host+'.');mk.c='r'}
-    if(SHORT.includes(u.reg)||SHORT.includes(u.host)){add('a',3,'Es un enlace acortado ('+u.host+'). No se ve adónde lleva en realidad.');continue}
-    if(!u.mail&&HOSTED.test(u.raw)){const k=mentioned.find(x=>!['google','microsoft'].includes(x));if(k){add('r',6,'Dice ser de '+NAME[k]+', pero te manda a '+u.host+', donde cualquiera puede colgar un formulario o un archivo. '+'Una empresa usa su propia web.');strong=true;mk.c='r'}else add('a',3,'El enlace va a '+u.host+'. El servicio es conocido, pero cualquiera puede colgar ahí un formulario o un archivo falso. No metas datos.');continue}
-    if(u.mail&&WEBMAIL.includes(u.reg)){const k=mentioned.find(x=>!['google','microsoft','apple'].includes(x));if(k){add('r',5,'Dice ser de '+NAME[k]+', pero te escribe desde una cuenta de correo gratuita, '+u.reg+'. Una empresa no hace eso.');mk.c='r';strong=true}else mk.c='';continue}
+      if(k){add('r',6,'The link imitates '+NAME[k]+' with accents or special letters. The site is '+vis+', which isn’t theirs.');mk.c='r';strong=true;continue}
+      if(vis!==u.host)add('n',0,'The address '+u.host+' reads as '+vis+'.')}
+    if(u.at){add('r',4,'The link hides the real website behind an @. It actually goes to '+u.host+'.');mk.c='r'}
+    if(SHORT.includes(u.reg)||SHORT.includes(u.host)){add('a',3,'It’s a shortened link ('+u.host+'). You can’t see where it really goes.');continue}
+    if(!u.mail&&HOSTED.test(u.raw)){const k=mentioned.find(x=>!['google','microsoft'].includes(x));if(k){add('r',6,'It claims to be from '+NAME[k]+', but it sends you to '+u.host+', where anyone can host a form or a file. A company uses its own website.');strong=true;mk.c='r'}else add('a',3,'The link goes to '+u.host+'. The service is well known, but anyone can host a fake form or file there. Don’t enter any details.');continue}
+    if(u.mail&&WEBMAIL.includes(u.reg)){const k=mentioned.find(x=>!['google','microsoft','apple'].includes(x));if(k){add('r',5,'It claims to be from '+NAME[k]+', but it was sent from a free email account, '+u.reg+'. Companies don’t do that.');mk.c='r';strong=true}else mk.c='';continue}
     const fake=lookalike(u.host,u.reg);
-    if(fake.length){add('r',6,u.mail?'El remitente imita a '+NAME[fake[0]]+', pero el correo viene de '+u.reg+', que no es suyo.':'El enlace imita a '+NAME[fake[0]]+', pero la web de verdad es '+u.reg+', que no es suya.');mk.c='r';strong=true;continue}
-    if(off){if(u.mail)add('n',0,'El correo dice venir de '+u.reg+', el dominio de '+NAME[off]+'. Ojo, el remitente se puede falsificar. Compruébalo tú en su web o su app.');else add('g',0,'El enlace es del dominio oficial de '+NAME[off]+' ('+u.reg+'). Buena señal, pero no basta. Compruébalo tú en su web, sin pinchar.');mk.c='';
-      if(u.http)add('n',0,'Va por http y no por https. Las webs oficiales suelen usar https.');continue}
+    if(fake.length){add('r',6,u.mail?'The sender imitates '+NAME[fake[0]]+', but the email comes from '+u.reg+', which isn’t theirs.':'The link imitates '+NAME[fake[0]]+', but the real website is '+u.reg+', which isn’t theirs.');mk.c='r';strong=true;continue}
+    if(off){if(u.mail)add('n',0,'The email says it comes from '+u.reg+', the '+NAME[off]+' domain. Careful, the sender can be faked. Check it yourself on their site or app.');else add('g',0,'The link is on the official '+NAME[off]+' domain ('+u.reg+'). A good sign, but not enough. Check it yourself on their site, without tapping.');mk.c='';
+      if(u.http)add('n',0,'It uses http rather than https. Official sites usually use https.');continue}
     const tld=u.host.split('.').pop();
-    if(mentioned.length){add('r',5,'Dice ser de '+NAME[mentioned[0]]+(u.mail?', pero el correo viene de '+u.reg+', que no es suyo.':', pero el enlace va a '+u.reg+', que no es su web oficial.'));mk.c='r';strong=true}
+    if(mentioned.length){add('r',5,'It claims to be from '+NAME[mentioned[0]]+(u.mail?', but the email comes from '+u.reg+', which isn’t theirs.':', but the link goes to '+u.reg+', which isn’t their official site.'));mk.c='r';strong=true}
     else if(u.mail)mk.c='';
-    else if(isSafe(u.reg)){add('n',0,'El enlace va a '+u.reg+', una web conocida. Aun así, mejor entra tú escribiendo la dirección.');mk.c='';continue}
-    else add('a',3,'El enlace va a '+u.reg+'. No es una web que conozcamos. No entres si no esperabas este mensaje.');
+    else if(isSafe(u.reg)){add('n',0,'The link goes to '+u.reg+', a well-known site. Even so, it’s better to type the address yourself.');mk.c='';continue}
+    else add('a',3,'The link goes to '+u.reg+'. It isn’t a site we know. Don’t open it if you weren’t expecting this message.');
     const fr=FREE.find(f=>u.host===f||u.host.endsWith('.'+f));
-    if(fr){add('a',2,'Usa '+fr+', un sitio donde cualquiera consigue una web o un dominio gratis. Las empresas no hacen eso.');mk.c='r'}
+    if(fr){add('a',2,'It uses '+fr+', where anyone can get a website or domain for free. Real companies don’t.');mk.c='r'}
     const gib=u.host.split('.').find(l=>l.length>=8&&/[bcdfghjklmnpqrstvwxz]{5}/.test(l));
-    if(gib){add('a',2,'Una parte de la dirección, '+gib+', son letras puestas al azar. Las empresas no usan nombres así.');mk.c='r'}
-    if(BADTLD.includes(tld)){add('a',2,'Termina en .'+tld+', un final muy usado en webs de estafa.');mk.c='r'}
-    if(u.http)add('a',1,'Va por http y no por https.');
+    if(gib){add('a',2,'Part of the address, '+gib+', is random letters. Companies don’t use names like that.');mk.c='r'}
+    if(BADTLD.includes(tld)){add('a',2,'It ends in .'+tld+', an ending often used by scam sites.');mk.c='r'}
+    if(u.http)add('a',1,'It uses http rather than https.');
   }
   for(const f of NEWF){const lo=text.toLowerCase();let i=lo.indexOf(f.q),hit=false;while(i>=0){hit=true;marks.push({s:i,e:i+f.q.length,c:'r'});i=lo.indexOf(f.q,i+f.q.length)}if(hit){add('r',5,f.why);strong=true}}
   for(const s of SIG){if(s.skip&&s.skip.test(text)&&!urls.length)continue;let hit=false;for(const m of text.matchAll(s.re)){hit=true;marks.push({s:m.index,e:m.index+m[0].length,c:s.lvl})}if(hit)add(s.lvl,s.p,s.t)}
-  {const odd=urls.some(u=>!u.mail&&!officialOf(u.reg)&&!isSafe(u.reg)&&!KNOWN.test(u.host));for(const c of COMBO){if(c.url&&!odd)continue;const ms=c.all.map(re=>re.exec(bare));if(ms.some(m=>!m)||(c.no&&c.no.test(bare)))continue;if(/no (?:se )?(?:lo |la )?(?:compart|facilit|reenv)/i.test(bare)&&c.t.includes('le pases un código'))continue;for(const re of c.all){const m=re.exec(text);if(m)marks.push({s:m.index,e:m.index+m[0].length,c:c.lvl})}add(c.lvl,c.p,c.t)}}
-  if(mentioned.length&&/\b(?:votre|vous|colis|bonjour|your|parcel|dear|delivery|livraison|pacote|sendung)\b/i.test(text))add('a',1,'Está escrito en otro idioma. Si no esperas nada del extranjero, es otra cosa rara.');
-  if(/pinch|haz clic|pulsa|accede|entra en/i.test(text)&&urls.length)pts+=1;
-  {const bk=/\breserva|estancia|alojamiento|\bhotel|apartamento|check-?in|hu[eé]sped|booking|airbnb|reservation|booking/i;
-   const pay=/tarjeta|datos (?:de pago|bancarios)|\bpago\b|cobro|\bcargo\b|\bcard\b|payment/i;
-   const push=/\b(?:24|48|72)\s?h|cancelar[aá]|se cancela|urgente|inmediat|plazo/i;
+  {const odd=urls.some(u=>!u.mail&&!officialOf(u.reg)&&!isSafe(u.reg));for(const c of COMBO){if(c.url&&!odd)continue;if(c.all.some(re=>!re.test(bare))||(c.no&&c.no.test(bare)))continue;for(const re of c.all){const m=re.exec(text);if(m)marks.push({s:m.index,e:m.index+m[0].length,c:c.lvl})}add(c.lvl,c.p,c.t)}}
+  if(/tap|click|visit|go to|log ?in/i.test(text)&&urls.length)pts+=1;
+  {const bk=/reservation|booking|\bstay\b|\bhotel|apartment|check-?in|\bguest|airbnb|reserva|alojamiento/i;
+   const pay=/\bcard\b|payment|\bpay\b|charge|billing|tarjeta|\bpago\b/i;
+   const push=/\b(?:24|48|72)\s?h|cancel+ed|will be cancel|urgent|immediately|deadline/i;
    const allOff=urls.length&&urls.every(u=>officialOf(u.reg));
-   if(bk.test(text)&&pay.test(text)&&(urls.length||push.test(text))&&!allOff){add('r',5,'Habla de tu reserva y te pide la tarjeta o un pago fuera de la app. Es el timo de las reservas de alojamiento sobre el que avisa INCIBE. Abre tú la app oficial de Booking o Airbnb y mira si de verdad hay algo pendiente.');strong=true}}
+   if(bk.test(text)&&pay.test(text)&&(urls.length||push.test(text))&&!allOff){add('r',5,'It mentions your booking and asks for your card or a payment outside the app. This is the accommodation booking scam that Spain’s INCIBE has warned about. Open the official Booking or Airbnb app yourself and see if anything is really pending.');strong=true}}
   const trk=[];const seen=new Set();
-  for(const m of text.matchAll(/\b(P[A-Z0-9]{22}|[A-Z]{2}\d{9}[A-Z]{2})\b/g)){if(!seen.has(m[1])){seen.add(m[1]);trk.push({n:m[1],k:'correos'})}}
-  for(const m of text.matchAll(/\b(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-Z0-9]{10,30}\b/g)){if(!seen.has(m[0])){seen.add(m[0]);trk.push({n:m[0],k:''})}}
-  for(const m of text.matchAll(/(?:seguimiento|suivi|tracking|env[ií]o|colis|parcel|shipment|waybill)[^\d\n]{0,25}(\d{9,22})\b/gi)){if(!seen.has(m[1])){seen.add(m[1]);trk.push({n:m[1],k:''})}}
-  if(trk.length)add('n',1,'Es un aviso de paquete con número de seguimiento, el gancho más usado. Si esperas algo, mira que el número sea el que te dio la tienda y búscalo tú en la web oficial.');
+  for(const m of text.matchAll(/\b(P[A-Z0-9]{22})\b/g)){if(!seen.has(m[1])){seen.add(m[1]);trk.push({n:m[1],k:'correos'})}}
+  for(const m of text.matchAll(/\b(?:(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-Z0-9]{10,30}|\d{18,34})\b/g)){if(!seen.has(m[0])){seen.add(m[0]);trk.push({n:m[0],k:''})}}
+  for(const m of text.matchAll(/(?:tracking|shipment|parcel|package|waybill|suivi|colis|seguimiento)[^\d\n]{0,25}(\d{9,22})\b/gi)){if(!seen.has(m[1])){seen.add(m[1]);trk.push({n:m[1],k:''})}}
+  if(trk.length)add('n',1,'It’s a delivery notice with a tracking number, the most common hook. If you are expecting something, make sure the number matches the one the shop gave you, and look it up yourself on the official site.');
   const v=!text.trim()?'':(strong||pts>=6)?'r':pts>=3?'a':'g';
   return {v,pts,reasons,marks,trk,mentioned,text};
 }
 /*END*/
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const SITES=[['Correos','https://www.correos.es'],['Correos Express','https://www.correosexpress.com'],['SEUR','https://www.seur.com'],['GLS','https://www.gls-spain.es'],['MRW','https://www.mrw.es'],['DHL','https://www.dhl.com/es-es'],['UPS','https://www.ups.com/es'],['Nacex','https://www.nacex.es'],['CTT Express','https://www.cttexpress.com'],['InPost','https://inpost.es'],['Amazon (tus pedidos)','https://www.amazon.es/gp/css/order-history']];
+const SITES=[['USPS','https://www.usps.com'],['UPS','https://www.ups.com'],['FedEx','https://www.fedex.com'],['DHL','https://www.dhl.com'],['Royal Mail','https://www.royalmail.com'],['Evri','https://www.evri.com'],['Canada Post','https://www.canadapost-postescanada.ca'],['Australia Post','https://auspost.com.au'],['An Post','https://www.anpost.com'],['Correos (Spain)','https://www.correos.es'],['Amazon','https://www.amazon.com']];
 $('sites').innerHTML=SITES.map(([n,u])=>'<a href="'+u+'" rel="noopener noreferrer">'+esc(n)+'</a>').join('');
-const VERD={r:['Muy probable timo','No pinches. Bórralo.'],a:['Sospechoso','Compruébalo antes de hacer nada.'],g:['Sin señales claras','Eso no significa que sea seguro. Compruébalo tú.']};
-let lstAsk=false;function showLst(){if(!lstAsk)return;const e=$('lstSt');if(listsState==='loading'||!listsState){e.textContent='Consultando…';return}if(listsState==='fail'){e.textContent='No se han podido consultar las listas ahora mismo.';return}const t=Date.parse(listsDate),d=isNaN(t)?'?':new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});e.textContent=(Date.now()-t<7*864e5?'Al día. Última actualización de las listas, #D. Tienen #N webs.':'Atrasadas. Última actualización, #D. Tenlo en cuenta al analizar un enlace.').replace('#D',d).replace('#N',BAD.size.toLocaleString('es-ES'))}
+const VERD={r:['Very likely a scam','Don’t tap. Delete it.'],a:['Suspicious','Check it before you do anything.'],g:['No clear warning signs','That doesn’t mean it’s safe. Check it yourself.']};
+let lstAsk=false;function showLst(){if(!lstAsk)return;const e=$('lstSt');if(listsState==='loading'||!listsState){e.textContent='Checking…';return}if(listsState==='fail'){e.textContent='We couldn’t check the lists just now.';return}const t=Date.parse(listsDate),d=isNaN(t)?'?':new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});e.textContent=(Date.now()-t<7*864e5?'Up to date. Lists last updated on #D. They hold #N sites.':'Out of date. Last updated on #D. Keep that in mind when checking a link.').replace('#D',d).replace('#N',BAD.size.toLocaleString('en-GB'))}
 $('lstBtn').addEventListener('click',()=>{lstAsk=true;loadLists();showLst()});
 function loadLists(){if(listsState)return;listsState='loading';
   const again=()=>{if($('msg').value.trim())render();showLst()};
-  fetch('listas/dominios.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.d)||j.d.length<100)throw 0;BAD=new Set(j.d);listsDate=String(j.actualizado||'');listsState='ok';again()}).catch(()=>{listsState='fail';again()});
-  fetch('listas/timos-nuevos.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(tx=>{for(const l of tx.split(/\r?\n/)){const m=l.match(/^\s*(dominio|frase)\s*:\s*(.+)$/i);if(!m)continue;if(m[1].toLowerCase()==='dominio'){const d=m[2].trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[\/\s]/)[0];if(/^[a-z0-9.-]+\.[a-z0-9-]{2,}$/.test(d))NEWD.push(d)}else{const [q,why]=m[2].split('|');if(q&&q.trim().split(/\s+/).length>=4)NEWF.push({q:q.trim().toLowerCase(),why:(why||'').trim()||'Contiene una frase de un timo que nos han reportado.'})}}again()}).catch(()=>{});
+  fetch('../listas/dominios.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.d)||j.d.length<100)throw 0;BAD=new Set(j.d);listsDate=String(j.actualizado||'');listsState='ok';again()}).catch(()=>{listsState='fail';again()});
+  fetch('../listas/timos-nuevos.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(tx=>{for(const l of tx.split(/\r?\n/)){const m=l.match(/^\s*(dominio|frase)\s*:\s*(.+)$/i);if(!m)continue;if(m[1].toLowerCase()==='dominio'){const d=m[2].trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[\/\s]/)[0];if(/^[a-z0-9.-]+\.[a-z0-9-]{2,}$/.test(d))NEWD.push(d)}else{const [q,why]=m[2].split('|');if(q&&q.trim().split(/\s+/).length>=4)NEWF.push({q:q.trim().toLowerCase(),why:(why||'').trim()||'It contains a phrase from a scam reported to us.'})}}again()}).catch(()=>{});
 }
 function render(){
   let text=$('msg').value;if(text.trim()&&/[a-z0-9-]\.[a-z]{2,}|@/i.test(text))loadLists();const R=analyze(text);
-  try{$('exTag').hidden=!(EX.some(e=>e[1]===text)||TIMOS.some(t=>t.m===text))}catch(err){}
   text=R.text;
   const ms=R.marks.filter(m=>m.c).sort((a,b)=>a.s-b.s||b.e-a.e);let html='',pos=0;
   for(const m of ms){if(m.s<pos)continue;html+=esc(text.slice(pos,m.s))+'<mark class="'+m.c+'">'+esc(text.slice(m.s,m.e))+'</mark>';pos=m.e}
@@ -581,31 +534,30 @@ function render(){
   $('stamp').innerHTML=R.v?'<div class="stamp '+R.v+'" role="status"><b>'+VERD[R.v][0]+'</b><span>'+VERD[R.v][1]+'</span></div>':'';
   const order={r:0,a:1,g:2,n:3};
   const rs=R.reasons.slice().sort((a,b)=>order[a.lvl]-order[b.lvl]);
-  $('whyT').textContent=R.v?'Por qué':'Pega un mensaje para empezar';
-  $('why').innerHTML=R.v?(rs.length?rs:[{lvl:'g',t:'No hemos encontrado enlaces raros, peticiones de pago ni de datos.'}]).map(r=>'<li class="'+r.lvl+'"><i></i><span>'+esc(r.t)+'</span></li>').join(''):'<li><i></i><span>Copia el mensaje entero, con el enlace, y pégalo en el recuadro.</span></li>';
-  if(R.v==='g')$('why').innerHTML+='<li class="a"><i></i><span><b>Pregúntate esto.</b> ¿Te pide dinero, un código, tus datos o que guardes un secreto? ¿Te escribe alguien que no conoces? Si la respuesta es sí, trátalo como un timo aunque aquí no salga nada.</span></li>';
+  $('whyT').textContent=R.v?'Why':'Paste a message to start';
+  $('why').innerHTML=R.v?(rs.length?rs:[{lvl:'g',t:'We found no odd links and no requests for money or details.'}]).map(r=>'<li class="'+r.lvl+'"><i></i><span>'+esc(r.t)+'</span></li>').join(''):'<li><i></i><span>Copy the whole message, link included, and paste it in the box.</span></li>';
+  if(R.v==='g')$('why').innerHTML+='<li class="a"><i></i><span><b>Ask yourself this.</b> Does it ask for money, a code, your details or to keep a secret? Is it from someone you don’t know? If so, treat it as a scam even if nothing shows up here.</span></li>';
   if(R.v&&R.marks.some(m=>m.u)){const old=listsState==='ok'&&!(Date.now()-Date.parse(listsDate)<7*864e5);
-    if(listsState==='fail'||old)$('why').innerHTML+='<li class="a"><i></i><span>'+(old?'Nuestras listas de webs de phishing llevan más de una semana sin actualizarse.':'Ahora mismo no hemos podido consultar las listas de webs de phishing.')+' El enlace puede ser malo aunque no lo marquemos.</span></li>'}
+    if(listsState==='fail'||old)$('why').innerHTML+='<li class="a"><i></i><span>'+(old?'Our lists of phishing sites haven’t been updated for over a week.':'We couldn’t check the lists of phishing sites just now.')+' The link may be bad even if we don’t flag it.</span></li>'}
   let ck='';
-  if(R.trk.length){ck='<h3>Compruébalo tú, sin usar su enlace</h3>'+R.trk.slice(0,3).map(t=>'<div class="trk"><code>'+esc(t.n)+'</code>'+(t.k==='correos'?'<a href="https://www.correos.es/es/es/herramientas/localizador/envios/detalle?tracking-number='+encodeURIComponent(t.n)+'" rel="noopener noreferrer">Buscar en Correos</a>':'<button type="button" data-copy="'+esc(t.n)+'">Copiar número</button>')+'</div>').join('')+'<p class="small">'+(R.trk.some(t=>t.k==='correos')?'Este botón abre la web oficial de Correos, no el enlace del mensaje. Si sale “No encontramos resultados”, desconfía.':'Copia el número y pégalo en la web oficial de tu empresa de paquetería, más abajo.')+'</p>'}
-  else if(R.mentioned.length){const k=R.mentioned[0];ck='<h3>Compruébalo tú, sin usar su enlace</h3><p class="small">Escribe tú la dirección oficial de '+esc(NAME[k])+' en el navegador, <b>'+esc(OFF[k][0])+'</b>, o entra en su app.</p>'}
+  if(R.trk.length){ck='<h3>Check it yourself, without their link</h3>'+R.trk.slice(0,3).map(t=>'<div class="trk"><code>'+esc(t.n)+'</code>'+(t.k==='correos'?'<a href="https://www.correos.es/es/es/herramientas/localizador/envios/detalle?tracking-number='+encodeURIComponent(t.n)+'" rel="noopener noreferrer">Search on Correos</a>':'<button type="button" data-copy="'+esc(t.n)+'">Copy number</button>')+'</div>').join('')+'<p class="small">'+(R.trk.some(t=>t.k==='correos')?'This button opens the official Correos site, not the link in the message. If it finds nothing, be suspicious.':'Copy the number and paste it on the official site of your delivery company, listed below.')+'</p>'}
+  else if(R.mentioned.length){const k=R.mentioned[0];ck='<h3>Check it yourself, without their link</h3><p class="small">Type the official address of '+esc(NAME[k])+' yourself, <b>'+esc(OFF[k][0])+'</b>, or open their app.</p>'}
   $('check').innerHTML=ck;$('check').style.display=ck?'':'none';
-  try{updActs(R)}catch(err){}
 }
-const TIMOS=[
- {t:'Paquete con dirección incompleta',m:'Correos: su paquete no ha podido ser entregado porque falta el número de casa. Actualice su dirección y abone 1,79 € en correos-entregas.top',q:'Datos personales y de tu tarjeta con la excusa de un pago pequeño.',f:'INCIBE, diciembre de 2025',u:'https://www.incibe.es/ciudadania/avisos/campana-de-smishing-que-suplanta-empresas-de-paqueteria-con-la-excusa-de-que'},
- {t:'Hacienda tiene una comunicación para ti',m:'AEAT: tiene una notificación pendiente sobre su declaración. Consulte el documento aquí antes de 48 horas: agencia-tributaria-notificaciones.com',q:'Tus datos personales y bancarios.',f:'INCIBE, mayo de 2026',u:'https://www.incibe.es/ciudadania/avisos/la-agencia-tributaria-no-ha-emitido-ninguna-comunicacion-dirigida-usted'},
- {t:'Renovar la tarjeta sanitaria',m:'Seguridad Social: su tarjeta sanitaria caduca este mes. Renuévela en el siguiente enlace para no perder la cobertura: segsocial-tarjeta.info',q:'Datos personales y, a veces, de la tarjeta bancaria.',f:'INCIBE, octubre de 2025',u:'https://www.incibe.es/ciudadania/avisos/el-ministerio-de-sanidad-no-esta-solicitando-la-renovacion-de-tu-tarjeta'},
- {t:'Multa de tráfico pendiente',m:'DGT: tiene una multa pendiente de pago. Abónela hoy con descuento para evitar el recargo: dgt-sanciones.online/pago',q:'Nombre, matrícula y datos de la tarjeta.',f:'INCIBE, septiembre de 2026',u:'https://www.incibe.es/ciudadania/avisos/correos-y-sms-suplantan-la-dgt-para-robar-tus-datos-con-falsas-multas'},
- {t:'Tu banco te pide que llames',m:'Banco: hemos bloqueado una operación sospechosa en su cuenta. Si no la reconoce, llame urgentemente al 911 234 567.',q:'Que des por teléfono tus claves o códigos, o que muevas tu dinero a una "cuenta segura".',f:'INCIBE',u:'https://www.incibe.es/ciudadania/avisos/campana-de-smishing-que-suplanta-entidades-bancarias-solicitando-que-les-llames'},
- {t:'Hijo o hija con número nuevo',m:'Hola mamá, se me ha roto el móvil y este es mi número nuevo. Necesito que me hagas un Bizum urgente, luego te lo devuelvo.',q:'Que hagas un Bizum o una transferencia.',f:'INCIBE, mayo de 2025',u:'https://www.incibe.es/ciudadania/avisos/has-recibido-un-mensaje-desde-un-numero-desconocido-que-dice-ser-tu-hijo'}
+const EX=[
+ ['Parcel fee','USPS: Your package is on hold due to an incomplete address. To reschedule delivery, pay the $1.99 redelivery fee within 24 hours: https://usps.redeliver-track.top/home'],
+ ['Unpaid toll','Final notice: you have an unpaid toll of $6.95. Pay today to avoid a penalty: ezpass-tollpay.xyz/pay'],
+ ['Bank locked','HSBC: We detected unusual activity and your account has been suspended. Verify your details immediately at bit.ly/hsbc-secure'],
+ ['Hi Mum','Hi Mum, I dropped my phone and this is my new number. Save it. Can you do me an urgent favour?'],
+ ['Fake DHL email','DHL Express <notice@xkqvzrtp-parcels.pp.ua>\nDear jsmith84,\nYour parcel is held at customs. A customs fee of $2.99 must be paid within 24 hours or it will be returned to sender.\nPAY NOW']
 ];
-$('timos').innerHTML=TIMOS.map((x,i)=>'<article class="timo"><h3>'+esc(x.t)+'</h3><div class="sms">'+esc(x.m)+'</div><p><b>Qué buscan:</b> '+esc(x.q)+'</p><p class="src">Fuente: '+(x.u?'<a href="'+esc(x.u)+'" rel="noopener noreferrer">'+esc(x.f)+'</a>':esc(x.f))+'</p><button type="button" data-t="'+i+'">Probar en el detector</button></article>').join('');
-$('timos').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;$('msg').value=TIMOS[+b.dataset.t].m;render();$('detector').scrollIntoView({behavior:'smooth'})});
+$('ex').insertAdjacentHTML('beforeend',EX.map((e,i)=>'<button type="button" data-ex="'+i+'">'+esc(e[0])+'</button>').join(''));
+$('ex').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;$('msg').value=EX[+b.dataset.ex][1];render()});
+$('check').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const n=b.dataset.copy;try{navigator.clipboard.writeText(n).then(()=>{b.textContent='Copied'},()=>{b.textContent='Press and hold the number to copy it'})}catch(err){b.textContent='Press and hold the number to copy it'}});
 const ocrSt=$('ocrSt');const OCRDEF=ocrSt.textContent;
-const LEC=new URL('lector/',document.baseURI).href;
+const LEC=new URL('../lector/',document.baseURI).href;
 const loadTess=()=>new Promise((res,rej)=>{if(window.Tesseract)return res();const sc=document.createElement('script');sc.src=LEC+'tesseract.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
-/* Mira el tipo y el tamaño reales de la imagen en sus bytes, antes de abrirla */
+/* Reads the real type and size from the bytes before opening the image */
 function imgInfo(b){
   const d=new DataView(b.buffer,b.byteOffset,b.byteLength),n=b.length,tag=(o,l)=>String.fromCharCode(...b.subarray(o,o+l));
   if(n>24&&d.getUint32(0)===0x89504e47&&tag(12,4)==='IHDR')return {w:d.getUint32(16),h:d.getUint32(20)};
@@ -619,15 +571,15 @@ function imgInfo(b){
   return null;
 }
 const MAXB=15*1024*1024,MAXPX=50e6,OUTPX=12e6;
-/* Redibuja la captura. Así se queda sin metadatos y el lector solo recibe puntos de color */
+/* Redraws the screenshot, so metadata is dropped and the reader only gets pixels */
 async function safeImg(file){
-  if(file.size>MAXB)throw {msg:'La imagen pesa demasiado, el máximo son 15 MB. Haz una captura de pantalla y prueba con ella.'};
+  if(file.size>MAXB)throw {msg:'The image is too heavy, the limit is 15 MB. Take a screenshot and try that.'};
   const i=imgInfo(new Uint8Array(await new Response(file).arrayBuffer()));
-  if(!i||!i.w||!i.h)throw {msg:'Ese archivo no es una captura válida. Usa una imagen PNG, JPG o WebP.'};
-  if(i.w*i.h>MAXPX)throw {msg:'La imagen es demasiado grande. Recórtala o haz una captura de pantalla.'};
+  if(!i||!i.w||!i.h)throw {msg:'That file isn’t a valid screenshot. Use a PNG, JPG or WebP image.'};
+  if(i.w*i.h>MAXPX)throw {msg:'The image is too large. Crop it or take a screenshot.'};
   const url=URL.createObjectURL(file);
   try{
-    const im=await new Promise((res,rej)=>{const x=new Image();x.onload=()=>res(x);x.onerror=()=>rej({msg:'No se ha podido abrir la imagen. Prueba con otra captura.'});x.src=url});
+    const im=await new Promise((res,rej)=>{const x=new Image();x.onload=()=>res(x);x.onerror=()=>rej({msg:'We couldn’t open the image. Try another screenshot.'});x.src=url});
     const W=im.naturalWidth,H=im.naturalHeight,k=Math.min(1,Math.sqrt(OUTPX/(W*H)),16000/Math.max(W,H));
     const c=document.createElement('canvas');c.width=Math.max(1,Math.floor(W*k));c.height=Math.max(1,Math.floor(H*k));
     const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
@@ -636,72 +588,39 @@ async function safeImg(file){
 }
 async function readImg(file){
   if(!file)return;
-  if(!/^image\//.test(file.type)){ocrSt.textContent='Ese archivo no es una imagen.';return}
-  ocrSt.textContent='Preparando el lector de capturas. La primera vez tarda un poco…';
+  if(!/^image\//.test(file.type)){ocrSt.textContent='That file isn’t an image.';return}
+  ocrSt.textContent='Getting the screenshot reader ready. The first time takes a moment…';
   try{
     const pic=await safeImg(file);
     await loadTess();
-    const r=await window.Tesseract.recognize(pic,'spa+eng',{workerPath:LEC+'worker.min.js',corePath:LEC,langPath:LEC,logger:m=>{if(m.status==='recognizing text')ocrSt.textContent='Leyendo la captura… '+Math.round(m.progress*100)+' %';}});
+    const r=await window.Tesseract.recognize(pic,'eng+spa',{workerPath:LEC+'worker.min.js',corePath:LEC,langPath:LEC,logger:m=>{if(m.status==='recognizing text')ocrSt.textContent='Reading the screenshot… '+Math.round(m.progress*100)+' %';}});
     const t=(r.data&&r.data.text||'').trim();
-    if(!t){ocrSt.textContent='No hemos encontrado texto en la imagen. Prueba con una captura más nítida.';return}
+    if(!t){ocrSt.textContent='We found no text in the image. Try a sharper screenshot.';return}
     $('msg').value=t;render();
-    ocrSt.textContent='Listo. Revisa el texto leído, a veces se cuela alguna letra mal.';
-  }catch(err){ocrSt.textContent=err&&err.msg||'No se ha podido leer la captura. Prueba a copiar y pegar el texto del mensaje.'}
+    ocrSt.textContent='Done. Check the text we read, sometimes a letter comes out wrong.';
+  }catch(err){ocrSt.textContent=err&&err.msg||'We couldn’t read the screenshot. Try copying and pasting the text instead.'}
 }
 $('img').addEventListener('change',e=>{readImg(e.target.files[0]);e.target.value=''});
+$('msg').addEventListener('paste',e=>{const f=[...(e.clipboardData&&e.clipboardData.files||[])].find(x=>/^image\//.test(x.type));if(f){e.preventDefault();readImg(f)}});
 $('msg').addEventListener('dragover',e=>{e.preventDefault()});
 $('msg').addEventListener('drop',e=>{const f=[...(e.dataTransfer&&e.dataTransfer.files||[])].find(x=>/^image\//.test(x.type));if(f){e.preventDefault();readImg(f)}});
-$('msg').addEventListener('paste',e=>{const f=[...(e.clipboardData&&e.clipboardData.files||[])].find(x=>/^image\//.test(x.type));if(f){e.preventDefault();readImg(f)}});
 $('clear').addEventListener('click',()=>{ocrSt.textContent=OCRDEF});
-const EX=[
- ['SMS de Correos','Hola,\n\nTu envío PQ9L9B0492336990138010R remitido por M4CO, tiene prevista su entrega hoy 04/12/2026 antes de las 22:00 en el domicilio indicado.\nPara más información, pincha aquí http://www.correos.es/comun/localizador/track.asp?numero=PQ9L9B0492336990138010R'],
- ['Pago de aduanas','Correos: Su paquete está retenido en aduanas. Para reprogramar la entrega debe abonar la tasa de 1,99 € en las próximas 24 horas: https://correos-es.envios-pago.top/seguimiento'],
- ['Banco bloqueado','BBVA: Hemos detectado un acceso no autorizado y su cuenta ha sido bloqueada. Verifique sus datos inmediatamente en bit.ly/bbva-seguro'],
- ['Hijo con número nuevo','Hola mamá, se me ha caído el móvil al agua y este es mi nuevo número. Guárdalo. ¿Me puedes hacer un favor urgente?'],
- ['Correo falso de DHL','DHL Express <aviso@xkqvzrtp-envios.pp.ua>\nBonjour,\nVotre colis est retenu au centre de tri. Les frais de douane de 2,99 € doivent être réglés sous 24 heures, sinon il sera retourné à l\'expéditeur.\nPAYER MAINTENANT']
-];
-$('ex').insertAdjacentHTML('beforeend',EX.map((e,i)=>'<button type="button" data-ex="'+i+'">'+esc(e[0])+'</button>').join(''));
-$('ex').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;$('msg').value=EX[+b.dataset.ex][1];render()});
-$('check').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const n=b.dataset.copy;try{navigator.clipboard.writeText(n).then(()=>{b.textContent='Copiado'},()=>{b.textContent='Mantén pulsado el número para copiarlo'})}catch(err){b.textContent='Mantén pulsado el número para copiarlo'}});
 $('go').addEventListener('click',render);
 $('clear').addEventListener('click',()=>{$('msg').value='';render();$('msg').focus()});
-let tm;$('msg').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(render,250)});
-const SITE=/(^|\.)esuntimo\.es$|github\.io$/.test(location.hostname)?location.origin+location.pathname.replace(/index\.html$/,''):'https://esuntimo.es';
-const canSpeak='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
-let lastR=null;
-const plain=t=>t.replace(/\s+/g,' ').trim();
-function updActs(R){
-  lastR=R;
-  if(!R.v){$('acts').hidden=true;return}
-  $('acts').hidden=false;
-  $('speak').hidden=!canSpeak;
-  const top=R.reasons.filter(r=>(r.lvl==='r'||r.lvl==='a')&&!/[a-z0-9-]+\.[a-z]{2,}/i.test(r.t)).slice(0,2).map(r=>'• '+r.t).join('\n');
-  const fakeLink=R.reasons.some(r=>r.lvl==='r'&&/enlace/.test(r.t));
-  const head=R.v==='r'?'⚠️ Me ha llegado un mensaje que es muy probablemente un TIMO.':R.v==='a'?'⚠️ Me ha llegado un mensaje sospechoso, ojo si te llega algo parecido.':'Me ha llegado este mensaje y lo he comprobado.';
-  const name=R.mentioned&&R.mentioned.length?' Se hace pasar por '+NAME[R.mentioned[0]]+'.':'';
-  const txt=head+name+(fakeLink?' El enlace lleva a una web falsa.':'')+'\n'+(top?top+'\n':'')+'No pinches en enlaces de mensajes así. Si te llega uno raro, compruébalo aquí: '+SITE;
-  $('wa').href='https://wa.me/?text='+encodeURIComponent(txt);
-}
-$('speak').addEventListener('click',()=>{
-  if(!canSpeak||!lastR||!lastR.v)return;
-  try{
-    speechSynthesis.cancel();
-    const parts=[VERD[lastR.v][0]+'. '+VERD[lastR.v][1]].concat(lastR.reasons.filter(r=>r.lvl!=='n').slice(0,4).map(r=>plain(r.t)));
-    const u=new SpeechSynthesisUtterance(parts.join('. '));
-    u.lang='es-ES';u.rate=0.95;
-    const v=speechSynthesis.getVoices().find(x=>/^es(-|_)ES/i.test(x.lang))||speechSynthesis.getVoices().find(x=>/^es/i.test(x.lang));
-    if(v)u.voice=v;
-    speechSynthesis.speak(u);
-  }catch(err){}
-});
-$('bkTry').addEventListener('click',()=>{$('msg').value=$('bkMsg').textContent;render();$('msg').scrollIntoView({behavior:'smooth',block:'center'})});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mail]');if(!b)return;const t=b.textContent;try{navigator.clipboard.writeText(b.dataset.mail).then(()=>{b.textContent=b.dataset.ok;setTimeout(()=>b.textContent=t,2000)},()=>{})}catch(err){}});
-let shared='';
-try{const q=new URLSearchParams(location.search);shared=[q.get('title'),q.get('text'),q.get('url')].filter(Boolean).join('\n').trim()}catch(err){}
-if(!shared&&location.hash.startsWith('#m=')){try{shared=decodeURIComponent(location.hash.slice(3)).trim()}catch(err){}}
-if(shared){$('msg').value=shared;render();try{history.replaceState(null,'',location.pathname)}catch(err){}}
-else{render();}
-if('serviceWorker' in navigator&&/^https:/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(err){}}
+const TIMOS=[
+ {t:'Parcel with an incomplete address',m:'Correos: your parcel could not be delivered because the house number is missing. Update your address and pay 1.79 € at correos-deliveries.top',q:'Your personal and card details, using a small payment as the excuse.',f:'INCIBE, December 2025',u:'https://www.incibe.es/ciudadania/avisos/campana-de-smishing-que-suplanta-empresas-de-paqueteria-con-la-excusa-de-que'},
+ {t:'The tax office has a notice for you',m:'AEAT: you have a pending notification about your tax return. View the document here within 48 hours: agencia-tributaria-notifications.com',q:'Your personal and bank details.',f:'INCIBE, May 2026',u:'https://www.incibe.es/ciudadania/avisos/la-agencia-tributaria-no-ha-emitido-ninguna-comunicacion-dirigida-usted'},
+ {t:'Renew your health card',m:'Social Security: your health card expires this month. Renew it at the following link to keep your cover: segsocial-card.info',q:'Personal details and sometimes your bank card.',f:'INCIBE, October 2025',u:'https://www.incibe.es/ciudadania/avisos/el-ministerio-de-sanidad-no-esta-solicitando-la-renovacion-de-tu-tarjeta'},
+ {t:'Unpaid traffic fine',m:'DGT: you have an unpaid traffic fine. Pay today with a discount to avoid a surcharge: dgt-fines.online/pay',q:'Your name, number plate and card details.',f:'INCIBE, September 2026',u:'https://www.incibe.es/ciudadania/avisos/correos-y-sms-suplantan-la-dgt-para-robar-tus-datos-con-falsas-multas'},
+ {t:'Your bank asks you to call',m:'Bank: we have blocked a suspicious transaction on your account. If you did not make it, call us urgently on 911 234 567.',q:'That you give your passwords or codes over the phone, or move your money to a “safe account”.',f:'INCIBE',u:'https://www.incibe.es/ciudadania/avisos/campana-de-smishing-que-suplanta-entidades-bancarias-solicitando-que-les-llames'},
+ {t:'Child with a new number',m:'Hi Mum, I broke my phone and this is my new number. I need you to send me some money urgently, I’ll pay you back later.',q:'That you send an instant payment or a transfer.',f:'INCIBE, May 2025',u:'https://www.incibe.es/ciudadania/avisos/has-recibido-un-mensaje-desde-un-numero-desconocido-que-dice-ser-tu-hijo'}
+];
+$('timos').innerHTML=TIMOS.map((x,i)=>'<article class="timo"><h3>'+esc(x.t)+'</h3><div class="sms">'+esc(x.m)+'</div><p><b>What they’re after:</b> '+esc(x.q)+'</p><p class="src">Source: <a href="'+esc(x.u)+'" rel="noopener noreferrer">'+esc(x.f)+'</a> (Spanish)</p><button type="button" data-t="'+i+'">Try it in the checker</button></article>').join('');
+$('timos').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;$('msg').value=TIMOS[+b.dataset.t].m;render();$('detector').scrollIntoView({behavior:'smooth'})});
+let tm;$('msg').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(render,250)});
+$('bkTry').addEventListener('click',()=>{$('msg').value=$('bkMsg').textContent;render();$('msg').scrollIntoView({behavior:'smooth',block:'center'})});
+render();
 }
 </script>
 </body>
