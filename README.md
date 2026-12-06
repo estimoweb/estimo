@@ -22,8 +22,10 @@ Medido el 6 de diciembre de 2026 con mensajes que no se habían usado para prepa
 |---|---|---|
 | 40 mensajes escritos por otra IA (ChatGPT) | 19 de 20 | 1 de 20 |
 | 52 mensajes nuestros, más difíciles | 18 de 26 | 1 de 26 |
+| 16 timos reales publicados por INCIBE, la Policía Nacional y la prensa | 12 de 16 | no se midió |
+| 30 mensajes normales difíciles, después de ampliar las reglas | no se midió | 4 de 30 |
 
-Después de cada prueba se corrigió lo que falló, así que esas tandas ya no sirven para medir, solo para comprobar que nada empeora. Ningún mensaje es real. Los timos sin enlace son los que más se escapan.
+Después de cada prueba se corrigió lo que falló, así que esas tandas ya no sirven para medir, solo para comprobar que nada empeora. En los timos reales se sustituyó el enlace original por una web inventada, y sus textos no se incluyen aquí. Los timos sin enlace son los que más se escapan.
 
 Para repetir las pruebas hace falta Node.js
 
