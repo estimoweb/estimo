@@ -31,3 +31,9 @@ La página lleva una CSP que solo permite su propio código y conexiones a este 
 Publicada con GitHub Pages. Las fuentes de los timos de ejemplo son los avisos de INCIBE, enlazados en la propia web.
 
 Esta herramienta busca señales típicas de estafa, pero no puede garantizar que un mensaje sea seguro. Ante la duda, llama gratis al 017 de INCIBE.
+
+## Uso del código
+
+El código es público para que cualquiera pueda revisarlo y comprobar que la web hace lo que dice. No es de uso libre. © 2026 esuntimo.es, todos los derechos reservados. Si quieres usarlo, escribe a contacto@esuntimo.es.
+
+El lector de la carpeta `lector/` es de otros autores y tiene su propia licencia, Apache 2.0. Las webs de phishing de `listas/` vienen de los proyectos citados arriba y siguen sus condiciones.
