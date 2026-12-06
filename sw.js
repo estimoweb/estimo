@@ -1,7 +1,7 @@
 // Guarda la web para que funcione sin conexión. Primero intenta la red; si no hay, usa la copia.
 // Importante: lo que va detrás de ? en la dirección puede ser un mensaje compartido desde el móvil.
 // Nunca se manda al servidor ni se guarda en la copia.
-const CACHE = 'esuntimo-v4';
+const CACHE = 'esuntimo-v5';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -24,8 +24,11 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || url.origin !== location.origin) return;
   // Si la dirección lleva algo detrás de ? o de #, se pide y se guarda la misma página sin ello
   const clean = url.search || url.hash || req.url.includes('#') ? url.origin + url.pathname : req;
+  // Al abrir una página se pregunta siempre si hay una versión más nueva, sin esperar a que caduque la copia del navegador
+  const pagina = req.mode === 'navigate';
   e.respondWith(
-    fetch(clean).then(res => {
+    (pagina ? fetch(url.origin + url.pathname, {cache: 'no-cache'}) : fetch(clean)).then(res => {
+      if (pagina && res.redirected) return Response.redirect(res.url, 302);
       if (res.ok) {
         const copy = res.clone();
         e.waitUntil(caches.open(CACHE).then(c => c.put(clean, copy)));
