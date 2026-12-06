@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-maGF7dX04V3R16B7gW3cSSPSZ3RE7B5J4dwdgXKwf6g=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lvTdGXnn91KeNxMW/isCCjJhyXwrqXMZnyePnMPjuzk=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Es timo? Detector gratis de SMS, WhatsApp y correos falsos</title>
@@ -483,6 +483,7 @@ const COMBO=[
  {all:[/\b(?:soy|somos|le habla|te habla|le llamo|te llamo|le escribo|te escribo|llamamos|escribimos)\b[^.\n]{0,40}\b(?:bbva|santander|caixabank|sabadell|bankinter|unicaja|ibercaja|kutxabank|abanca|cajamar|openbank|ING|caja rural|banco(?! de (?:alimentos|sangre|tiempo|libros))|polic[ií]a|guardia civil|juzgado|hacienda|agencia tributaria|seguridad social|microsoft|amazon|bizum)\b/i,/\bhablar\b|disponible|un (?:momento|minuto)|cu[aá]ndo (?:puede|podr)|a qu[eé] hora|contactar|responda a este/i],lvl:'a',p:4,t:'Dice ser de un banco, la policía o una empresa conocida y quiere hablar contigo. Muchos timos empiezan así, sin pedir nada todavía. No sigas por aquí, llama tú al teléfono oficial y pregunta.'},
  {all:[/wallapop|vinted|milanuncios|a la venta|en venta|anuncio|me l[oa]s? quedo|te l[oa]s? compro/i,/(?:datos|n[uú]mero) de (?:tu|la|su) tarjeta|met\w+[^.\n]{0,15}tarjeta/i],no:/nunca|no (?:des|metas|pongas)/i,lvl:'r',p:7,t:'Un comprador quiere que metas tu tarjeta para cobrar. Para cobrar nunca hace falta. Míralo dentro de la app.'},
  {all:[/\b(?:bitcoin|ethereum|litecoin|tron|solana|monero):[a-z0-9]{20,}/i],lvl:'r',p:6,t:'Es una orden de pago con criptomonedas. Ese dinero no se puede recuperar.'},
+ {all:[/\b(?:soy|me llamo)\b[^\n]{0,30}(?:tu|su) (?:nuev[oa] )?(?:gestor|asesor|agente)/i,/banco|bbva|santander|caixabank|sabadell|cuenta|inversi/i],lvl:'a',p:4,t:'Alguien se presenta como tu gestor o asesor. Muchos timos empiezan así y piden algo en el siguiente mensaje. Llama tú a tu oficina y pregunta por esa persona.'},
  {all:[/no (?:te )?puedo (?:hablar|llamar|coger)|no me llames/i,/\bnecesito\b|que me ayud|ay[uú]d[ae]me|\bfavor\b/i],lvl:'a',p:4,t:'Te pide algo y dice que no puede hablar por teléfono. Es la excusa para que no le reconozcas la voz. Llama tú a su número de siempre.'},
  {all:[/\b(?:me han (?:bloqueado|robado|hackeado)|he perdido|me han quitado)\b[^.\n]{0,25}(?:cuenta|tarjeta|cartera|m[oó]vil|tel[eé]fono)/i,/necesito que|hagas un favor|prest|hacerme un|dejarme/i],lvl:'a',p:4,t:'Dice que ha perdido el acceso a algo y te pide un favor. Antes de ayudar, llama tú a esa persona a su número de siempre.'},
  {all:[/servicio t[eé]cnico|soporte|atenci[oó]n al cliente|departamento|(?:su|tu) banco/i,/problema|incidencia|\berror\b|actividad|anomal/i,/(?:comprobar|verificar|confirmar|validar|revisar)[^.\n]{0,20}(?:datos|identidad|cuenta)/i],lvl:'a',p:5,t:'Dice que hay un problema y quiere comprobar tus datos. Es la forma más común de sacarlos. No contestes y entra tú en la app oficial.'},
@@ -516,6 +517,7 @@ const WHO=[
  ['una empresa de servicios',/compa[ñn][ií]a (?:de la luz|el[eé]ctrica|telef[oó]nica|del gas)|operador(?:a)?\b|endesa|iberdrola|naturgy|repsol|movistar|vodafone|orange|suministro/i],
  ['un familiar o un conocido',/\b(?:soy|es) (?:tu|su) (?:hij|niet|sobrin|prim|herman|amig|jef)|\b(?:mam[aá]|mami|pap[aá]|papi|abuel[oa]|t[ií][oa]),|hola,? (?:mam|pap|abuel|t[ií][oa]\b|prim)/i],
  ['tu jefe o un proveedor',/soy (?:el|la) (?:director|jef|gerente|ceo)|proveedor|departamento de contabilidad/i],
+ ['tu empresa',/recursos humanos|\bRR\.? ?HH|tu n[oó]mina|su n[oó]mina/i],
  ['una empresa de paquetería',/repartidor|mensajer[ií]a|paqueter[ií]a|\bcorreos\b|\bseur\b|\bdhl\b|\bgls\b|\bmrw\b/i]];
 const ASK=[
  ['un código o una clave',3,/(?:d[ií](?:me|ga|game|ganos|cte)\w*|facil[ií]t\w+|p[aá]s[ae](?!d[oa])\w*|env[ií][ae](?!d[oa])\w*|reenv[ií]\w*|m[aá]nd[ae](?!d[oa])\w*|compart[ae]\w*|confirm\w+|necesit\w+|introdu\w+|l[eé]e(?:me|nos)|ind[ií][cq]\w+|dar(?:me|nos)|respond\w+|contest[ae]\w*)[^.\n]{0,60}\b(?:c[oó]digos?|claves?|contrase[ñn]as?|PIN|coordenadas|\d d[ií]gitos|n[uú]meros que|(?:\d+|tres|cuatro|seis|diecis[eé]is) n[uú]meros)\b/i],
@@ -535,13 +537,20 @@ const lev=(a,b)=>{const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;
 const reg=h=>{const l=h.split('.');const n=(/^(?:gob|com|org|edu|co|net|gov|ac|pp|in)$/.test(l[l.length-2]||'')||/(?:^|\.)(?:(?:mil|nom|or|go|ne|gouv|sch)\.[a-z]{2}|(?:my|biz|web)\.id|(?:me|ltd|plc|nhs)\.uk|eu\.org)$/.test(h))&&l.length>2?3:2;return l.slice(-n).join('.')};
 const officialOf=r=>Object.keys(OFF).find(k=>OFF[k].includes(r));
 /* Deshace los trucos para esconder texto: letras invisibles, dominios partidos y palabras deletreadas */
-const HID=/([\p{L}\d.])[​-‍⁠﻿­]+(?=[\p{L}\d.])/gu;
+/* Caracteres que no se ven. Los emojis usan algunos, así que esos se respetan */
+const INV='[\\p{Default_Ignorable_Code_Point}\\p{Cf}\\u2800]';
+const HID=new RegExp('([\\p{Script=Latin}\\p{Script=Greek}\\p{Script=Cyrillic}\\d.])'+INV+'+(?=[\\p{Script=Latin}\\p{Script=Greek}\\p{Script=Cyrillic}\\d.])','gu');
+const INVX=new RegExp('(\\p{Extended_Pictographic}\\p{Emoji_Modifier}?[\\ufe0f\\u200d]+)|([0-9#*]\\ufe0f?\\u20e3)|'+INV+'+','gu');
+const noInv=x=>x.replace(INVX,(m,a,b)=>a||b||(/[⠀ㅤﾠ]/.test(m)?' ':''));
+/* Letras decorativas, como las negritas de mentira o las que van en círculos, pasadas a normales */
+const DECO=/[\u{1d400}-\u{1d7ff}！-～Ⓐ-ⓩ\u{1f130}-\u{1f149}]/gu,SMALL='ᴀʙᴄᴅᴇғɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ';
+const noDeco=x=>x.replace(DECO,c=>c.normalize('NFKC')).replace(/[ᴀʙᴄᴅᴇғɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡʏᴢ]/g,c=>String.fromCharCode(97+[...SMALL].indexOf(c)));
 const SPLIT=/([a-z0-9-])(?:\s?\[\.\]\s?|\s?\(\.\)\s?|\s\.\s)(?=(?:[a-z0-9-]+\.)*(?:com|net|org|es|info|top|xyz|online|site|shop|app|io|eu|me|click|live)\b)/gi;
 const SPELL=/(^|[^\p{L}\d])(\p{L}(?: \p{L}){4,})(?![\p{L}\d])/gu;
 const WDOT=/([a-z0-9-])[\u3002\uff0e\uff61](?=[a-z0-9-])/gi;
-const clean=x=>x.replace(HID,'$1').replace(WDOT,'$1.').replace(/[​⁠﻿­]/g,'').replace(/\bhxxp/gi,'http').replace(SPLIT,'$1.').replace(SPELL,(m,a,b)=>a+b.replace(/ /g,''));
+const clean=x=>noDeco(noInv(x)).replace(WDOT,'$1.').replace(/\bhxxp/gi,'http').replace(SPLIT,'$1.').replace(SPELL,(m,a,b)=>a+b.replace(/ /g,''));
 const MIX=/[a-z][\u0400-\u04ff\u0391-\u039b\u039d-\u03a8\u03b1-\u03bb\u03bd-\u03c8]|[\u0400-\u04ff\u0391-\u039b\u039d-\u03a8\u03b1-\u03bb\u03bd-\u03c8][a-z]|[\u0400-\u04ff]\.(?:com|es|net|org|info|eu|top|app|online)\b/i;
-const tricks=x=>{const o=[];if(MIX.test(x))o.push('Mezcla letras de otro alfabeto que parecen normales, por ejemplo una а rusa en lugar de una a. Es un truco para imitar a empresas y webs de verdad.');if(x.search(HID)>=0)o.push('Tiene letras invisibles metidas entre las palabras. Se usan para esquivar los filtros antifraude.');const y=x.replace(HID,'$1');if(y.search(SPLIT)>=0||y.search(WDOT)>=0||/\bhxxp/i.test(y))o.push('La dirección de la web viene partida o disfrazada para que no se reconozca como enlace.');if(y.search(SPELL)>=0)o.push('Separa las letras de algunas palabras para esquivar los filtros antifraude.');return o};
+const tricks=x=>{const o=[];if(MIX.test(x))o.push('Mezcla letras de otro alfabeto que parecen normales, por ejemplo una а rusa en lugar de una a. Es un truco para imitar a empresas y webs de verdad.');if(x.search(HID)>=0)o.push('Tiene letras invisibles metidas entre las palabras. Se usan para esquivar los filtros antifraude.');if(/[\u202d\u202e]/.test(x))o.push('Lleva un carácter invisible que le da la vuelta al texto. Se usa para que una dirección falsa parezca otra.');const y=noInv(x);if(y.search(SPLIT)>=0||y.search(WDOT)>=0||/\bhxxp/i.test(y))o.push('La dirección de la web viene partida o disfrazada para que no se reconozca como enlace.');if(y.search(SPELL)>=0)o.push('Separa las letras de algunas palabras para esquivar los filtros antifraude.');return o};
 /* Servicios conocidos donde cualquiera puede colgar un formulario o un archivo */
 const HOSTED=/^(?:https?:\/\/)?(?:www\.)?(?:docs\.google\.[a-z]+\/forms|forms\.gle|sites\.google\.com|script\.google\.com|drive\.google\.com|docs\.google\.com|google\.[a-z.]+\/(?:url|amp)|forms\.office\.com|forms\.cloud\.microsoft|[a-z0-9-]+\.sharepoint\.com|1drv\.ms|onedrive\.live\.com|dropbox\.com|[a-z0-9-]+\.notion\.site|notion\.so|[a-z0-9-]+\.typeform\.com|[a-z0-9.-]*jotform\.com|canva\.(?:com|site)|[a-z0-9-]+\.my\.canva\.site|l\.facebook\.com|l\.instagram\.com|linktr\.ee|youtube\.com\/redirect)/i;
 function parseUrl(raw){
@@ -596,10 +605,11 @@ function iaNota(t){
 }
 const MAXT=12000;
 function analyze(raw){
-  const text=clean(raw.slice(0,MAXT).normalize('NFC')),vacio=x=>' '.repeat(x.length),plano=flat(text).replace(/(?:contrasena|contraseña|clave|codigo) (?:del |de la |de )?wi-?fi|wi-?fi[^.\n]{0,10}(?:contraseña|clave|codigo)/gi,vacio).replace(/\b(?:manana|mañana|luego|ahora|despues|esta (?:tarde|noche)|el \w+) te (?:lo |los |la |las )?(?:mando|envio|hago|pago|paso|doy|devuelvo)\b/gi,vacio);
+  const text=clean(noInv(raw.slice(0,1e5)).slice(0,MAXT).normalize('NFC')),vacio=x=>' '.repeat(x.length),plano=flat(text).replace(/(?:contrasena|contraseña|clave|codigo) (?:del |de la |de )?wi-?fi|wi-?fi[^.\n]{0,10}(?:contraseña|clave|codigo)/gi,vacio).replace(/\b(?:manana|mañana|luego|ahora|despues|esta (?:tarde|noche)|el \w+) te (?:lo |los |la |las )?(?:mando|envio|hago|pago|paso|doy|devuelvo)\b/gi,vacio);
   const marks=[],reasons=[];/* Las señales que dicen lo mismo cuentan una vez. d es dinero y p es presión */
   let pts=0;const fam={d:0,p:0};const add=(lvl,p,t,f)=>{reasons.push({lvl,t});if(f)fam[f]=Math.max(fam[f],p);else pts+=p};
-  for(const t of tricks(raw))add('r',t.startsWith('Mezcla')?6:4,t);
+  for(const t of tricks(raw.slice(0,1e5)))add('r',t.startsWith('Mezcla')||t.startsWith('Lleva un car')?6:4,t);
+  if((noInv(raw.slice(0,1e5)).match(/[\u{1d400}-\u{1d7ff}\uff21-\uff5a\u24b6-\u24e9\u{1f130}-\u{1f149}ᴀʙᴄᴅᴇɢʜᴊᴋʟᴍɴᴏᴘʀᴛᴜᴠᴡʏᴢ]/gu)||[]).length>5)add('a',2,'Usa letras decorativas en lugar de las normales. A veces es solo adorno, pero también se usa para esquivar los filtros.');
   const urls=[],spans=[];
   const webs=[...text.matchAll(/(?:https?:\/\/|www\.)[^\s<>"']+|\b[a-z0-9-]+(?:\.[a-z0-9-]+)+\/[^\s<>"']*/gi)].map(m=>[m.index,m.index+m[0].length]);
   for(const m of text.matchAll(EMRE)){const s=m.index+m[1].length;if(webs.some(([a,b])=>s>=a&&s<b))continue;const host=m[3].toLowerCase(),ds=s+m[2].length-m[3].length;spans.push([s,s+m[2].length]);const u={raw:m[3],host,at:false,http:false,reg:reg(host),mail:true};urls.push(u);marks.push({s:ds,e:ds+m[3].length,c:'a',u})}
@@ -648,7 +658,7 @@ function analyze(raw){
   {const odd=urls.some(u=>!u.mail&&!officialOf(u.reg)&&!isSafe(u.reg)&&!KNOWN.test(u.host));for(const c of COMBO){if(c.url&&!odd||c.f==='d'&&same)continue;const ms=c.all.map(re=>re.exec(bare));if(ms.some(m=>!m)||(c.no&&c.no.test(bare)))continue;if(/no (?:se )?(?:lo |la )?(?:compart|facilit|reenv)/i.test(bare)&&c.t.includes('le pases un código'))continue;for(const re of c.all){const m=re.exec(plano);if(m)marks.push({s:m.index,e:m.index+m[0].length,c:c.lvl})}add(c.lvl,c.p,c.t,c.f)}}
   {const g=bare.replace(/[^.\n!?]*(?:no|nunca|jam[aá]s) (?:te |le |se )?(?:lo |la |los |las )?(?:compart|facilit|d[eé]s?\b|dig[ao]|env[ií]|pedi|solicit|reenv)[^.\n!?]*/gi,m=>/no (?:se )?lo dig|no (?:se )?lo cuent/i.test(m)?m:' ');
    const who=WHO.find(x=>x[1].test(bare)),ask=ASK.filter(x=>x[2].test(g)).sort((a,b)=>b[1]-a[1])[0],push=PUSH.filter(x=>x[1].test(bare));
-   if(ask&&!(same&&ask[0]==='dinero')){const w=ask[1],n=(who?1:0)+Math.min(2,push.length);const p=w===3?(n?7:4):w===2?(who&&push.length?6:n&&(who||push.length)?4:0):(who&&push.length?4:0);
+   if(ask&&!(same&&ask[0]==='dinero')){const w=ask[1],n=(who?1:0)+Math.min(2,push.length);const p=w===3?(n?7:4):w===2?(who&&push.length?6:n&&(who||push.length)?4:0):(who?push.length?4:3:0);
      if(p){const m=ask[2].exec(plano);if(m)marks.push({s:m.index,e:m.index+m[0].length,c:p>5?'r':'a'});
        add(p>5?'r':'a',p,(who?'Habla en nombre de '+who[0]+', te':'Te')+' pide '+ask[0]+(push.length?' y '+push.slice(0,2).map(x=>x[0]).join(' y '):'')+'. Esa mezcla es la base de casi todos los timos. Corta y comprueba tú por un teléfono o una app que ya conozcas.',ask[0]==='dinero'&&(!who||p<5)?'d':'')}}}
   if(mentioned.length&&/\b(?:votre|vous|colis|bonjour|your|parcel|dear|delivery|livraison|pacote|sendung)\b/i.test(text))add('a',1,'Está escrito en otro idioma. Si no esperas nada del extranjero, es otra cosa rara.');
@@ -701,7 +711,7 @@ function loadIA(){if(IA||iaSt==='loading'||(iaSt==='fail'&&Date.now()-iaT<5000))
 $('msg').addEventListener('focus',loadIA);
 function render(){
   let text=$('msg').value;if(text.trim())loadNew();if(text.trim()&&/[a-z0-9-]\.[a-z]{2,}|@/i.test(text))loadLists();if(text.trim())loadIA();const R=analyze(text);
-  const cut=text.length>MAXT;
+  const cut=text.length>1e5||noInv(text).length>MAXT;
   if(text!==ansT){ans.clear();ansT=text}
   const quiet=R.v==='g'||R.ai,mine=quiet?you():'';$('ask').hidden=!quiet;$('askT').textContent=R.ai?'Ayúdanos a afinar, tú sabes más que nosotros. Marca lo que se cumpla.':'No vemos señales en el texto, pero tú sabes más que nosotros. Marca lo que se cumpla.';for(const b of $('ask').querySelectorAll('[data-q]'))b.setAttribute('aria-pressed',String(ans.has(b.dataset.q)));
   const noUrl=!R.marks.some(m=>m.u);
@@ -720,7 +730,7 @@ function render(){
   if(R.v&&R.marks.some(m=>m.u)){const old=listsState==='ok'&&!(Date.now()-Date.parse(listsDate)<7*864e5);
     if(listsState==='fail'||old)$('why').innerHTML+='<li class="a"><i></i><span>'+(old?'Nuestras listas de webs de phishing llevan más de una semana sin actualizarse.':'Ahora mismo no hemos podido consultar las listas de webs de phishing.')+' El enlace puede ser malo aunque no lo marquemos.</span></li>'}
   if(iaSt==='fail'&&(R.v==='g'||R.v==='a'))$('why').innerHTML+='<li class="a"><i></i><span>Ahora mismo no hemos podido cargar la IA. El resultado es solo de las reglas. Pulsa Analizar otra vez dentro de un momento.</span></li>';
-  if($('msg').value.length>MAXT)$('why').innerHTML+='<li class="a"><i></i><span>El texto es muy largo y solo hemos analizado el principio. Pega la parte que te parezca sospechosa.</span></li>';
+  if(cut)$('why').innerHTML+='<li class="a"><i></i><span>El texto es muy largo y solo hemos analizado el principio. Pega la parte que te parezca sospechosa.</span></li>';
   let ck='';
   if(R.trk.length){ck='<h3>Compruébalo tú, sin usar su enlace</h3>'+R.trk.slice(0,3).map(t=>'<div class="trk"><code>'+esc(t.n)+'</code>'+(t.k==='correos'?'<a href="https://www.correos.es/es/es/herramientas/localizador/envios/detalle?tracking-number='+encodeURIComponent(t.n)+'" rel="noopener noreferrer">Buscar en Correos</a>':'<button type="button" data-copy="'+esc(t.n)+'">Copiar número</button>')+'</div>').join('')+'<p class="small">'+(R.trk.some(t=>t.k==='correos')?'Este botón abre la web oficial de Correos, no el enlace del mensaje. Si sale “No encontramos resultados”, desconfía.':'Copia el número y pégalo en la web oficial de tu empresa de paquetería, más abajo.')+'</p>'}
   else if(R.mentioned.length){const k=R.mentioned[0];ck='<h3>Compruébalo tú, sin usar su enlace</h3><p class="small">Escribe tú la dirección oficial de '+esc(NAME[k])+' en el navegador, <b>'+esc(OFF[k][0])+'</b>, o entra en su app.</p>'}
