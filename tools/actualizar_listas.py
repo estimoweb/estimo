@@ -76,6 +76,15 @@ def main():
     except (OSError, ValueError):
         pass
 
+    hoy = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
+    fechas = {}  # último día en que cada fuente funcionó de verdad
+    try:
+        with open(SALIDA, encoding='utf-8') as f:
+            antes = json.load(f)
+        fechas = {n: antes.get('fechas', {}).get(n, antes.get('actualizado', '')) for n in FUENTES}
+    except (OSError, ValueError):
+        pass
+
     por_fuente = {}
     for nombre, (url, filtrar) in FUENTES.items():
         try:
@@ -90,7 +99,11 @@ def main():
                 hosts.add(h)
             if len(hosts) < 10:
                 raise ValueError('demasiado pocos dominios, posible fallo de la fuente')
+            viejos = len(previo.get(nombre, []))
+            if viejos > 200 and len(hosts) < viejos * 0.2:
+                raise ValueError(f'la lista ha bajado de {viejos} a {len(hosts)} de golpe, no es normal')
             por_fuente[nombre] = sorted(hosts)
+            fechas[nombre] = hoy
             print(f'{nombre}: {len(hosts)} dominios')
         except Exception as e:  # noqa: BLE001
             por_fuente[nombre] = previo.get(nombre, [])
@@ -102,7 +115,9 @@ def main():
         return 1
 
     datos = {
-        'actualizado': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d'),
+        # la fecha de la fuente más atrasada, para no decir que está al día si alguna falla
+        'actualizado': min(fechas.get(n, '') for n in FUENTES),
+        'fechas': fechas,
         'total': len(todos),
         'd': todos,
     }
