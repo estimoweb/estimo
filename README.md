@@ -9,6 +9,25 @@ Todo se analiza en el navegador de quien la usa. No hay servidor, ni cookies, ni
 - `manifest.webmanifest`, `sw.js` e iconos para instalarla como app en el móvil
 - `og.png` y `og-en.png` imágenes para la vista previa al compartir el enlace
 
+- `empresas.html` protocolos y ficha de incidente para empresas
+- `lector/` lector de capturas Tesseract.js 5.1.1, alojado aquí para no depender de otros servidores
+- `listas/` webs de phishing de phishunt.io y Phishing.Database, actualizadas cada día, y `timos-nuevos.txt` con los que añadimos a mano
+- `tools/` el programa que actualiza las listas y las pruebas del detector
+
+## Cuánto acierta
+
+Medido el 6 de diciembre de 2026 con 52 mensajes que no se habían usado para prepararlo. Detectó 18 de 26 timos y dio 1 falsa alarma en 26 mensajes normales. Después se corrigió lo que falló, así que esa tanda ya no sirve para medir, solo para comprobar que nada empeora. Los mensajes están escritos por nosotros imitando a los reales.
+
+Para repetir las pruebas hace falta Node.js
+
+```
+node tools/probar.js
+```
+
+## Seguridad
+
+La página lleva una CSP que solo permite su propio código y conexiones a este mismo sitio. Para avisar de un fallo, mira `SECURITY.md`.
+
 Publicada con GitHub Pages. Las fuentes de los timos de ejemplo son los avisos de INCIBE, enlazados en la propia web.
 
 Esta herramienta busca señales típicas de estafa, pero no puede garantizar que un mensaje sea seguro. Ante la duda, llama gratis al 017 de INCIBE.

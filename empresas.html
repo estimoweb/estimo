@@ -2,11 +2,11 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Gp9qp5fKTwIgSQPtEgO/Sa+Z4GHF+qOJNcl5bJuYXE4='; style-src 'unsafe-inline'; img-src 'self' blob: data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9uNKUx7XIrH3DyJiKBHfUt7vcDbiRk3KJtqxQvy8z0s='; style-src 'unsafe-inline'; img-src 'self' blob: data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Es timo? para empresas</title>
-<meta name="description" content="Protocolos contra los fraudes que más dinero cuestan a empresas y autónomos, protocolo para empleados en tres fases y ficha de incidente para informática. Gratis.">
+<meta name="description" content="Protocolos contra los fraudes más dañinos para empresas y autónomos, protocolo para empleados en tres fases y ficha de incidente para informática. Gratis.">
 <link rel="canonical" href="https://esuntimo.es/empresas.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="¿Es timo?">
@@ -62,7 +62,7 @@ button.main{background:var(--ink);color:var(--panel)}
   <div class="wrap top">
     <div>
       <h1>¿Es timo? para empresas</h1>
-      <p>Los fraudes que más dinero cuestan a empresas y autónomos, qué debe hacer un empleado cuando ve algo raro y una ficha para avisar a informática.</p>
+      <p>Los fraudes más dañinos para empresas y autónomos, qué debe hacer un empleado cuando ve algo raro y una ficha para avisar a informática.</p>
     </div>
     <a class="priv" href="./">Comprobar un mensaje sospechoso</a>
   </div>
@@ -170,11 +170,11 @@ footer{font-size:14px;color:var(--soft)}
     <p class="lead">A una empresa no la timan con un SMS de 1,99 €. La timan con una factura con otra cuenta bancaria, un correo urgente del jefe o un adjunto que parece un pedido. Estos son los protocolos mínimos. Ponlos por escrito y que todo el equipo los conozca.</p>
     <div class="acc">
       <details><summary>Un proveedor te dice que ha cambiado de cuenta bancaria</summary><ol>
-        <li>Es el fraude que más dinero cuesta a las pymes. El correo puede venir de la dirección real del proveedor si le han entrado en el correo.</li>
+        <li>Un solo pago puede ser de miles de euros. El correo puede venir de la dirección real del proveedor si le han entrado en el correo.</li>
         <li>Nunca cambies una cuenta solo porque lo diga un correo, un PDF o un WhatsApp.</li>
         <li>Llama al proveedor a un teléfono que ya tuvieras, el de tu ficha o un contrato, nunca al que venga en ese mensaje.</li>
         <li>Que el cambio lo apruebe una segunda persona y quede apuntado quién lo comprobó y cuándo.</li>
-        <li>Después del cambio, vigila el primer pago o haz uno pequeño de prueba.</li>
+        <li>Que el cambio lo aprueben dos personas. Un pago pequeño de prueba no sirve para comprobarlo, porque al timador también le llega.</li>
       </ol></details>
       <details><summary>El jefe pide una transferencia urgente y secreta</summary><ol>
         <li>Se conoce como el fraude del CEO. Llega por correo, WhatsApp o incluso con una llamada que imita su voz.</li>
@@ -214,7 +214,7 @@ footer{font-size:14px;color:var(--soft)}
     <h3 class="emp" id="empleados">Si ves algo raro en el trabajo, protocolo para empleados</h3>
     <p class="lead">Imprímelo con el teléfono de tu informática y ponlo a la vista. Nadie se mete en un lío por avisar, el problema es callarse.</p>
     <label class="tel-it">Teléfono de informática de tu empresa<input id="itTel" inputmode="tel" placeholder="Escríbelo aquí y saldrá en el protocolo"></label>
-    <p class="small" style="margin:-2px 0 8px">Se guarda solo en este navegador. No se envía a ningún sitio.</p>
+    <p class="small" style="margin:-2px 0 8px">Se guarda solo en este navegador. No se envía a ningún sitio. Si el ordenador es compartido, pulsa Vaciar al final de la ficha cuando termines y se borrará todo, también este teléfono.</p>
     <h4 class="fase">Fase 1. Si ves algo raro, aunque no hayas tocado nada</h4>
     <ol class="pasos">
       <li><b>No pinches, no abras adjuntos, no escanees el código QR</b> y no respondas ni llames al número que trae.</li>
@@ -300,7 +300,7 @@ function fichaTxt(){
 }
 $('fCopy').addEventListener('click',()=>{const t=fichaTxt();try{navigator.clipboard.writeText(t).then(()=>{fSt.textContent='Ficha copiada. Pégala en un correo o mensaje para informática y adjunta tus capturas.'},()=>{fSt.textContent='No se ha podido copiar. Usa Guardar en PDF.'})}catch(err){fSt.textContent='No se ha podido copiar. Usa Guardar en PDF.'}});
 $('fPrint').addEventListener('click',()=>{try{document.body.classList.add('printficha');window.print()}catch(err){}setTimeout(()=>document.body.classList.remove('printficha'),500)});
-F.addEventListener('reset',()=>{fSt.textContent=''});
+F.addEventListener('reset',()=>{fSt.textContent='';itTel.value='';setIt();try{localStorage.removeItem('esuntimo-ittel')}catch(err){}});
 const itTel=$('itTel');const setIt=()=>{const v=itTel.value.trim();document.querySelectorAll('.itn').forEach(x=>{x.textContent=v?' al '+v:''})};
 try{itTel.value=localStorage.getItem('esuntimo-ittel')||''}catch(err){}setIt();
 itTel.addEventListener('input',()=>{setIt();try{localStorage.setItem('esuntimo-ittel',itTel.value.trim())}catch(err){}});
