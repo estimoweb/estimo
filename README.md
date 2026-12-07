@@ -20,7 +20,10 @@ Medido el 6 y el 7 de diciembre de 2026 con mensajes que no se habían usado par
 
 | Prueba | Timos marcados | Falsas alarmas |
 |---|---|---|
-| 80 mensajes escritos por Gemini, ya con la IA, la última prueba (7 de diciembre) | 39 de 40 | 5 de 40 |
+| 80 mensajes sin enlace en los que casi todos los timos piden datos, códigos o fotos, la última prueba (7 de diciembre) | 33 de 40 | 8 de 40 |
+| Otros 80 mensajes sin enlace de otra IA, con timos que hablan como una persona normal (7 de diciembre) | 37 de 40 | 9 de 40 |
+| 80 mensajes sin enlace de otra IA, con timos que hablan como una persona normal, ya con la IA (7 de diciembre) | 38 de 40 | 8 de 40 |
+| 80 mensajes escritos por Gemini, ya con la IA (7 de diciembre) | 39 de 40 | 5 de 40 |
 | 80 mensajes escritos por otras IA sin conocer el detector | 36 de 40 | 10 de 40 |
 | 40 mensajes escritos por otra IA (ChatGPT) | 19 de 20 | 1 de 20 |
 | 52 mensajes nuestros, más difíciles | 18 de 26 | 1 de 26 |
@@ -38,7 +41,7 @@ Ha aprendido con 990 mensajes de ejemplo, que están en `tools/casos.json`, `too
 
 Se mide con `python3 tools/medir.py`, examinándola siempre de mensajes que no ha visto. Ella sola, sin las reglas, detecta 266 de 417 timos y da 19 falsas alarmas en 573 mensajes normales. Casi todos los escribieron otras IA, así que con mensajes reales puede acertar menos.
 
-Los mensajes de `casos.json` se usan para que aprenda, así que no sirven para ponerle nota. Las tandas cuyo nombre empieza por `examen` quedan fuera del aprendizaje para siempre. Las notas de la tabla de arriba son de antes de añadir la IA, menos la primera. En esa, los timos eran bastante claros. Detectó los 20 que llevaban enlace y 19 de los 20 que no. Las reglas solas, sin la IA, habrían detectado 37 y dado 4 falsas alarmas. Después se corrigieron 3 falsas alarmas en las reglas, así que esa tanda ya no sirve para medirlas, aunque la IA no aprende de ella.
+Los mensajes de `casos.json` se usan para que aprenda, así que no sirven para ponerle nota. Las tandas cuyo nombre empieza por `examen` quedan fuera del aprendizaje para siempre. Las notas de la tabla de arriba son de antes de añadir la IA, menos las cuatro primeras. En la primera, las reglas solas habrían detectado 26 y dado 7 falsas alarmas. Después se añadieron dos reglas, una para datos personales y otra para fotos de llaves. En la segunda, las reglas solas habrían detectado 36 y dado 8 falsas alarmas, y después se corrigieron los timos y las falsas alarmas que se podían generalizar. En la tercera, las reglas solas habrían detectado 35 y dado 5 falsas alarmas, y después una de ellas se bajó de rojo a ámbar. En la cuarta, los timos eran bastante claros. Detectó los 20 que llevaban enlace y 19 de los 20 que no. Las reglas solas, sin la IA, habrían detectado 37 y dado 4 falsas alarmas. Después se corrigieron 3 falsas alarmas en las reglas, así que esa tanda ya no sirve para medirlas, aunque la IA no aprende de ella.
 
 ## Me llaman y no me fío
 
