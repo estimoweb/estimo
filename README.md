@@ -51,6 +51,8 @@ El botón rojo sirve durante una llamada sospechosa y justo después de colgar. 
 
 Se leen dentro del móvil con [jsQR](https://github.com/cozmo/jsQR) 1.4.0, de código abierto con licencia Apache 2.0. Está copiado en `lector/jsqr.js`. La web enseña adónde lleva el código sin abrirlo.
 
+El botón Escanear un QR abre la cámara y lee el código al apuntar, como cualquier escáner. Si el móvil trae lector propio se usa primero. Lo que ve la cámara no se graba ni se envía. Si no hay permiso o no hay cámara, se puede hacer una foto.
+
 Si el navegador trae su propio lector de códigos, se usa primero. Tampoco sale nada del móvil.
 
 No todos los códigos llevan una web. El detector distingue también wifis, contactos, llamadas, SMS, transferencias, criptomonedas y los códigos que dan acceso a tu WhatsApp, Telegram, Signal o Discord. Cuando un código lleva a una web que no conocemos lo decimos así, sin llamarla timo. Las pruebas se repiten con `node tools/probar-qr.js`.
