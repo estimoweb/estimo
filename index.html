@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UNJJax8NsNUCNqROO8gTj5ExWl+fr1jEKyMguwAfwvg=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YVyd5DU4k9OVMuP2NNhG89Uv286QMF5pIdEVHyTG94Y=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Es timo? Detector gratis de SMS, WhatsApp y correos falsos</title>
@@ -79,10 +79,10 @@ button.main{background:var(--ink);color:var(--panel)}
 .bk .sms{background:var(--bubble);border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:10px}
 .bk .src{font-size:14px;color:var(--soft)}
 </style>
-<div class="aviso" role="note"><div class="wrap"><p>⚠️ <b>Aviso importante.</b> Circulan mensajes falsos que se hacen pasar por tu hotel o apartamento. Usan tu nombre y los datos reales de tu reserva para pedirte la tarjeta.</p><a href="#reservas">Cómo reconocerlo →</a></div></div>
+<div class="aviso" role="note"><div class="wrap"><p>⚠️ <b>Aviso.</b> Mensajes falsos de hoteles con los datos reales de tu reserva.</p><a href="#reservas">Cómo reconocerlo →</a></div></div>
 
 <style>
-.nav{display:flex;gap:8px;margin-top:18px;padding-bottom:6px;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-inline:16px}
 .nav a{flex:none;font-weight:600;font-size:15px;text-decoration:none;padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
 .nav a:hover{border-color:var(--ink)}
 .top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px}
@@ -90,15 +90,13 @@ button.main{background:var(--ink);color:var(--panel)}
 .top p{margin:8px 0 0;max-width:58ch;color:var(--soft)}
 .priv{font-size:14px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--panel)}
 </style>
-<header class="band" style="padding-bottom:0">
-  <div class="wrap top">
-    <div>
-      <h1>¿Es timo?</h1>
-      <p>Pega aquí el SMS, WhatsApp o correo que te ha llegado. Te marcamos lo sospechoso y te decimos cómo comprobarlo sin pinchar en nada.</p>
-    </div>
-    <span class="priv">Se analiza en tu móvil. El mensaje no se envía a ningún sitio.</span>
+<header class="band cab">
+  <p class="wrap sup"><a href="#picado">Ya he picado, ¿qué hago?</a><a href="en/" lang="en" hreflang="en">English</a></p>
+  <div class="wrap">
+    <h1>¿Es timo?</h1>
+    <p>Pega el mensaje que te ha llegado y te decimos si tiene pinta de timo.</p>
+    <a class="llamo" href="#llamada"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>Me están llamando ahora</span></a>
   </div>
-  <nav class="wrap nav scroll" aria-label="Secciones"><a href="#detector">Analizar un mensaje</a><a href="#reservas">Reservas de alojamiento</a><a href="#circulan">Timos que circulan ahora</a><a href="#picado">Ya he picado, ¿qué hago?</a><a href="#reglas">Reglas de oro</a><a href="empresas.html">Para empresas</a><a href="#como">Cómo funciona</a><a href="en/">English</a></nav>
 </header>
 
 <style>
@@ -140,24 +138,56 @@ mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
 .wa:hover{background:#176b3b}
 .extag{display:inline-block;margin:0 0 8px;font-size:14px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--ambbg)}
 .extag[hidden]{display:none}
+.cab{padding-bottom:0}.cab h1{font-size:clamp(52px,11vw,88px);font-weight:800;letter-spacing:-.04em}
+.cab div p{margin:12px auto 0;font-size:clamp(18px,2.4vw,21px);line-height:1.4;max-width:36ch;color:var(--soft);text-wrap:balance}
+.cab{text-align:center}.sup{display:flex;justify-content:space-between;gap:16px;margin:-8px auto clamp(16px,4vw,32px);font-size:15px;font-weight:600}.sup a{padding:8px 0;text-underline-offset:4px}
+.desk.vacio{grid-template-columns:minmax(0,680px);justify-content:center}.vacio .view,.vacio .why,.vacio #clear{display:none}.desk:not(.vacio) .como,.desk:not(.vacio) .ex,.desk:not(.vacio) .seg{display:none}.aviso{background:#0d0f11}
+.llamo{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;margin-top:20px;padding:0 26px;border-radius:999px;background:#c81b11;color:#fff;font-size:19px;font-weight:700;text-decoration:none}.llamo:hover{background:#a3140c}
+#lla{width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;border:0;padding:0;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+#lla.rojo{background:#c81b11;color:#fff}#lla .in{max-width:600px;min-height:100%;margin:0 auto;padding:12px 20px 32px;display:flex;flex-direction:column}
+#lla .x{align-self:flex-end;border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:4px;padding:0 4px}
+#lla h2{font-size:clamp(32px,8vw,44px);margin:8px 0 12px;outline:0}#lla.rojo h2{font-size:clamp(72px,23vw,150px);font-weight:800;letter-spacing:-.05em;line-height:.95;margin:4px 0 16px}
+#lla p{font-size:19px;line-height:1.4;margin:0 0 16px}#lla .ops{display:grid;gap:10px}
+#lla .ops button,#lla .gr{display:flex;align-items:center;width:100%;min-height:62px;padding:12px 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:600 19px/1.25 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;text-decoration:none;cursor:pointer}
+#lla .ops button:hover{border-color:var(--ink)}#lla .gr{justify-content:center;text-align:center;margin-top:10px}#lla .gr.fu{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#lla.rojo .gr{background:#fff;color:#0d0f11;border-color:#fff}#lla.rojo :focus-visible{outline-color:#fff}
+#lla .di{background:#fff;color:#0d0f11;border-radius:18px 18px 18px 4px;padding:16px 18px;font-size:24px;line-height:1.25;font-weight:700}#lla .et{font-size:16px;margin-bottom:6px}
+#lla ol{margin:0 0 12px;padding-left:26px;display:grid;gap:12px;font-size:19px;line-height:1.4}#lla .pie{margin-top:auto;padding-top:14px}
+.cabm{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}.cabm .lab{margin:0}
+#clear{border:0;background:none;padding:0 4px;text-decoration:underline;text-underline-offset:4px;font-weight:500}
+textarea{font-size:18px;min-height:132px}
+.modos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.modos button,.modo{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:92px;padding:10px 6px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px/1.2 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;cursor:pointer}
+.modos button:hover,.modo:hover{border-color:var(--ink)}.modo:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.modo input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+#go{width:100%;min-height:60px;font-size:20px;font-weight:700;border-radius:12px}
+#ocrSt{margin:12px 0 0;font-size:16px;color:var(--ink)}#ocrSt:empty{display:none}
+.seg{margin:14px 0 0;text-align:center;font-size:15px;color:var(--soft)}
+.como{margin-top:14px;border-top:1px solid var(--line)}.como summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:600;cursor:pointer;list-style:none}.como summary::-webkit-details-marker{display:none}.como summary::after{content:"+";font-size:24px;font-weight:400}.como[open] summary::after{content:"–"}.como p{margin:0 0 12px}
+.ex{border-top:1px solid var(--line);margin-top:0;padding-top:14px}
 </style>
+<dialog id="lla" aria-labelledby="llaT"><div class="in"><button class="x" type="button" id="llaX">Cerrar</button><div id="llaC"></div></div></dialog>
 <main class="band" id="detector">
-  <div class="wrap desk">
+  <div class="wrap desk vacio" id="desk">
     <section class="card" aria-label="Mensaje">
-      <label class="lab" for="msg">El mensaje que te ha llegado</label>
+      <div class="cabm"><label class="lab" for="msg">El mensaje que te ha llegado</label><button id="clear" type="button">Borrar</button></div>
       <textarea id="msg" spellcheck="false" placeholder="Pega aquí el mensaje completo, con el enlace si lo tiene"></textarea>
-      <div class="row">
-        <button class="main" id="go" type="button">Analizar</button>
-        <label class="btn" for="img">Analizar una captura</label>
-        <input type="file" id="img" accept="image/*" hidden>
-        <label class="btn" for="qrimg">Comprobar un código QR</label>
-        <input type="file" id="qrimg" accept="image/*" capture="environment" hidden>
-        <button id="clear" type="button">Borrar</button>
+      <div class="modos">
+        <button id="pegar" type="button"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 4v2h6V4M9 11h6M9 15h4"/></svg><span>Pegar y analizar</span></button>
+        <label class="modo" for="img"><input type="file" id="img" accept="image/*"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M3 17l5-4 4 3 4-5 5 5"/></svg><span>Subir captura</span></label>
+        <label class="modo" for="qrimg"><input type="file" id="qrimg" accept="image/*" capture="environment"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2M20 14v2M14 20h2M19 19h1v1"/></svg><span>Foto a un QR</span></label>
       </div>
+      <button class="main" id="go" type="button">Analizar</button>
+      <p class="small" id="ocrSt" role="status"></p>
+      <p class="seg">🔒 Se analiza en tu móvil. El mensaje no se envía a ningún sitio.</p>
       <noscript><p class="small" style="margin:12px 0 0"><b>El detector necesita JavaScript y tu navegador lo tiene desactivado. Actívalo para analizar mensajes. El resto de la web puedes leerlo igual.</b></p></noscript>
-      <p class="small" id="ocrSt">¿No sabes copiar el mensaje? Haz una captura de pantalla y súbela, o arrástrala aquí. Se lee en tu móvil, la imagen no se envía a ningún sitio.</p>
-      <p class="small"><b>¿Un código QR en un parquímetro, una carta o un cartel?</b> No lo escanees. Toca <b>Comprobar un código QR</b> y hazle una foto. Te decimos adónde lleva sin abrirlo. Si el QR está en una imagen guardada, usa <b>Analizar una captura</b>.</p>
-      <p class="small"><b>Si es un correo,</b> toca antes el nombre del remitente para que se vea su dirección completa y sale en la captura. Es la pista que más delata.</p>
+      <details class="como">
+        <summary>¿Cómo se hace?</summary>
+        <p><b>Un SMS o un WhatsApp.</b> Mantén el dedo sobre el mensaje, elige Copiar, vuelve aquí y toca <b>Pegar y analizar</b>.</p>
+        <p><b>Si no sabes copiarlo.</b> Haz una captura de pantalla y toca <b>Subir captura</b>. La leemos en tu móvil.</p>
+        <p><b>Un código QR en un parquímetro, una carta o un cartel.</b> No lo escanees. Toca <b>Foto a un QR</b> y te decimos adónde lleva sin abrirlo. Si lo tienes en una imagen guardada, usa <b>Subir captura</b>.</p>
+        <p><b>Un correo.</b> Toca antes el nombre del remitente para que se vea su dirección completa y salga en la captura. Es la pista que más delata.</p>
+      </details>
       <div class="ex" id="ex"><span>Probar con un ejemplo:</span></div>
       <div class="view">
         <p class="extag" id="exTag" hidden>Esto es un ejemplo. Borra el recuadro y pega tu mensaje para comprobarlo.</p>
@@ -178,7 +208,9 @@ mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
   </div>
 </main>
 
-<section class="band" style="padding-top:0" id="reservas">
+  <nav class="wrap nav" aria-label="Secciones"><a href="#reservas">Reservas de alojamiento</a><a href="#circulan">Timos que circulan ahora</a><a href="#picado">Ya he picado, ¿qué hago?</a><a href="#reglas">Reglas de oro</a><a href="empresas.html">Para empresas</a><a href="#como">Cómo funciona</a></nav>
+
+<section class="band" id="reservas">
   <div class="wrap bk">
     <h2>Aunque sepa tu nombre y tu reserva, puede ser un timo</h2>
     <p class="gold"><b>Regla de oro: no metas tu tarjeta en un enlace que te llegue por WhatsApp, SMS, correo o el chat de la propia app. Booking dice que nunca pide los datos de la tarjeta por esos medios.</b></p>
@@ -752,6 +784,7 @@ function loadIA(){if(IA||iaSt==='loading'||(iaSt==='fail'&&Date.now()-iaT<5000))
 $('msg').addEventListener('focus',loadIA);
 function render(){
   let text=$('msg').value;if(text.trim())loadNew();if(text.trim()&&/[a-z0-9-]\.[a-z]{2,}|@/i.test(text))loadLists();if(text.trim())loadIA();const R=analyze(text);
+  $('desk').classList.toggle('vacio',!text.trim());
   const cut=text.length>1e5||noInv(text).length>MAXT;
   if(text!==ansT){ans.clear();ansT=text}
   const quiet=!R.h&&R.v==='g'||R.ai,mine=quiet?you():'';$('ask').hidden=!quiet;$('askT').textContent=R.ai?'Ayúdanos a afinar, tú sabes más que nosotros. Marca lo que se cumpla.':'No vemos señales en el texto, pero tú sabes más que nosotros. Marca lo que se cumpla.';for(const b of $('ask').querySelectorAll('[data-q]'))b.setAttribute('aria-pressed',String(ans.has(b.dataset.q)));
@@ -858,7 +891,7 @@ async function readQR(file){
   if(!/^image\//.test(file.type)){ocrSt.textContent='Ese archivo no es una imagen.';return}
   ocrSt.textContent='Leyendo el código QR…';
   try{const qr=await leeQR(await safeImg(file));if(!qr){ocrSt.textContent='No hemos podido leer el código QR. Acércate más, con buena luz y sin que salga torcido, y prueba otra vez.';return}
-    $('msg').value='QR: '+qr;render();ocrSt.textContent='Código QR leído, sin abrirlo. Arriba tienes adónde lleva.';$('stamp').scrollIntoView({behavior:'smooth',block:'center'})
+    $('msg').value='QR: '+qr;render();ocrSt.textContent='Código QR leído, sin abrirlo. Abajo tienes adónde lleva.';$('stamp').scrollIntoView({behavior:'smooth',block:'center'})
   }catch(err){ocrSt.textContent=err&&err.msg||'No se ha podido leer el código QR. Prueba con otra foto.'}
 }
 $('qrimg').addEventListener('change',e=>{readQR(e.target.files[0]);e.target.value=''});
@@ -877,7 +910,47 @@ const EX=[
 $('ex').insertAdjacentHTML('beforeend',EX.map((e,i)=>'<button type="button" data-ex="'+i+'">'+esc(e[0])+'</button>').join(''));
 $('ex').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;$('msg').value=EX[+b.dataset.ex][1];render()});
 $('check').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const n=b.dataset.copy;try{navigator.clipboard.writeText(n).then(()=>{b.textContent='Copiado'},()=>{b.textContent='Mantén pulsado el número para copiarlo'})}catch(err){b.textContent='Mantén pulsado el número para copiarlo'}});
-$('go').addEventListener('click',render);
+/* Me están llamando ahora. Sirve durante la llamada. No escucha nada ni guarda lo que se toca */
+const LLA={
+ c:['Un código que me ha llegado al móvil','Ese código es la firma para sacar dinero o entrar en tu cuenta. Un banco no lo necesita para anular nada.'],
+ d:['Que mueva dinero o haga un Bizum','La cuenta segura no existe. El dinero que muevas se lo quedan ellos.'],
+ i:['Que instale algo o enseñe la pantalla','Quieren manejar tu móvil o tu ordenador y entrar en tu banco.'],
+ k:['Mis claves, mi tarjeta o mi DNI','Quien te llama de verdad no te pide las claves. Y si ya sabe tus datos, eso no demuestra que sea quien dice.'],
+ f:['Dinero para un familiar en apuros','Una voz se puede copiar. Cuelga y llama a esa persona a su número de siempre.'],
+ n:['Que no cuelgue o no se lo cuente a nadie','Te quieren solo y con prisa para que no lo pienses. Es la señal más clara de todas.'],
+ o:['Otra cosa, pero no me fío','Si dudas, cuelga. Si es verdad, no pierdes nada por llamar tú después.']};
+const LLAYA={c:['Llama ya a tu banco y diles qué código diste.','Pide que bloqueen la tarjeta y el acceso a tu cuenta.','Cambia la clave desde la app oficial.'],
+ d:['Llama ya a tu banco y pide que intenten frenar el pago. Cada minuto cuenta.','Guarda el justificante y el número que te llamó.','Pon una denuncia en la Policía Nacional o la Guardia Civil.'],
+ i:['Pon el aparato en modo avión o quítale internet.','No entres en tu banco desde ahí. Llama al banco desde otro teléfono.','Llama al 017 desde otro teléfono y te ayudan a limpiarlo.'],
+ k:['Llama ya a tu banco y pide que bloqueen la tarjeta y el acceso a tu cuenta.','Cambia desde la web o la app oficial las claves que hayas dado.','Si diste el DNI, pon una denuncia para que conste.']};
+LLAYA.f=LLAYA.d;
+const lla=$('lla');let llaK='',llaClic=false;
+const llaPon=(rojo,t)=>{lla.classList.toggle('rojo',rojo);$('llaC').innerHTML=t;lla.scrollTop=0;const h=$('llaC').querySelector('h2');if(h)h.focus({preventScroll:true})};
+const llaH=t=>'<h2 id="llaT" tabindex="-1">'+t+'</h2>',llaB=(a,t,c)=>'<button type="button" class="'+(c||'')+'" data-l="'+a+'">'+t+'</button>';
+const llaWA='<a class="gr" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+encodeURIComponent('⚠️ Me acaban de llamar y creo que era un timo. Si te llaman del banco, de la policía o de donde sea con prisas, cuelga y llama tú al número de siempre. Aquí te ayudan durante la llamada: https://esuntimo.es/#llamada')+'">Avisar a mi familia por WhatsApp</a>';
+const LLAP={
+ ini:()=>llaPon(false,llaH('¿Qué te están pidiendo?')+'<p>Pon el altavoz y toca una. No les digas que estás mirando esto.</p><div class="ops">'+Object.keys(LLA).map(k=>llaB('k'+k,LLA[k][0])).join('')+'</div>'),
+ cuelga:()=>llaPon(true,llaH('Cuelga')+'<p>'+LLA[llaK][1]+'</p><p class="et">Si te cuesta colgar, léele esto y cuelga.</p><p class="di">Ahora no puedo. Ya llamo yo al teléfono oficial. Adiós.</p><p>No esperes a que te conteste. No es de mala educación.</p>'+llaB('fin','Ya he colgado','gr')),
+ fin:()=>llaPon(false,llaH('Muy bien hecho')+'<p>Si vuelven a llamar, no lo cojas, aunque salga el nombre de tu banco. Eso se puede falsificar.</p><p><b>¿Llegaste a darles algo, a pagar o a instalar algo?</b></p>'+llaB('no','No, nada','gr')+llaB('si','Sí, o no estoy seguro','gr fu')),
+ no:()=>llaPon(false,llaH('Compruébalo tú')+'<ol>'+(llaK==='f'?'<li>Llama a tu familiar a su número de siempre. Si no contesta, llama a alguien que esté cerca.</li>':'<li>Si decían ser de tu banco, llama tú al teléfono que viene detrás de tu tarjeta o en su app.</li><li>Si decían ser de otro sitio, busca tú el teléfono en su web oficial. No uses el que te dieron ellos.</li>')+'<li>Si te llamaron al fijo, llama desde otro teléfono. A veces no cuelgan y siguen en la línea.</li></ol><a class="gr fu" href="tel:017">Llamar gratis al 017 de INCIBE</a>'+llaWA),
+ si:()=>{if(!LLAYA[llaK]){llaPon(false,llaH('¿Qué pasó?')+'<div class="ops">'+llaB('yc','Di un código')+llaB('yd','Moví dinero o hice un Bizum')+llaB('yi','Instalé algo o vieron mi pantalla')+llaB('yk','Di claves, la tarjeta o el DNI')+'</div>');return}LLAP.ya()},
+ ya:()=>llaPon(false,llaH('Haz esto ahora')+'<ol>'+LLAYA[llaK].map(x=>'<li>'+x+'</li>').join('')+'</ol><p>El teléfono del banco está detrás de tu tarjeta y en su app. No uses el que te dieron ellos.</p><a class="gr fu" href="tel:017">Llamar gratis al 017 de INCIBE</a>'+llaWA+llaB('mas','Ver todos los pasos','gr'))};
+const llaFin=()=>{if(lla.open)lla.close()};
+const llaMira=()=>{if(location.hash==='#llamada'){if(!lla.open){llaK='';lla.showModal();document.documentElement.style.overflow='hidden';LLAP.ini()}}else llaFin()};
+lla.addEventListener('close',()=>{document.documentElement.style.overflow='';if(location.hash==='#llamada'){if(llaClic)history.back();else history.replaceState(null,'',location.pathname)}llaClic=false});
+document.querySelector('.llamo').addEventListener('click',()=>{llaClic=true});
+$('llaX').addEventListener('click',llaFin);
+$('llaC').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const a=b.dataset.l;
+  if(a==='mas'){history.replaceState(null,'','#picado');llaFin();$('picado').scrollIntoView();return}
+  if(a.length===2&&a[0]==='k'){llaK=a[1];LLAP.cuelga()}else if(a.length===2&&a[0]==='y'){llaK=a[1];LLAP.ya()}else LLAP[a]()});
+window.addEventListener('hashchange',llaMira);
+llaMira();
+/* Al analizar, se lleva la vista al resultado */
+const verRes=()=>{render();if($('msg').value.trim())$('stamp').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});else{ocrSt.textContent='Primero pega el mensaje en el recuadro.';$('msg').focus()}};
+$('go').addEventListener('click',()=>{ocrSt.textContent='';verRes()});
+$('pegar').addEventListener('click',async()=>{let t='';try{t=await navigator.clipboard.readText()}catch(err){ocrSt.textContent='Tu navegador no nos deja pegar por ti. Mantén el dedo en el recuadro y elige Pegar.';$('msg').focus();return}
+  if(!t.trim()){ocrSt.textContent='No tienes ningún texto copiado. Copia primero el mensaje. Si has copiado una imagen, usa Subir captura.';return}
+  ocrSt.textContent='';$('msg').value=t;verRes()});
 $('clear').addEventListener('click',()=>{$('msg').value='';render();$('msg').focus()});
 let tm;$('msg').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(render,250)});
 const SITE=/(^|\.)esuntimo\.es$|github\.io$/.test(location.hostname)?location.origin+location.pathname.replace(/index\.html$/,''):'https://esuntimo.es';
