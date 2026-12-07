@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QAHd/rvP9f+MbpmsLzQrnKPjNOcE2BLL0kjzIHTOT4Y=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sHRSk/l+pExSmT9Qx24RxppfKMufCM24+X8cHB0x3/0=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is it a scam? Free checker for fake texts, WhatsApps and emails</title>
@@ -45,7 +45,7 @@ button.main{background:var(--ink);color:var(--panel)}
 </head>
 <body>
 <style>
-.nav{display:flex;gap:8px;margin-top:18px;padding-bottom:6px;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-inline:16px}
 .nav a{flex:none;font-weight:600;font-size:15px;text-decoration:none;padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
 .nav a:hover{border-color:var(--ink)}
 </style>
@@ -106,7 +106,7 @@ button.main{background:var(--ink);color:var(--panel)}
 .bk .sms{background:var(--bubble);border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:10px}
 .bk .src{font-size:14px;color:var(--soft)}
 </style>
-<div class="aviso" role="note"><div class="wrap"><p>⚠️ <b>Important alert.</b> Fake messages pretending to be your hotel or apartment are going around. They use your name and real booking details to ask for your card.</p><a href="#bookings">How to spot it →</a></div></div>
+<div class="aviso" role="note"><div class="wrap"><p>⚠️ <b>Alert.</b> Fake hotel messages that use your real booking details.</p><a href="#bookings">How to spot it →</a></div></div>
 
 <style>
 .top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px}
@@ -114,15 +114,13 @@ button.main{background:var(--ink);color:var(--panel)}
 .top p{margin:8px 0 0;max-width:58ch;color:var(--soft)}
 .priv{font-size:14px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--panel)}
 </style>
-<header class="band" style="padding-bottom:0">
-  <div class="wrap top">
-    <div>
-      <h1>Is it a scam?</h1>
-      <p>Paste the text, WhatsApp or email you got. We highlight what looks suspicious and show you how to check it without clicking anything.</p>
-    </div>
-    <span class="priv">Checked on your device. Your message is never sent anywhere.</span>
+<header class="band cab">
+  <p class="wrap sup"><a href="#fell">Already fell for it?</a><a href="../" lang="es" hreflang="es">Español</a></p>
+  <div class="wrap">
+    <h1>Is it a scam?</h1>
+    <p>Paste the message you got and we’ll tell you if it looks like a scam.</p>
+    <a class="llamo" href="#call"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>They’re calling me now</span></a>
   </div>
-  <nav class="wrap nav" aria-label="Sections"><a href="#detector">Check a message</a><a href="#bookings">Booking scams</a><a href="#scams">Scams in Spain now</a><a href="#fell">Already fell for it?</a><a href="#rules">Golden rules</a><a href="#how">How it works</a><a href="../">Español</a></nav>
 </header>
 
 <style>
@@ -158,24 +156,56 @@ mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
 .trk code{font:600 15px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 .trk a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--ink);color:var(--panel);text-decoration:none;font-weight:600}
 .small{font-size:14px;color:var(--soft)}
+.cab{padding-bottom:0}.cab h1{font-size:clamp(52px,11vw,88px);font-weight:800;letter-spacing:-.04em}
+.cab div p{margin:12px auto 0;font-size:clamp(18px,2.4vw,21px);line-height:1.4;max-width:36ch;color:var(--soft);text-wrap:balance}
+.cab{text-align:center}.sup{display:flex;justify-content:space-between;gap:16px;margin:-8px auto clamp(16px,4vw,32px);font-size:15px;font-weight:600}.sup a{padding:8px 0;text-underline-offset:4px}
+.desk.vacio{grid-template-columns:minmax(0,680px);justify-content:center}.vacio .view,.vacio .why,.vacio #clear{display:none}.desk:not(.vacio) .como,.desk:not(.vacio) .ex,.desk:not(.vacio) .seg{display:none}.aviso{background:#0d0f11}
+.llamo{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;margin-top:20px;padding:0 26px;border-radius:999px;background:#c81b11;color:#fff;font-size:19px;font-weight:700;text-decoration:none}.llamo:hover{background:#a3140c}
+#lla{width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;border:0;padding:0;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+#lla.rojo{background:#c81b11;color:#fff}#lla .in{max-width:600px;min-height:100%;margin:0 auto;padding:12px 20px 32px;display:flex;flex-direction:column}
+#lla .x{align-self:flex-end;border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:4px;padding:0 4px}
+#lla h2{font-size:clamp(32px,8vw,44px);margin:8px 0 12px;outline:0}#lla.rojo h2{font-size:clamp(72px,23vw,150px);font-weight:800;letter-spacing:-.05em;line-height:.95;margin:4px 0 16px}
+#lla p{font-size:19px;line-height:1.4;margin:0 0 16px}#lla .ops{display:grid;gap:10px}
+#lla .ops button,#lla .gr{display:flex;align-items:center;width:100%;min-height:62px;padding:12px 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:600 19px/1.25 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;text-decoration:none;cursor:pointer}
+#lla .ops button:hover{border-color:var(--ink)}#lla .gr{justify-content:center;text-align:center;margin-top:10px}#lla .gr.fu{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#lla.rojo .gr{background:#fff;color:#0d0f11;border-color:#fff}#lla.rojo :focus-visible{outline-color:#fff}
+#lla .di{background:#fff;color:#0d0f11;border-radius:18px 18px 18px 4px;padding:16px 18px;font-size:24px;line-height:1.25;font-weight:700}#lla .et{font-size:16px;margin-bottom:6px}
+#lla ol{margin:0 0 12px;padding-left:26px;display:grid;gap:12px;font-size:19px;line-height:1.4}#lla .pie{margin-top:auto;padding-top:14px}
+.cabm{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}.cabm .lab{margin:0}
+#clear{border:0;background:none;padding:0 4px;text-decoration:underline;text-underline-offset:4px;font-weight:500}
+textarea{font-size:18px;min-height:132px}
+.modos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.modos button,.modo{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:92px;padding:10px 6px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px/1.2 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;cursor:pointer}
+.modos button:hover,.modo:hover{border-color:var(--ink)}.modo:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.modo input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+#go{width:100%;min-height:60px;font-size:20px;font-weight:700;border-radius:12px}
+#ocrSt{margin:12px 0 0;font-size:16px;color:var(--ink)}#ocrSt:empty{display:none}
+.seg{margin:14px 0 0;text-align:center;font-size:15px;color:var(--soft)}
+.como{margin-top:14px;border-top:1px solid var(--line)}.como summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:600;cursor:pointer;list-style:none}.como summary::-webkit-details-marker{display:none}.como summary::after{content:"+";font-size:24px;font-weight:400}.como[open] summary::after{content:"–"}.como p{margin:0 0 12px}
+.ex{border-top:1px solid var(--line);margin-top:0;padding-top:14px}
 </style>
+<dialog id="lla" aria-labelledby="llaT"><div class="in"><button class="x" type="button" id="llaX">Close</button><div id="llaC"></div></div></dialog>
 <main class="band" id="detector">
-  <div class="wrap desk">
+  <div class="wrap desk vacio" id="desk">
     <section class="card" aria-label="Message">
-      <label class="lab" for="msg">The message you received</label>
+      <div class="cabm"><label class="lab" for="msg">The message you received</label><button id="clear" type="button">Clear</button></div>
       <textarea id="msg" spellcheck="false" placeholder="Paste the whole message here, including any link"></textarea>
-      <div class="row">
-        <button class="main" id="go" type="button">Check it</button>
-        <label class="btn" for="img">Check a screenshot</label>
-        <input type="file" id="img" accept="image/*" hidden>
-        <label class="btn" for="qrimg">Check a QR code</label>
-        <input type="file" id="qrimg" accept="image/*" capture="environment" hidden>
-        <button id="clear" type="button">Clear</button>
+      <div class="modos">
+        <button id="pegar" type="button"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 4v2h6V4M9 11h6M9 15h4"/></svg><span>Paste and check</span></button>
+        <label class="modo" for="img"><input type="file" id="img" accept="image/*"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M3 17l5-4 4 3 4-5 5 5"/></svg><span>Upload screenshot</span></label>
+        <label class="modo" for="qrimg"><input type="file" id="qrimg" accept="image/*" capture="environment"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2M20 14v2M14 20h2M19 19h1v1"/></svg><span>Photo of a QR</span></label>
       </div>
+      <button class="main" id="go" type="button">Check it</button>
+      <p class="small" id="ocrSt" role="status"></p>
+      <p class="seg">🔒 Checked on your device. Your message is never sent anywhere.</p>
       <noscript><p class="small" style="margin:12px 0 0"><b>The checker needs JavaScript and your browser has it turned off. Turn it on to check messages. You can still read the rest of the site.</b></p></noscript>
-      <p class="small" id="ocrSt">Can’t copy the message? Take a screenshot and upload it, or drag it here. It’s read on your device, the image is never sent anywhere.</p>
-      <p class="small"><b>A QR code on a parking meter, a letter or a poster?</b> Don’t scan it. Tap <b>Check a QR code</b> and take a photo of it. We tell you where it leads without opening it. If the QR is in a saved image, use <b>Check a screenshot</b>.</p>
-      <p class="small"><b>If it’s an email,</b> tap the sender’s name first so the full address shows in the screenshot. It’s the clue that gives most scams away.</p>
+      <details class="como">
+        <summary>How do I do it?</summary>
+        <p><b>A text or a WhatsApp.</b> Press and hold the message, choose Copy, come back here and tap <b>Paste and check</b>.</p>
+        <p><b>If you can’t copy it.</b> Take a screenshot and tap <b>Upload screenshot</b>. We read it on your device.</p>
+        <p><b>A QR code on a parking meter, a letter or a poster.</b> Don’t scan it. Tap <b>Photo of a QR</b> and we tell you where it leads without opening it. If it’s in a saved image, use <b>Upload screenshot</b>.</p>
+        <p><b>An email.</b> Tap the sender’s name first so the full address shows in the screenshot. It’s the clue that gives most scams away.</p>
+      </details>
       <div class="ex" id="ex"><span>Try an example:</span></div>
       <div class="view">
         <div class="phone" id="out" aria-live="polite"></div>
@@ -191,7 +221,9 @@ mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
   </div>
 </main>
 
-<section class="band" style="padding-top:0" id="bookings">
+  <nav class="wrap nav" aria-label="Sections"><a href="#bookings">Booking scams</a><a href="#scams">Scams in Spain now</a><a href="#fell">Already fell for it?</a><a href="#rules">Golden rules</a><a href="#how">How it works</a></nav>
+
+<section class="band" id="bookings">
   <div class="wrap bk">
     <h2>Even if they know your name and booking, it can be a scam</h2>
     <p class="gold"><b>Golden rule: don’t enter your card in a link sent by WhatsApp, text, email or the app’s own chat. Booking says it never asks for card details that way.</b></p>
@@ -390,7 +422,7 @@ const SIG=[
  {re:/if (?:it|this|that) (?:was not|wasn.t|is not|isn.t) you[^.\n]{0,40}call|if (?:you )?(?:did not|didn.t|do not|don.t) (?:recogni[sz]e|authori[sz]e|make)[^.\n]{0,60}call/gi,lvl:'r',p:5,t:'It warns you about a charge or payment and asks you to call if you don’t recognise it. It’s the most common bank scam. Call the number on your card or in the official app, never the one in the message.'},
  {re:/\b(?:hello|hi|dear|bonjour|hola|cher|ch[eè]re|estimad[oa])\s+[a-z][a-z._-]*\d{2,}\b/gi,lvl:'a',p:2,t:'It greets you by your email username instead of your name. They took it from your address, they don’t know you.'}
 ];
-const SAFE=['youtube.com','youtu.be','google.com','google.co.uk','instagram.com','facebook.com','tiktok.com','x.com','linkedin.com','spotify.com','wikipedia.org','ebay.com','ebay.co.uk','walmart.com','target.com','bestbuy.com','costco.com','tesco.com','argos.co.uk','ikea.com','zara.com','etsy.com','ryanair.com','easyjet.com','ba.com','britishairways.com','delta.com','united.com','aa.com','uber.com','eventbrite.com','ticketmaster.com','bbc.co.uk','bbc.com','nytimes.com','theguardian.com','incibe.es','esuntimo.es','vinted.co.uk','vinted.com','depop.com','gumtree.com','nhs.uk','reportfraud.ftc.gov'];
+const SAFE=['vimeo.com','dailymotion.com','twitch.tv','soundcloud.com','samsung.com','xiaomi.com','mi.com','huawei.com','oppo.com','lg.com','sony.com','sony.es','philips.com','philips.es','bosch-home.es','bosch-home.com','siemens-home.bsh-group.com','hp.com','canon.es','canon.com','epson.es','epson.com','brother.es','tp-link.com','logitech.com','nintendo.com','playstation.com','xbox.com','lego.com','garmin.com','fitbit.com','jbl.com','bose.com','dyson.es','dyson.com','cecotec.es','tripadvisor.es','tripadvisor.com','thefork.es','thefork.com','just-eat.es','glovoapp.com','youtube.com','youtu.be','google.com','google.co.uk','instagram.com','facebook.com','tiktok.com','x.com','linkedin.com','spotify.com','wikipedia.org','ebay.com','ebay.co.uk','walmart.com','target.com','bestbuy.com','costco.com','tesco.com','argos.co.uk','ikea.com','zara.com','etsy.com','ryanair.com','easyjet.com','ba.com','britishairways.com','delta.com','united.com','aa.com','uber.com','eventbrite.com','ticketmaster.com','bbc.co.uk','bbc.com','nytimes.com','theguardian.com','incibe.es','esuntimo.es','vinted.co.uk','vinted.com','depop.com','gumtree.com','nhs.uk','reportfraud.ftc.gov'];
 const isSafe=r=>SAFE.includes(r)||/(?:^|\.)(?:gov|gov\.uk|gob\.es|gov\.au|gc\.ca)$/.test(r);
 /* Scams recognised by a combination of things, even without a link */
 const COMBO=[
@@ -517,6 +549,31 @@ function lookalike(host,r){
   }
   return out;
 }
+/* QR codes. First we see what kind of code it is, because many don’t hold a website */
+const MEDIA=['youtube.com','youtu.be','vimeo.com','dailymotion.com','spotify.com','soundcloud.com','wikipedia.org'];
+const QRDYN=['qrco.de','me-qr.com','qr.io','q-r.to','flowcode.com','uqr.me','qrcodes.pro','qrfy.io','qr1.be','qr.page'];
+const CHAT=/^(?:wa\.me|api\.whatsapp\.com|t\.me|telegram\.me)$/;
+const QLINK=/^(?:https?:\/\/wa\.me\/settings\/linked_devices#)?\d@[\w+\/=-]{10,},|^https?:\/\/wa\.me\/settings\/linked_devices|^tg:\/\/login\?|^sgnl:\/\/linkdevice|^https?:\/\/(?:www\.)?discord(?:app)?\.com\/ra\//i;
+const PREM=/^(?:(?:\+|00)?34)?(?:80[3-7]|905|907|118)|^(?:\+?1)?900\d{7}$|^(?:(?:\+|00)44|0)?9[018]\d{8}$/;
+/* Returns level, points, explanation and headline, or nothing if it’s a website */
+function qrTipo(q){
+  if(QLINK.test(q))return ['r',5,'It’s a code that gives another device access to your '+(/^tg:/i.test(q)?'Telegram':/^sgnl:/i.test(q)?'Signal':/discord/i.test(q)?'Discord':'WhatsApp')+' account. It’s only normal if you opened that page yourself to sign in. If someone sent it to you, or it’s in a giveaway, a vote or a group, they want to get into your account. Don’t scan it.',['It gives access to your account','Don’t scan it unless you asked for it.']];
+  if(/^(?:javascript|data|vbscript|file|intent):/i.test(q))return ['r',6,'The code has a program inside instead of an address. A normal code doesn’t do that.',['Very likely a scam','Don’t scan it.']];
+  if(/^(?:https?:|www\.)/i.test(q))return null;
+  if(/^(?:bitcoin|lightning|ethereum|litecoin|dogecoin|monero|tron|solana|bitcoincash|ripple|tether):/i.test(q)||/^(?:bc1[a-z0-9]{25,60}|0x[a-f0-9]{40}|T[1-9A-HJ-NP-Za-km-z]{33}|[13][1-9A-HJ-NP-Za-km-z]{25,34})$/.test(q))return ['r',6,'It’s a payment order in crypto. That money can’t be recovered.',['It’s a crypto payment','Don’t pay.']];
+  if(/^BCD\r?\n/.test(q)){const l=q.split(/\r?\n/),b=[(l[5]||'').slice(0,70),(l[6]||'').replace(/\s/g,''),(l[7]||'').replace(/^EUR/,'')];return ['a',4,'It’s a bank transfer order'+(b[2]?' for €'+b[2]:'')+(b[0]?' to '+b[0]:'')+(b[1]?', account ending in '+b[1].slice(-4):'')+'. Check the name and account against the invoice, or call the company yourself, before paying.',['It’s a payment','Check who you’re paying.']]}
+  let m=q.match(/^(sms|smsto|mmsto|tel):\s*([+\d\s().-]+)/i);
+  if(m){const n=m[2].replace(/[^+\d]/g,''),caro=PREM.test(n);
+    if(/^tel/i.test(m[1]))return caro?['r',6,'It calls '+n+', a premium-rate number. The call can be expensive.',['Expensive call','Don’t call.']]:['n',0,'It calls '+n+'. Check on the official site that the number belongs to who it says.',['It calls a number','Check whose it is.']];
+    return caro||n.replace('+','').length<7?['a',5,'It prepares a text to '+n+'. Short and premium numbers can cost money or sign you up to a paid service. Don’t send it if you don’t know what it is.',['It sends a text','It may cost you money.']]:['a',3,'It prepares a text to '+n+'. Don’t send it if you don’t know whose number it is.',['It sends a text','Check whose number it is.']]}
+  if(/^WIFI:/i.test(q)){const w=((q.match(/[:;]S:((?:\\.|[^;\\])*)/i)||[])[1]||'').replace(/\\(.)/g,'$1').slice(0,40);return ['n',0,'It connects your phone to the Wi-Fi '+(w||'with no name')+'. That’s normal in a hotel, a bar or a home. Use it only if the owner of the place gave it to you.'+(/[:;]P:[^;]/i.test(q)?'':' It has no password, so don’t use your bank on it.'),['It’s a Wi-Fi network','Connect only if you know whose it is.']]}
+  if(/^otpauth(?:-migration)?:/i.test(q))return ['a',3,'It’s the two-step verification key for an account. Only you should scan it, with your own codes app. Don’t give it to anyone.',['It’s a private key','Don’t share it.']];
+  if(/^(?:BEGIN:VCARD|MECARD:)/i.test(q))return ['n',0,'It’s a contact card. It saves a phone number or email to your contacts. Check the details belong to who it says.',['It’s a contact','It doesn’t open any site.']];
+  if(/^(?:mailto|MATMSG):/i.test(q))return ['n',0,'It prepares an email. Don’t send it if you don’t know whose address it is.',['It prepares an email','Check who it goes to.']];
+  if(/^\d{6,20}$/.test(q))return ['n',0,'It’s just a number, like a product code. It doesn’t open any site.',['It’s just a number','It doesn’t open any site.']];
+  return new RegExp(URLRE.source,'i').test(q)?null:['n',0,'The code only has text. It doesn’t open any site.',['It’s just text','Read it before you act on it.']];
+}
+const qrCab=(x,qt,v,pts)=>!x?null:qt.includes(x)?(x[0]==='r'||v!=='r'&&pts<=x[1]?x[3]:null):v!=='r'&&pts<=4?x[3]:null;
 const MAXT=12000;
 function analyze(raw){
   const text=clean(noInv(raw.slice(0,1e5)).slice(0,MAXT).normalize('NFC'));
@@ -531,8 +588,12 @@ function analyze(raw){
   for(const m of text.matchAll(URLRE)){if(spans.some(([a,b])=>m.index<b&&m.index+m[0].length>a))continue;const u=parseUrl(m[0]);if(/^[a-z]+\.(?:me|de|to|at|us|be|it|co|one|plus|best|fit|men|post|social|legal|art)$/i.test(u.raw))continue;if(/^[^\/]*[^\x00-\x7f][^\/]*$/.test(u.raw)&&!lookalike(u.host,u.reg).length)continue;if(!/[a-z]/i.test(u.host)&&!/^\d{1,3}(?:\.\d{1,3}){3}$/.test(u.host)&&!/^https?:\/\/\d{8,10}(?:[\/:?#]|$)/i.test(u.raw))continue;urls.push(u);marks.push({s:m.index,e:m.index+u.raw.length,c:'a',u})}
   let bare=calm;for(const [a,b] of spans.slice().reverse())bare=bare.slice(0,a)+' '+bare.slice(b);
   bare=bare.replace(/[a-z0-9._%+-]+@(?:gmail|googlemail|hotmail|outlook|live|icloud|yahoo)\.[a-z.]+/gi,' ');
-  const mentioned=[...new Set(MENTION.filter(([re])=>re.test(bare)).map(x=>x[1]))];
+  const qrs=text.split(/(?:^|\n)QR: /).slice(1).map(x=>x.trim()),solo=/^\s*QR: /.test(text),qt=qrs.map(qrTipo).filter(Boolean),qweb=solo&&qrs.length===1&&!qt.length;let qh=null;
+  if(solo)bare=bare.replace(/(^|\n)QR: /g,'$1    ');
+  const sinComp=bare.replace(/(?:compatible con|funciona con|compatible with|works with)[^.\n]{0,60}|app store|google play/gi,m=>/apple|iphone|google|android|microsoft|windows|amazon|alexa|store|play/i.test(m)?' ':m);
+  const mentioned=[...new Set(MENTION.filter(([re])=>re.test(sinComp)).map(x=>x[1]))];
   let strong=false;
+  for(const x of qt){add(x[0],x[1],x[2]);if(x[0]==='r')strong=true;if(solo&&(!qh||x[0]==='r'))qh=x}
   for(const u of urls){
     const off=officialOf(u.reg);const mk=marks.find(x=>x.u===u);
     const lst=off?'':listed(u.host);if(lst){add('r',8,lst==='b'?'This website is on public lists of active phishing sites, checked every day. Don’t open it.':'This website is on our list of new scams, built from reports sent to us. Don’t open it.');mk.c='r';strong=true;continue}
@@ -543,9 +604,14 @@ function analyze(raw){
       if(k){add('r',6,'The link imitates '+NAME[k]+' with accents or special letters. The site is '+vis+', which isn’t theirs.');mk.c='r';strong=true;continue}
       if(vis!==u.host)add('n',0,'The address '+u.host+' reads as '+vis+'.')}
     if(u.at){add('r',4,'The link hides the real website behind an @. It actually goes to '+u.host+'.');mk.c='r'}
-    if(SHORT.includes(u.reg)||SHORT.includes(u.host)){add('a',3,'It’s a shortened link ('+u.host+'). You can’t see where it really goes.');continue}
+    if(!u.mail&&/^[^?#]*\.apk(?:[?#]|$)/i.test(u.raw)){add('r',6,'The link downloads an app from outside the official store. That’s how viruses that steal from banking apps get in. Don’t install it.');mk.c='r';strong=true;continue}
+    if(!u.mail&&QLINK.test(u.raw)){mk.c='r';if(!qt.length){const x=qrTipo(u.raw);add(x[0],x[1],x[2]);strong=true}continue}
+    if(!u.mail&&CHAT.test(u.host)&&!mentioned.length){add('a',3,'It opens a '+(/^(?:www\.)?(?:t|telegram)\.me$/.test(u.host)?'Telegram':'WhatsApp')+' chat. Anyone can make a link like this. Before you write, check on the company’s official site that the contact is really theirs.');if(qweb)qh=[0,0,0,['It opens a chat','Check whose it is before you write.']];continue}
+    if(!u.mail&&(QRDYN.includes(u.reg)||QRDYN.includes(u.host))&&!mentioned.length){add('a',3,'It goes through '+u.host+', a service for making QR codes, so you can’t see where it ends up. That’s normal on menus and leaflets, but scams use it too. If the site that opens asks you to pay or for a password, close it.');if(qweb)qh=[0,0,0,['You can’t see where it goes','Don’t pay or enter details there.']];continue}
+    if(SHORT.includes(u.reg)||SHORT.includes(u.host)){if(qweb)qh=[0,0,0,['You can’t see where it goes','Don’t pay or enter details there.']];add('a',3,'It’s a shortened link ('+u.host+'). You can’t see where it really goes.');continue}
     if(!u.mail&&HOSTED.test(u.raw)){const k=mentioned.find(x=>!['google','microsoft'].includes(x));if(k){add('r',6,'It claims to be from '+NAME[k]+', but it sends you to '+u.host+', where anyone can host a form or a file. A company uses its own website.');strong=true;mk.c='r'}else add('a',3,'The link goes to '+u.host+'. The service is well known, but anyone can host a fake form or file there. Don’t enter any details.');continue}
     if(u.mail&&WEBMAIL.includes(u.reg)){const k=mentioned.find(x=>!['google','microsoft','apple'].includes(x));if(k){add('r',5,'It claims to be from '+NAME[k]+', but it was sent from a free email account, '+u.reg+'. Companies don’t do that.');mk.c='r';strong=true}else mk.c='';continue}
+    if(!u.mail&&!u.at&&MEDIA.includes(u.reg)){add('n',0,'The link goes to a video, audio or article on '+u.reg+', a well-known site. Watching something there isn’t usually dangerous. If it asks you for money, details or to install something, don’t do it.');mk.c='';if(qweb)qh=[0,0,0,['It’s a well-known site','We see nothing odd in the code.']];continue}
     const fake=lookalike(u.host,u.reg);
     if(fake.length){add('r',6,u.mail?'The sender imitates '+NAME[fake[0]]+', but the email comes from '+u.reg+', which isn’t theirs.':'The link imitates '+NAME[fake[0]]+', but the real website is '+u.reg+', which isn’t theirs.');mk.c='r';strong=true;continue}
     if(off&&!u.mail){let q='';try{q=decodeURIComponent(u.raw.replace(/^https?:\/\/[^\/?#]*/i,''))}catch(err){q=u.raw.slice(8)}const n=q.match(/(?:https?:)?\/\/([a-z0-9.-]+\.[a-z]{2,})/i);
@@ -555,7 +621,8 @@ function analyze(raw){
     const tld=u.host.split('.').pop();
     if(mentioned.length){add('r',5,'It claims to be from '+NAME[mentioned[0]]+(u.mail?', but the email comes from '+u.reg+', which isn’t theirs.':', but the link goes to '+u.reg+', which isn’t their official site.'));mk.c='r';strong=true}
     else if(u.mail)mk.c='';
-    else if(isSafe(u.reg)){add('n',0,'The link goes to '+u.reg+', a well-known site. Even so, it’s better to type the address yourself.');mk.c='';continue}
+    else if(isSafe(u.reg)){add('n',0,'The link goes to '+u.reg+', a well-known site. Even so, it’s better to type the address yourself.');mk.c='';if(qweb)qh=[0,0,0,['It’s a well-known site','We see nothing odd in the code.']];continue}
+    else if(qweb){add('a',3,'The code goes to '+u.reg+'. We don’t know it, and that doesn’t mean it’s bad. See if the name matches the product, the shop or the place where the code was.');add('n',0,'Be wary if the code is on a sticker placed over another one, on a parking meter or in a parcel you didn’t order. If the site asks for your card, a password or to install something, close it.');qh=[0,0,0,['We don’t know this site','See if it’s the one you expected.']]}
     else add('a',3,'The link goes to '+u.reg+'. It isn’t a site we know. Don’t open it if you weren’t expecting this message.');
     const fr=FREE.find(f=>u.host===f||u.host.endsWith('.'+f));
     if(fr){add('a',2,'It uses '+fr+', where anyone can get a website or domain for free. Real companies don’t.');mk.c='r'}
@@ -584,11 +651,13 @@ function analyze(raw){
   for(const m of text.matchAll(/\b(P[A-Z0-9]{22})\b/g)){if(!seen.has(m[1])){seen.add(m[1]);trk.push({n:m[1],k:'correos'})}}
   for(const m of text.matchAll(/\b(?:(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-Z0-9]{10,30}|\d{18,34})\b/g)){if(!seen.has(m[0])){seen.add(m[0]);trk.push({n:m[0],k:''})}}
   for(const m of text.matchAll(/(?:tracking|shipment|parcel|package|waybill|suivi|colis|seguimiento)[^\d\n]{0,25}(\d{9,22})\b/gi)){if(!seen.has(m[1])){seen.add(m[1]);trk.push({n:m[1],k:''})}}
+  if(solo)trk.length=0;
   if(trk.length)add('n',1,'It’s a delivery notice with a tracking number, the most common hook. If you are expecting something, make sure the number matches the one the shop gave you, and look it up yourself on the official site.');
   if(urls.some(u=>!u.mail&&!officialOf(u.reg)))pts+=(fam.d+fam.p)/2;
   pts=pts?pts+fam.d+fam.p:Math.min(5,fam.d+fam.p);
   const v=!text.trim()?'':(strong||pts>=6)?'r':pts>=3?'a':'g';
-  return {v,pts,reasons,marks,trk,mentioned,text};
+  const qx=qrCab(qh,qt,v,pts);
+  return {h:qx,qr:solo,v,pts,reasons:reasons.filter((r,i)=>reasons.findIndex(x=>x.t===r.t)===i),marks,trk,mentioned,text};
 }
 /*END*/
 const $=id=>document.getElementById(id);
@@ -615,16 +684,17 @@ function you(){const h=k=>ans.has(k);if(!ans.size)return '';return (h('p')&&ans.
 $('ask').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const k=b.dataset.q;if(ans.has(k))ans.delete(k);else ans.add(k);render()});
 function render(){
   let text=$('msg').value;if(text.trim())loadNew();if(text.trim()&&/[a-z0-9-]\.[a-z]{2,}|@/i.test(text))loadLists();const R=analyze(text);
+  $('desk').classList.toggle('vacio',!text.trim());
   const cut=text.length>1e5||noInv(text).length>MAXT;
   if(text!==ansT){ans.clear();ansT=text}
-  const quiet=R.v==='g',mine=quiet?you():'';$('ask').hidden=!quiet;for(const b of $('ask').querySelectorAll('[data-q]'))b.setAttribute('aria-pressed',String(ans.has(b.dataset.q)));
+  const quiet=!R.h&&R.v==='g',mine=quiet?you():'';$('ask').hidden=!quiet;for(const b of $('ask').querySelectorAll('[data-q]'))b.setAttribute('aria-pressed',String(ans.has(b.dataset.q)));
   const noUrl=!R.marks.some(m=>m.u);
   if(mine){R.v=mine;R.reasons.push({lvl:mine,t:YOU[mine][2]})}
   text=R.text;
   const ms=R.marks.filter(m=>m.c).sort((a,b)=>a.s-b.s||b.e-a.e);let html='',pos=0;
   for(const m of ms){if(m.s<pos)continue;html+=esc(text.slice(pos,m.s))+'<mark class="'+m.c+'">'+esc(text.slice(m.s,m.e))+'</mark>';pos=m.e}
   html+=esc(text.slice(pos));$('out').innerHTML=text.trim()?html:'';
-  const V=mine?YOU[mine]:cut&&R.v==='g'?['We haven’t seen all of it','It’s very long. Paste only the part that worries you.']:R.v==='g'&&noUrl?['We can’t tell','Answer the questions below and we’ll tell you.']:VERD[R.v]||[];
+  const V=R.h&&!mine?R.h:mine?YOU[mine]:cut&&R.v==='g'?['We haven’t seen all of it','It’s very long. Paste only the part that worries you.']:R.v==='g'&&noUrl?['We can’t tell','Answer the questions below and we’ll tell you.']:VERD[R.v]||[];
   $('stamp').innerHTML=R.v?'<div class="stamp '+R.v+'" role="status"><b>'+V[0]+'</b><span>'+V[1]+'</span></div>':'';
   const order={r:0,a:1,g:2,n:3};
   const rs=R.reasons.slice().sort((a,b)=>order[a.lvl]-order[b.lvl]);
@@ -682,13 +752,17 @@ async function safeImg(file){
 }
 /* Gets the address hidden in a QR code, without opening it */
 async function leeQR(pic){
+  const junta=l=>[...new Set(l.map(x=>(x||'').trim().slice(0,1000)).filter(Boolean))].slice(0,4).join('\nQR: ');
+  /* If the phone has its own reader we use it first, it fails less. Nothing leaves the phone either */
+  if('BarcodeDetector' in window)try{const bm=await createImageBitmap(pic);const l=await Promise.race([new window.BarcodeDetector({formats:['qr_code']}).detect(bm),new Promise(r=>setTimeout(()=>r([]),3000))]);const s=junta(l.map(x=>x.rawValue));if(s)return s}catch(err){}
   if(!window.jsQR)await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=LEC+'jsqr.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
   const url=URL.createObjectURL(pic);
   try{
     const im=await new Promise((res,rej)=>{const x=new Image();x.onload=()=>res(x);x.onerror=rej;x.src=url}),W=im.naturalWidth,H=im.naturalHeight;
     const c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});
-    for(const side of [800,1500]){const k=Math.min(1,side/Math.max(W,H));c.width=Math.max(1,Math.round(W*k));c.height=Math.max(1,Math.round(H*k));g.drawImage(im,0,0,c.width,c.height);
-      const q=window.jsQR(g.getImageData(0,0,c.width,c.height).data,c.width,c.height);if(q&&q.data&&q.data.trim())return q.data.trim().slice(0,1000);if(k===1)break}
+    /* We try the whole picture and, if that fails, the middle part enlarged */
+    for(const [parte,side] of [[1,800],[1,1500],[1,450],[.6,900],[.6,500],[.35,800]]){const w=W*parte,h=H*parte,k=Math.min(2,side/Math.max(w,h)),m=24;c.width=Math.max(1,Math.round(w*k))+2*m;c.height=Math.max(1,Math.round(h*k))+2*m;g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,(W-w)/2,(H-h)/2,w,h,m,m,c.width-2*m,c.height-2*m);
+      const q=window.jsQR(g.getImageData(0,0,c.width,c.height).data,c.width,c.height);if(q&&q.data&&q.data.trim())return junta([q.data])}
     return '';
   }finally{URL.revokeObjectURL(url)}
 }
@@ -713,7 +787,7 @@ async function readQR(file){
   if(!/^image\//.test(file.type)){ocrSt.textContent='That file isn’t an image.';return}
   ocrSt.textContent='Reading the QR code…';
   try{const qr=await leeQR(await safeImg(file));if(!qr){ocrSt.textContent='We couldn’t read the QR code. Get closer, with good light and without tilting it, and try again.';return}
-    $('msg').value='QR: '+qr;render();ocrSt.textContent='QR code read, without opening it. You can see where it leads above.';$('stamp').scrollIntoView({behavior:'smooth',block:'center'})
+    $('msg').value='QR: '+qr;render();ocrSt.textContent='QR code read, without opening it. You can see where it leads below.';$('stamp').scrollIntoView({behavior:'smooth',block:'center'})
   }catch(err){ocrSt.textContent=err&&err.msg||'The QR code couldn’t be read. Try another photo.'}
 }
 $('qrimg').addEventListener('change',e=>{readQR(e.target.files[0]);e.target.value=''});
@@ -722,7 +796,48 @@ $('msg').addEventListener('paste',e=>{const f=[...(e.clipboardData&&e.clipboardD
 $('msg').addEventListener('dragover',e=>{e.preventDefault()});
 $('msg').addEventListener('drop',e=>{const f=[...(e.dataTransfer&&e.dataTransfer.files||[])].find(x=>/^image\//.test(x.type));if(f){e.preventDefault();readImg(f)}});
 $('clear').addEventListener('click',()=>{ocrSt.textContent=OCRDEF});
-$('go').addEventListener('click',render);
+/* They’re calling me now. For use during the call. It doesn’t listen to anything or store what you tap */
+const LLA={
+ c:['A code I’ve received on my phone','That code is the signature to take money out or get into your account. A bank doesn’t need it to cancel anything.'],
+ d:['To move money or make a payment','There is no such thing as a safe account. They keep whatever money you move.'],
+ i:['To install something or share my screen','They want to control your phone or computer and get into your bank.'],
+ k:['My passwords, my card or my ID','A genuine caller doesn’t ask for your passwords. And if they already know your details, that doesn’t prove who they are.'],
+ f:['Money for a relative in trouble','A voice can be copied. Hang up and call that person on their usual number.'],
+ n:['Not to hang up or not to tell anyone','They want you alone and in a hurry so you don’t think. It’s the clearest sign of all.'],
+ o:['Something else, but I don’t trust it','If in doubt, hang up. If it’s real, you lose nothing by calling back yourself.']};
+const LLAYA={c:['Call your bank now and tell them which code you gave.','Ask them to block the card and access to your account.','Change your password from the official app.'],
+ d:['Call your bank now and ask them to try to stop the payment. Every minute counts.','Keep the receipt and the number that called you.','Report it to the police.'],
+ i:['Put the device in airplane mode or cut its internet.','Don’t open your bank on it. Call the bank from another phone.','Ask someone you trust or your national cybersecurity service to help you clean it.'],
+ k:['Call your bank now and ask them to block the card and access to your account.','Change any passwords you gave, from the official site or app.','If you gave your ID, report it to the police so there’s a record.']};
+LLAYA.f=LLAYA.d;
+const lla=$('lla');let llaK='',llaClic=false;
+const llaPon=(rojo,t)=>{lla.classList.toggle('rojo',rojo);$('llaC').innerHTML=t;lla.scrollTop=0;const h=$('llaC').querySelector('h2');if(h)h.focus({preventScroll:true})};
+const llaH=t=>'<h2 id="llaT" tabindex="-1">'+t+'</h2>',llaB=(a,t,c)=>'<button type="button" class="'+(c||'')+'" data-l="'+a+'">'+t+'</button>';
+const llaWA='<a class="gr" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+encodeURIComponent('⚠️ Someone just called me and I think it was a scam. If your bank, the police or anyone calls you in a hurry, hang up and call the usual number yourself. This helps you during the call: https://esuntimo.es/en/#call')+'">Warn my family on WhatsApp</a>';
+const llaT='<p><b>Who can help</b></p><a class="gr fu" href="tel:017">Spain, call 017 free</a><a class="gr fu" href="tel:159">UK, call 159 to reach your bank</a><p style="margin-top:14px">In other countries, contact your national fraud service.</p>';
+const LLAP={
+ ini:()=>llaPon(false,llaH('What are they asking for?')+'<p>Put it on speaker and tap one. Don’t tell them you’re looking at this.</p><div class="ops">'+Object.keys(LLA).map(k=>llaB('k'+k,LLA[k][0])).join('')+'</div>'),
+ cuelga:()=>llaPon(true,llaH('Hang up')+'<p>'+LLA[llaK][1]+'</p><p class="et">If it’s hard to hang up, read them this and hang up.</p><p class="di">I can’t talk now. I’ll call the official number myself. Goodbye.</p><p>Don’t wait for an answer. It isn’t rude.</p>'+llaB('fin','I’ve hung up','gr')),
+ fin:()=>llaPon(false,llaH('Well done')+'<p>If they call again, don’t pick up, even if it shows your bank’s name. That can be faked.</p><p><b>Did you give them anything, pay or install something?</b></p>'+llaB('no','No, nothing','gr')+llaB('si','Yes, or I’m not sure','gr fu')),
+ no:()=>llaPon(false,llaH('Check it yourself')+'<ol>'+(llaK==='f'?'<li>Call your relative on their usual number. If they don’t answer, call someone close to them.</li>':'<li>If they said they were your bank, call the number on the back of your card or in its app.</li><li>If they said they were someone else, find the number yourself on the official site. Don’t use the one they gave you.</li>')+'<li>If they called your landline, call from another phone. Sometimes they stay on the line.</li></ol>'+llaT+llaWA),
+ si:()=>{if(!LLAYA[llaK]){llaPon(false,llaH('What happened?')+'<div class="ops">'+llaB('yc','I gave a code')+llaB('yd','I moved money or paid')+llaB('yi','I installed something or they saw my screen')+llaB('yk','I gave passwords, my card or my ID')+'</div>');return}LLAP.ya()},
+ ya:()=>llaPon(false,llaH('Do this now')+'<ol>'+LLAYA[llaK].map(x=>'<li>'+x+'</li>').join('')+'</ol><p>Your bank’s number is on the back of your card and in its app. Don’t use the one they gave you.</p>'+llaT+llaWA+llaB('mas','See all the steps','gr'))};
+const llaFin=()=>{if(lla.open)lla.close()};
+const llaMira=()=>{if(location.hash==='#call'){if(!lla.open){llaK='';lla.showModal();document.documentElement.style.overflow='hidden';LLAP.ini()}}else llaFin()};
+lla.addEventListener('close',()=>{document.documentElement.style.overflow='';if(location.hash==='#call'){if(llaClic)history.back();else history.replaceState(null,'',location.pathname)}llaClic=false});
+document.querySelector('.llamo').addEventListener('click',()=>{llaClic=true});
+$('llaX').addEventListener('click',llaFin);
+$('llaC').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const a=b.dataset.l;
+  if(a==='mas'){history.replaceState(null,'','#fell');llaFin();$('fell').scrollIntoView();return}
+  if(a.length===2&&a[0]==='k'){llaK=a[1];LLAP.cuelga()}else if(a.length===2&&a[0]==='y'){llaK=a[1];LLAP.ya()}else LLAP[a]()});
+window.addEventListener('hashchange',llaMira);
+llaMira();
+/* When checking, scroll to the result */
+const verRes=()=>{render();if($('msg').value.trim())$('stamp').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});else{ocrSt.textContent='Paste the message in the box first.';$('msg').focus()}};
+$('go').addEventListener('click',()=>{ocrSt.textContent='';verRes()});
+$('pegar').addEventListener('click',async()=>{let t='';try{t=await navigator.clipboard.readText()}catch(err){ocrSt.textContent='Your browser won’t let us paste for you. Press and hold the box and choose Paste.';$('msg').focus();return}
+  if(!t.trim()){ocrSt.textContent='You have no text copied. Copy the message first. If you copied an image, use Upload screenshot.';return}
+  ocrSt.textContent='';$('msg').value=t;verRes()});
 $('clear').addEventListener('click',()=>{$('msg').value='';render();$('msg').focus()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mail]');if(!b)return;const t=b.textContent;try{navigator.clipboard.writeText(b.dataset.mail).then(()=>{b.textContent=b.dataset.ok;setTimeout(()=>b.textContent=t,2000)},()=>{})}catch(err){}});
 const TIMOS=[
