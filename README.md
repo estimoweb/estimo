@@ -39,9 +39,9 @@ Se mide con `python3 tools/medir.py`, examinándola siempre de mensajes que no h
 
 Los mensajes de `casos.json` se usan para que aprenda, así que no sirven para ponerle nota. Las tandas cuyo nombre empieza por `examen` quedan fuera del aprendizaje para siempre. Las notas de la tabla de arriba son de antes de añadir la IA.
 
-## Me están llamando ahora
+## Me llaman y no me fío
 
-El botón rojo sirve para usarlo durante una llamada sospechosa. Tocas lo que te están pidiendo, te dice que cuelgues, te da una frase para hacerlo y luego te guía para comprobarlo tú. No escucha la llamada ni guarda lo que se toca. Se abre directamente en esuntimo.es/#llamada. Los consejos siguen los avisos de INCIBE sobre vishing.
+El botón rojo sirve durante una llamada sospechosa y justo después de colgar. Tocas lo que te están pidiendo, te dice que cuelgues, te da una frase para hacerlo y luego te guía para comprobarlo tú. No escucha la llamada ni guarda lo que se toca. Se abre directamente en esuntimo.es/#llamada. Los consejos siguen los avisos de INCIBE sobre vishing.
 
 ## Los códigos QR
 

@@ -14,7 +14,7 @@
     {"src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ],
   "shortcuts": [
-    {"name": "Me están llamando ahora", "short_name": "Me llaman", "url": "./#llamada", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]}
+    {"name": "Me llaman y no me fío", "short_name": "Me llaman", "url": "./#llamada", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]}
   ],
   "share_target": {
     "action": "./compartir",

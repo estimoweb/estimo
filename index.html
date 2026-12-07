@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YVyd5DU4k9OVMuP2NNhG89Uv286QMF5pIdEVHyTG94Y=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fI8MdnJ0dk4740+slzh2Q0ODcKqRjtSX2hXlwPIqH8I=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Es timo? Detector gratis de SMS, WhatsApp y correos falsos</title>
@@ -95,7 +95,8 @@ button.main{background:var(--ink);color:var(--panel)}
   <div class="wrap">
     <h1>¿Es timo?</h1>
     <p>Pega el mensaje que te ha llegado y te decimos si tiene pinta de timo.</p>
-    <a class="llamo" href="#llamada"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>Me están llamando ahora</span></a>
+    <a class="llamo" href="#llamada"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>Me llaman y no me fío</span></a>
+    <p class="llasub">Qué hacer durante la llamada y después.</p>
   </div>
 </header>
 
@@ -142,7 +143,7 @@ mark.a{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amber)}
 .cab div p{margin:12px auto 0;font-size:clamp(18px,2.4vw,21px);line-height:1.4;max-width:36ch;color:var(--soft);text-wrap:balance}
 .cab{text-align:center}.sup{display:flex;justify-content:space-between;gap:16px;margin:-8px auto clamp(16px,4vw,32px);font-size:15px;font-weight:600}.sup a{padding:8px 0;text-underline-offset:4px}
 .desk.vacio{grid-template-columns:minmax(0,680px);justify-content:center}.vacio .view,.vacio .why,.vacio #clear{display:none}.desk:not(.vacio) .como,.desk:not(.vacio) .ex,.desk:not(.vacio) .seg{display:none}.aviso{background:#0d0f11}
-.llamo{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;margin-top:20px;padding:0 26px;border-radius:999px;background:#c81b11;color:#fff;font-size:19px;font-weight:700;text-decoration:none}.llamo:hover{background:#a3140c}
+.llamo{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;margin-top:20px;padding:0 26px;border-radius:999px;background:#c81b11;color:#fff;font-size:19px;font-weight:700;text-decoration:none}.llamo:hover{background:#a3140c}.cab div .llasub{margin-top:10px;font-size:16px;max-width:none}
 #lla{width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;border:0;padding:0;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
 #lla.rojo{background:#c81b11;color:#fff}#lla .in{max-width:600px;min-height:100%;margin:0 auto;padding:12px 20px 32px;display:flex;flex-direction:column}
 #lla .x{align-self:flex-end;border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:4px;padding:0 4px}
@@ -927,12 +928,12 @@ LLAYA.f=LLAYA.d;
 const lla=$('lla');let llaK='',llaClic=false;
 const llaPon=(rojo,t)=>{lla.classList.toggle('rojo',rojo);$('llaC').innerHTML=t;lla.scrollTop=0;const h=$('llaC').querySelector('h2');if(h)h.focus({preventScroll:true})};
 const llaH=t=>'<h2 id="llaT" tabindex="-1">'+t+'</h2>',llaB=(a,t,c)=>'<button type="button" class="'+(c||'')+'" data-l="'+a+'">'+t+'</button>';
-const llaWA='<a class="gr" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+encodeURIComponent('⚠️ Me acaban de llamar y creo que era un timo. Si te llaman del banco, de la policía o de donde sea con prisas, cuelga y llama tú al número de siempre. Aquí te ayudan durante la llamada: https://esuntimo.es/#llamada')+'">Avisar a mi familia por WhatsApp</a>';
+const llaWA='<a class="gr" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+encodeURIComponent('⚠️ Me acaban de llamar y creo que era un timo. Si te llaman del banco, de la policía o de donde sea con prisas, cuelga y llama tú al número de siempre. Aquí te dicen qué hacer: https://esuntimo.es/#llamada')+'">Avisar a mi familia por WhatsApp</a>';
 const LLAP={
- ini:()=>llaPon(false,llaH('¿Qué te están pidiendo?')+'<p>Pon el altavoz y toca una. No les digas que estás mirando esto.</p><div class="ops">'+Object.keys(LLA).map(k=>llaB('k'+k,LLA[k][0])).join('')+'</div>'),
+ ini:()=>llaPon(false,llaH('¿Sigues al teléfono?')+llaB('fin','No, ya he colgado','gr fu')+'<p style="margin-top:20px">Si sigues, pon el altavoz y toca lo que te están pidiendo. No les digas que estás mirando esto.</p><div class="ops">'+Object.keys(LLA).map(k=>llaB('k'+k,LLA[k][0])).join('')+'</div>'),
  cuelga:()=>llaPon(true,llaH('Cuelga')+'<p>'+LLA[llaK][1]+'</p><p class="et">Si te cuesta colgar, léele esto y cuelga.</p><p class="di">Ahora no puedo. Ya llamo yo al teléfono oficial. Adiós.</p><p>No esperes a que te conteste. No es de mala educación.</p>'+llaB('fin','Ya he colgado','gr')),
  fin:()=>llaPon(false,llaH('Muy bien hecho')+'<p>Si vuelven a llamar, no lo cojas, aunque salga el nombre de tu banco. Eso se puede falsificar.</p><p><b>¿Llegaste a darles algo, a pagar o a instalar algo?</b></p>'+llaB('no','No, nada','gr')+llaB('si','Sí, o no estoy seguro','gr fu')),
- no:()=>llaPon(false,llaH('Compruébalo tú')+'<ol>'+(llaK==='f'?'<li>Llama a tu familiar a su número de siempre. Si no contesta, llama a alguien que esté cerca.</li>':'<li>Si decían ser de tu banco, llama tú al teléfono que viene detrás de tu tarjeta o en su app.</li><li>Si decían ser de otro sitio, busca tú el teléfono en su web oficial. No uses el que te dieron ellos.</li>')+'<li>Si te llamaron al fijo, llama desde otro teléfono. A veces no cuelgan y siguen en la línea.</li></ol><a class="gr fu" href="tel:017">Llamar gratis al 017 de INCIBE</a>'+llaWA),
+ no:()=>llaPon(false,llaH('Compruébalo tú')+'<ol>'+(llaK==='f'?'<li>Llama a tu familiar a su número de siempre. Si no contesta, llama a alguien que esté cerca.</li>':'<li>Si decían ser de tu banco, llama tú al teléfono que viene detrás de tu tarjeta o en su app.</li><li>Si decían ser de otro sitio, busca tú el teléfono en su web oficial. No uses el que te dieron ellos.</li>')+(llaK?'':'<li>Si era un familiar pidiendo dinero, llámale a su número de siempre.</li>')+'<li>Si te llamaron al fijo, llama desde otro teléfono. A veces no cuelgan y siguen en la línea.</li></ol><a class="gr fu" href="tel:017">Llamar gratis al 017 de INCIBE</a>'+llaWA),
  si:()=>{if(!LLAYA[llaK]){llaPon(false,llaH('¿Qué pasó?')+'<div class="ops">'+llaB('yc','Di un código')+llaB('yd','Moví dinero o hice un Bizum')+llaB('yi','Instalé algo o vieron mi pantalla')+llaB('yk','Di claves, la tarjeta o el DNI')+'</div>');return}LLAP.ya()},
  ya:()=>llaPon(false,llaH('Haz esto ahora')+'<ol>'+LLAYA[llaK].map(x=>'<li>'+x+'</li>').join('')+'</ol><p>El teléfono del banco está detrás de tu tarjeta y en su app. No uses el que te dieron ellos.</p><a class="gr fu" href="tel:017">Llamar gratis al 017 de INCIBE</a>'+llaWA+llaB('mas','Ver todos los pasos','gr'))};
 const llaFin=()=>{if(lla.open)lla.close()};
