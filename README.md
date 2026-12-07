@@ -16,11 +16,12 @@ Todo se analiza en el navegador de quien la usa. No hay servidor, ni cookies, ni
 
 ## Cuánto acierta
 
-Medido el 6 de diciembre de 2026 con mensajes que no se habían usado para prepararlo.
+Medido el 6 y el 7 de diciembre de 2026 con mensajes que no se habían usado para prepararlo.
 
 | Prueba | Timos marcados | Falsas alarmas |
 |---|---|---|
-| 80 mensajes escritos por otras IA sin conocer el detector, la última prueba | 36 de 40 | 10 de 40 |
+| 80 mensajes escritos por Gemini, ya con la IA, la última prueba (7 de diciembre) | 39 de 40 | 5 de 40 |
+| 80 mensajes escritos por otras IA sin conocer el detector | 36 de 40 | 10 de 40 |
 | 40 mensajes escritos por otra IA (ChatGPT) | 19 de 20 | 1 de 20 |
 | 52 mensajes nuestros, más difíciles | 18 de 26 | 1 de 26 |
 | 16 timos reales publicados por INCIBE, la Policía Nacional y la prensa | 12 de 16 | no se midió |
@@ -37,7 +38,7 @@ Ha aprendido con 990 mensajes de ejemplo, que están en `tools/casos.json`, `too
 
 Se mide con `python3 tools/medir.py`, examinándola siempre de mensajes que no ha visto. Ella sola, sin las reglas, detecta 266 de 417 timos y da 19 falsas alarmas en 573 mensajes normales. Casi todos los escribieron otras IA, así que con mensajes reales puede acertar menos.
 
-Los mensajes de `casos.json` se usan para que aprenda, así que no sirven para ponerle nota. Las tandas cuyo nombre empieza por `examen` quedan fuera del aprendizaje para siempre. Las notas de la tabla de arriba son de antes de añadir la IA.
+Los mensajes de `casos.json` se usan para que aprenda, así que no sirven para ponerle nota. Las tandas cuyo nombre empieza por `examen` quedan fuera del aprendizaje para siempre. Las notas de la tabla de arriba son de antes de añadir la IA, menos la primera. En esa, los timos eran bastante claros. Detectó los 20 que llevaban enlace y 19 de los 20 que no. Las reglas solas, sin la IA, habrían detectado 37 y dado 4 falsas alarmas. Después se corrigieron 3 falsas alarmas en las reglas, así que esa tanda ya no sirve para medirlas, aunque la IA no aprende de ella.
 
 ## Me llaman y no me fío
 
