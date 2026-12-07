@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CMs/Cgdj/pEM5wztFomCAofuWdICv8J5XPQFlVgtavQ=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rtwoX4yz1SILkdY6bNNWkFfjFzC8o6kUJ0lWNYH+PUA=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is it a scam? Free checker for fake texts, WhatsApps and emails</title>
@@ -178,6 +178,19 @@ textarea{font-size:18px;min-height:132px}
 .modos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
 .modos button,.modo{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:92px;padding:10px 6px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px/1.2 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;cursor:pointer}
 .modos button:hover,.modo:hover{border-color:var(--ink)}.modo:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.esc{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff;overflow:hidden}
+.esc::backdrop{background:#000}
+.esc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.esc .marco{position:absolute;left:50%;top:44%;width:min(70vw,48vh);aspect-ratio:1;transform:translate(-50%,-50%);border:4px solid #fff;border-radius:22px;box-shadow:0 0 0 200vmax rgba(0,0,0,.5);pointer-events:none}
+.esc.sin .marco{display:none}
+.esc h2{position:absolute;left:20px;right:20px;top:max(20px,env(safe-area-inset-top));margin:0;font-size:20px;line-height:1.25;text-align:center;color:#fff}
+.esc .pie{position:absolute;left:0;right:0;bottom:0;padding:16px 16px max(20px,env(safe-area-inset-bottom));display:grid;gap:14px;justify-items:center}
+.esc .pie p{margin:0;max-width:34ch;font-size:17px;line-height:1.35;text-align:center;color:#fff}
+.esc .bts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.esc .bts button{min-height:48px;padding:10px 18px;border-radius:999px;border:2px solid #fff;background:rgba(0,0,0,.55);color:#fff;font:600 16px/1.2 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+.esc .bts button[aria-pressed=true],.esc .bts #escX{background:#fff;color:#0d0f11}
+.esc .bts button[hidden]{display:none}
+.esc button:focus-visible{outline:3px solid #ffb020;outline-offset:3px}
 .modo input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 #go{width:100%;min-height:60px;font-size:20px;font-weight:700;border-radius:12px}
 #ocrSt{margin:12px 0 0;font-size:16px;color:var(--ink)}#ocrSt:empty{display:none}
@@ -194,7 +207,7 @@ textarea{font-size:18px;min-height:132px}
       <div class="modos">
         <button id="pegar" type="button"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 4v2h6V4M9 11h6M9 15h4"/></svg><span>Paste and check</span></button>
         <label class="modo" for="img"><input type="file" id="img" accept="image/*"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M3 17l5-4 4 3 4-5 5 5"/></svg><span>Upload screenshot</span></label>
-        <label class="modo" for="qrimg"><input type="file" id="qrimg" accept="image/*" capture="environment"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2M20 14v2M14 20h2M19 19h1v1"/></svg><span>Photo of a QR</span></label>
+        <button id="scan" type="button"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2M20 14v2M14 20h2M19 19h1v1"/></svg><span>Scan a QR code</span></button><input hidden type="file" id="qrimg" accept="image/*" capture="environment">
       </div>
       <button class="main" id="go" type="button">Check it</button>
       <p class="small" id="ocrSt" role="status"></p>
@@ -204,7 +217,7 @@ textarea{font-size:18px;min-height:132px}
         <summary>How do I do it?</summary>
         <p><b>A text or a WhatsApp.</b> Press and hold the message, choose Copy, come back here and tap <b>Paste and check</b>.</p>
         <p><b>If you can’t copy it.</b> Take a screenshot and tap <b>Upload screenshot</b>. We read it on your device.</p>
-        <p><b>A QR code on a parking meter, a letter or a poster.</b> Don’t scan it. Tap <b>Photo of a QR</b> and we tell you where it leads without opening it. If it’s in a saved image, use <b>Upload screenshot</b>.</p>
+        <p><b>A QR code on a parking meter, a letter or a poster.</b> Don’t open it with your phone’s camera. Tap <b>Scan a QR code</b>, point at the code and we tell you where it leads without opening it. If it’s in a saved image, use <b>Upload screenshot</b>.</p>
         <p><b>An email.</b> Tap the sender’s name first so the full address shows in the screenshot. It’s the clue that gives most scams away.</p>
       </details>
       <div class="ex" id="ex"><span>Try an example:</span></div>
@@ -360,7 +373,7 @@ footer{font-size:14px;color:var(--soft)}
         <li>Whether it asks for money, details, passwords or codes, or rushes you.</li>
         <li>The usual excuses in scams going around, like a held parcel, a fine or an unpaid toll.</li>
         <li>In emails, whether the sender address you see belongs to the company it claims to be. We can’t tell if that address is faked, so a correct address is no guarantee either.</li>
-        <li>QR codes in a screenshot. We read the address they hide, without opening it.</li>
+        <li>QR codes you point your camera at or that appear in a screenshot. We read the address they hide, without opening it. What the camera sees isn’t recorded and doesn’t leave your phone.</li>
         <li>Tracking numbers, so you can check them yourself on the official site.</li>
         <li>Whether the link is on public lists of active phishing sites, updated every day, or on our own list of new scams. To check, the site downloads those lists to your device. Your message never leaves it.</li>
       </ul>
@@ -386,11 +399,12 @@ footer{font-size:14px;color:var(--soft)}
       <p>Open this site in your phone’s browser and choose <b>Add to Home screen</b>. You’ll have an icon to open it whenever you need it. Then copy the suspicious message and paste it here.</p></div>
     <div class="rule"><h3>Who makes it</h3>
       <p>It’s an independent project with public code. It doesn’t belong to any company or official body, including INCIBE, although we use its alerts as a source. The <a href="https://github.com/estimoweb/estimo" rel="noopener noreferrer">code is public on GitHub</a> so anyone can check it does what it says. It’s free and asks for nothing in return. We sell nothing, there are no subscriptions and we’ll never charge you. If someone charges you in our name, it’s a scam.</p>
-      <p style="margin-top:10px"><b>A site with no funding.</b> No ads and no sponsors, and it will never ask you for anything to use it. For now we pay for it ourselves. Later we may add a way to support it with a voluntary donation.</p>
+      <p style="margin-top:10px"><b>A site with no funding.</b> No ads and no sponsors, and it will never ask you for anything to use it. For now we pay for it ourselves. Right now we don’t ask for donations. If someone asks you for one in our name, it isn’t us.</p>
       <p style="margin-top:10px"><b>Contact:</b> <a href="mailto:contacto@esuntimo.es">contacto@esuntimo.es</a></p></div>
   </div>
 </section>
 
+<dialog class="esc sin" id="esc" aria-labelledby="escH"><video id="escV" playsinline muted></video><div class="marco"></div><h2 id="escH">Scan a QR code</h2><div class="pie"><p id="escT" role="status"></p><div class="bts"><button id="escL" type="button" aria-pressed="false" hidden>Torch</button><button id="escF" type="button">Take a photo</button><button id="escX" type="button">Close</button></div></div></dialog>
 <footer class="band" style="padding-top:0">
   <div class="wrap">This tool looks for common scam signs, but it can’t promise a message is safe. When in doubt, don’t tap, and go to the official website yourself. The examples are real or typical scam messages, shown for learning. Contact: <a href="mailto:contacto@esuntimo.es">contacto@esuntimo.es</a></div>
 </footer>
@@ -752,18 +766,19 @@ async function safeImg(file){
   }finally{URL.revokeObjectURL(url)}
 }
 /* Gets the address hidden in a QR code, without opening it */
+const juntaQR=l=>[...new Set(l.map(x=>(x||'').trim().slice(0,1000)).filter(Boolean))].slice(0,4).join('\nQR: ');
+const loadJsQR=async()=>{if(!window.jsQR)await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=LEC+'jsqr.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})};
 async function leeQR(pic){
-  const junta=l=>[...new Set(l.map(x=>(x||'').trim().slice(0,1000)).filter(Boolean))].slice(0,4).join('\nQR: ');
   /* If the phone has its own reader we use it first, it fails less. Nothing leaves the phone either */
-  if('BarcodeDetector' in window)try{const bm=await createImageBitmap(pic);const l=await Promise.race([new window.BarcodeDetector({formats:['qr_code']}).detect(bm),new Promise(r=>setTimeout(()=>r([]),3000))]);const s=junta(l.map(x=>x.rawValue));if(s)return s}catch(err){}
-  if(!window.jsQR)await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=LEC+'jsqr.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
+  if('BarcodeDetector' in window)try{const bm=await createImageBitmap(pic);const l=await Promise.race([new window.BarcodeDetector({formats:['qr_code']}).detect(bm),new Promise(r=>setTimeout(()=>r([]),3000))]);const s=juntaQR(l.map(x=>x.rawValue));if(s)return s}catch(err){}
+  await loadJsQR();
   const url=URL.createObjectURL(pic);
   try{
     const im=await new Promise((res,rej)=>{const x=new Image();x.onload=()=>res(x);x.onerror=rej;x.src=url}),W=im.naturalWidth,H=im.naturalHeight;
     const c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});
     /* We try the whole picture and, if that fails, the middle part enlarged */
     for(const [parte,side] of [[1,800],[1,1500],[1,450],[.6,900],[.6,500],[.35,800]]){const w=W*parte,h=H*parte,k=Math.min(2,side/Math.max(w,h)),m=24;c.width=Math.max(1,Math.round(w*k))+2*m;c.height=Math.max(1,Math.round(h*k))+2*m;g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,(W-w)/2,(H-h)/2,w,h,m,m,c.width-2*m,c.height-2*m);
-      const q=window.jsQR(g.getImageData(0,0,c.width,c.height).data,c.width,c.height);if(q&&q.data&&q.data.trim())return junta([q.data])}
+      const q=window.jsQR(g.getImageData(0,0,c.width,c.height).data,c.width,c.height);if(q&&q.data&&q.data.trim())return juntaQR([q.data])}
     return '';
   }finally{URL.revokeObjectURL(url)}
 }
@@ -791,6 +806,47 @@ async function readQR(file){
     $('msg').value='QR: '+qr;render();ocrSt.textContent='QR code read, without opening it. You can see where it leads below.';$('stamp').scrollIntoView({behavior:'smooth',block:'center'})
   }catch(err){ocrSt.textContent=err&&err.msg||'The QR code couldn’t be read. Try another photo.'}
 }
+/* Camera scanner. Frames are looked at on the phone, never recorded or sent */
+const escD=$('esc'),escV=$('escV'),escT=$('escT');let escN=0,escS=null;
+function escStop(){escN++;if(escS){escS.getTracks().forEach(t=>t.stop());escS=null}escV.srcObject=null;$('escL').hidden=true;$('escL').setAttribute('aria-pressed','false')}
+function escClose(){escStop();if(escD.open)escD.close()}
+async function escOpen(){
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&escD.showModal)){$('qrimg').click();return}
+  escStop();const n=escN;escD.classList.add('sin');escT.textContent='Opening the camera… If your phone asks for permission, allow it.';if(!escD.open)escD.showModal();
+  try{
+    const st=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}});
+    if(n!==escN){st.getTracks().forEach(t=>t.stop());return}
+    escS=st;escV.srcObject=st;await escV.play();if(n!==escN)return;
+    const tr=st.getVideoTracks()[0];
+    tr.addEventListener('ended',()=>{if(n===escN){escStop();escD.classList.add('sin');escT.textContent='The camera couldn’t be opened. Take a photo of the code and we’ll read it just the same.'}});
+    try{$('escL').hidden=!(tr.getCapabilities&&tr.getCapabilities().torch)}catch(err){}
+    escD.classList.remove('sin');escT.textContent='Point at the code. We read it without opening it.';
+    await escLoop(n);
+  }catch(err){if(n!==escN)return;escStop();escD.classList.add('sin');escT.textContent=err&&err.name==='NotAllowedError'?'We don’t have permission to use the camera. You can allow it in your browser settings or take a photo of the code.':'The camera couldn’t be opened. Take a photo of the code and we’ll read it just the same.'}
+}
+async function escLoop(n){
+  let det=null;if('BarcodeDetector' in window)try{det=new window.BarcodeDetector({formats:['qr_code']})}catch(err){}
+  try{await loadJsQR()}catch(err){if(!det)throw err}
+  const c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true}),t0=Date.now();let i=0;
+  while(n===escN){
+    const W=escV.videoWidth,H=escV.videoHeight;let s='';
+    if(W&&H){
+      if(det)try{s=juntaQR((await Promise.race([det.detect(escV),new Promise((r,j)=>setTimeout(j,2000))])).map(x=>x.rawValue))}catch(err){det=null}
+      if(n!==escN)return;
+      if(!s&&window.jsQR){const [p,l]=[[1,800],[.6,640],[1,480]][i++%3],w=W*p,h=H*p,k=Math.min(1.5,l/Math.max(w,h));c.width=Math.round(w*k);c.height=Math.round(h*k);g.drawImage(escV,(W-w)/2,(H-h)/2,w,h,0,0,c.width,c.height);const q=window.jsQR(g.getImageData(0,0,c.width,c.height).data,c.width,c.height);if(q&&q.data)s=juntaQR([q.data])}
+    }
+    if(s){escClose();if(navigator.vibrate)try{navigator.vibrate(80)}catch(err){}$('msg').value='QR: '+s;render();ocrSt.textContent='QR code read, without opening it. You can see where it leads below.';$('stamp').scrollIntoView({behavior:'smooth',block:'center'});return}
+    if(Date.now()-t0>9000)escT.textContent='Not reading it? Move a little closer or further away and find more light.';
+    await new Promise(r=>setTimeout(r,120));
+  }
+}
+$('scan').addEventListener('click',escOpen);
+$('escX').addEventListener('click',escClose);
+$('escF').addEventListener('click',()=>{escClose();$('qrimg').click()});
+$('escL').addEventListener('click',async()=>{const b=$('escL'),on=b.getAttribute('aria-pressed')!=='true';try{await escS.getVideoTracks()[0].applyConstraints({advanced:[{torch:on}]});b.setAttribute('aria-pressed',on)}catch(err){b.hidden=true}});
+escD.addEventListener('close',()=>{if(!escD.open)escStop()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&escS)escClose()});
+window.addEventListener('pagehide',escStop);
 $('qrimg').addEventListener('change',e=>{readQR(e.target.files[0]);e.target.value=''});
 $('img').addEventListener('change',e=>{readImg(e.target.files[0]);e.target.value=''});
 $('msg').addEventListener('paste',e=>{const f=[...(e.clipboardData&&e.clipboardData.files||[])].find(x=>/^image\//.test(x.type));if(f){e.preventDefault();readImg(f)}});
