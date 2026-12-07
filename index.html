@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MFSvkYpJAxmVFXyAiVrNNw0EDp3otnj0hcH9GM1gzTI=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cxpR2wa3FqLzy2GMP72fUfKxnhVjV3PqUgmkX8Q6ug0=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Es timo? Detector gratis de SMS, WhatsApp y correos falsos</title>
@@ -268,6 +268,18 @@ footer{font-size:14px;color:var(--soft)}
 .timo h3{font-size:19px}
 .timo .sms{background:var(--bubble);border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
 .timo p{margin:0}
+.timo.con,.timo .txt,.visor{display:flex;flex-direction:column;gap:12px}
+.timo.con{grid-column:1/-1;gap:14px}
+.hoja{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.hoja img{display:block;width:100%;height:auto}
+.timo .pt{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;min-height:0;padding:0;border-radius:50%;border:3px solid #fff;background:#111;color:#fff;font-size:17px;font-weight:700;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.45);cursor:pointer;display:grid;place-items:center}
+.timo .pt.ok{background:#1b6e3c}
+.timo .pt[aria-pressed=true]{background:#b3261e;outline:3px solid #b3261e;outline-offset:2px}
+.pista{background:var(--bubble);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-height:150px}
+.timo .pasos{margin:8px 0 0;padding-left:22px;display:grid;gap:6px}
+.pista small{color:var(--soft);font-size:14px;margin-top:auto}
+@media(min-width:800px){.timo.con{display:grid;grid-template-columns:460px 1fr;gap:12px 28px;align-items:start}.timo.con>.nuevo{justify-self:start}.timo.con>.nuevo,.timo.con>h3{grid-column:1/-1}}
+.timo .nuevo{align-self:flex-start;background:#b3261e;color:#fff;font-size:14px;font-weight:700;border-radius:6px;padding:2px 10px}
 .timo .src{font-size:14px;color:var(--soft)}
 .timo button{align-self:flex-start;min-height:40px;font-size:15px}
 .tip{margin-top:16px;background:var(--ambbg);border-radius:14px;padding:14px 18px}
@@ -283,7 +295,7 @@ footer{font-size:14px;color:var(--soft)}
 <section class="band sec" id="circulan" style="padding-top:0">
   <div class="wrap">
     <h2>Timos que circulan ahora</h2>
-    <p class="lead">Timos que siguen circulando, cada uno con el aviso de INCIBE que lo describe. Revisado el 6 de diciembre de 2026. Los mensajes de ejemplo están escritos por nosotros imitando a los reales.</p>
+    <p class="lead">Timos que siguen circulando, cada uno con la fuente que lo describe. Revisado el 7 de diciembre de 2026. Los mensajes de ejemplo están escritos por nosotros imitando a los reales.</p>
     <div class="grid" id="timos"></div>
     <p class="tip"><b>Ojo con este truco.</b> A veces el SMS falso aparece dentro de la misma conversación que los mensajes de verdad de tu banco o de Hacienda. Los timadores pueden falsificar el nombre del remitente. Que salga en el hilo de siempre no significa que sea real.</p>
     <div class="envia">
@@ -476,6 +488,7 @@ const isSafe=r=>SAFE.includes(r)||/(?:^|\.)gob\.es$/.test(r);
 const KNOWN=/(?:^|\.)(?:wallapop\.com|vinted\.es|vinted\.com|milanuncios\.com)$/;
 /* Timos que se reconocen por la combinación de varias cosas, aunque no lleven enlace */
 const COMBO=[
+ {all:[/citaci[oó]n judicial|notificaci[oó]n judicial|citado para comparecer/i,/codigo de procedimiento civil|servicio electronico de notificaciones judiciales|sistema (?:oficial )?de comunicaciones judiciales/i],lvl:'r',p:8,t:'Es igual que la hoja que viene dentro del PDF de la citación judicial falsa. Cita un Código de Procedimiento Civil que en España no existe, aquí es la Ley de Enjuiciamiento Civil. No pulses el botón ni llames a sus teléfonos.'},
  {all:[/(?:citaci[oó]n|notificaci[oó]n|demanda|requerimiento|comunicaci[oó]n) judicial|asistente de(?:l)? juez|tribunal de justicia|\bjuzgado\b/i,/adjunt|attached|\.pdf\b|(?:archivo|documento|fichero) pdf|descarg/i,/(?:contraseña|clave|c[oó]digo)[^.\n]{0,25}\d{3,8}\b/i],lvl:'r',p:8,t:'Es igual que las citaciones judiciales falsas que circulan, con un archivo y su contraseña. Suelen meter un virus para robar en el banco. Le ponen contraseña para que el antivirus no pueda mirar dentro. No abras el archivo. Si tienes un juicio de verdad, pregunta a tu abogado o al juzgado.'},
  {all:[/(?:citaci[oó]n|notificaci[oó]n) judicial|citad[oa] para comparecer/i,/\bQR\b|consult\w+ (?:el |su |tu )?expediente|descarg/i,/adjunt|\.pdf\b|\bpdf\b|https?:|www\.|escane|bot[oó]n|enlace/i],no:/administraciondejusticia\.gob\.es|lexnet|procurador/i,lvl:'r',p:6,t:'Dice que tienes una citación judicial y quiere que escanees un código, pulses un enlace o descargues algo. Es un timo que se usa para meter un virus. Si dudas, llama tú al juzgado.'},
  {all:[/(?:abrir|abre|abra|acceder|descomprimir|ver)\b[^.\n]{0,40}(?:archivo|documento|fichero|adjunto|pdf|zip)/i,/(?:contraseña|clave)[^.\n]{0,25}[:\s]\s*[a-z]*\d{3,8}\b/i],no:/(?:citaci[oó]n|notificaci[oó]n) judicial|asistente de(?:l)? juez|tribunal de justicia|\bjuzgado\b/i,lvl:'a',p:4,t:'Trae un archivo cerrado y su contraseña en el mismo mensaje. Se usa mucho para que el antivirus no pueda mirar dentro. Si no lo esperabas, no lo abras y llama a quien dice enviarlo.'},
@@ -717,6 +730,7 @@ function analyze(raw,foto){let claveArch=false;
       const k=lookalike(vis,reg(vis))[0];
       if(k){add('r',6,'El enlace imita a '+NAME[k]+' con acentos o letras especiales. La web es '+vis+', que no es suya.');mk.c='r';strong=true;continue}
       if(vis!==u.host)add('n',0,'La dirección '+u.host+' se lee '+vis+'.')}
+    if(/^\d{1,3}(?:\.\d{1,3}){3}\.host\.secureserver\.net$/.test(u.host)){add('r',8,'El enlace va a un servidor alquilado sin nombre propio, '+u.host+'. Es el tipo de dirección que usa la citación judicial falsa para repartir un virus. No la abras.');mk.c='r';strong=true;continue}
     if(u.at){add('r',4,'El enlace lleva una @ para esconder la web de verdad, que es '+u.host+'.');mk.c='r'}
     if(!u.mail&&/^[^?#]*\.apk(?:[?#]|$)/i.test(u.raw)){add('r',6,'El enlace descarga una app fuera de la tienda oficial. Así se cuelan los virus que roban en las apps del banco. No la instales.');mk.c='r';strong=true;continue}
     if(!u.mail&&QLINK.test(u.raw)){mk.c='r';if(!qt.length){const x=qrTipo(u.raw);add(x[0],x[1],x[2]);strong=true}continue}
@@ -849,6 +863,16 @@ function render(){
   try{updActs(R)}catch(err){}
 }
 const TIMOS=[
+ {n:1,t:'Citación judicial con un PDF y su contraseña',m:'Envío de Citación Judicial. Notificación en adjunto. Para abrir el archivo PDF, utilice la siguiente contraseña: 1234. Asistente de Juez, Tribunal de Justicia de Madrid',q:'Que descargues un virus. En campañas casi iguales es Casbaneiro, un troyano para Windows que roba en el banco.',
+  d:'Una hoja con el escudo de España y un botón rojo. No hemos encontrado ningún programa dentro del PDF. El peligro está en el botón, que abre un servidor alquilado sin nombre propio. No lo hemos visitado, así que no sabemos qué descarga este en concreto.',
+  c:['Se baja un archivo comprimido, casi sin que te enteres.','Si abres lo que trae en un ordenador con Windows, se instala el troyano y se queda escondido.','Espera a que entres en tu banco. Ahí se activa, y los timadores pueden manejar el teclado y dar órdenes a tu ordenador.','Copia tus contactos de Outlook y les manda la misma citación falsa desde tu correo.'],
+  v:[[62,14,'El escudo no demuestra nada','Cualquiera puede copiar un escudo y ponerlo en una hoja. Fíjate en lo que te piden, no en los dibujos.'],
+   [94,27.5,'Faltan las tildes','Pone notificacion, identificacion, Numero y articulo, todo sin tilde. Es raro en un documento oficial.'],
+   [92,61.5,'Esa ley no existe en España','Cita el artículo 98.1 del Código de Procedimiento Civil. Aquí los juicios civiles van por la Ley de Enjuiciamiento Civil.'],
+   [71,70,'La trampa es este botón','Si lo hubieras pulsado en el PDF de verdad, habrías ido a la web de los timadores. El enlace llevaba dentro el correo de la víctima, así que podían saber quién había picado. Aquí es solo una foto y no abre nada.'],
+   [73,95.5,'Dos móviles como teléfono de contacto','Dice ser el Ministerio de Justicia y da dos números de móvil. Los hemos tapado para que nadie llame. Si dudas, busca tú el teléfono del juzgado.']],
+  h:'Si solo abriste un PDF como este, lo normal es que no haya pasado nada. Si pulsaste el botón y abriste lo que se descargó, desconecta el ordenador de internet, pásale un antivirus y cambia tus contraseñas desde otro aparato. Avisa a tu banco.',
+  f:'Maldita.es, diciembre de 2026',u:'https://maldita.es/desinfo/20261202/tribunal-de-justicia-de-madrid-envia-correo-de-citacion-judicial-con-pdf-adjunto/',f2:'BlueVoyant, sobre Casbaneiro',u2:'https://www.bluevoyant.com/blog/augmented-marauders-multi-pronged-casbaneiro-campaigns',f3:'Fortinet, en Cyber Security News',u3:'https://cybersecuritynews.com/casbaneiro-banking-trojan/'},
  {t:'Paquete con dirección incompleta',m:'Correos: su paquete no ha podido ser entregado porque falta el número de casa. Actualice su dirección y abone 1,79 € en correos-entregas.top',q:'Datos personales y de tu tarjeta con la excusa de un pago pequeño.',f:'INCIBE, diciembre de 2025',u:'https://www.incibe.es/ciudadania/avisos/campana-de-smishing-que-suplanta-empresas-de-paqueteria-con-la-excusa-de-que'},
  {t:'Hacienda tiene una comunicación para ti',m:'AEAT: tiene una notificación pendiente sobre su declaración. Consulte el documento aquí antes de 48 horas: agencia-tributaria-notificaciones.com',q:'Tus datos personales y bancarios.',f:'INCIBE, mayo de 2026',u:'https://www.incibe.es/ciudadania/avisos/la-agencia-tributaria-no-ha-emitido-ninguna-comunicacion-dirigida-usted'},
  {t:'Renovar la tarjeta sanitaria',m:'Seguridad Social: su tarjeta sanitaria caduca este mes. Renuévela en el siguiente enlace para no perder la cobertura: segsocial-tarjeta.info',q:'Datos personales y, a veces, de la tarjeta bancaria.',f:'INCIBE, octubre de 2025',u:'https://www.incibe.es/ciudadania/avisos/el-ministerio-de-sanidad-no-esta-solicitando-la-renovacion-de-tu-tarjeta'},
@@ -856,8 +880,8 @@ const TIMOS=[
  {t:'Tu banco te pide que llames',m:'Banco: hemos bloqueado una operación sospechosa en su cuenta. Si no la reconoce, llame urgentemente al 911 234 567.',q:'Que des por teléfono tus claves o códigos, o que muevas tu dinero a una "cuenta segura".',f:'INCIBE',u:'https://www.incibe.es/ciudadania/avisos/campana-de-smishing-que-suplanta-entidades-bancarias-solicitando-que-les-llames'},
  {t:'Hijo o hija con número nuevo',m:'Hola mamá, se me ha roto el móvil y este es mi número nuevo. Necesito que me hagas un Bizum urgente, luego te lo devuelvo.',q:'Que hagas un Bizum o una transferencia.',f:'INCIBE, mayo de 2025',u:'https://www.incibe.es/ciudadania/avisos/has-recibido-un-mensaje-desde-un-numero-desconocido-que-dice-ser-tu-hijo'}
 ];
-$('timos').innerHTML=TIMOS.map((x,i)=>'<article class="timo"><h3>'+esc(x.t)+'</h3><div class="sms">'+esc(x.m)+'</div><p><b>Qué buscan:</b> '+esc(x.q)+'</p><p class="src">Fuente: '+(x.u?'<a href="'+esc(x.u)+'" rel="noopener noreferrer">'+esc(x.f)+'</a>':esc(x.f))+'</p><button type="button" data-t="'+i+'">Probar en el detector</button></article>').join('');
-$('timos').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;$('msg').value=TIMOS[+b.dataset.t].m;render();$('detector').scrollIntoView({behavior:'smooth'})});
+$('timos').innerHTML=TIMOS.map((x,i)=>'<article class="timo'+(x.v?' con':'')+'">'+(x.n?'<p class="nuevo">Nuevo</p>':'')+'<h3>'+esc(x.t)+'</h3>'+(x.v?'<div class="visor"><p><b>Esto es lo que hay dentro del PDF.</b> Lo abrimos nosotros para que no lo abras tú. Toca los números.</p><div class="hoja"><img src="citacion-falsa.webp" width="1000" height="1315" loading="lazy" alt="Foto de la hoja falsa, con el escudo de España, los datos de un expediente y un botón rojo que dice Consultar la citación. Lleva encima la palabra FALSO.">'+x.v.map((p,k)=>'<button type="button" class="pt" data-p="'+k+'" aria-pressed="false" aria-label="Pista '+(k+1)+'. '+esc(p[2])+'" style="left:'+p[0]+'%;top:'+p[1]+'%">'+(k+1)+'</button>').join('')+'</div><div class="pista" role="status"><b>¿Ves las '+x.v.length+' pistas?</b><span>Toca un número para descubrir la trampa.</span></div></div><div class="txt">':'')+'<div class="sms">'+esc(x.m)+'</div><p><b>Qué buscan:</b> '+esc(x.q)+'</p>'+(x.d?'<p><b>Qué lleva dentro:</b> '+esc(x.d)+'</p>':'')+(x.c?'<div><p><b>Qué habría pasado al pulsar el botón:</b> En las campañas de Casbaneiro que han estudiado los expertos pasa esto.</p><ol class="pasos">'+x.c.map(y=>'<li>'+esc(y)+'</li>').join('')+'</ol></div>':'')+(x.h?'<p><b>Si ya lo abriste:</b> '+esc(x.h)+'</p>':'')+'<p class="src">Fuente: '+(x.u?'<a href="'+esc(x.u)+'" rel="noopener noreferrer">'+esc(x.f)+'</a>':esc(x.f))+(x.u2?' · <a href="'+esc(x.u2)+'" rel="noopener noreferrer">'+esc(x.f2)+'</a>':'')+(x.u3?' · <a href="'+esc(x.u3)+'" rel="noopener noreferrer">'+esc(x.f3)+'</a>':'')+'</p><button type="button" data-t="'+i+'">Probar en el detector</button>'+(x.v?'</div>':'')+'</article>').join('');
+$('timos').addEventListener('click',e=>{const p=e.target.closest('[data-p]');if(p){const c=p.closest('.visor'),x=TIMOS.find(t=>t.v).v[+p.dataset.p];for(const o of c.querySelectorAll('.pt')){o.setAttribute('aria-pressed',String(o===p))}p.classList.add('ok');const n=c.querySelectorAll('.pt.ok').length,N=c.querySelectorAll('.pt').length;c.querySelector('.pista').innerHTML='<b>'+(+p.dataset.p+1)+'. '+esc(x[2])+'</b><span>'+esc(x[3])+'</span><small>'+(n===N?'Ya has visto las '+N+' pistas. Ahora enséñaselas a alguien.':'Has visto '+n+' de '+N)+'</small>';return}const b=e.target.closest('[data-t]');if(!b)return;$('msg').value=TIMOS[+b.dataset.t].m;render();$('detector').scrollIntoView({behavior:'smooth'})});
 const ocrSt=$('ocrSt');const OCRDEF=ocrSt.textContent;
 const LEC=new URL('lector/',document.baseURI).href;
 const loadTess=()=>new Promise((res,rej)=>{if(window.Tesseract)return res();const sc=document.createElement('script');sc.src=LEC+'tesseract.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
