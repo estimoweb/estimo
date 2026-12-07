@@ -43,6 +43,10 @@ Los mensajes de `casos.json` se usan para que aprenda, así que no sirven para p
 
 Se leen dentro del móvil con [jsQR](https://github.com/cozmo/jsQR) 1.4.0, de código abierto con licencia Apache 2.0. Está copiado en `lector/jsqr.js`. La web enseña adónde lleva el código sin abrirlo.
 
+Si el navegador trae su propio lector de códigos, se usa primero. Tampoco sale nada del móvil.
+
+No todos los códigos llevan una web. El detector distingue también wifis, contactos, llamadas, SMS, transferencias, criptomonedas y los códigos que dan acceso a tu WhatsApp, Telegram, Signal o Discord. Cuando un código lleva a una web que no conocemos lo decimos así, sin llamarla timo. Las pruebas se repiten con `node tools/probar-qr.js`.
+
 ## Repetir las pruebas
 
 Para repetir las pruebas hace falta Node.js

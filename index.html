@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tx2ga46RmHD2csYWQMJhdjolplDA3/Y8pFWDsv+6AvA=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UNJJax8NsNUCNqROO8gTj5ExWl+fr1jEKyMguwAfwvg=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Es timo? Detector gratis de SMS, WhatsApp y correos falsos</title>
@@ -423,7 +423,7 @@ const SIG=[
  {re:/si no (?:la |lo )?(?:reconoce|reconoces|la ha realizado|lo ha realizado|ha sido usted|has sido t[uú])[^.\n]{0,60}(?:ll[aá]m|contacte|contacta)/gi,lvl:'r',p:5,t:'Te avisa de un cargo o una operación y te pide que llames si no la reconoces. Es el timo más usado con los bancos. Llama tú al número de tu tarjeta o de la app, nunca al del mensaje.'},
  {re:/\b(?:hola|hello|hi|dear|bonjour|cher|ch[eè]re|estimad[oa]|querid[oa])\s+[a-z][a-z._-]*\d{2,}\b/gi,lvl:'a',p:2,t:'Te saluda con el nombre de usuario de tu correo y no con tu nombre. Lo han sacado de tu dirección, no te conocen.'}
 ];
-const SAFE=['youtube.com','youtu.be','google.com','google.es','instagram.com','facebook.com','tiktok.com','x.com','linkedin.com','spotify.com','wikipedia.org','elcorteingles.es','zara.com','mercadona.es','ikea.com','decathlon.es','mediamarkt.es','pccomponentes.com','carrefour.es','lidl.es','iberia.com','vueling.com','ryanair.com','renfe.com','aena.es','wallapop.com','vinted.es','milanuncios.com','incibe.es','esuntimo.es','whatsapp.com','elpais.com','rtve.es','mapfre.es'];
+const SAFE=['vimeo.com','dailymotion.com','twitch.tv','soundcloud.com','samsung.com','xiaomi.com','mi.com','huawei.com','oppo.com','lg.com','sony.com','sony.es','philips.com','philips.es','bosch-home.es','bosch-home.com','siemens-home.bsh-group.com','hp.com','canon.es','canon.com','epson.es','epson.com','brother.es','tp-link.com','logitech.com','nintendo.com','playstation.com','xbox.com','lego.com','garmin.com','fitbit.com','jbl.com','bose.com','dyson.es','dyson.com','cecotec.es','tripadvisor.es','tripadvisor.com','thefork.es','thefork.com','just-eat.es','glovoapp.com','youtube.com','youtu.be','google.com','google.es','instagram.com','facebook.com','tiktok.com','x.com','linkedin.com','spotify.com','wikipedia.org','elcorteingles.es','zara.com','mercadona.es','ikea.com','decathlon.es','mediamarkt.es','pccomponentes.com','carrefour.es','lidl.es','iberia.com','vueling.com','ryanair.com','renfe.com','aena.es','wallapop.com','vinted.es','milanuncios.com','incibe.es','esuntimo.es','whatsapp.com','elpais.com','rtve.es','mapfre.es'];
 const isSafe=r=>SAFE.includes(r)||/(?:^|\.)gob\.es$/.test(r);
 const KNOWN=/(?:^|\.)(?:wallapop\.com|vinted\.es|vinted\.com|milanuncios\.com)$/;
 /* Timos que se reconocen por la combinación de varias cosas, aunque no lleven enlace */
@@ -604,6 +604,31 @@ function iaNota(t){
   let n=iaTrozo(w);if(w.length>60)for(let i=0;i<w.length;i+=20){const c=w.slice(i,i+40);if(c.length>=20)n=Math.max(n,iaTrozo(c))}
   return n;
 }
+/* Códigos QR. Primero se mira qué tipo de código es, porque muchos no llevan una web dentro */
+const MEDIA=['youtube.com','youtu.be','vimeo.com','dailymotion.com','spotify.com','soundcloud.com','wikipedia.org'];
+const QRDYN=['qrco.de','me-qr.com','qr.io','q-r.to','flowcode.com','uqr.me','qrcodes.pro','qrfy.io','qr1.be','qr.page'];
+const CHAT=/^(?:wa\.me|api\.whatsapp\.com|t\.me|telegram\.me)$/;
+const QLINK=/^(?:https?:\/\/wa\.me\/settings\/linked_devices#)?\d@[\w+\/=-]{10,},|^https?:\/\/wa\.me\/settings\/linked_devices|^tg:\/\/login\?|^sgnl:\/\/linkdevice|^https?:\/\/(?:www\.)?discord(?:app)?\.com\/ra\//i;
+const PREM=/^(?:(?:\+|00)?34)?(?:80[3-7]|905|907|118)/;
+/* Devuelve nivel, puntos, explicación y titular, o nada si es una web */
+function qrTipo(q){
+  if(QLINK.test(q))return ['r',5,'Es un código para dar acceso a una cuenta tuya de '+(/^tg:/i.test(q)?'Telegram':/^sgnl:/i.test(q)?'Signal':/discord/i.test(q)?'Discord':'WhatsApp')+' desde otro aparato. Solo es normal si has abierto tú esa página para entrar. Si te lo ha mandado alguien o sale en un sorteo, una votación o un grupo, quieren entrar en tu cuenta. No lo escanees.',['Da acceso a tu cuenta','No lo escanees si no lo has pedido tú.']];
+  if(/^(?:javascript|data|vbscript|file|intent):/i.test(q))return ['r',6,'El código lleva dentro un programa en lugar de una dirección. Un código normal no hace eso.',['Muy probable timo','No lo escanees.']];
+  if(/^(?:https?:|www\.)/i.test(q))return null;
+  if(/^(?:bitcoin|lightning|ethereum|litecoin|dogecoin|monero|tron|solana|bitcoincash|ripple|tether):/i.test(q)||/^(?:bc1[a-z0-9]{25,60}|0x[a-f0-9]{40}|T[1-9A-HJ-NP-Za-km-z]{33}|[13][1-9A-HJ-NP-Za-km-z]{25,34})$/.test(q))return ['r',6,'Es una orden de pago con criptomonedas. Ese dinero no se puede recuperar.',['Es un pago con criptomonedas','No pagues.']];
+  if(/^BCD\r?\n/.test(q)){const l=q.split(/\r?\n/),b=[(l[5]||'').slice(0,70),(l[6]||'').replace(/\s/g,''),(l[7]||'').replace(/^EUR/,'')];return ['a',4,'Es una orden de transferencia'+(b[2]?' de '+b[2]+' €':'')+(b[0]?' a nombre de '+b[0]:'')+(b[1]?', a la cuenta que acaba en '+b[1].slice(-4):'')+'. Comprueba el nombre y la cuenta con la factura o llamando tú a la empresa antes de pagar.',['Es un pago','Comprueba a quién pagas.']]}
+  let m=q.match(/^(sms|smsto|mmsto|tel):\s*([+\d\s().-]+)/i);
+  if(m){const n=m[2].replace(/[^+\d]/g,''),caro=PREM.test(n);
+    if(/^tel/i.test(m[1]))return caro?['r',6,'Llama al '+n+', un número de tarificación especial. La llamada puede salir cara.',['Llamada cara','No llames.']]:['n',0,'Llama al '+n+'. Comprueba en la web oficial que ese teléfono es de quien dice ser.',['Llama a un teléfono','Comprueba de quién es.']];
+    return caro||n.replace('+','').length<7?['a',5,'Prepara un SMS al '+n+'. Los números cortos y los de tarificación especial pueden costar dinero o apuntarte a un servicio de pago. No lo envíes si no sabes qué es.',['Manda un SMS','Puede costarte dinero.']]:['a',3,'Prepara un SMS al '+n+'. No lo envíes si no sabes de quién es.',['Manda un SMS','Comprueba de quién es el número.']]}
+  if(/^WIFI:/i.test(q)){const w=((q.match(/[:;]S:((?:\\.|[^;\\])*)/i)||[])[1]||'').replace(/\\(.)/g,'$1').slice(0,40);return ['n',0,'Conecta el móvil a la wifi '+(w||'sin nombre')+'. Es normal en un hotel, un bar o una casa. Úsala solo si te la ha dado el dueño del sitio.'+(/[:;]P:[^;]/i.test(q)?'':' No tiene contraseña, así que no entres ahí en el banco.'),['Es una wifi','Conéctate solo si sabes de quién es.']]}
+  if(/^otpauth(?:-migration)?:/i.test(q))return ['a',3,'Es la clave de la verificación en dos pasos de una cuenta. Solo debes escanearla tú, con tu app de códigos. No se la pases a nadie.',['Es una clave privada','No la compartas.']];
+  if(/^(?:BEGIN:VCARD|MECARD:)/i.test(q))return ['n',0,'Es una tarjeta de contacto. Guarda un teléfono o un correo en la agenda. Comprueba que los datos son de quien dice ser.',['Es un contacto','No abre ninguna web.']];
+  if(/^(?:mailto|MATMSG):/i.test(q))return ['n',0,'Prepara un correo. No lo envíes si no sabes de quién es la dirección.',['Prepara un correo','Comprueba a quién va.']];
+  if(/^\d{6,20}$/.test(q))return ['n',0,'Es solo un número, como el código de un producto. No abre ninguna web.',['Es solo un número','No abre ninguna web.']];
+  return new RegExp(URLRE.source,'i').test(q)?null:['n',0,'El código solo lleva texto. No abre ninguna web.',['Es solo texto','Léelo antes de hacerle caso.']];
+}
+const qrCab=(x,qt,v,pts)=>!x?null:qt.includes(x)?(x[0]==='r'||v!=='r'&&pts<=x[1]?x[3]:null):v!=='r'&&pts<=4?x[3]:null;
 const MAXT=12000;
 function analyze(raw){
   const text=clean(noInv(raw.slice(0,1e5)).slice(0,MAXT).normalize('NFC')),vacio=x=>' '.repeat(x.length),plano=flat(text).replace(/(?:contrasena|contraseña|clave|codigo) (?:del |de la |de )?wi-?fi|wi-?fi[^.\n]{0,10}(?:contraseña|clave|codigo)/gi,vacio).replace(/\b(?:manana|mañana|luego|ahora|despues|esta (?:tarde|noche)|el \w+) te (?:lo |los |la |las )?(?:mando|envio|hago|pago|paso|doy|devuelvo)\b/gi,vacio);
@@ -617,8 +642,12 @@ function analyze(raw){
   for(const m of text.matchAll(URLRE)){if(spans.some(([a,b])=>m.index<b&&m.index+m[0].length>a))continue;const u=parseUrl(m[0]);if(/^[a-z]+\.(?:me|de|to|at|us|be|it|co|one|plus|best|fit|men|post|social|legal|art)$/i.test(u.raw))continue;if(/^[^\/]*[^\x00-\x7f][^\/]*$/.test(u.raw)&&!lookalike(u.host,u.reg).length)continue;if(!/[a-z]/i.test(u.host)&&!/^\d{1,3}(?:\.\d{1,3}){3}$/.test(u.host)&&!/^https?:\/\/\d{8,10}(?:[\/:?#]|$)/i.test(u.raw))continue;urls.push(u);marks.push({s:m.index,e:m.index+u.raw.length,c:'a',u})}
   let bare=plano;for(const [a,b] of spans.slice().reverse())bare=bare.slice(0,a)+' '+bare.slice(b);
   bare=bare.replace(/[a-z0-9._%+-]+@(?:gmail|googlemail|hotmail|outlook|live|icloud|yahoo)\.[a-z.]+/gi,' ');
-  const mentioned=[...new Set(MENTION.filter(([re])=>re.test(bare)).map(x=>x[1]))];
+  const qrs=text.split(/(?:^|\n)QR: /).slice(1).map(x=>x.trim()),solo=/^\s*QR: /.test(text),qt=qrs.map(qrTipo).filter(Boolean),qweb=solo&&qrs.length===1&&!qt.length;let qh=null;
+  if(solo)bare=bare.replace(/(^|\n)QR: /g,'$1    ');
+  const sinComp=bare.replace(/(?:compatible con|funciona con|compatible with|works with)[^.\n]{0,60}|app store|google play/gi,m=>/apple|iphone|google|android|microsoft|windows|amazon|alexa|store|play/i.test(m)?' ':m);
+  const mentioned=[...new Set(MENTION.filter(([re])=>re.test(sinComp)).map(x=>x[1]))];
   let strong=false;
+  for(const x of qt){add(x[0],x[1],x[2]);if(x[0]==='r')strong=true;if(solo&&(!qh||x[0]==='r'))qh=x}
   for(const u of urls){
     const off=officialOf(u.reg);const mk=marks.find(x=>x.u===u);
     const lst=off?'':listed(u.host);if(lst){add('r',8,lst==='b'?'Esta web aparece en listas públicas de webs de phishing activas, revisadas cada día. No la abras.':'Esta web está en nuestra lista de timos nuevos, a partir de avisos que nos han llegado. No la abras.');mk.c='r';strong=true;continue}
@@ -629,9 +658,14 @@ function analyze(raw){
       if(k){add('r',6,'El enlace imita a '+NAME[k]+' con acentos o letras especiales. La web es '+vis+', que no es suya.');mk.c='r';strong=true;continue}
       if(vis!==u.host)add('n',0,'La dirección '+u.host+' se lee '+vis+'.')}
     if(u.at){add('r',4,'El enlace lleva una @ para esconder la web de verdad, que es '+u.host+'.');mk.c='r'}
-    if(SHORT.includes(u.reg)||SHORT.includes(u.host)){add('a',3,'Es un enlace acortado ('+u.host+'). No se ve adónde lleva en realidad.');continue}
+    if(!u.mail&&/^[^?#]*\.apk(?:[?#]|$)/i.test(u.raw)){add('r',6,'El enlace descarga una app fuera de la tienda oficial. Así se cuelan los virus que roban en las apps del banco. No la instales.');mk.c='r';strong=true;continue}
+    if(!u.mail&&QLINK.test(u.raw)){mk.c='r';if(!qt.length){const x=qrTipo(u.raw);add(x[0],x[1],x[2]);strong=true}continue}
+    if(!u.mail&&CHAT.test(u.host)&&!mentioned.length){add('a',3,'Abre un chat de '+(/^(?:www\.)?(?:t|telegram)\.me$/.test(u.host)?'Telegram':'WhatsApp')+'. Cualquiera puede hacer un enlace así. Antes de escribir, comprueba en la web oficial de la empresa que ese contacto es suyo.');if(qweb)qh=[0,0,0,['Abre un chat','Comprueba de quién es antes de escribir.']];continue}
+    if(!u.mail&&(QRDYN.includes(u.reg)||QRDYN.includes(u.host))&&!mentioned.length){add('a',3,'Pasa por '+u.host+', un servicio para hacer códigos QR, y no se ve adónde lleva al final. Es normal en cartas de restaurante y folletos, pero también lo usan los timos. Si la web que se abre te pide pagar o una contraseña, ciérrala.');if(qweb)qh=[0,0,0,['No se ve adónde lleva','No pagues ni metas datos ahí.']];continue}
+    if(SHORT.includes(u.reg)||SHORT.includes(u.host)){if(qweb)qh=[0,0,0,['No se ve adónde lleva','No pagues ni metas datos ahí.']];add('a',3,'Es un enlace acortado ('+u.host+'). No se ve adónde lleva en realidad.');continue}
     if(!u.mail&&HOSTED.test(u.raw)){const k=mentioned.find(x=>!['google','microsoft'].includes(x));if(k){add('r',6,'Dice ser de '+NAME[k]+', pero te manda a '+u.host+', donde cualquiera puede colgar un formulario o un archivo. '+'Una empresa usa su propia web.');strong=true;mk.c='r'}else add('a',3,'El enlace va a '+u.host+'. El servicio es conocido, pero cualquiera puede colgar ahí un formulario o un archivo falso. No metas datos.');continue}
     if(u.mail&&WEBMAIL.includes(u.reg)){const k=mentioned.find(x=>!['google','microsoft','apple'].includes(x));if(k){add('r',5,'Dice ser de '+NAME[k]+', pero te escribe desde una cuenta de correo gratuita, '+u.reg+'. Una empresa no hace eso.');mk.c='r';strong=true}else mk.c='';continue}
+    if(!u.mail&&!u.at&&MEDIA.includes(u.reg)){add('n',0,'El enlace lleva a un vídeo, un audio o un artículo en '+u.reg+', una web conocida. Ver algo ahí no suele ser peligroso. Si te piden dinero, datos o instalar algo, no lo hagas.');mk.c='';if(qweb)qh=[0,0,0,['Es una web conocida','No vemos nada raro en el código.']];continue}
     const fake=lookalike(u.host,u.reg);
     if(fake.length){add('r',6,u.mail?'El remitente imita a '+NAME[fake[0]]+', pero el correo viene de '+u.reg+', que no es suyo.':'El enlace imita a '+NAME[fake[0]]+', pero la web de verdad es '+u.reg+', que no es suya.');mk.c='r';strong=true;continue}
     if(off&&!u.mail){let q='';try{q=decodeURIComponent(u.raw.replace(/^https?:\/\/[^\/?#]*/i,''))}catch(err){q=u.raw.slice(8)}const n=q.match(/(?:https?:)?\/\/([a-z0-9.-]+\.[a-z]{2,})/i);
@@ -641,7 +675,8 @@ function analyze(raw){
     const tld=u.host.split('.').pop();
     if(mentioned.length){add('r',5,'Dice ser de '+NAME[mentioned[0]]+(u.mail?', pero el correo viene de '+u.reg+', que no es suyo.':', pero el enlace va a '+u.reg+', que no es su web oficial.'));mk.c='r';strong=true}
     else if(u.mail)mk.c='';
-    else if(isSafe(u.reg)){add('n',0,'El enlace va a '+u.reg+', una web conocida. Aun así, mejor entra tú escribiendo la dirección.');mk.c='';continue}
+    else if(isSafe(u.reg)){add('n',0,'El enlace va a '+u.reg+', una web conocida. Aun así, mejor entra tú escribiendo la dirección.');mk.c='';if(qweb)qh=[0,0,0,['Es una web conocida','No vemos nada raro en el código.']];continue}
+    else if(qweb){add('a',3,'El código lleva a '+u.reg+'. No la conocemos, y eso no quiere decir que sea mala. Mira si el nombre es el del producto, la tienda o el sitio donde estaba el código.');add('n',0,'Desconfía si el código está en una pegatina puesta encima de otra, en un parquímetro o en un paquete que no has pedido. Si la web te pide la tarjeta, una contraseña o instalar algo, ciérrala.');qh=[0,0,0,['No conocemos esta web','Mira si es la que esperabas.']]}
     else add('a',3,'El enlace va a '+u.reg+'. No es una web que conozcamos. No entres si no esperabas este mensaje.');
     const fr=FREE.find(f=>u.host===f||u.host.endsWith('.'+f));
     if(fr){add('a',2,'Usa '+fr+', un sitio donde cualquiera consigue una web o un dominio gratis. Las empresas no hacen eso.');mk.c='r'}
@@ -673,14 +708,16 @@ function analyze(raw){
   for(const m of text.matchAll(/\b(P[A-Z0-9]{22}|[A-Z]{2}\d{9}[A-Z]{2})\b/g)){if(!seen.has(m[1])){seen.add(m[1]);trk.push({n:m[1],k:'correos'})}}
   for(const m of text.matchAll(/\b(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-Z0-9]{10,30}\b/g)){if(!seen.has(m[0])){seen.add(m[0]);trk.push({n:m[0],k:''})}}
   for(const m of text.matchAll(/(?:seguimiento|suivi|tracking|env[ií]o|colis|parcel|shipment|waybill)[^\d\n]{0,25}(\d{9,22})\b/gi)){if(!seen.has(m[1])){seen.add(m[1]);trk.push({n:m[1],k:''})}}
+  if(solo)trk.length=0;
   if(trk.length)add('n',1,'Es un aviso de paquete con número de seguimiento, el gancho más usado. Si esperas algo, mira que el número sea el que te dio la tienda y búscalo tú en la web oficial.');
   if(urls.some(u=>!u.mail&&!officialOf(u.reg)&&!isSafe(u.reg)&&!KNOWN.test(u.host)))pts+=(fam.d+fam.p)/2;
   pts=pts?pts+fam.d+fam.p:Math.min(5,fam.d+fam.p);
   let v=!text.trim()?'':(strong||pts>=6)?'r':pts>=3?'a':'g';
-  const nota=v==='g'||v==='a'?iaNota(text):0;let ai=false;
+  const nota=!solo&&(v==='g'||v==='a')?iaNota(text):0;let ai=false;
   if(v==='g'&&IA&&nota>=IA.u){v='a';ai=true;add('a',0,'Nuestra IA cree que se parece a un timo por cómo está escrito. Puede equivocarse. No hagas lo que te pide hasta comprobarlo tú por un teléfono que ya tengas.')}
   else if(v==='a'&&IA&&nota>=IA.a){v='r';add('r',0,'Nuestra IA también cree que es un timo por cómo está escrito. Coinciden las dos comprobaciones.')}
-  return {nota,ai,v,pts,reasons,marks,trk,mentioned,text};
+  const qx=qrCab(qh,qt,v,pts);
+  return {h:qx,qr:solo,nota,ai,v,pts,reasons:reasons.filter((r,i)=>reasons.findIndex(x=>x.t===r.t)===i),marks,trk,mentioned,text};
 }
 /*END*/
 const $=id=>document.getElementById(id);
@@ -717,7 +754,7 @@ function render(){
   let text=$('msg').value;if(text.trim())loadNew();if(text.trim()&&/[a-z0-9-]\.[a-z]{2,}|@/i.test(text))loadLists();if(text.trim())loadIA();const R=analyze(text);
   const cut=text.length>1e5||noInv(text).length>MAXT;
   if(text!==ansT){ans.clear();ansT=text}
-  const quiet=R.v==='g'||R.ai,mine=quiet?you():'';$('ask').hidden=!quiet;$('askT').textContent=R.ai?'Ayúdanos a afinar, tú sabes más que nosotros. Marca lo que se cumpla.':'No vemos señales en el texto, pero tú sabes más que nosotros. Marca lo que se cumpla.';for(const b of $('ask').querySelectorAll('[data-q]'))b.setAttribute('aria-pressed',String(ans.has(b.dataset.q)));
+  const quiet=!R.h&&R.v==='g'||R.ai,mine=quiet?you():'';$('ask').hidden=!quiet;$('askT').textContent=R.ai?'Ayúdanos a afinar, tú sabes más que nosotros. Marca lo que se cumpla.':'No vemos señales en el texto, pero tú sabes más que nosotros. Marca lo que se cumpla.';for(const b of $('ask').querySelectorAll('[data-q]'))b.setAttribute('aria-pressed',String(ans.has(b.dataset.q)));
   const noUrl=!R.marks.some(m=>m.u),raro=ajeno(text);
   if(mine){R.v=mine;R.reasons.push({lvl:mine,t:YOU[mine][2],you:1});R.you=1}
   try{$('exTag').hidden=!(EX.some(e=>e[1]===text)||TIMOS.some(t=>t.m===text))}catch(err){}
@@ -725,7 +762,7 @@ function render(){
   const ms=R.marks.filter(m=>m.c).sort((a,b)=>a.s-b.s||b.e-a.e);let html='',pos=0;
   for(const m of ms){if(m.s<pos)continue;html+=esc(text.slice(pos,m.s))+'<mark class="'+m.c+'">'+esc(text.slice(m.s,m.e))+'</mark>';pos=m.e}
   html+=esc(text.slice(pos));$('out').innerHTML=text.trim()?html:'';
-  const V=mine?YOU[mine].slice(0,2):cut&&R.v==='g'?['No lo hemos visto entero','Es muy largo. Pega solo la parte que te preocupa.']:R.v==='g'&&raro?['No entendemos este idioma','Contesta a lo de abajo y te decimos.']:R.ai?['Podría ser un timo','Contesta a lo de abajo y afinamos.']:R.v==='g'&&noUrl?['No podemos saberlo','Contesta a lo de abajo y te decimos.']:VERD[R.v]||[];R.say=V.join('. ');
+  const V=R.h&&!mine?R.h:mine?YOU[mine].slice(0,2):cut&&R.v==='g'?['No lo hemos visto entero','Es muy largo. Pega solo la parte que te preocupa.']:R.v==='g'&&raro?['No entendemos este idioma','Contesta a lo de abajo y te decimos.']:R.ai?['Podría ser un timo','Contesta a lo de abajo y afinamos.']:R.v==='g'&&noUrl?['No podemos saberlo','Contesta a lo de abajo y te decimos.']:VERD[R.v]||[];R.say=V.join('. ');
   $('stamp').innerHTML=R.v?'<div class="stamp '+R.v+'" role="status"><b>'+V[0]+'</b><span>'+V[1]+'</span></div>':'';
   const order={r:0,a:1,g:2,n:3};
   const rs=R.reasons.slice().sort((a,b)=>order[a.lvl]-order[b.lvl]);
@@ -786,13 +823,17 @@ async function safeImg(file){
 }
 /* Saca la dirección que esconde un código QR, sin abrirla */
 async function leeQR(pic){
+  const junta=l=>[...new Set(l.map(x=>(x||'').trim().slice(0,1000)).filter(Boolean))].slice(0,4).join('\nQR: ');
+  /* Si el móvil trae su propio lector se usa primero, que falla menos. Tampoco sale nada del móvil */
+  if('BarcodeDetector' in window)try{const bm=await createImageBitmap(pic);const l=await Promise.race([new window.BarcodeDetector({formats:['qr_code']}).detect(bm),new Promise(r=>setTimeout(()=>r([]),3000))]);const s=junta(l.map(x=>x.rawValue));if(s)return s}catch(err){}
   if(!window.jsQR)await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=LEC+'jsqr.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
   const url=URL.createObjectURL(pic);
   try{
     const im=await new Promise((res,rej)=>{const x=new Image();x.onload=()=>res(x);x.onerror=rej;x.src=url}),W=im.naturalWidth,H=im.naturalHeight;
     const c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});
-    for(const lado of [800,1500]){const k=Math.min(1,lado/Math.max(W,H));c.width=Math.max(1,Math.round(W*k));c.height=Math.max(1,Math.round(H*k));g.drawImage(im,0,0,c.width,c.height);
-      const q=window.jsQR(g.getImageData(0,0,c.width,c.height).data,c.width,c.height);if(q&&q.data&&q.data.trim())return q.data.trim().slice(0,1000);if(k===1)break}
+    /* Se prueba entera y, si no sale, el centro ampliado */
+    for(const [parte,lado] of [[1,800],[1,1500],[1,450],[.6,900],[.6,500],[.35,800]]){const w=W*parte,h=H*parte,k=Math.min(2,lado/Math.max(w,h)),m=24;c.width=Math.max(1,Math.round(w*k))+2*m;c.height=Math.max(1,Math.round(h*k))+2*m;g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,(W-w)/2,(H-h)/2,w,h,m,m,c.width-2*m,c.height-2*m);
+      const q=window.jsQR(g.getImageData(0,0,c.width,c.height).data,c.width,c.height);if(q&&q.data&&q.data.trim())return junta([q.data])}
     return '';
   }finally{URL.revokeObjectURL(url)}
 }
@@ -850,7 +891,7 @@ function updActs(R){
   $('speak').hidden=!canSpeak;
   const top=R.reasons.filter(r=>!r.you&&(r.lvl==='r'||r.lvl==='a')&&!/[a-z0-9-]+\.[a-z]{2,}/i.test(r.t)).slice(0,2).map(r=>'• '+r.t).join('\n');
   const fakeLink=R.reasons.some(r=>r.lvl==='r'&&/enlace/.test(r.t));
-  const head=R.you?'⚠️ Me ha llegado un mensaje que no me da buena espina. Si te escribe alguien pidiendo algo parecido, llama antes a su número de siempre.':R.v==='r'?'⚠️ Me ha llegado un mensaje que es muy probablemente un TIMO.':R.v==='a'?'⚠️ Me ha llegado un mensaje sospechoso, ojo si te llega algo parecido.':'Me ha llegado este mensaje y lo he comprobado.';
+  const head=R.qr&&R.v!=='r'?'He comprobado un código QR. '+(R.say||''):R.you?'⚠️ Me ha llegado un mensaje que no me da buena espina. Si te escribe alguien pidiendo algo parecido, llama antes a su número de siempre.':R.v==='r'?'⚠️ Me ha llegado un mensaje que es muy probablemente un TIMO.':R.v==='a'?'⚠️ Me ha llegado un mensaje sospechoso, ojo si te llega algo parecido.':'Me ha llegado este mensaje y lo he comprobado.';
   const name=R.mentioned&&R.mentioned.length?' Se hace pasar por '+NAME[R.mentioned[0]]+'.':'';
   const txt=head+name+(fakeLink?' El enlace lleva a una web falsa.':'')+'\n'+(top?top+'\n':'')+'No pinches en enlaces de mensajes así. Si te llega uno raro, compruébalo aquí: '+SITE;
   $('wa').href='https://wa.me/?text='+encodeURIComponent(txt);
