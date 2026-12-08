@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T0Wi7fqh/4HaS5rYtZGakCzsR24onIOCRJ2H3fFUJr8=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sI9fZ2psoM6uMxvmaPOXv4VQk7TYsd+KU0+aWPKoHOE=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Es timo? Detector gratis de SMS, WhatsApp y correos falsos</title>
@@ -574,7 +574,7 @@ const COMBO=[
  {all:[/(?:lea|lee|diga|dime|d[ií]ganos|foto|mand[ae]|env[ií][ae])[^.\n]{0,25}(?:dorso|reverso|parte de atr[aá]s)|(?:dorso|reverso) de la tarjeta/i],lvl:'r',p:7,t:'Te pide los números de detrás de la tarjeta. Con ellos pueden pagar en tu nombre. Nadie de verdad los pide.'},
  {all:[/te (?:llegar[aá]|va a llegar|ha llegado|llega)[^.\n]{0,25}(?:n[uú]mero|c[oó]digo|SMS)/i,/me (?:lo|los) (?:dices|pasas|mandas|env[ií]as|lees)/i],lvl:'r',p:7,t:'Quiere que le digas un código que te va a llegar. Con él te roban el WhatsApp o la cuenta.'},
  {all:[/\bIBAN\b|n[uú]mero de cuenta/i,/(?:el otro|la otra|el anterior|la anterior|el de siempre)[^.\n]{0,30}(?:baja|bloquead|cancelad|cerrad|no (?:funciona|vale|va))/i],lvl:'r',p:7,t:'Te da una cuenta nueva porque la otra ya no vale. Antes de pagar, llama a esa persona o empresa al teléfono que ya tenías.'},
- {all:[/cr[eé]dito|pr[eé]stamo/i,/asnef|apertura|sin aval|sin n[oó]mina|concedid/i,/\d{2,}[^.\n]{0,15}(?:apertura|gastos|gesti[oó]n)|(?:abon|pag|ingres|adelant)\w*/i],lvl:'r',p:6,t:'Te ofrece un préstamo y te pide pagar antes. Un banco de verdad no cobra por adelantado.'},
+ {all:[/cr[eé]dito|pr[eé]stamo/i,/asnef|apertura|sin aval|sin n[oó]mina|concedid/i,/\d{2}[^.\n]{0,15}(?:apertura|gastos|gesti[oó]n)|(?:abon|pag|ingres|adelant)\w*/i],lvl:'r',p:6,t:'Te ofrece un préstamo y te pide pagar antes. Un banco de verdad no cobra por adelantado.'},
  {all:[/renovad[oa]|cobrad[oa]|cargad[oa]/i,/\d\s?(?:€|euros)/i,/ll[aá]m(?:anos|enos|e|a) /i],lvl:'r',p:6,t:'Te avisa de un cobro y quiere que llames para quitarlo. Al otro lado suele haber un timador. Mira tu banco.'},
  {all:[/inspecci[oó]n|revisi[oó]n/i,/\bgas\b|caldera|\bluz\b|agua/i,/efectivo|en mano/i],lvl:'r',p:6,t:'Una inspección que se paga en efectivo en la puerta. No abras y llama al teléfono de tu factura.'},
  {all:[/\bsoy yo\b|soy (?:tu|su) (?:niet|hij|sobrin|herman|prim)/i,/adelantar|prestar|dejarme|algo (?:en casa|ahorrado|guardado)/i],lvl:'a',p:5,t:'Dice ser de tu familia y te tantea por si tienes dinero. Cuelga y llama tú a su número de siempre.'},
