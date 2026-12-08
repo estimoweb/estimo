@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0XOLwPvSzqHAn1dq1FeCCoUa/8l2HN++VZ1c7sR0z+A=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZsrDkg6s3HW0yMsg5gPzxRPnc7oQMwwF2naykIZfzQ8=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Es timo? Detector gratis de SMS, WhatsApp y correos falsos</title>
@@ -199,7 +199,7 @@ textarea{font-size:18px;min-height:132px}
       <button class="main" id="go" type="button">Analizar</button>
       <p class="small" id="ocrSt" role="status"></p>
       <p class="seg">🔒 Se analiza en tu móvil. El mensaje no se envía a ningún sitio.</p>
-      <p class="seg dato"><a href="#como"><b>Detectó 147 de 160 timos</b> en las cuatro últimas pruebas</a>. También se equivoca. Si dudas, no pagues.</p>
+      <p class="seg dato"><a href="#como"><b>Detectó 147 de 160 timos</b> en las cuatro últimas pruebas</a> y dio 30 falsas alarmas en 160 mensajes normales. Si dudas, no pagues.</p>
       <noscript><p class="small" style="margin:12px 0 0"><b>El detector necesita JavaScript y tu navegador lo tiene desactivado. Actívalo para analizar mensajes. El resto de la web puedes leerlo igual.</b></p></noscript>
       <details class="como">
         <summary>¿Cómo se hace?</summary>
@@ -733,7 +733,11 @@ function qrTipo(q){
     return caro||n.replace('+','').length<7?['a',5,'Prepara un SMS al '+n+'. Los números cortos y los de tarificación especial pueden costar dinero o apuntarte a un servicio de pago. No lo envíes si no sabes qué es.',['Manda un SMS','Puede costarte dinero.']]:['a',3,'Prepara un SMS al '+n+'. No lo envíes si no sabes de quién es.',['Manda un SMS','Comprueba de quién es el número.']]}
   if(/^WIFI:/i.test(q)){const w=((q.match(/[:;]S:((?:\\.|[^;\\])*)/i)||[])[1]||'').replace(/\\(.)/g,'$1').slice(0,40);return ['n',0,'Conecta el móvil a la wifi '+(w||'sin nombre')+'. Es normal en un hotel, un bar o una casa. Úsala solo si te la ha dado el dueño del sitio.'+(/[:;]P:[^;]/i.test(q)?'':' No tiene contraseña, así que no entres ahí en el banco.'),['Es una wifi','Conéctate solo si sabes de quién es.']]}
   if(/^otpauth(?:-migration)?:/i.test(q))return ['a',3,'Es la clave de la verificación en dos pasos de una cuenta. Solo debes escanearla tú, con tu app de códigos. No se la pases a nadie.',['Es una clave privada','No la compartas.']];
-  if(/^(?:BEGIN:VCARD|MECARD:)/i.test(q))return ['n',0,'Es una tarjeta de contacto. Guarda un teléfono o un correo en la agenda. Comprueba que los datos son de quien dice ser.',['Es un contacto','No abre ninguna web.']];
+  if(/^(?:BEGIN:VCARD|MECARD:)/i.test(q)){const mc=/^MECARD:/i.test(q),campo=k=>[...q.matchAll(new RegExp((mc?'[:;]':'(?:^|\\n)(?:item\\d+\\.)?')+'(?:'+k+')(?:;[^:\\n]*)?:('+(mc?'[^;]*':'[^\\r\\n]*')+')','gi'))].map(x=>x[1].replace(/^tel:/i,'').replace(/[;\\]+/g,' ').trim()).filter(Boolean);
+    const quien=campo('FN|N|ORG').join(' '),nom=(campo('FN')[0]||campo('N')[0]||campo('ORG')[0]||'').slice(0,50),tels=campo('TEL').map(x=>x.replace(/[^+\d]/g,'')).filter(Boolean),web=campo('URL').length||/https?:|www\./i.test(q);
+    const caro=tels.find(x=>PREM.test(x));if(caro)return ['r',6,'Es un contacto con el número '+caro+', de tarificación especial. Llamar puede salir caro.',['Llamada cara','No lo guardes ni llames.']];
+    if(tels.length&&(/\b(?:banco|bank|soporte|support|polic[ií]a|police|guardia civil|hacienda|agencia tributaria|seguridad social|fraude|fraud|seguridad|security|atenci[oó]n al cliente|customer (?:service|support))\b/i.test(quien)||MENTION.some(([re])=>re.test(quien))))return ['a',4,'Guarda el teléfono '+tels[0]+' en tu agenda con el nombre '+nom+'. Si es falso, cuando te llamen verás ese nombre en la pantalla y te lo creerás. No lo guardes sin comprobar el número en la web oficial.',['Guarda un contacto','Comprueba el número antes de guardarlo.']];
+    return ['n',0,'Es una tarjeta de contacto'+(nom?' de '+nom:'')+(tels.length?', con el teléfono '+tels[0]:'')+'. Comprueba que los datos son de quien dice ser.',['Es un contacto',web?'Lleva una web dentro. Mira abajo cuál es.':'No abre ninguna web.']]}
   if(/^(?:mailto|MATMSG):/i.test(q))return ['n',0,'Prepara un correo. No lo envíes si no sabes de quién es la dirección.',['Prepara un correo','Comprueba a quién va.']];
   if(/^\d{6,20}$/.test(q))return ['n',0,'Es solo un número, como el código de un producto. No abre ninguna web.',['Es solo un número','No abre ninguna web.']];
   return new RegExp(URLRE.source,'i').test(q)?null:['n',0,'El código solo lleva texto. No abre ninguna web.',['Es solo texto','Léelo antes de hacerle caso.']];
@@ -792,7 +796,7 @@ function analyze(raw,foto){let claveArch=false;
     if(!u.mail&&!u.at&&MEDIA.includes(u.reg)){add('n',0,'El enlace lleva a un vídeo, un audio o un artículo en '+u.reg+', una web conocida. Ver algo ahí no suele ser peligroso. Si te piden dinero, datos o instalar algo, no lo hagas.');mk.c='';if(qweb)qh=[0,0,0,['Es una web conocida','No vemos nada raro en el código.']];continue}
     if(adu&&foto&&arroba(u)){malLeido=true;mk.ok=1;continue}
     const fake=lookalike(u.host,u.reg);
-    if(fake.length){add('r',6,u.mail?'El remitente imita a '+NAME[fake[0]]+', pero el correo viene de '+u.reg+', que no es suyo.':'El enlace imita a '+NAME[fake[0]]+', pero la web de verdad es '+u.reg+', que no es suya.');mk.c='r';strong=true;continue}
+    if(fake.length){add('r',6,u.mail?'El remitente imita a '+NAME[fake[0]]+', pero el correo viene de '+u.reg+', que no es suyo.':'El enlace imita a '+NAME[fake[0]]+', pero en realidad lleva a '+u.reg+', que no es suya.');mk.c='r';strong=true;continue}
     if(off&&!u.mail){let q='';try{q=decodeURIComponent(u.raw.replace(/^https?:\/\/[^\/?#]*/i,''))}catch(err){q=u.raw.slice(8)}const n=q.match(/(?:https?:)?\/\/([a-z0-9.-]+\.[a-z]{2,})/i);
       if(n&&!OFF[off].includes(reg(n[1].toLowerCase()))){add('r',5,'El enlace empieza en '+u.reg+', pero lleva dentro otra web, '+n[1].toLowerCase()+'. Es un truco para que parezca oficial y acabes en otro sitio.');mk.c='r';strong=true;continue}}
     if(off){if(u.mail)add('n',0,'El correo dice venir de '+u.reg+', el dominio de '+NAME[off]+'. Ojo, el remitente se puede falsificar. Compruébalo tú en su web o su app.');else add('g',0,'El enlace es del dominio oficial de '+NAME[off]+' ('+u.reg+'). Buena señal, pero no basta. Compruébalo tú en su web, sin pinchar.');mk.c='';
