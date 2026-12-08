@@ -1,10 +1,12 @@
 // Guarda la web para que funcione sin conexión. Primero intenta la red; si no hay, usa la copia.
 // Importante: lo que va detrás de ? en la dirección puede ser un mensaje compartido desde el móvil.
 // Nunca se manda al servidor ni se guarda en la copia.
-const CACHE = 'esuntimo-v5';
+const CACHE = 'esuntimo-v6';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+// Esto también se guarda para usarlo sin conexión. Si algo no se puede descargar, la web se instala igual.
+const EXTRA = ['./en/', './listas/dominios.json', './listas/ia.json', './listas/timos-nuevos.txt', './lector/jsqr.js'];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES).then(() => Promise.all(EXTRA.map(f => c.add(f).catch(() => {}))))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
@@ -34,6 +36,6 @@ self.addEventListener('fetch', e => {
         e.waitUntil(caches.open(CACHE).then(c => c.put(clean, copy)));
       }
       return res;
-    }).catch(() => caches.match(clean, {ignoreSearch: true}).then(r => r || caches.match('./')))
+    }).catch(() => caches.match(clean, {ignoreSearch: true}).then(r => r || (pagina ? caches.match('./') : Response.error())))
   );
 });
