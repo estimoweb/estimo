@@ -16,6 +16,15 @@ const CASOS = [
   ['g', 'QR: WIFI:T:nopass;S:Bar;;', true],
   ['g', 'QR: BEGIN:VCARD\nVERSION:3.0\nFN:Ana Perez\nTEL:+34600111222\nEMAIL:ana@empresa.com\nEND:VCARD', true],
   ['g', 'QR: 8412345678905', true],
+  ['g', 'QR: BEGIN:VCARD\nVERSION:3.0\nFN:Ana Perez\nURL:https://vimeo.com/123456789\nEND:VCARD', true],
+  ['g', 'QR: MECARD:N:Perez,Ana;TEL:600111222;;', true],
+  ['a', 'QR: BEGIN:VCARD\nVERSION:3.0\nFN:Soporte Banco\nTEL:+34600123456\nEND:VCARD', true],
+  ['a', 'QR: BEGIN:VCARD\nVERSION:3.0\nFN:Banco Santander\nTEL;TYPE=CELL:+34600123456\nEND:VCARD', true],
+  ['a', 'QR: MECARD:N:Banco Santander;TEL:600123456;;', true],
+  ['a', 'QR: BEGIN:VCARD\nVERSION:3.0\nFN:Ana Perez\nURL:https://fontaneriaperez.es\nEND:VCARD', false],
+  ['r', 'QR: BEGIN:VCARD\nVERSION:3.0\nFN:Ana Perez\nTEL:+34807123456\nEND:VCARD', true],
+  ['r', 'QR: BEGIN:VCARD\nVERSION:3.0\nFN:Banco Santander\nURL:https://santander-acceso.top/login\nEND:VCARD', false],
+  ['r', 'QR: MECARD:N:Soporte;TEL:600123456;URL:https://santander-acceso.top/login;;', false],
   ['g', 'QR: tel:+34922123456', true],
   ['a', 'QR: https://restaurantelaparada.com/carta', true],
   ['a', 'QR: https://qrco.de/bdAbCd', true],
@@ -34,6 +43,7 @@ const CASOS = [
   ['r', 'QR: https://descargas-app.com/banco.apk', false],
   ['r', 'QR: https://vimeo.com@pago-seguro.top/x', false],
   ['r', 'QR: https://' + listas.d[0] + '/', false],
+  ['r', 'QR: BEGIN:VCARD\nVERSION:3.0\nFN:Ana Perez\nURL:https://' + listas.d[0] + '/\nEND:VCARD', false],
   ['r', 'Vimeo\nCorreos. Pague la aduana de su paquete\n\nQR: https://entrega-paquete.top/x', false],
 ];
 let mal = 0;
