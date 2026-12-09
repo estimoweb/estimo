@@ -90,6 +90,6 @@ Esta herramienta busca señales típicas de estafa, pero no puede garantizar que
 
 ## Uso del código
 
-El código es público para que cualquiera pueda revisarlo y comprobar que la web hace lo que dice. No es de uso libre. © 2026 esuntimo.es, todos los derechos reservados. Si quieres usarlo, escribe a contacto@esuntimo.es.
+El código es público para que cualquiera pueda revisarlo y comprobar que la web hace lo que dice. No es de uso libre. © 2026 esuntimo.es, todos los derechos reservados. Si quieres usarlo, abre un aviso en GitHub.
 
 El lector de la carpeta `lector/` es de otros autores y tiene su propia licencia, Apache 2.0. Las webs de phishing de `listas/` vienen de los proyectos citados arriba y siguen sus condiciones.
