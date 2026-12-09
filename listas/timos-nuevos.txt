@@ -20,3 +20,11 @@
 
 # ---- Frases ----
 
+# 9 dic 2026 · Timo de las reservas de Booking por WhatsApp (caso real)
+# Llega por WhatsApp desde un número de Pakistán (+92) con cuenta de empresa y nombre que no es de ningún hotel.
+# Trae el nombre del cliente, el hotel, las fechas y una referencia que COINCIDEN con una reserva real
+# (datos robados de la cuenta del hotel en Booking). Pide "validar" la reserva en un enlace falso
+# y dice que no se cobrará nada, para que metas la tarjeta o apruebes un pago con el código del banco.
+dominio: begusteinns.com
+frase: valide su reserva mediante el siguiente enlace | Te pide validar tu reserva en un enlace de fuera de Booking o Airbnb. Así empieza el timo de las reservas: los timadores tienen tus datos reales (hotel, fechas y referencia) porque los han robado. Abre tú la app oficial y mira si hay algo pendiente.
+frase: cualquier autorización temporal se libera | Dice que no se cobrará nada y que la autorización se libera enseguida. Es la frase con la que te convencen de meter la tarjeta o aprobar un pago en tu banco. Ningún hotel verifica una reserva así.
