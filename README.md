@@ -16,10 +16,11 @@ Todo se analiza en el navegador de quien la usa. No hay servidor, ni cookies, ni
 
 ## Cuánto acierta
 
-Medido el 6 y el 7 de diciembre de 2026 con mensajes que no se habían usado para prepararlo.
+Medido entre el 6 y el 9 de diciembre de 2026 con mensajes que no se habían usado para prepararlo. Un timo cuenta como detectado si sale en rojo o como sospechoso.
 
 | Prueba | Timos marcados | Falsas alarmas |
 |---|---|---|
+| 534 mensajes escritos por Grok, Perplexity y otras IA, con llamadas, correos, SMS y WhatsApp, la última prueba (9 de diciembre) | 303 de 328, 247 en rojo | 39 de 206, 15 en rojo |
 | 80 mensajes sin enlace en los que casi todos los timos piden datos, códigos o fotos, la última prueba (7 de diciembre) | 33 de 40 | 8 de 40 |
 | Otros 80 mensajes sin enlace de otra IA, con timos que hablan como una persona normal (7 de diciembre) | 37 de 40 | 9 de 40 |
 | 80 mensajes sin enlace de otra IA, con timos que hablan como una persona normal, ya con la IA (7 de diciembre) | 38 de 40 | 8 de 40 |
@@ -32,6 +33,8 @@ Medido el 6 y el 7 de diciembre de 2026 con mensajes que no se habían usado par
 | 30 mensajes normales difíciles, después de ampliar las reglas | no se midió | 4 de 30 |
 
 En los mensajes de conversación normal quedan 10 timos sin detectar, y se ven al ejecutar las pruebas. Para esos casos la web hace cuatro preguntas a quien recibió el mensaje. En las demás pruebas se corrigió lo que falló, salvo algunas falsas alarmas de familiares que piden dinero, que siguen saliendo como sospechosas a propósito, así que esas tandas ya no sirven para medir, solo para comprobar que nada empeora. En los timos reales se sustituyó el enlace original por una web inventada, y sus textos no se incluyen aquí. Los timos sin enlace son los que más se escapan.
+
+**La prueba del 9 de diciembre.** Se pidieron mensajes a varias IA y se juntaron 542. Se apartaron 8 que no servían para medir, como los que estaban mal etiquetados o los que podían ser timo o no. Una parte de los lotes repetía los mismos moldes con otro importe, y se dejó tal cual. Contando solo los tres lotes más variados, detectó 128 de 129 timos, y de 50 mensajes normales 2 salieron en rojo y 4 como sospechosos. Después se corrigió lo que falló: los falsos técnicos que quieren entrar en casa o en el router, las inversiones con ganancias garantizadas, los embargos de Hacienda y las amenazas de la DGT, y las falsas alarmas en rojo de familiares que piden poco dinero, de avisos reales del banco y de mensajes que te dan un código. Con esos cambios, en la misma prueba se escapan 3 timos y ningún mensaje normal sale en rojo, aunque 35 salen como sospechosos. Como se corrigió con esos mismos mensajes, esa tanda ya no sirve para medir. Está en `casos.json` como `examen-ia-2026-12-09` y la IA no aprende de ella.
 
 ## La IA
 
