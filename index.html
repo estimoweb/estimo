@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lezhWDmZY4QhDfNaR6z2KjATrvHnq4GuGzqcsrhArLE=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>¿Es timo? Detector gratis de SMS, WhatsApp y correos falsos</title>
-<meta name="description" content="Pega el SMS, WhatsApp o correo sospechoso y te decimos si tiene pinta de timo y cómo comprobarlo sin pinchar en nada. Gratis y sin enviar tus datos a ningún sitio.">
+<title>¿Es timo? Detector gratis de SMS, WhatsApp, correos y archivos falsos</title>
+<meta name="description" content="Pega el SMS, WhatsApp o correo sospechoso, o revisa un archivo sin abrirlo, y te decimos si tiene pinta de timo y cómo comprobarlo sin pinchar en nada. Gratis y sin enviar tus datos a ningún sitio.">
 <link rel="canonical" href="https://esuntimo.es/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="¿Es timo?">
-<meta property="og:title" content="¿Es timo? Comprueba si un SMS, WhatsApp o correo es un timo">
-<meta property="og:description" content="Pega el mensaje sospechoso y te marcamos lo raro y cómo comprobarlo sin pinchar nada. Gratis, sin registro y sin enviar tus datos a ningún sitio.">
+<meta property="og:title" content="¿Es timo? Comprueba si un SMS, WhatsApp, correo o archivo es un timo">
+<meta property="og:description" content="Pega el mensaje o revisa el archivo sospechoso y te marcamos lo raro y cómo comprobarlo sin pinchar nada. Gratis, sin registro y sin enviar tus datos a ningún sitio.">
 <meta property="og:url" content="https://esuntimo.es/">
 <meta property="og:image" content="https://esuntimo.es/og.png">
 <meta property="og:image:width" content="1200">
@@ -444,6 +444,60 @@ footer{font-size:14px;color:var(--soft)}
 .como .rule ul{margin:8px 0 0;padding-left:20px;color:var(--soft)}
 .como .rule li{margin-bottom:4px}
 </style>
+<section class="band" style="padding-top:0" id="entendidos">
+  <div class="wrap">
+    <details class="ent">
+      <summary><span class="ent-k">Nivel avanzado</span><b>Para entendidos</b><span class="ent-s">Comandos y herramientas de análisis que usan los profesionales de la ciberseguridad</span></summary>
+      <div class="ent-in">
+      <p class="ent-lead">Herramientas gratuitas y públicas, sin relación con esta web. Para el uso normal no te hacen falta. Con el detector y el 017 basta.</p>
+      <h3 class="ent-h">Comandos en tu ordenador</h3>
+      <div class="ent-g">
+        <article><p class="tag">Windows · PowerShell</p><h4>Huella SHA-256 de un archivo</h4><p>Identifica el archivo sin abrirlo. Es la que se busca en las bases de datos de virus.</p><div class="cmd"><code>Get-FileHash "$env:USERPROFILE\Downloads\archivo.pdf" -Algorithm SHA256</code><button type="button" data-mail="Get-FileHash &quot;$env:USERPROFILE\Downloads\archivo.pdf&quot; -Algorithm SHA256" data-ok="Copiado">Copiar</button></div></article>
+        <article><p class="tag">Windows · PowerShell</p><h4>De dónde se descargó</h4><p>Windows guarda la web de origen de cada descarga. Sirve para saber si una factura vino de verdad de tu proveedor.</p><div class="cmd"><code>Get-Content "$env:USERPROFILE\Downloads\archivo.pdf" -Stream Zone.Identifier</code><button type="button" data-mail="Get-Content &quot;$env:USERPROFILE\Downloads\archivo.pdf&quot; -Stream Zone.Identifier" data-ok="Copiado">Copiar</button></div></article>
+        <article><p class="tag">Mac · Linux · Terminal</p><h4>Huella SHA-256 de un archivo</h4><p>Lo mismo que en Windows. Si coincide con la que te da esta web, es el mismo archivo.</p><div class="cmd"><code>shasum -a 256 ~/Downloads/archivo.pdf</code><button type="button" data-mail="shasum -a 256 ~/Downloads/archivo.pdf" data-ok="Copiado">Copiar</button></div></article>
+      </div>
+      <h3 class="ent-h">Servicios de análisis</h3>
+      <div class="ent-g">
+        <article><p class="tag">Archivos · Enlaces · Dominios</p><h4>VirusTotal</h4><p>Contrasta una huella, un enlace o un dominio con más de 70 motores antivirus a la vez.</p><p class="sale v"><i>Qué sale de tu equipo</i>Solo la huella si buscas por ella. Si subes el archivo, lo pueden ver otros investigadores. No subas nóminas ni contratos.</p><a href="https://www.virustotal.com/" target="_blank" rel="noopener noreferrer">virustotal.com ↗</a></article>
+        <article><p class="tag">Enlaces</p><h4>urlscan.io</h4><p>Abre el enlace en sus servidores y te enseña la web, sus redirecciones y lo que carga, sin que lo visites tú.</p><p class="sale a"><i>Qué sale de tu equipo</i>El enlace. Marca el escaneo como privado, porque los enlaces a veces llevan tu nombre o tu correo.</p><a href="https://urlscan.io/" target="_blank" rel="noopener noreferrer">urlscan.io ↗</a></article>
+        <article><p class="tag">Archivos · Sandbox</p><h4>Hybrid Analysis</h4><p>Ejecuta el archivo en una máquina aislada y detalla lo que hace, qué crea y con qué servidores conecta.</p><p class="sale r"><i>Qué sale de tu equipo</i>El archivo entero, y el informe es público. Busca antes por la huella.</p><a href="https://www.hybrid-analysis.com/" target="_blank" rel="noopener noreferrer">hybrid-analysis.com ↗</a></article>
+      </div>
+      <h3 class="ent-h">Correos y ayuda oficial</h3>
+      <div class="ent-g">
+        <article><p class="tag">Correo</p><h4>Cabeceras de un correo</h4><p>Muestran el servidor de origen real. Revisa SPF, DKIM y DMARC. Un fail en un correo que dice ser de tu banco delata la suplantación.</p><ul><li><b>Gmail</b> · Tres puntos, Mostrar original</li><li><b>Outlook</b> · Ver, Ver origen del mensaje</li><li><b>Proton</b> · Tres puntos, Ver cabeceras</li></ul></article>
+        <article class="incibe"><p class="tag">Oficial · Gratuito y confidencial</p><h4>INCIBE · Línea 017</h4><p>Línea de ayuda en ciberseguridad del Gobierno de España. De 8:00 a 23:00 todos los días del año.</p><ul><li><b>Teléfono</b> · <a href="tel:017">017</a></li><li><b>WhatsApp</b> · 900 116 117</li><li><b>Telegram</b> · @INCIBE017</li></ul><a href="https://www.incibe.es/linea-de-ayuda-en-ciberseguridad" target="_blank" rel="noopener noreferrer">incibe.es ↗</a></article>
+      </div>
+      </div>
+    </details>
+  </div>
+</section>
+<style>
+.ent{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.ent summary{display:grid;gap:4px;padding:22px 24px;cursor:pointer;list-style:none;background:#0d0f11;color:#eef1f3}
+.ent summary::-webkit-details-marker{display:none}
+.ent-k{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:#ff6b5e}
+.ent summary b{font:800 clamp(22px,3vw,30px)/1.15 "Inter Tight",Inter,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ent summary b::after{content:"+";font-weight:400;font-size:30px;color:#ff6b5e}.ent[open] summary b::after{content:"−"}
+.ent-s{color:#a9b3bc}
+.ent-in{padding:20px 24px 26px}
+.ent-lead{margin:0 0 6px;color:var(--soft);max-width:75ch}
+.ent-h{margin:22px 0 10px;font:700 13px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.ent-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.ent-g article{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.ent-g .tag{margin:0;font:600 12px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--soft);letter-spacing:.04em}
+.ent-g h4{margin:0;font-size:19px}.ent-g p{margin:0}
+.ent-g ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.ent-g a{font-weight:700;color:var(--red);margin-top:auto}
+.cmd{display:flex;align-items:stretch;border-radius:8px;overflow:hidden;background:#0d0f11;margin-top:auto}
+.cmd code{flex:1;padding:10px 12px;color:#9fe39a;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.cmd code::before{content:"$ ";color:#6b7680}
+.cmd button{border:0;border-left:1px solid #2c3238;background:#1b1f23;color:#eef1f3;font:600 13px/1 Inter,system-ui,sans-serif;padding:0 12px;cursor:pointer}
+.sale{font-size:15px;line-height:1.4;padding:8px 10px;border-radius:8px;border-left:4px solid #2e7d32;background:var(--panel)}
+.sale i{display:block;font-style:normal;font:700 11px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.sale.a{border-left-color:#a35a00}.sale.r{border-left-color:#c81b11}
+.incibe{border-color:var(--red)!important}
+</style>
+
 <section class="band" style="padding-top:0" id="como">
   <div class="wrap como">
     <h2>Cómo funciona y tu privacidad</h2>
