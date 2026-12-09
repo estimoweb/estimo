@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-V5+DKg0j7QtchluV5j2TGqTW+KM+y8xHs9f90uKBVAU=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hKYBTIXnUqUH6LlRVfU2uyWWQpwy/HfdSJ1LgL5fnmk=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://esuntimo.goatcounter.com; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Es timo? Detector gratis de SMS, WhatsApp, correos y archivos falsos</title>
@@ -516,7 +516,8 @@ footer{font-size:14px;color:var(--soft)}
     <div class="rule"><h3>Tu privacidad</h3>
       <ul>
         <li>El mensaje, las capturas y los archivos se analizan dentro de tu móvil u ordenador. No se envían a ningún sitio. Si tocas Buscar la huella en VirusTotal, se abre su web con la huella del archivo, nunca con el archivo.</li>
-        <li>No hay cookies, ni registro, ni estadísticas de visitas, ni publicidad.</li>
+        <li>No hay cookies, ni registro, ni publicidad.</li>
+        <li>Contamos las visitas con GoatCounter, sin cookies y sin guardar tu IP ni nada que te identifique. Solo vemos cuántas visitas hay, qué página, el país, el tipo de dispositivo y de qué web vienes. Tu mensaje nunca se envía.</li>
         <li>Tu navegador guarda una copia de la web, del lector, de la IA y de las listas para que funcione sin conexión. Tus mensajes y capturas no se guardan. Puedes borrar esa copia en los ajustes del navegador.</li>
         <li>Para leer capturas, la primera vez se descarga un lector de texto desde esta misma web. Tu imagen no sale de tu móvil.</li>
         <li>La web está alojada en GitHub Pages. Como cualquier servidor, registra datos técnicos de las visitas por seguridad. Nosotros no los vemos ni los guardamos.</li>
@@ -1497,6 +1498,13 @@ $('arcC').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!
   else if(a==='copiar'){const c=$('arcC').querySelector('code');if(!c)return;try{navigator.clipboard.writeText(c.textContent).then(()=>{b.textContent='Huella copiada';setTimeout(()=>b.textContent='Copiar la huella',2000)},()=>{})}catch(err){}}});
 if('serviceWorker' in navigator&&/^https:/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(err){}}
 }
+
+(function(){try{
+if(!navigator.onLine||!/(^|\.)esuntimo\.es$/.test(location.hostname))return;
+var r='';try{if(document.referrer){var u=new URL(document.referrer);if(u.hostname!==location.hostname)r=u.origin}}catch(e){}
+var i=new Image();i.referrerPolicy='no-referrer';
+i.src='https://esuntimo.goatcounter.com/count?p='+encodeURIComponent(location.pathname)+'&t='+encodeURIComponent(document.title)+'&r='+encodeURIComponent(r)+'&s='+encodeURIComponent(screen.width+','+screen.height+','+(window.devicePixelRatio||1))+'&rnd='+Math.random().toString(36).slice(2);
+}catch(e){}})();
 </script>
 </body>
 </html>
