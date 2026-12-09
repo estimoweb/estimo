@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6LLvHUO7PoekWvUDrJiCOSF8N7a6UG+1khHvrt6MAbo=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lezhWDmZY4QhDfNaR6z2KjATrvHnq4GuGzqcsrhArLE=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Es timo? Detector gratis de SMS, WhatsApp y correos falsos</title>
@@ -530,6 +530,22 @@ async function arcLee(b,e){
  if(e.m===0)return new TextDecoder().decode(d);
  if(e.m!==8||typeof DecompressionStream==='undefined')return '';
  try{const s=new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return await new Response(s).text()}catch(err){return ''}}
+/* Abre las partes comprimidas de un PDF, donde suele esconderse el código */
+async function arcPdfAbre(b,s){
+ if(typeof DecompressionStream==='undefined')return '';
+ const re=/\/FlateDecode[\s\S]{0,400}?stream(\r\n|\n|\r)/g;let m,out='',k=0,tot=0;
+ while((m=re.exec(s))&&k<400&&tot<3e7){
+  const ini=m.index+m[0].length,fin=s.indexOf('endstream',ini);if(fin<0)break;
+  const dic=s.slice(Math.max(0,s.lastIndexOf('<<',m.index)),m.index);
+  if(/\/(?:Image|XObject)\b|\/Subtype\s*\/Image|\/Length1\b/.test(dic)&&!/\/ObjStm|\/JavaScript|\/JS\b/.test(dic)){re.lastIndex=fin;continue}
+  if(fin-ini>4e6){re.lastIndex=fin;continue}
+  k++;re.lastIndex=fin;
+  try{const st=new Blob([b.subarray(ini,fin)]).stream().pipeThrough(new DecompressionStream('deflate'));
+   const r=st.getReader();let n=0;const parts=[];
+   for(;;){let x;try{x=await r.read()}catch(err){break}if(x.done)break;parts.push(x.value);n+=x.value.length;if(n>8e6){try{r.cancel()}catch(err){}break}}
+   for(const p of parts)out+=arcLat(p);tot+=n}catch(err){}
+ }
+ return out}
 /* Qué es de verdad, mirando los primeros bytes y no el nombre */
 function arcTipo(b,ents){
  const h=arcLat(b,512);
@@ -565,6 +581,8 @@ function arcTipo(b,ents){
  if(arcU8(b,0,'\u0089PNG'))return {k:'img',n:'una imagen PNG'};
  if(arcU8(b,0,'GIF8'))return {k:'img',n:'una imagen GIF'};
  if(arcU8(b,0,'RIFF')&&arcU8(b,8,'WEBP'))return {k:'img',n:'una imagen WebP'};
+ if(arcU8(b,0,'II*\u0000')||arcU8(b,0,'MM\u0000*'))return {k:'img',n:'una imagen TIFF'};
+ if(arcU32(b,0)===0x9ac6cdd7||arcU32(b,0)===1&&arcU8(b,40,' EMF'))return {k:'img',n:'una imagen WMF o EMF'};
  if(arcU8(b,0,'BM')&&b.length>26&&arcU32(b,2)===b.length)return {k:'img',n:'una imagen BMP'};
  if(arcU8(b,4,'ftyp')){const t=arcLat(b.subarray(8,12));if(/hei|mif1|avif/.test(t))return {k:'img',n:'una foto del móvil'};return {k:'media',n:'un vídeo o un audio'}}
  if(arcU8(b,0,'ID3')||b[0]===0xff&&(b[1]&0xe0)===0xe0||arcU8(b,0,'OggS')||arcU8(b,0,'RIFF')&&arcU8(b,8,'WAVE')||arcU8(b,0,'fLaC'))return {k:'media',n:'un audio'};
@@ -577,7 +595,7 @@ function arcTipo(b,ents){
  if(n&&bin/n<0.02)return {k:'txt',n:'un archivo de texto'};
  return {k:'?',n:'un tipo de archivo que no reconocemos'};
 }
-const ARCOK={pdf:['pdf'],docx:['docx','docm','dotx','dotm','doc'],xlsx:['xlsx','xlsm','xltx','xltm','xlam','xls'],pptx:['pptx','pptm','ppsx','ppsm','potx','ppt'],odf:['odt','ods','odp','odg'],ole:['doc','xls','ppt','msg','msi','pub','vsd','dot','xlt','pps'],img:['jpg','jpeg','png','gif','webp','heic','heif','avif','bmp','jfif'],media:['mp3','mp4','m4a','m4v','mov','3gp','aac','ogg','opus','wav','webm','mkv','flac'],rtf:['rtf','doc'],txt:['txt','csv','log','json','xml','md'],html:['html','htm','shtml','xhtml','mht'],svg:['svg'],zip:['zip','epub','zipx'],comp:['rar','7z','gz','tgz','cab'],apk:['apk','xapk','apks','apkm'],exe:['exe','dll','scr','com','jar','msix','appx','bin'],lnk:['lnk'],disco:['iso','img','vhd','vhdx','dmg']};
+const ARCOK={pdf:['pdf'],docx:['docx','docm','dotx','dotm','doc'],xlsx:['xlsx','xlsm','xltx','xltm','xlam','xls'],pptx:['pptx','pptm','ppsx','ppsm','potx','ppt'],odf:['odt','ods','odp','odg'],ole:['doc','xls','ppt','msg','msi','pub','vsd','dot','xlt','pps'],img:['jpg','jpeg','png','gif','webp','heic','heif','avif','bmp','jfif','tif','tiff','wmf','emf'],media:['mp3','mp4','m4a','m4v','mov','3gp','aac','ogg','opus','wav','webm','mkv','flac'],rtf:['rtf','doc'],txt:['txt','csv','log','json','xml','md'],html:['html','htm','shtml','xhtml','mht'],svg:['svg'],zip:['zip','epub','zipx'],comp:['rar','7z','gz','tgz','cab'],apk:['apk','xapk','apks','apkm'],exe:['exe','dll','scr','com','jar','msix','appx','bin'],lnk:['lnk'],disco:['iso','img','vhd','vhdx','dmg']};
 /* Analiza el archivo y devuelve el veredicto con sus motivos */
 async function arcMira(nombre,b){
  let pdfU=[],pdfH=[];const R=[],add=(lvl,t)=>{if(!R.some(r=>r.t===t))R.push({lvl,t})};
@@ -605,14 +623,14 @@ async function arcMira(nombre,b){
    if(T.k==='txt')add('r','Es un archivo .'+ext+', un programa escrito en texto. Si lo abres en un ordenador, se ejecuta.');
    else add('r','La extensión .'+ext+' es de programa. Si lo abres, se ejecuta.');
   }else if(ARC.disco.includes(ext))add('a','La extensión .'+ext+' es de imagen de disco. Se usa para colar programas.');
-  else if(ext&&ARC.doc.includes(ext)&&!ok&&T.k!=='?'&&!(T.k==='txt'&&['csv','txt'].includes(ext))&&!(T.k==='zip'&&['docx','xlsx','pptx','odt','ods','odp'].includes(ext))){
+  else if(ext&&ARC.doc.includes(ext)&&!ok&&T.k!=='?'&&!(T.k==='txt'&&['csv','txt'].includes(ext))&&!(T.k==='zip'&&['docx','xlsx','pptx','odt','ods','odp'].includes(ext))&&!(T.k==='ole'&&/^(docx|docm|xlsx|xlsm|xlsb|pptx|pptm|ppsx)$/.test(ext)&&arcBusca16(b,'EncryptedPackage'))){
    add('a','El nombre dice .'+ext+' pero por dentro es '+T.n+'. Lo normal es que coincidan.');
   }
  }
- if(ARC.macro.includes(ext))add('a','La extensión .'+ext+' es de un documento de Office con macros, pequeños programas que se ejecutan dentro.');
+ if(ARC.macro.includes(ext)){if(['docx','xlsx','pptx'].includes(T.k)&&!ents.some(e=>/(^|\/)vbaProject\.bin$|(^|\/)macrosheets\//i.test(e.n)))add('n','La extensión .'+ext+' es de documentos con macros, pero este no lleva ninguna.');else add('a','La extensión .'+ext+' es de un documento de Office con macros, pequeños programas que se ejecutan dentro.')}
  /* PDF */
  if(T.k==='pdf'){
-  const s=arcLat(b,4e7).replace(/#([0-9a-f]{2})/gi,(m,x)=>String.fromCharCode(parseInt(x,16)));
+  const s0=arcLat(b,4e7);const s=(s0+'\n'+await arcPdfAbre(b,s0)).replace(/#([0-9a-f]{2})/gi,(m,x)=>String.fromCharCode(parseInt(x,16)));
   const js=/\/(?:JavaScript|JS)\b/.test(s),auto=/\/OpenAction\b|\/AA\b/.test(s);
   if(/\/Launch\b/.test(s))add('r','Al abrirlo puede intentar ejecutar un programa del ordenador. Un PDF normal nunca necesita esto.');
   if(js&&auto)add('r','Lleva código que se pone en marcha solo al abrirlo. Es muy raro en un documento normal.');
@@ -636,6 +654,11 @@ async function arcMira(nombre,b){
  /* Office y ZIP */
  if(ents.length){
   if(ents.some(e=>/(^|\/)vbaProject\.bin$/i.test(e.n))||T.k==='odf'&&ents.some(e=>/^Basic\/.+\.xml$/i.test(e.n)&&!/script-lc\.xml|script-lb\.xml|dialog-l[cb]\.xml/i.test(e.n)))add('r','Lleva macros, pequeños programas que se ejecutan dentro del documento. Si al abrirlo te pide habilitar el contenido o las macros, no lo hagas.');
+  if(ents.some(e=>/(^|\/)macrosheets\//i.test(e.n)))add('r','Lleva macros antiguas de Excel 4, escondidas en una hoja especial. Los timadores las usan porque se ven menos que las normales. Si te pide habilitar el contenido, no lo hagas.');
+  if(T.k==='docx'){const d=ents.find(e=>/^word\/document\.xml$/i.test(e.n));if(d){const x=await arcLee(b,d);
+   const ins=[...x.matchAll(/<w:instrText[^>]*>([^<]*)<\/w:instrText>/g)].map(m=>m[1]).join('')+' '+[...x.matchAll(/w:instr="([^"]*)"/g)].map(m=>m[1]).join(' ');
+   if(/\bDDE(?:AUTO)?\b/i.test(ins))add('r','Lleva un campo DDE, que al abrir el documento puede ejecutar órdenes en el ordenador. Es un truco conocido de ataque.')}}
+  if(T.k==='xlsx'&&ents.some(e=>/^xl\/externalLinks\//i.test(e.n))){for(const e of ents.filter(e=>/^xl\/externalLinks\/[^/]+\.xml$/i.test(e.n)).slice(0,10)){if(/<ddeLink\b/i.test(await arcLee(b,e))){add('r','Lleva un enlace DDE, que al abrir la hoja puede ejecutar órdenes en el ordenador.');break}}}
   if(ents.some(e=>/(^|\/)embeddings\/.*(?:oleObject|\.bin$)|(^|\/)activeX\//i.test(e.n)))add('a','Lleva objetos incrustados dentro del documento, algo que se usa para colar programas.');
   if(['docx','xlsx','pptx'].includes(T.k)){
    for(const e of ents.filter(e=>/\.rels$/i.test(e.n)).slice(0,40)){const x=await arcLee(b,e);
@@ -656,10 +679,14 @@ async function arcMira(nombre,b){
  if(T.k==='ole'){
   if(arcBusca16(b,'_VBA_PROJECT')||arcBusca16(b,'Macros'))add('r','Lleva macros, pequeños programas que se ejecutan dentro del documento. Si al abrirlo te pide habilitar el contenido o las macros, no lo hagas.');
   if(arcBusca16(b,'EncryptedPackage'))add('a','Está protegido con contraseña. Si la contraseña venía en el mismo correo o mensaje, es un truco para que el antivirus no pueda mirar dentro.');
+  {const s=arcLat(b,3e7);
+   for(let i=s.indexOf('\u001f\u0000\u00ff\u0003');i>=0;i=s.indexOf('\u001f\u0000\u00ff\u0003',i+4)){if(arcU32(b,i+8)===0x04000002&&arcU32(b,i+12)===12&&arcU32(b,i+16)!==0&&arcU32(b,i+20)===1){add('r','Lleva macros, pequeños programas que se ejecutan dentro de la presentación. Si te pide habilitar el contenido, no lo hagas.');break}}
+   for(let i=s.indexOf('\u0085\u0000');i>=0&&i<s.length-12;i=s.indexOf('\u0085\u0000',i+2)){const len=arcU16(b,i+2),hs=b[i+8],dt=b[i+9],cch=b[i+10],hi=b[i+11];
+    if(dt===1&&hs<=2&&cch>0&&(hi===0||hi===1)&&len===8+cch*(hi?2:1)){add('r','Lleva macros antiguas de Excel 4, escondidas en una hoja especial. Los timadores las usan porque se ven menos que las normales. Si te pide habilitar el contenido, no lo hagas.');break}}}
   if(arcBusca16(b,'Ole10Native'))add('a','Lleva otro archivo metido dentro del documento.');
   if(ext==='msi')add('r','Es un instalador de programas de Windows. Si lo abres, instala algo en el ordenador.');
  }
- if(T.k==='rtf'){const s=arcLat(b,2e7);if(/\\objdata|\\objupdate|\\object\b/i.test(s))add('r','Es un documento RTF con objetos incrustados, un formato muy usado para atacar ordenadores.')}
+ if(T.k==='rtf'){const s=arcLat(b,2e7);if(/(?:^|[^\\])(?:\\\\)*\\(?:objdata|objupdate|object)(?![a-z])/i.test(s))add('r','Es un documento RTF con objetos incrustados, un formato muy usado para atacar ordenadores.')}
  if(T.k==='html'||T.k==='svg'||T.k==='txt'&&/^html?$|^shtml$/.test(ext)){
   const s=arcLat(b,5e6).toLowerCase();
   const pw=/type\s*=\s*["']?password/.test(s),ofus=/atob\s*\(|unescape\s*\(|fromcharcode|eval\s*\(|document\.write\s*\(/.test(s),va=/window\.location|location\.(?:href|replace)|http-equiv\s*=\s*["']?refresh/.test(s);
@@ -671,6 +698,9 @@ async function arcMira(nombre,b){
    add('a','Es una página web guardada como archivo. Por correo es una forma típica de colar webs falsas que roban la contraseña.');
   }
  }
+ if(T.k==='txt'){const s=arcLat(b,5e6);
+  if(/^ID;/.test(s)&&/\b(?:EXEC|CALL|REGISTER|RUN)\s*\(/i.test(s))add('r','Es una hoja de cálculo SLK con órdenes que se ejecutan al abrirla en Excel. Es un formato que usan los timadores para colar virus.');
+  else if(/(?:^|[,;\t"])\s*[=+@-][^,;\n]{0,60}\|\s*'[^']*'!/m.test(s))add('r','Tiene fórmulas que al abrirlo en Excel pueden ejecutar órdenes en el ordenador. Es un truco conocido de ataque.')}
  if(T.k==='img')add('n','Es '+T.n+'. Una imagen normal no puede infectar el móvil. Si lleva un mensaje o un código QR, compruébalo con Subir captura.');
  if(T.k==='media')add('n','Es '+T.n+'. En sí no es peligroso.');
  if(T.k==='comp')add('a','Es '+T.n+'. No podemos mirar dentro de este tipo. Si te llega sin esperarlo, no lo abras.');
