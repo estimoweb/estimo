@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sI9fZ2psoM6uMxvmaPOXv4VQk7TYsd+KU0+aWPKoHOE=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6LLvHUO7PoekWvUDrJiCOSF8N7a6UG+1khHvrt6MAbo=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Es timo? Detector gratis de SMS, WhatsApp y correos falsos</title>
@@ -184,8 +184,24 @@ textarea{font-size:18px;min-height:132px}
 .seg{margin:14px 0 0;text-align:center;font-size:15px;color:var(--soft)}
 .como{margin-top:14px;border-top:1px solid var(--line)}.como summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:600;cursor:pointer;list-style:none}.como summary::-webkit-details-marker{display:none}.como summary::after{content:"+";font-size:24px;font-weight:400}.como[open] summary::after{content:"–"}.como p{margin:0 0 12px}
 .ex{border-top:1px solid var(--line);margin-top:0;padding-top:14px}
+#arc{width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;border:0;padding:0;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+#arc .in{max-width:640px;margin:0 auto;padding:12px 20px 32px;display:flex;flex-direction:column}
+#arc .x{align-self:flex-end;border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:4px;padding:0 4px;min-height:44px}
+#arc h2{font-size:clamp(32px,8vw,46px);margin:4px 0 10px;outline:0}#arc h2.vr{color:var(--red)}#arc h2.va{color:var(--amber)}#arc h2.vg{color:var(--green)}
+#arc h3{font-size:20px;margin:0 0 8px}#arc p{font-size:18px;line-height:1.45;margin:0 0 14px}#arc .et{font-size:15px;color:var(--soft);margin:0}
+#arc .fn{padding:12px 14px;border-radius:12px;background:var(--panel);border:1.5px solid var(--line);overflow-wrap:anywhere}
+#arc .rz{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+#arc .rz li{position:relative;padding:12px 14px 12px 40px;border-radius:12px;background:var(--panel);border:1.5px solid var(--line);font-size:17px;line-height:1.4}
+#arc .rz li::before{content:"";position:absolute;left:15px;top:19px;width:12px;height:12px;border-radius:50%;background:var(--soft)}#arc .rz li.r::before{background:var(--red)}#arc .rz li.a::before{background:var(--amber)}
+#arc .hs{margin:0 0 16px;padding:16px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel)}#arc .hs p{font-size:17px}
+#arc code{display:block;font:500 14px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere;background:var(--bg);padding:10px 12px;border-radius:8px}
+#arc .gr{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:10px;padding:10px 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:600 18px/1.25 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+#arc .gr:hover{border-color:var(--ink)}#arc .gr.fu{background:var(--ink);color:var(--bg);border-color:var(--ink)}#arc .hs .gr{background:var(--bg)}#arc .hs .gr.fu{background:var(--ink)}
+#arc .small{font-size:15px;color:var(--soft);margin:12px 0 0}#arc .av{font-size:16px;color:var(--soft);margin-top:4px}
+@media(max-width:519px){.modos{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:520px){.modos{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 <dialog id="lla" aria-labelledby="llaT"><div class="in"><button class="x" type="button" id="llaX">Cerrar</button><div id="llaC"></div></div></dialog>
+<dialog id="arc" aria-labelledby="arcT"><div class="in"><button class="x" type="button" id="arcX">Cerrar</button><div id="arcC"></div></div></dialog>
 <main class="band" id="detector">
   <div class="wrap desk vacio" id="desk">
     <section class="card" aria-label="Mensaje">
@@ -195,6 +211,7 @@ textarea{font-size:18px;min-height:132px}
         <button id="pegar" type="button"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 4v2h6V4M9 11h6M9 15h4"/></svg><span>Pegar y analizar</span></button>
         <label class="modo" for="img"><input type="file" id="img" accept="image/*"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M3 17l5-4 4 3 4-5 5 5"/></svg><span>Subir captura</span></label>
         <button id="scan" type="button"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2M20 14v2M14 20h2M19 19h1v1"/></svg><span>Escanear un QR</span></button><input hidden type="file" id="qrimg" accept="image/*" capture="environment">
+        <label class="modo" for="arcIn"><input type="file" id="arcIn"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/><path d="M13 3v5h5M18 8v3"/><circle cx="16.5" cy="16.5" r="3.5"/><path d="M19 19l2.5 2.5"/></svg><span>Revisar un archivo</span></label>
       </div>
       <button class="main" id="go" type="button">Analizar</button>
       <p class="small" id="ocrSt" role="status"></p>
@@ -206,6 +223,7 @@ textarea{font-size:18px;min-height:132px}
         <p><b>Un SMS o un WhatsApp.</b> Mantén el dedo sobre el mensaje, elige Copiar, vuelve aquí y toca <b>Pegar y analizar</b>.</p>
         <p><b>Si no sabes copiarlo.</b> Haz una captura de pantalla y toca <b>Subir captura</b>. La leemos en tu móvil.</p>
         <p><b>Un código QR en un parquímetro, una carta o un cartel.</b> No lo abras con la cámara del móvil. Toca <b>Escanear un QR</b>, apunta al código y te decimos adónde lleva sin abrirlo. Si lo tienes en una imagen guardada, usa <b>Subir captura</b>.</p>
+        <p><b>Un archivo que te han enviado.</b> Una factura, un PDF, un documento, un comprimido o una aplicación. Guárdalo sin abrirlo, toca <b>Revisar un archivo</b> y elígelo. Elegirlo aquí no lo abre. Te decimos qué es de verdad, si trae trampas y su huella para buscarla en VirusTotal.</p>
         <p><b>Un correo.</b> Toca antes el nombre del remitente para que se vea su dirección completa y salga en la captura. Es la pista que más delata.</p>
       </details>
       <div class="ex" id="ex"><span>Probar con un ejemplo:</span></div>
@@ -439,12 +457,13 @@ footer{font-size:14px;color:var(--soft)}
         <li>Mensajes en otros idiomas. En francés y alemán solo reconoce los timos más repetidos, para el inglés está la versión en inglés, y la IA solo entiende español.</li>
         <li>Los códigos QR que enfoques con la cámara o que salgan en una captura. Leemos la dirección que esconden, sin abrirla. Lo que ve la cámara no se graba ni sale de tu móvil.</li>
         <li>Los números de seguimiento, para que los compruebes tú en la web oficial.</li>
+        <li><b>Los archivos que revises.</b> Miramos qué son de verdad por dentro, aunque el nombre diga otra cosa, y si traen macros, código, programas escondidos, enlaces o contraseña. También calculamos su huella SHA-256 para que la busques en VirusTotal. Solo reconoce trampas conocidas, así que un archivo sin señales tampoco es seguro del todo.</li>
         <li>Si el enlace aparece en listas públicas de webs de phishing activas, que se actualizan cada día, o en nuestra lista de timos nuevos. Para comprobarlo, la web descarga esas listas a tu móvil. Tu mensaje no sale de él.</li>
       </ul>
       <p style="margin-top:10px">No abre los enlaces ni ve la página a la que llevan. Mira la dirección y el texto. Una web normal que hayan pirateado puede no dar ninguna señal. Tampoco puede saber si un SMS lo manda de verdad tu banco, porque el remitente se puede falsificar. Busca señales, no adivina. Un timo bien hecho puede pasar desapercibido, por eso siempre te decimos cómo comprobarlo tú.</p></div>
     <div class="rule"><h3>Tu privacidad</h3>
       <ul>
-        <li>El mensaje y las capturas se analizan dentro de tu móvil u ordenador. No se envían a ningún sitio.</li>
+        <li>El mensaje, las capturas y los archivos se analizan dentro de tu móvil u ordenador. No se envían a ningún sitio. Si tocas Buscar la huella en VirusTotal, se abre su web con la huella del archivo, nunca con el archivo.</li>
         <li>No hay cookies, ni registro, ni estadísticas de visitas, ni publicidad.</li>
         <li>Tu navegador guarda una copia de la web, del lector, de la IA y de las listas para que funcione sin conexión. Tus mensajes y capturas no se guardan. Puedes borrar esa copia en los ajustes del navegador.</li>
         <li>Para leer capturas, la primera vez se descarga un lector de texto desde esta misma web. Tu imagen no sale de tu móvil.</li>
@@ -479,6 +498,189 @@ footer{font-size:14px;color:var(--soft)}
 <script>
 {
 /*CORE*/
+/*ARC*/
+/* Revisar un archivo. Todo se mira dentro del móvil. El archivo no se envía a ningún sitio */
+const ARC={
+ exe:['exe','scr','com','pif','bat','cmd','vbs','vbe','js','jse','wsf','wsh','hta','msi','msix','msixbundle','appx','appxbundle','ps1','psm1','lnk','jar','apk','xapk','apks','apkm','dll','cpl','reg','chm','application','msc','xll','iqy','sh','url','scf','inf','gadget','pyw','run','command','deb','rpm'],
+ disco:['iso','img','vhd','vhdx','dmg'],
+ macro:['docm','dotm','xlsm','xltm','xlam','pptm','potm','ppam','ppsm','sldm'],
+ comp:['zip','rar','7z','gz','tgz','tar','cab','arj','lzh','ace','z','bz2','xz','zipx'],
+ doc:['pdf','doc','docx','xls','xlsx','ppt','pptx','odt','ods','odp','rtf','txt','csv','jpg','jpeg','png','gif','webp','heic','bmp','tif','tiff','mp3','mp4','m4a','wav','mov','avi','ogg','opus','eml','msg']
+};
+const arcExt=n=>{const m=String(n||'').toLowerCase().match(/\.([a-z0-9]{1,12})$/);return m?m[1]:''};
+const arcU8=(b,i,s)=>{for(let k=0;k<s.length;k++)if(b[i+k]!==s.charCodeAt(k))return false;return true};
+const arcU16=(b,i)=>b[i]|(b[i+1]<<8),arcU32=(b,i)=>(b[i]|(b[i+1]<<8)|(b[i+2]<<16)|(b[i+3]<<24))>>>0;
+const arcLat=(b,max)=>{const n=Math.min(b.length,max||b.length);let s='';for(let i=0;i<n;i+=32768)s+=String.fromCharCode.apply(null,b.subarray(i,Math.min(n,i+32768)));return s};
+const arcBusca16=(b,txt)=>{const s=arcLat(b,8e6);let w='';for(const c of txt)w+=c+'\u0000';return s.indexOf(w)>=0};
+/* Lista lo que hay dentro de un ZIP sin descomprimirlo */
+function arcZip(b){
+ const out=[];let eo=-1;
+ for(let i=b.length-22;i>=Math.max(0,b.length-65557);i--){if(b[i]===0x50&&b[i+1]===0x4b&&b[i+2]===5&&b[i+3]===6){eo=i;break}}
+ const dec=new TextDecoder();
+ if(eo>=0){let p=arcU32(b,eo+16);const n=arcU16(b,eo+10);
+  for(let k=0;k<n&&k<20000&&p+46<=b.length;k++){if(arcU32(b,p)!==0x02014b50)break;const nl=arcU16(b,p+28),el=arcU16(b,p+30),cl=arcU16(b,p+32);
+   out.push({n:dec.decode(b.subarray(p+46,p+46+nl)),enc:!!(arcU16(b,p+8)&1),m:arcU16(b,p+10),cs:arcU32(b,p+20),lo:arcU32(b,p+42)});p+=46+nl+el+cl}}
+ if(!out.length){let p=0;
+  while(p+30<=b.length&&out.length<20000&&arcU32(b,p)===0x04034b50){const nl=arcU16(b,p+26),el=arcU16(b,p+28),cs=arcU32(b,p+18);
+   out.push({n:dec.decode(b.subarray(p+30,p+30+nl)),enc:!!(arcU16(b,p+6)&1),m:arcU16(b,p+8),cs,lo:p});if(!cs)break;p+=30+nl+el+cs}}
+ return out}
+async function arcLee(b,e){
+ if(e.enc||e.cs>3e5||e.lo+30>b.length||arcU32(b,e.lo)!==0x04034b50)return '';
+ const st=e.lo+30+arcU16(b,e.lo+26)+arcU16(b,e.lo+28),d=b.subarray(st,st+e.cs);
+ if(e.m===0)return new TextDecoder().decode(d);
+ if(e.m!==8||typeof DecompressionStream==='undefined')return '';
+ try{const s=new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return await new Response(s).text()}catch(err){return ''}}
+/* Qué es de verdad, mirando los primeros bytes y no el nombre */
+function arcTipo(b,ents){
+ const h=arcLat(b,512);
+ if(!arcU8(b,0,'PK')&&arcLat(b,1024).indexOf('%PDF-')>=0)return {k:'pdf',n:'un documento PDF'};
+ if(arcU8(b,0,'MZ'))return {k:'exe',n:'un programa de Windows'};
+ if(b[0]===0x7f&&arcU8(b,1,'ELF'))return {k:'exe',n:'un programa de Linux o Android'};
+ if([0xfeedface,0xfeedfacf,0xbebafeca].includes(arcU32(b,0)))return {k:'exe',n:'un programa de Mac'};
+ if(arcU32(b,0)===0x4c&&arcU32(b,4)===0x00021401)return {k:'lnk',n:'un acceso directo de Windows'};
+ if(arcU8(b,0,'PK')&&(b[2]===3||b[2]===5||b[2]===7)){
+  const ns=ents.map(e=>e.n);const has=f=>ns.some(f);
+  if(has(n=>n==='AndroidManifest.xml')&&has(n=>/^classes\d*\.dex$/.test(n)))return {k:'apk',n:'una aplicación de Android'};
+  if(has(n=>/\.apk$/i.test(n))&&has(n=>/^manifest\.json$|^info\.json$/i.test(n)))return {k:'apk',n:'un paquete de aplicaciones de Android'};
+  if(has(n=>n==='[Content_Types].xml')){
+   if(has(n=>n.startsWith('word/')))return {k:'docx',n:'un documento de Word'};
+   if(has(n=>n.startsWith('xl/')))return {k:'xlsx',n:'una hoja de Excel'};
+   if(has(n=>n.startsWith('ppt/')))return {k:'pptx',n:'una presentación de PowerPoint'};
+   if(has(n=>/^AppxManifest\.xml$|^AppxMetadata\//i.test(n)))return {k:'exe',n:'un instalador de aplicaciones de Windows'};
+  }
+  if(has(n=>n==='mimetype')&&has(n=>n==='content.xml'))return {k:'odf',n:'un documento de LibreOffice u OpenOffice'};
+  if(has(n=>n==='META-INF/MANIFEST.MF')&&has(n=>/\.class$/.test(n)))return {k:'exe',n:'un programa de Java'};
+  if(has(n=>n==='mimetype')&&has(n=>/\.x?html?$/i.test(n)))return {k:'zip',n:'un libro electrónico'};
+  return {k:'zip',n:'un archivo comprimido ZIP'};
+ }
+ if(arcU8(b,0,'Rar!\u001a\u0007'))return {k:'comp',n:'un archivo comprimido RAR'};
+ if(b[0]===0x37&&b[1]===0x7a&&b[2]===0xbc&&b[3]===0xaf)return {k:'comp',n:'un archivo comprimido 7z'};
+ if(b[0]===0x1f&&b[1]===0x8b)return {k:'comp',n:'un archivo comprimido'};
+ if(arcU8(b,0,'MSCF'))return {k:'comp',n:'un archivo comprimido CAB de Windows'};
+ if(arcU32(b,0)===0xe011cfd0&&arcU32(b,4)===0xe11ab1a1)return {k:'ole',n:'un documento antiguo de Office'};
+ if(b.length>0x8006&&(arcU8(b,0x8001,'CD001')||arcU8(b,0x8801,'CD001')||arcU8(b,0x9001,'CD001')))return {k:'disco',n:'una imagen de disco'};
+ if(arcU8(b,0,'conectix')||arcU8(b,0,'vhdxfile'))return {k:'disco',n:'un disco virtual'};
+ if(b.length>512&&arcU8(b,b.length-512,'koly'))return {k:'disco',n:'una imagen de disco de Mac'};
+ if(b[0]===0xff&&b[1]===0xd8&&b[2]===0xff)return {k:'img',n:'una imagen JPG'};
+ if(arcU8(b,0,'\u0089PNG'))return {k:'img',n:'una imagen PNG'};
+ if(arcU8(b,0,'GIF8'))return {k:'img',n:'una imagen GIF'};
+ if(arcU8(b,0,'RIFF')&&arcU8(b,8,'WEBP'))return {k:'img',n:'una imagen WebP'};
+ if(arcU8(b,0,'BM')&&b.length>26&&arcU32(b,2)===b.length)return {k:'img',n:'una imagen BMP'};
+ if(arcU8(b,4,'ftyp')){const t=arcLat(b.subarray(8,12));if(/hei|mif1|avif/.test(t))return {k:'img',n:'una foto del móvil'};return {k:'media',n:'un vídeo o un audio'}}
+ if(arcU8(b,0,'ID3')||b[0]===0xff&&(b[1]&0xe0)===0xe0||arcU8(b,0,'OggS')||arcU8(b,0,'RIFF')&&arcU8(b,8,'WAVE')||arcU8(b,0,'fLaC'))return {k:'media',n:'un audio'};
+ if(b[0]===0x1a&&b[1]===0x45&&b[2]===0xdf&&b[3]===0xa3)return {k:'media',n:'un vídeo'};
+ if(arcU8(b,0,'{\\rt'))return {k:'rtf',n:'un documento RTF'};
+ const t=h.replace(/^﻿|^ï»¿/,'').replace(/^\s+/,'').toLowerCase();
+ if(/^<svg|^<\?xml[^>]*>[\s\S]{0,1500}?<svg[\s>]/.test(arcLat(b,2048).replace(/^\ufeff|^\u00ef\u00bb\u00bf/,'').replace(/^\s+/,'').toLowerCase()))return {k:'svg',n:'una imagen SVG'};
+ if(/^<!doctype html|^<html|^<head|^<script|^<body|^<meta|^<iframe|^<form/.test(t))return {k:'html',n:'una página web'};
+ let bin=0;const n=Math.min(b.length,4096);for(let i=0;i<n;i++){const c=b[i];if(c===0||c<8||c>13&&c<32&&c!==27)bin++}
+ if(n&&bin/n<0.02)return {k:'txt',n:'un archivo de texto'};
+ return {k:'?',n:'un tipo de archivo que no reconocemos'};
+}
+const ARCOK={pdf:['pdf'],docx:['docx','docm','dotx','dotm','doc'],xlsx:['xlsx','xlsm','xltx','xltm','xlam','xls'],pptx:['pptx','pptm','ppsx','ppsm','potx','ppt'],odf:['odt','ods','odp','odg'],ole:['doc','xls','ppt','msg','msi','pub','vsd','dot','xlt','pps'],img:['jpg','jpeg','png','gif','webp','heic','heif','avif','bmp','jfif'],media:['mp3','mp4','m4a','m4v','mov','3gp','aac','ogg','opus','wav','webm','mkv','flac'],rtf:['rtf','doc'],txt:['txt','csv','log','json','xml','md'],html:['html','htm','shtml','xhtml','mht'],svg:['svg'],zip:['zip','epub','zipx'],comp:['rar','7z','gz','tgz','cab'],apk:['apk','xapk','apks','apkm'],exe:['exe','dll','scr','com','jar','msix','appx','bin'],lnk:['lnk'],disco:['iso','img','vhd','vhdx','dmg']};
+/* Analiza el archivo y devuelve el veredicto con sus motivos */
+async function arcMira(nombre,b){
+ let pdfU=[],pdfH=[];const R=[],add=(lvl,t)=>{if(!R.some(r=>r.t===t))R.push({lvl,t})};
+ const nm=String(nombre||'archivo'),ext=arcExt(nm);
+ const ents=arcU8(b,0,'PK')?arcZip(b):[];
+ const T=arcTipo(b,ents);
+ const ok=(ARCOK[T.k]||[]).includes(ext);
+ /* El nombre */
+ if(/[‪-‮⁦-⁩‎‏]/.test(nm))add('r','El nombre lleva un carácter invisible que da la vuelta a las letras para esconder la extensión de verdad. Es un truco de virus.');
+ const dob=nm.toLowerCase().match(/\.(pdf|docx?|xlsx?|pptx?|jpe?g|png|gif|txt|mp[34]|zip|rar|html?)[\s_.-]*\.([a-z0-9]{1,8})$/);
+ if(dob&&dob[1]!==dob[2]&&(ARC.exe.includes(dob[2])||ARC.disco.includes(dob[2])))add('r','El nombre tiene dos extensiones, .'+dob[1]+' y .'+dob[2]+'. Parece un .'+dob[1]+' pero es '+(ARC.disco.includes(dob[2])?'una imagen de disco':'un programa')+'.');
+ if(/\s{6,}\.[a-z0-9]{1,8}$/i.test(nm)||/\.[a-z0-9]{2,4}\s{6,}/i.test(nm))add('a','El nombre tiene muchos espacios seguidos, un truco para que no se vea la extensión del final.');
+ /* Lo que es de verdad */
+ if(T.k==='exe'||T.k==='lnk'){
+  if(ext&&ARC.doc.includes(ext))add('r','Dice ser un .'+ext+' pero por dentro es '+T.n+'. Está disfrazado.');
+  add('r',T.k==='lnk'?'Es un acceso directo de Windows. Al abrirlo puede ejecutar órdenes en el ordenador. Se usa mucho para colar virus.':'Es '+T.n+'. Al abrirlo se ejecuta y puede hacer cualquier cosa en el aparato.');
+ }
+ if(T.k==='apk'){
+  if(ext&&ext!=='apk'&&ARC.doc.includes(ext))add('r','Dice ser un .'+ext+' pero por dentro es una aplicación de Android. Está disfrazada.');
+  add('r','Es una aplicación de Android. Las que llegan por mensaje o correo son la forma más usada de robar el banco desde el móvil. Instala las aplicaciones solo desde Google Play.');
+ }
+ if(T.k==='disco'){if(ext&&ARC.doc.includes(ext))add('r','Dice ser un .'+ext+' pero por dentro es '+T.n+'.');add('a','Es '+T.n+'. Por correo casi nunca tiene sentido. Se usa para colar programas y saltarse los avisos de seguridad del ordenador.')}
+ if(T.k!=='exe'&&T.k!=='lnk'&&T.k!=='apk'&&T.k!=='disco'){
+  if(ARC.exe.includes(ext)){
+   if(T.k==='txt')add('r','Es un archivo .'+ext+', un programa escrito en texto. Si lo abres en un ordenador, se ejecuta.');
+   else add('r','La extensión .'+ext+' es de programa. Si lo abres, se ejecuta.');
+  }else if(ARC.disco.includes(ext))add('a','La extensión .'+ext+' es de imagen de disco. Se usa para colar programas.');
+  else if(ext&&ARC.doc.includes(ext)&&!ok&&T.k!=='?'&&!(T.k==='txt'&&['csv','txt'].includes(ext))&&!(T.k==='zip'&&['docx','xlsx','pptx','odt','ods','odp'].includes(ext))){
+   add('a','El nombre dice .'+ext+' pero por dentro es '+T.n+'. Lo normal es que coincidan.');
+  }
+ }
+ if(ARC.macro.includes(ext))add('a','La extensión .'+ext+' es de un documento de Office con macros, pequeños programas que se ejecutan dentro.');
+ /* PDF */
+ if(T.k==='pdf'){
+  const s=arcLat(b,4e7).replace(/#([0-9a-f]{2})/gi,(m,x)=>String.fromCharCode(parseInt(x,16)));
+  const js=/\/(?:JavaScript|JS)\b/.test(s),auto=/\/OpenAction\b|\/AA\b/.test(s);
+  if(/\/Launch\b/.test(s))add('r','Al abrirlo puede intentar ejecutar un programa del ordenador. Un PDF normal nunca necesita esto.');
+  if(js&&auto)add('r','Lleva código que se pone en marcha solo al abrirlo. Es muy raro en un documento normal.');
+  else if(js)add('a','Lleva código dentro. Algunos formularios lo usan, pero en un PDF que llega por correo es raro.');
+  const emb=/\/EmbeddedFiles?\b/.test(s);
+  if(emb){const fs=[...s.matchAll(/\/(?:UF|F)\s*\(([^()]{1,120})\)/g)].map(m=>m[1]).filter(f=>/\.[a-z0-9]{2,5}$/i.test(f));
+   const peli=fs.find(f=>ARC.exe.includes(arcExt(f))||ARC.disco.includes(arcExt(f))||ARC.macro.includes(arcExt(f)));
+   if(peli)add('r','Lleva escondido otro archivo dentro, '+peli.replace(/[<>&"]/g,'')+', que es un programa.');
+   else add('a','Lleva otros archivos metidos dentro. En una factura o un aviso normal no hace falta.')}
+  if(/\/Encrypt\b/.test(s))add('a','Está protegido con contraseña. Si la contraseña venía en el mismo correo o mensaje, es un truco para que el antivirus no pueda mirar dentro.');
+  if(/\/SubmitForm\b/.test(s))add('a','Tiene un formulario que envía a internet lo que escribas. No pongas claves ni datos de tu tarjeta.');
+  if(/\/RichMedia\b|\/XFA\b/.test(s))add('a','Tiene contenido especial, como formularios avanzados o vídeo, que a veces se usa para atacar.');
+  const urls=[...new Set([...s.matchAll(/\/URI\s*\(([^()]{4,400})\)/g)].map(m=>m[1].trim()).filter(u=>/^(?:https?:\/\/|www\.)/i.test(u)))];
+  const hosts=[...new Set(urls.map(u=>{try{return new URL(/^www\./i.test(u)?'http://'+u:u).hostname.toLowerCase().replace(/^www\./,'')}catch(err){return ''}}).filter(Boolean))];
+  if(hosts.length){pdfU=urls.slice(0,3);pdfH=hosts.slice(0,6);
+   const mal=typeof listed==='function'?hosts.find(h=>listed(h)):'';
+   if(mal)add('r','Lleva un enlace a '+mal+', que aparece en las listas de webs de phishing.');
+   else{const raro=typeof BADTLD!=='undefined'?hosts.find(h=>BADTLD.includes(h.split('.').pop())):'';if(raro)add('a','Lleva un enlace a '+raro+', una web con un final que usan mucho los timos.')}}
+  if(hosts.length&&s.length<3e6&&(s.match(/\/Type\s*\/Page\b/g)||[]).length<=2)add('a','Es un PDF corto con botones o enlaces a webs. Es el truco de las citaciones y facturas falsas, que el PDF solo sirve para llevarte a una web que roba datos.');
+ }
+ /* Office y ZIP */
+ if(ents.length){
+  if(ents.some(e=>/(^|\/)vbaProject\.bin$/i.test(e.n))||T.k==='odf'&&ents.some(e=>/^Basic\/.+\.xml$/i.test(e.n)&&!/script-lc\.xml|script-lb\.xml|dialog-l[cb]\.xml/i.test(e.n)))add('r','Lleva macros, pequeños programas que se ejecutan dentro del documento. Si al abrirlo te pide habilitar el contenido o las macros, no lo hagas.');
+  if(ents.some(e=>/(^|\/)embeddings\/.*(?:oleObject|\.bin$)|(^|\/)activeX\//i.test(e.n)))add('a','Lleva objetos incrustados dentro del documento, algo que se usa para colar programas.');
+  if(['docx','xlsx','pptx'].includes(T.k)){
+   for(const e of ents.filter(e=>/\.rels$/i.test(e.n)).slice(0,40)){const x=await arcLee(b,e);
+    if(/TargetMode=["']External["']/i.test(x)&&/relationships\/(?:attachedTemplate|oleObject|frame|subDocument)/i.test(x)){add('r','Al abrirlo descarga algo de internet sin avisar, como una plantilla o un objeto. Es un truco conocido para colar virus.');break}}
+  }
+  if(T.k==='zip'||T.k==='apk'){
+   if(ents.some(e=>e.enc))add('a','El comprimido tiene contraseña. Si la contraseña venía en el mismo mensaje, es para que el antivirus no pueda mirar dentro.');
+   const dentro=ents.map(e=>e.n.split('/').pop()).filter(Boolean);
+   const prog=dentro.filter(n=>ARC.exe.includes(arcExt(n))||ARC.disco.includes(arcExt(n)));
+   const dob2=dentro.find(n=>/\.(pdf|docx?|xlsx?|jpe?g|png|txt)[\s_.-]*\.[a-z0-9]{2,5}$/i.test(n)&&ARC.exe.includes(arcExt(n)));
+   if(dob2)add('r','Dentro hay un programa disfrazado de documento con doble extensión, '+dob2+'. Es un engaño.');
+   else if(T.k==='zip'&&prog.length)add('r','Dentro hay '+(prog.length===1?'un programa':prog.length+' programas')+', por ejemplo '+prog[0]+'. Si te lo enviaron como factura, foto o documento, es un engaño.');
+   if(T.k==='zip'&&dentro.some(n=>ARC.comp.includes(arcExt(n))))add('a','Dentro hay otro comprimido. Meter comprimidos dentro de comprimidos se usa para esquivar el antivirus.');
+   if(T.k==='zip'&&dentro.some(n=>/\.html?$/i.test(n))&&dentro.length<=3)add('a','Dentro hay una página web. Si al abrirla te pide la contraseña del correo o del banco, es falsa.');
+  }
+ }
+ /* Office antiguo */
+ if(T.k==='ole'){
+  if(arcBusca16(b,'_VBA_PROJECT')||arcBusca16(b,'Macros'))add('r','Lleva macros, pequeños programas que se ejecutan dentro del documento. Si al abrirlo te pide habilitar el contenido o las macros, no lo hagas.');
+  if(arcBusca16(b,'EncryptedPackage'))add('a','Está protegido con contraseña. Si la contraseña venía en el mismo correo o mensaje, es un truco para que el antivirus no pueda mirar dentro.');
+  if(arcBusca16(b,'Ole10Native'))add('a','Lleva otro archivo metido dentro del documento.');
+  if(ext==='msi')add('r','Es un instalador de programas de Windows. Si lo abres, instala algo en el ordenador.');
+ }
+ if(T.k==='rtf'){const s=arcLat(b,2e7);if(/\\objdata|\\objupdate|\\object\b/i.test(s))add('r','Es un documento RTF con objetos incrustados, un formato muy usado para atacar ordenadores.')}
+ if(T.k==='html'||T.k==='svg'||T.k==='txt'&&/^html?$|^shtml$/.test(ext)){
+  const s=arcLat(b,5e6).toLowerCase();
+  const pw=/type\s*=\s*["']?password/.test(s),ofus=/atob\s*\(|unescape\s*\(|fromcharcode|eval\s*\(|document\.write\s*\(/.test(s),va=/window\.location|location\.(?:href|replace)|http-equiv\s*=\s*["']?refresh/.test(s);
+  if(T.k==='svg'){if(/<script|javascript:|<foreignobject|onload\s*=/.test(s))add('r','Es una imagen SVG con código dentro. Las imágenes normales no llevan código. Se usa para llevarte a webs falsas.')}
+  else{
+   if(pw)add('r','Es una página web que pide una contraseña. Una página que llega como archivo adjunto y te pide la clave del correo o del banco es siempre falsa.');
+   if(ofus)add(pw?'r':'a','Tiene código escondido o revuelto para que no se lea a simple vista.');
+   if(va&&!pw)add('a','Al abrirla te manda a otra web.');
+   add('a','Es una página web guardada como archivo. Por correo es una forma típica de colar webs falsas que roban la contraseña.');
+  }
+ }
+ if(T.k==='img')add('n','Es '+T.n+'. Una imagen normal no puede infectar el móvil. Si lleva un mensaje o un código QR, compruébalo con Subir captura.');
+ if(T.k==='media')add('n','Es '+T.n+'. En sí no es peligroso.');
+ if(T.k==='comp')add('a','Es '+T.n+'. No podemos mirar dentro de este tipo. Si te llega sin esperarlo, no lo abras.');
+ if(T.k==='?'&&!R.some(r=>r.lvl!=='n'))add('n','No reconocemos el tipo de archivo, así que no podemos decir mucho. Si no lo esperabas, no lo abras.');
+ const v=R.some(r=>r.lvl==='r')?'r':R.some(r=>r.lvl==='a')?'a':'g';
+ return {v,R,T,ext,nm,urls:pdfU,hosts:pdfH};
+}
+const arcHuella=async b=>{const d=await crypto.subtle.digest('SHA-256',b);return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+/*FINARC*/
+
 let BAD=null,NEWD=[],NEWF=[],listsState='',listsDate='';
 const listed=h=>{h=h.replace(/^www\./,'');if(BAD&&BAD.has(h))return 'b';for(const d of NEWD){if(h===d||h.endsWith('.'+d))return 'n'}return ''};
 const OFF={easypark:['easypark.com','easyparkgroup.com'],lidl:['lidl.es','lidl.com'],mygov:['my.gov.au','ato.gov.au','servicesaustralia.gov.au'],whatsapp:['whatsapp.com'],instagram:['instagram.com'],facebook:['facebook.com'],correos:['correos.es','correos.com'],correosexpress:['correosexpress.com'],seur:['seur.com'],gls:['gls-spain.es','gls-group.eu','gls-group.com'],mrw:['mrw.es'],dhl:['dhl.es','dhl.com'],ups:['ups.com'],fedex:['fedex.com'],nacex:['nacex.es'],cttexpress:['cttexpress.com'],inpost:['inpost.es'],amazon:['amazon.es','amazon.com'],agenciatributaria:['agenciatributaria.gob.es','agenciatributaria.es','aeat.es'],dgt:['dgt.es','dgt.gob.es'],segsocial:['seg-social.es','seg-social.gob.es'],bbva:['bbva.es','bbva.com'],ing:['ing.es'],santander:['bancosantander.es','santander.es','santander.com'],caixabank:['caixabank.es','caixabank.com'],sabadell:['bancsabadell.com'],ibercaja:['ibercaja.es'],kutxabank:['kutxabank.es'],abanca:['abanca.com'],openbank:['openbank.es'],bankinter:['bankinter.com'],cajamar:['cajamar.es'],cajarural:['ruralvia.com','cajarural.com'],laboral:['laboralkutxa.com'],unicaja:['unicajabanco.es'],bizum:['bizum.es'],paypal:['paypal.com','paypal.es'],booking:['booking.com'],airbnb:['airbnb.es','airbnb.com'],netflix:['netflix.com'],movistar:['movistar.es'],vodafone:['vodafone.es'],orange:['orange.es'],iberdrola:['iberdrola.es'],endesa:['endesa.com','endesaclientes.com'],naturgy:['naturgy.es'],apple:['apple.com','icloud.com'],microsoft:['microsoft.com','live.com'],google:['google.com']};
@@ -1170,6 +1372,39 @@ try{const q=new URLSearchParams(location.search);shared=[q.get('title'),q.get('t
 if(!shared&&location.hash.startsWith('#m=')){try{shared=decodeURIComponent(location.hash.slice(3)).trim()}catch(err){}}
 if(shared){$('msg').value=shared;render();try{history.replaceState(null,'',location.pathname)}catch(err){}}
 else{render();}
+/* Botón Revisar un archivo. Abre una pantalla con el resultado */
+const arc=$('arc');let arcU=[];
+const arcEsc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arcTam=n=>n<1024?n+' bytes':n<1048576?Math.round(n/1024)+' KB':(n/1048576).toFixed(1).replace('.',',')+' MB';
+const arcPon=h=>{$('arcC').innerHTML=h;arc.scrollTop=0;const t=$('arcC').querySelector('h2');if(t)t.focus({preventScroll:true})};
+const arcOtro='<button type="button" class="gr" data-a="otro">Revisar otro archivo</button>';
+const ARCV={r:['Peligroso. No lo abras','Hemos encontrado trampas en este archivo.'],a:['Ojo. Tiene cosas raras','No lo abras salvo que lo esperaras y sepas seguro de quién viene.'],g:['No vemos trampas','Eso no quiere decir que sea seguro. Si no esperabas este archivo, no lo abras.']};
+$('arcIn').addEventListener('change',async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  if(!arc.open){arc.showModal();document.documentElement.style.overflow='hidden'}
+  arcPon('<h2 id="arcT" tabindex="-1">Revisando el archivo…</h2><p>Se mira dentro de tu móvil. No se envía a ningún sitio.</p>');
+  if(f.size>2e8){arcPon('<h2 id="arcT" tabindex="-1" class="va">Es demasiado grande</h2><p>Pesa '+arcTam(f.size)+'. En el móvil podemos revisar archivos de hasta 200 MB. Si no lo esperabas, no lo abras.</p>'+arcOtro);return}
+  let b;try{b=new Uint8Array(await f.arrayBuffer())}catch(err){arcPon('<h2 id="arcT" tabindex="-1" class="va">No hemos podido leerlo</h2><p>Tu navegador no nos deja abrir este archivo. Si no lo esperabas, no lo abras.</p>'+arcOtro);return}
+  let r;try{r=await arcMira(f.name,b)}catch(err){r={v:'a',R:[{lvl:'a',t:'No hemos podido revisarlo bien por dentro. Si no lo esperabas, no lo abras.'}],T:{n:'un archivo'},urls:[],hosts:[]}}
+  let h='';try{h=await arcHuella(b)}catch(err){}
+  arcU=r.urls||[];
+  const V=ARCV[r.v];
+  arcPon('<p class="et">Archivo revisado</p><h2 id="arcT" tabindex="-1" class="v'+r.v+'">'+V[0]+'</h2><p>'+V[1]+'</p>'
+   +'<p class="fn"><b>'+arcEsc(f.name||'Sin nombre')+'</b><br>Es '+arcEsc(r.T.n)+'. Pesa '+arcTam(f.size)+'.</p>'
+   +(r.R.length?'<ul class="rz">'+r.R.map(x=>'<li class="'+x.lvl+'">'+arcEsc(x.t)+'</li>').join('')+'</ul>':'')
+   +(r.hosts&&r.hosts.length?'<div class="hs"><h3>Lleva enlaces a</h3><p>'+r.hosts.map(arcEsc).join(', ')+'</p><button type="button" class="gr" data-a="enlace">Comprobar el enlace en el detector</button></div>':'')
+   +(h?'<div class="hs"><h3>Su huella</h3><p>Cada archivo tiene una huella única, como un DNI. Puedes buscarla en VirusTotal, que la compara con decenas de antivirus. Solo se envía la huella, nunca el archivo.</p><code>'+h+'</code><button type="button" class="gr" data-a="copiar">Copiar la huella</button><a class="gr fu" href="https://www.virustotal.com/gui/file/'+h+'" target="_blank" rel="noopener noreferrer">Buscar la huella en VirusTotal</a><p class="small">Si VirusTotal dice que no lo conoce, no quiere decir que sea seguro. Los virus nuevos todavía no están en ninguna lista.</p></div>':'')
+   +'<p class="av"><b>No subas el archivo a VirusTotal</b> si es algo personal, como una nómina, el DNI o un contrato. Lo que se sube allí lo pueden ver otras empresas. Buscar la huella no tiene ese problema.</p>'
+   +(r.v!=='g'?'<button type="button" class="gr fu" data-a="picado">Ya lo he abierto, ¿qué hago?</button>':'')+arcOtro);
+});
+const arcFin=()=>{if(arc.open)arc.close()};
+arc.addEventListener('close',()=>{document.documentElement.style.overflow=''});
+$('arcX').addEventListener('click',arcFin);
+$('arcC').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='otro')$('arcIn').click();
+  else if(a==='picado'){arcFin();$('picado').scrollIntoView()}
+  else if(a==='enlace'&&arcU.length){arcFin();$('msg').value=arcU.join('\n');verRes()}
+  else if(a==='copiar'){const c=$('arcC').querySelector('code');if(!c)return;try{navigator.clipboard.writeText(c.textContent).then(()=>{b.textContent='Huella copiada';setTimeout(()=>b.textContent='Copiar la huella',2000)},()=>{})}catch(err){}}});
 if('serviceWorker' in navigator&&/^https:/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(err){}}
 }
 </script>

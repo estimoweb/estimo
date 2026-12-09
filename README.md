@@ -57,12 +57,27 @@ Si el navegador trae su propio lector de códigos, se usa primero. Tampoco sale 
 
 No todos los códigos llevan una web. El detector distingue también wifis, contactos, llamadas, SMS, transferencias, criptomonedas y los códigos que dan acceso a tu WhatsApp, Telegram, Signal o Discord. Cuando un código lleva a una web que no conocemos lo decimos así, sin llamarla timo. Las pruebas se repiten con `node tools/probar-qr.js`.
 
+## Revisar un archivo
+
+El botón Revisar un archivo mira por dentro una factura, un PDF, un documento, un comprimido o una aplicación que te hayan enviado. Elegirlo en la web no lo abre. Todo se hace en el móvil y el archivo no se envía a ningún sitio.
+
+- Qué es de verdad, mirando sus primeros bytes y no el nombre. Así se ve un programa disfrazado de PDF o de foto.
+- Trucos del nombre, como la doble extensión de factura.pdf.exe o los caracteres invisibles que dan la vuelta a las letras.
+- En los PDF, código que se pone en marcha solo, órdenes para abrir programas, archivos escondidos, contraseña y enlaces a webs.
+- En los documentos de Office, macros, objetos incrustados y plantillas que se descargan de internet al abrirlo.
+- En los ZIP, programas dentro, contraseña y comprimidos dentro de comprimidos.
+- Aplicaciones de Android, accesos directos de Windows, imágenes de disco, páginas web y SVG con código.
+
+También calcula la huella SHA-256 del archivo para buscarla en VirusTotal. Solo se envía la huella, y solo si la persona toca el botón. Solo reconoce trampas conocidas, así que nunca dice que un archivo sea seguro. Las pruebas se repiten con `node tools/probar-archivos.js` y usan archivos de mentira que imitan a los de verdad.
+
 ## Repetir las pruebas
 
 Para repetir las pruebas hace falta Node.js
 
 ```
 node tools/probar.js
+node tools/probar-qr.js
+node tools/probar-archivos.js
 ```
 
 ## Seguridad
