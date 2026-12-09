@@ -56,6 +56,14 @@ const casos = [
   ['antiguo.doc', ole('_VBA_PROJECT'), 'r'],
   ['cifrado.xls', ole('EncryptedPackage'), 'a'],
   ['carta.rtf', B('{\\rtf1{\\object\\objemb{\\objdata 0105000002}}}'), 'r'],
+  ['formulario.pdf', Buffer.concat([B('%PDF-1.7\n1 0 obj<</Type/ObjStm/N 1/First 4/Filter/FlateDecode/Length 99>>stream\n'), zlib.deflateSync(Buffer.from('2 0 <</Type/Catalog/OpenAction<</S/JavaScript/JS(app.launchURL("x"))>>>>')), B('\nendstream endobj\n%%EOF')]), 'r'],
+  ['manual-rtf.rtf', B('{\\rtf1 Para incrustar se usa la palabra {\\b \\\\objdata} y {\\b \\\\object}.}'), 'g'],
+  ['excel4.xlsm', zip([['[Content_Types].xml', '<x/>', true], ['xl/workbook.xml', '<w/>', true], ['xl/macrosheets/sheet1.xml', '<m/>', true]]), 'r'],
+  ['sin-macros.xlsm', zip([['[Content_Types].xml', '<x/>', true], ['xl/workbook.xml', '<w/>', true]]), 'g'],
+  ['dde.docx', zip([['[Content_Types].xml', '<x/>', true], ['word/document.xml', '<w:body><w:r><w:instrText> DDEAUTO c:\\\\windows\\\\system32\\\\cmd.exe "/k calc"</w:instrText></w:r></w:body>', true]]), 'r'],
+  ['tabla.csv', B('nombre,importe\n=cmd|\' /C calc\'!A0,5\n'), 'r'],
+  ['gastos.csv', B('fecha,concepto,importe\n01/12,luz,-45.20\n02/12,=SUMA(A1:A2),10\n'), 'g'],
+  ['plano.tif', B('II*\0' + '\0'.repeat(100)), 'g'],
   ['disco.iso', Buffer.concat([Buffer.alloc(0x8001), B('CD001'), Buffer.alloc(100)]), 'a'],
 ];
 
