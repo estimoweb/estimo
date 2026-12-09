@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-58QhoNwE5uUgNGZD3hUSZ/C1LobISLYXu2X8l2bnhLM=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-csh3K3n9CwthvdC31C81x5XLT8S9PSAXnLxRjGjARZE=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://esuntimo.goatcounter.com; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is it a scam? Free checker for fake texts, WhatsApps, emails and files</title>
@@ -452,7 +452,8 @@ footer{font-size:14px;color:var(--soft)}
     <div class="rule"><h3>Your privacy</h3>
       <ul>
         <li>Your message, screenshots and files are checked on your own phone or computer. They’re never sent anywhere. If you tap Look up the fingerprint on VirusTotal, its website opens with the file’s fingerprint, never with the file.</li>
-        <li>No cookies, no sign-up, no visitor tracking and no ads.</li>
+        <li>No cookies, no sign-up and no ads.</li>
+        <li>We count visits with GoatCounter, without cookies and without storing your IP or anything that identifies you. We only see how many visits there are, which page, country, device type and which site you came from. Your message is never sent.</li>
         <li>Your browser may keep a copy of the site, the reader and the lists so it works faster or offline. Your messages and screenshots aren’t saved. You can delete that copy in your browser settings.</li>
         <li>To read screenshots, a text reader is downloaded from this same site the first time. Your image never leaves your device.</li>
         <li>The site is hosted on GitHub Pages. Like any server, it logs technical visit data for security. We don’t see or keep it.</li>
@@ -1247,6 +1248,13 @@ $('arcC').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!
   else if(a==='enlace'&&arcU.length){arcFin();$('msg').value=arcU.join('\n');verRes()}
   else if(a==='copiar'){const c=$('arcC').querySelector('code');if(!c)return;try{navigator.clipboard.writeText(c.textContent).then(()=>{b.textContent='Fingerprint copied';setTimeout(()=>b.textContent='Copy the fingerprint',2000)},()=>{})}catch(err){}}});
 }
+
+(function(){try{
+if(!navigator.onLine||!/(^|\.)esuntimo\.es$/.test(location.hostname))return;
+var r='';try{if(document.referrer){var u=new URL(document.referrer);if(u.hostname!==location.hostname)r=u.origin}}catch(e){}
+var i=new Image();i.referrerPolicy='no-referrer';
+i.src='https://esuntimo.goatcounter.com/count?p='+encodeURIComponent(location.pathname)+'&t='+encodeURIComponent(document.title)+'&r='+encodeURIComponent(r)+'&s='+encodeURIComponent(screen.width+','+screen.height+','+(window.devicePixelRatio||1))+'&rnd='+Math.random().toString(36).slice(2);
+}catch(e){}})();
 </script>
 </body>
 </html>
