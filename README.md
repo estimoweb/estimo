@@ -16,11 +16,12 @@ Todo se analiza en el navegador de quien la usa. No hay servidor, ni cookies, ni
 
 ## Cuánto acierta
 
-Medido entre el 6 y el 9 de diciembre de 2026 con mensajes que no se habían usado para prepararlo. Un timo cuenta como detectado si sale en rojo o como sospechoso.
+Medido entre el 6 y el 11 de diciembre de 2026 con mensajes que no se habían usado para prepararlo. Un timo cuenta como detectado si sale en rojo o como sospechoso.
 
 | Prueba | Timos marcados | Falsas alarmas |
 |---|---|---|
-| 534 mensajes escritos por Grok, Perplexity y otras IA, con llamadas, correos, SMS y WhatsApp, la última prueba (9 de diciembre) | 303 de 328, 247 en rojo | 39 de 206, 15 en rojo |
+| 260 mensajes escritos por Mistral, Lumo y otra IA, con y sin enlace, la última prueba (11 de diciembre) | 124 de 135, 96 en rojo | 11 de 125, 3 en rojo |
+| 534 mensajes escritos por Grok, Perplexity y otras IA, con llamadas, correos, SMS y WhatsApp (9 de diciembre) | 303 de 328, 247 en rojo | 39 de 206, 15 en rojo |
 | 80 mensajes sin enlace en los que casi todos los timos piden datos, códigos o fotos, la última prueba (7 de diciembre) | 33 de 40 | 8 de 40 |
 | Otros 80 mensajes sin enlace de otra IA, con timos que hablan como una persona normal (7 de diciembre) | 37 de 40 | 9 de 40 |
 | 80 mensajes sin enlace de otra IA, con timos que hablan como una persona normal, ya con la IA (7 de diciembre) | 38 de 40 | 8 de 40 |
