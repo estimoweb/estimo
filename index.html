@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+3qqo3n2CV6kAmQAz/K8V4Tvqs7cci6nTB/UncyGRkc=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://esuntimo.goatcounter.com; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Gs/dYELkpBy8OBvc1nJbkbhaFUZrC/QJowt49l081z0=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://esuntimo.goatcounter.com; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Es timo? Detector gratis de SMS, WhatsApp, correos y archivos falsos</title>
@@ -460,6 +460,14 @@ footer{font-size:14px;color:var(--soft)}
         <article><p class="tag">Enlaces</p><h4>urlscan.io</h4><p>Abre el enlace en sus servidores y te enseña la web, sus redirecciones y lo que carga, sin que lo visites tú.</p><p class="sale a"><i>Qué sale de tu equipo</i>El enlace. Marca el escaneo como privado, porque los enlaces a veces llevan tu nombre o tu correo.</p><a href="https://urlscan.io/" target="_blank" rel="noopener noreferrer">urlscan.io ↗</a></article>
         <article><p class="tag">Archivos · Sandbox</p><h4>Hybrid Analysis</h4><p>Ejecuta el archivo en una máquina aislada y detalla lo que hace, qué crea y con qué servidores conecta.</p><p class="sale r"><i>Qué sale de tu equipo</i>El archivo entero, y el informe es público. Busca antes por la huella.</p><a href="https://www.hybrid-analysis.com/" target="_blank" rel="noopener noreferrer">hybrid-analysis.com ↗</a></article>
       </div>
+      <h3 class="ent-h">Analiza las cabeceras de un correo</h3>
+      <div class="cabx">
+        <p>Pega las cabeceras o el original completo de un correo y te decimos si de verdad viene de quien dice. Se analiza en tu equipo y no sale de aquí. Ojo, llevan tu dirección de correo, no las pegues en webs que no conozcas.</p>
+        <p class="small">Cómo sacarlas. <b>Gmail</b>, tres puntos y Mostrar original. <b>Outlook</b>, Ver y Ver origen del mensaje. <b>Proton</b>, tres puntos y Ver cabeceras. En el móvil casi ninguna app lo permite, mejor desde el ordenador.</p>
+        <textarea id="cabTxt" rows="7" spellcheck="false" autocomplete="off" aria-label="Cabeceras del correo" placeholder="Delivered-To: ...&#10;Received: from ...&#10;Authentication-Results: ..."></textarea>
+        <div class="cab-b"><button type="button" id="cabBtn" class="cab-p">Analizar cabeceras</button><button type="button" id="cabEj">Ver un ejemplo</button><button type="button" id="cabBorra">Borrar</button></div>
+        <div id="cabOut" aria-live="polite"></div>
+      </div>
       <h3 class="ent-h">Correos y ayuda oficial</h3>
       <div class="ent-g">
         <article><p class="tag">Correo</p><h4>Cabeceras de un correo</h4><p>Muestran el servidor de origen real. Revisa SPF, DKIM y DMARC. Un fail en un correo que dice ser de tu banco delata la suplantación.</p><ul><li><b>Gmail</b> · Tres puntos, Mostrar original</li><li><b>Outlook</b> · Ver, Ver origen del mensaje</li><li><b>Proton</b> · Tres puntos, Ver cabeceras</li></ul></article>
@@ -469,6 +477,25 @@ footer{font-size:14px;color:var(--soft)}
     </details>
   </div>
 </section>
+<style>
+.cabx{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg);display:grid;gap:10px}
+.cabx p{margin:0;max-width:80ch}
+.cabx textarea{font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:150px;background:var(--panel)}
+.cab-b{display:flex;flex-wrap:wrap;gap:8px}.cab-b button{width:auto;min-height:44px;font-size:15px;font-weight:600;text-align:center}
+.cab-b .cab-p{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.cab-v{border-radius:10px;padding:12px 14px;display:grid;gap:2px;border:1.5px solid}.cab-v b{font-size:18px}
+.cab-v.r{border-color:var(--red);color:var(--red)}.cab-v.a{border-color:var(--amber);color:var(--amber)}.cab-v.g{border-color:var(--green);color:var(--green)}.cab-v span{color:var(--ink)}
+.cab-l{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cab-l li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;align-items:start;overflow-wrap:anywhere}
+.cab-l li i{width:12px;height:12px;border-radius:50%;margin-top:6px;background:var(--soft)}
+.cab-l li.r i{background:var(--red)}.cab-l li.a i{background:var(--amber)}.cab-l li.g i{background:var(--green)}
+.cab-t{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+.cab-t th{text-align:left;font-weight:600;color:var(--soft);width:40%;padding:6px 8px 6px 0;vertical-align:top}
+.cab-t td{padding:6px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.cab-t tr+tr{border-top:1px solid var(--line)}
+.cab-s{font-weight:700}.cab-r{margin:0;padding-left:22px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.cab-e{color:var(--red)}
+</style>
 <style>
 .ent{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
 .ent summary{display:grid;gap:4px;padding:22px 24px;cursor:pointer;list-style:none;background:#0d0f11;color:#eef1f3}
@@ -1501,6 +1528,92 @@ $('arcC').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!
   else if(a==='enlace'&&arcU.length){arcFin();$('msg').value=arcU.join('\n');verRes()}
   else if(a==='copiar'){const c=$('arcC').querySelector('code');if(!c)return;try{navigator.clipboard.writeText(c.textContent).then(()=>{b.textContent='Huella copiada';setTimeout(()=>b.textContent='Copiar la huella',2000)},()=>{})}catch(err){}}});
 if('serviceWorker' in navigator&&/^https:/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(err){}}
+
+/* Analizador de cabeceras de correo. Todo se hace en el móvil, nada sale de aquí */
+(()=>{
+const box=$('cabTxt');if(!box)return;
+const dec=v=>v.replace(/=\?([^?]+)\?([bq])\?([^?]*)\?=\s*/gi,(m,cs,en,tx)=>{try{let by;if(en.toLowerCase()==='b'){const b=atob(tx);by=Uint8Array.from(b,c=>c.charCodeAt(0))}else{const t=tx.replace(/_/g,' ');const a=[];for(let i=0;i<t.length;i++){if(t[i]==='='&&/^[0-9a-f]{2}$/i.test(t.substr(i+1,2))){a.push(parseInt(t.substr(i+1,2),16));i+=2}else a.push(t.charCodeAt(i)&255)}by=Uint8Array.from(a)}return new TextDecoder(cs.toLowerCase().replace('utf8','utf-8')).decode(by)}catch(e){return m}});
+function parte(raw){
+  const ls=raw.replace(/\r/g,'').split('\n');
+  let i=ls.findIndex(l=>/^(?:delivered-to|received|return-path|arc-[a-z-]+|x-[a-z0-9-]+|authentication-results|dkim-signature|from|to|subject|date|message-id|mime-version|reply-to|received-spf):/i.test(l));
+  if(i<0)return [];
+  const out=[];
+  for(;i<ls.length;i++){const l=ls[i];
+    if(!l.trim()){if(out.length&&out.some(h=>h[0]==='from'))break;continue}
+    if(/^[ \t]/.test(l)&&out.length){out[out.length-1][1]+=' '+l.trim();continue}
+    const m=l.match(/^([A-Za-z0-9-]+):\s?(.*)$/);if(m)out.push([m[1].toLowerCase(),m[2].trim()])}
+  return out}
+const dir=v=>{const m=(v||'').match(/<\s*([^<>\s]+@[^<>\s]+)\s*>/)||(v||'').match(/([^\s<>"(),;:]+@[^\s<>"(),;:]+)/);return m?m[1].toLowerCase():''};
+const dom=a=>a.includes('@')?a.split('@').pop().replace(/[>\].]+$/,''):'';
+const res=v=>(v||'').toLowerCase();
+const nivel=r=>r==='pass'?'g':/^(?:fail|hardfail|permerror)$/.test(r)?'r':r?'a':'';
+function analiza(raw){
+  const H=parte(raw);if(!H.length)return null;
+  const get=n=>H.filter(h=>h[0]===n).map(h=>h[1]);
+  const from=dec(get('from')[0]||''),fa=dir(from),fd=dom(fa),fr=fd?reg(fd):'';
+  const nombre=from.replace(/<[^>]*>/,'').replace(/["']/g,'').trim();
+  const rp=dir(get('return-path')[0]),rpd=dom(rp),rt=dir(dec(get('reply-to')[0]||'')),rtd=dom(rt);
+  const ar=get('authentication-results');let id=null;const sel=[];
+  for(const a of ar){const p=a.split(';')[0].trim();const k=/=/.test(p)?'':p.toLowerCase();if(id===null)id=k;if(k===id)sel.push(a)}
+  const all=sel.join(' ; ');
+  const pick=re=>{const m=[...all.matchAll(re)].map(x=>x[1].toLowerCase());return m.includes('pass')?'pass':m[0]||''};
+  let spf=pick(/\bspf=(\w+)/gi),dkim=pick(/\bdkim=(\w+)/gi);const dmarc=pick(/\bdmarc=(\w+)/gi);
+  if(!spf){const r=get('received-spf')[0];if(r)spf=res(r.split(/[\s(]/)[0])}
+  const dkd=[...new Set(get('dkim-signature').map(v=>(v.match(/\bd=([^;\s]+)/i)||[])[1]).filter(Boolean).map(x=>x.toLowerCase()))];
+  const dkp=(all.match(/dkim=pass[^;]*?header\.(?:d|i)=@?([^\s;]+)/i)||[])[1];
+  const L=[];const add=(l,t)=>L.push({l,t});
+  if(!fa)add('a','No encontramos la línea From con el remitente. Copia las cabeceras completas, desde el principio.');
+  const mk=[...new Set(MENTION.filter(([re])=>re.test(nombre)).map(x=>x[1]))].find(k=>!['google','microsoft','apple'].includes(k));
+  const of=fr?officialOf(fr):'';
+  if(mk&&fr&&of!==mk)add('r','El nombre que ves dice '+NAME[mk]+', pero la dirección real es '+fa+', que no es suya.');
+  const otro=dir(nombre);if(otro&&dom(otro)&&reg(dom(otro))!==fr)add('r','El nombre lleva otra dirección, '+otro+', para que la confundas con la de verdad, que es '+fa+'.');
+  if(fd){const lk=lookalike(fd,fr);if(lk.length)add('r','El dominio '+fr+' imita a '+NAME[lk[0]]+'.')}
+  if(fr&&WEBMAIL.includes(fr)&&!mk)add('n','Viene de una cuenta de correo gratuita, '+fr+'. Un particular, bien. Una empresa o un organismo no escriben así.');
+  if(dmarc==='pass')add('g','DMARC pasa. El dominio del remitente, '+(fr||'el del From')+', autoriza este correo.');
+  else if(nivel(dmarc)==='r')add('r','DMARC falla. El correo dice venir de '+(fr||'un dominio')+', pero ese dominio no lo ha autorizado. Es la señal técnica más clara de suplantación.');
+  else if(dmarc)add('a','DMARC da '+dmarc+'. No se pudo confirmar que el dominio autorice este correo.');
+  else add('a','No vemos el resultado de DMARC. No prueba nada, pero los bancos y organismos lo tienen.');
+  const smf=(all.match(/smtp\.mailfrom=@?([^\s;]+)/i)||[])[1]||rpd;
+  if(spf==='pass')add('g','SPF pasa. El servidor que lo envió está autorizado por '+(smf?reg(dom('x@'+smf.replace(/^.*@/,''))):'el dominio del sobre')+'.');
+  else if(nivel(spf)==='r')add('r','SPF falla. Lo ha enviado un servidor que el dominio no autoriza.');
+  else if(spf)add('a','SPF da '+spf+'. El dominio no confirma que ese servidor pueda enviar en su nombre.');
+  const fd2=dkp?reg(dkp.replace(/^.*@/,'')):dkd[0]?reg(dkd[0]):'';
+  if(dkim==='pass'){add('g','Tiene firma DKIM válida'+(fd2?' de '+fd2:'')+'. El contenido no se ha tocado por el camino.');if(fd2&&fr&&fd2!==fr)add('n','La firma es de '+fd2+', no de '+fr+'. Es normal si lo manda una plataforma de envíos, pero mira si te suena.')}
+  else if(nivel(dkim)==='r')add('r','La firma DKIM falla. El correo se ha modificado o la firma es falsa.');
+  else if((!dkim||dkim==='none')&&(dkim==='none'||!dkd.length))add('a','No lleva firma DKIM. Los correos de empresas serias casi siempre la llevan.');
+  else if(dkim)add('a','DKIM da '+dkim+'. No se pudo comprobar la firma.');
+  if(rtd&&fr&&reg(rtd)!==fr)add('a','Si respondes, la respuesta va a '+rt+', no a '+fa+'. Es un truco típico para quedarse con tus respuestas.');
+  if(rpd&&fr&&reg(rpd)!==fr&&(!smf||reg(smf.replace(/^.*@/,''))!==fr))add('n','El sobre del correo viene de '+reg(rpd)+'. Pasa con las plataformas de envíos masivos. Si no te suena de nada, desconfía.');
+  const saltos=get('received').map(v=>{const f=(v.match(/^from\s+(\S+)/i)||[])[1]||'',ip=(v.match(/\[(\d{1,3}(?:\.\d{1,3}){3}|[0-9a-f:]{6,})\]/i)||v.match(/\((?:[^()]*\s)?(\d{1,3}(?:\.\d{1,3}){3})\)/)||[])[1]||'',b=((v.match(/\bby\s+(\S+)/i)||[])[1]||'').replace(/[;,]+$/,'');return {f,ip,b}}).filter(s=>s.f).reverse();
+  const priv=ip=>/^(?:10\.|127\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.|::1|fe80|fc|fd)/i.test(ip);
+  const orig=saltos.find(s=>s.ip&&!priv(s.ip));const xo=(get('x-originating-ip')[0]||'').replace(/[\[\]]/g,'');
+  const rojo=L.some(x=>x.l==='r'),amb=L.some(x=>x.l==='a');
+  return {L,rojo,amb,fa,nombre,fr,rt,rp,spf,dkim,dmarc,saltos,orig,xo,n:H.length}}
+const col={r:'r',a:'a',g:'g',n:'n'};
+function pinta(){
+  const R=analiza(box.value);const o=$('cabOut');
+  if(!R){o.innerHTML='<p class="cab-e">No encontramos cabeceras. Copia el original completo del correo, desde la primera línea, que suele empezar por Delivered-To, Received o Return-Path.</p>';return}
+  const v=R.rojo?['r','Señales de suplantación','La parte técnica delata que no es quien dice.']:R.amb?['a','Revísalo','Hay cosas que no cuadran del todo.']:['g','Lo técnico está en orden','Pero un timador puede tener su propio dominio con todo en verde. Mira que el dominio sea el que esperas.'];
+  const ord={r:0,a:1,g:2,n:3};
+  let h='<div class="cab-v '+v[0]+'"><b>'+v[1]+'</b><span>'+v[2]+'</span></div><ul class="cab-l">'+R.L.slice().sort((a,b)=>ord[a.l]-ord[b.l]).map(x=>'<li class="'+col[x.l]+'"><i></i><span>'+esc(x.t)+'</span></li>').join('')+'</ul>';
+  const fila=(k,val)=>val?'<tr><th>'+k+'</th><td>'+esc(val)+'</td></tr>':'';
+  h+='<table class="cab-t">'+fila('Nombre que ves',R.nombre)+fila('Remitente real',R.fa)+fila('Responder a',R.rt)+fila('Sobre (Return-Path)',R.rp)+fila('SPF',R.spf||'sin dato')+fila('DKIM',R.dkim||'sin dato')+fila('DMARC',R.dmarc||'sin dato')+fila('IP de origen',R.xo||(R.orig?R.orig.ip+(R.orig.f?' ('+R.orig.f+')':''):''))+'</table>';
+  if(R.saltos.length)h+='<p class="cab-s">Camino del correo, del origen a tu buzón</p><ol class="cab-r">'+R.saltos.slice(0,10).map(s=>'<li>'+esc((s.f||'?')+(s.ip?' ['+s.ip+']':'')+' → '+(s.b||'?'))+'</li>').join('')+'</ol><p class="small">Los primeros pasos de la lista los puede inventar quien envía el correo. Los últimos los ponen los servidores de tu proveedor y son los fiables.</p>';
+  o.innerHTML=h}
+$('cabBtn').addEventListener('click',pinta);
+$('cabEj').addEventListener('click',()=>{box.value=`Delivered-To: tu.nombre@gmail.com
+Received: from mail.envio-seguro.top (mail.envio-seguro.top [185.243.115.20])
+        by mx.google.com with ESMTPS id x12si; Thu, 11 Dec 2026 09:14:02 -0800 (PST)
+Authentication-Results: mx.google.com;
+       spf=softfail (google.com: domain of transitioning avisos@envio-seguro.top does not designate 185.243.115.20 as permitted sender) smtp.mailfrom=avisos@envio-seguro.top;
+       dmarc=fail (p=REJECT sp=REJECT dis=NONE) header.from=bbva.es
+Return-Path: <avisos@envio-seguro.top>
+From: "BBVA Seguridad" <alertas@bbva.es>
+Reply-To: soporte-clientes@bbva-ayuda.com
+Subject: Su cuenta ha sido bloqueada
+Date: Thu, 11 Dec 2026 18:13:58 +0100`;pinta()});
+$('cabBorra').addEventListener('click',()=>{box.value='';$('cabOut').innerHTML='';box.focus()});
+})();
 }
 
 (function(){try{
