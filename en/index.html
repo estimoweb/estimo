@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8U/dHg+tk8OUKSXNO+hoL2OBxxHMeJCux4rnwsXtba4=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://esuntimo.goatcounter.com; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aO0bonKr2b1kVCDygd+FgzCrLHmKKw/3zHX5whMPhTo=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://esuntimo.goatcounter.com; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is it a scam? Free checker for fake texts, WhatsApps, emails and files</title>
@@ -153,6 +153,24 @@ button.main#go{background:light-dark(#13293f,#2d5a86);color:#fff}
 .haz ol{margin:0;padding-left:22px;display:grid;gap:6px}.haz a{color:inherit;font-weight:700}
 .btn.mas{margin-top:12px}
 .nopo{margin:14px 0 0;color:var(--soft);font-size:14px}
+
+.pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.pal .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.pal h3{font-size:19px;margin-bottom:8px}
+.pal ol{margin:0;padding-left:22px;display:grid;gap:10px}
+.palw{display:block;text-align:center;font:800 clamp(30px,7vw,44px)/1.15 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;padding:22px 10px;margin:0 0 14px;border:2px dashed var(--line);border-radius:14px;background:var(--bubble);overflow-wrap:anywhere}
+.palbt{display:grid;gap:10px;margin-top:4px}.palbt .btn,.palbt .wa{justify-content:center;text-align:center;min-height:50px;font-size:17px}
+.btn.palp{background:light-dark(#13293f,#2d5a86);border-color:light-dark(#13293f,#2d5a86);color:#fff}
+.den{margin-top:16px;border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--panel)}
+.den h3{font-size:21px;margin-bottom:6px}.den>p{margin:0 0 12px}
+.den form{display:grid;gap:12px}.den label{display:grid;gap:6px;font-weight:600}
+.den input,.den select{width:100%;font:16px/1.4 Inter,sans-serif;padding:10px 12px;min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--bubble);color:var(--ink)}
+.den textarea{min-height:0}
+.den .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.den fieldset{border:1.5px solid var(--line);border-radius:12px;padding:8px 14px 12px;margin:0}.den legend{font-weight:700;padding:0 6px}
+.den .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;padding:5px 0}.den .chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px}
+.denauto{background:light-dark(#e3f1e8,#1c3326);border-radius:10px;padding:10px 12px;font-weight:600}
+#denRes{margin-top:16px}#denOut{background:var(--panel)}
+.denav{margin:12px 0 0;border:2px solid #f2b13a;border-radius:12px;padding:12px 14px}
 </style>
 <header class="band cab">
   <p class="wrap sup"><a href="#fell">Already fell for it?</a><a href="../" lang="es" hreflang="es">Español</a></p>
@@ -296,7 +314,7 @@ textarea{font-size:18px;min-height:132px}
   </div>
 </main>
 
-  <nav class="wrap nav" aria-label="Sections"><a href="#bookings">Booking scams</a><a href="#scams">Scams in Spain now</a><a href="#fell">Already fell for it?</a><a href="#rules">Golden rules</a><a href="#how">How it works</a></nav>
+  <nav class="wrap nav" aria-label="Sections"><a href="#bookings">Booking scams</a><a href="#scams">Scams in Spain now</a><a href="#fell">Already fell for it?</a><a href="#palabra">Family code word</a><a href="#rules">Golden rules</a><a href="#how">How it works</a></nav>
 
 <section class="band" id="bookings">
   <div class="wrap bk">
@@ -342,6 +360,35 @@ footer{font-size:14px;color:var(--soft)}
     <p class="lead">If you live in Spain or are visiting, these are scams that keep circulating, each with the INCIBE alert that describes it. INCIBE is Spain’s national cybersecurity institute, and its alerts are in Spanish. Reviewed on 6 December 2026. The example messages are written by us, copying real ones.</p>
     <div class="grid" id="timos"></div>
     <p class="tip"><b>Watch out for this trick.</b> Sometimes the fake text shows up in the same conversation as genuine messages from your bank or the tax office. Scammers can fake the sender name. Seeing it in the usual thread doesn’t mean it’s real.</p>
+  </div>
+</section>
+
+<section class="band" id="palabra" style="padding-top:0">
+  <div class="wrap">
+    <h2>Your family code word</h2>
+    <p class="lead">A voice can now be copied from a few seconds of audio: your son’s, your mother’s, your partner’s. If someone calls with that voice asking for money in a hurry, ask for the code word. If they don’t know it, it isn’t them.</p>
+    <div class="pal">
+      <div class="box">
+        <output class="palw" id="palW" aria-live="polite"></output>
+        <div class="palbt">
+          <button type="button" class="btn palp" id="palNew">Give me another</button>
+          <a class="wa" id="palWA" target="_blank" rel="noopener noreferrer" href="#">Suggest it to my family on WhatsApp</a>
+          <button type="button" class="btn" id="palCard">Download the card for home</button>
+        </div>
+        <p class="small">The word is made up here, on your phone. We don’t keep it or send it anywhere. The WhatsApp message doesn’t include it, and neither does the card: write it by hand if you’ll keep it by the phone.</p>
+        <p class="small">These words are just ideas. If you’d rather make up your own, even better, as long as it’s not on your social media or easy to guess.</p>
+      </div>
+      <div class="box">
+        <h3>How to use it well</h3>
+        <ol>
+          <li><b>Tell them in person or by phone.</b> Don’t write it on WhatsApp or email, which can be hacked.</li>
+          <li><b>Make it unrelated to you.</b> Not the dog’s name, your street or a date. Those can be found online.</li>
+          <li><b>Ask for it only when money or hurry is involved.</b> If your son calls asking for an urgent transfer, ask for the word.</li>
+          <li><b>If they don’t know it, hesitate or get angry, hang up</b> and call them on their usual number.</li>
+          <li><b>If you ever have to use it, change it</b> for a new one.</li>
+        </ol>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -393,6 +440,30 @@ footer{font-size:14px;color:var(--soft)}
         <li>Then block the sender and delete the message.</li>
       </ul>
     </div>
+    <div class="den" id="denuncia">
+      <h3>Prepare your police report</h3>
+      <p>If you checked the message above, we fill it in for you. Add the rest and we give you a clear text for the police or your bank. It all happens on your phone. Nothing is sent or stored.</p>
+      <p class="denauto" id="dAuto" hidden></p>
+      <form id="den" novalidate>
+        <div class="dos"><label>Day<input type="date" id="dDia"></label><label>Approximate time<input type="time" id="dHora"></label></div>
+        <label>How did they contact you?<select id="dVia"><option value="a text message">Text message</option><option value="a WhatsApp message">WhatsApp</option><option value="a phone call">Phone call</option><option value="an email">Email</option><option value="a social media message">Social media</option><option value="an advert or website">Advert or website</option><option value="another channel">Other</option></select></label>
+        <label>Number, email or profile they used<input id="dDe" autocomplete="off" placeholder="Ej.: +34 612 345 678"></label>
+        <label>Who did they claim to be?<input id="dQuien" autocomplete="off" placeholder="E.g. Correos, my bank, my son"></label>
+        <label>Link or website they used<input id="dUrl" autocomplete="off" placeholder="E.g. correos-delivery.top"></label>
+        <label>The message you got<textarea id="dMsg" rows="4"></textarea></label>
+        <fieldset><legend>What happened?</legend><div id="dQue"></div></fieldset>
+        <div class="dos"><label>Money lost<input id="dEur" inputmode="decimal" placeholder="€"></label><label>Your bank<input id="dBanco" autocomplete="off" placeholder="E.g. CaixaBank"></label></div>
+        <label>Tell it in your own words<textarea id="dTxt" rows="4"></textarea></label>
+        <p class="small">Don’t enter your full card number or passwords.</p>
+        <button type="submit" class="main">Prepare the text</button>
+      </form>
+      <div id="denRes" hidden>
+        <textarea id="denOut" readonly rows="14" aria-label="Report text"></textarea>
+        <div class="palbt"><button type="button" class="btn palp" id="denCopy">Copy the text</button><button type="button" class="btn" id="denDl">Download as a file</button></div>
+        <p class="small" id="denOk" role="status"></p>
+        <p class="denav"><b>This is not a report yet.</b> You have to file it yourself with the police. In Spain, that’s a Policía Nacional station, a Guardia Civil post or your regional police. Bring screenshots, receipts and your phone. If you lost money, call your bank first.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -402,7 +473,7 @@ footer{font-size:14px;color:var(--soft)}
     <div class="rule"><h3>Don’t tap the link</h3><p>Even if it looks real. Type the official address yourself or open the official app, and look for the parcel, fine or notice there.</p></div>
     <div class="rule"><h3>Don’t pay from a link</h3><p>Be wary of any message asking you to pay or enter your card through a link, even a small fee. Open the official site or app yourself and see if you owe anything.</p></div>
     <div class="rule"><h3>Check the number</h3><p>If you are expecting a parcel, compare the tracking number with the one the shop gave you. If the official site can’t find it, be suspicious.</p></div>
-    <div class="rule"><h3>A relative calls asking for money?</h3><p>A voice can now be copied from a few seconds of audio. If they ask for money in a hurry, hang up and call them back on their usual number. And agree on a family code word only you know.</p></div>
+    <div class="rule"><h3>A relative calls asking for money?</h3><p>A voice can now be copied from a few seconds of audio. If they ask for money in a hurry, hang up and call them back on their usual number. And agree on a family <a href="#palabra">code word</a> only you know.</p></div>
     <div class="rule alert"><h3>Already tapped and typed details?</h3><p>Call your bank now to block the card. If you entered a password, change it. You can forward scam texts to</p><p class="tel">7726</p><p>in the US, UK and several other countries. In Spain, call 017.</p></div>
     <div class="rule" style="grid-column:1/-1"><h3>Official delivery websites</h3><p>Open one from here and paste your tracking number into its search box.</p><div class="sites" id="sites"></div></div>
   </div>
@@ -1104,7 +1175,7 @@ function render(){
   else if(R.mentioned.length&&!(R.v==='r'||R.v==='a')){const k=R.mentioned[0];ck='<h3>Check it yourself, without their link</h3><p class="small">Type the official address of '+esc(NAME[k])+' yourself, <b>'+esc(OFF[k][0])+'</b>, or open their app.</p>'}
   if(R.v==='a'||R.v==='g'){const vw=[...new Set(R.marks.filter(m=>m.u&&!m.u.mail&&m.c&&!m.u.at&&!officialOf(m.u.reg)&&!isSafe(m.u.reg)&&!SHORT.includes(m.u.reg)&&!SHORT.includes(m.u.host)&&!QRDYN.includes(m.u.reg)&&!CHAT.test(m.u.host)&&!HOSTED.test(m.u.raw)&&/^[a-z0-9.-]+\.[a-z]{2,}$/.test(m.u.reg)).map(m=>m.u.reg))].slice(0,2);
     if(vw.length)ck+='<details class="vista"><summary>Want to see the site without opening it?</summary><p class="small">A free service, urlscan.io, opens it on its own computers and shows you a picture. We only send it the site’s name, never the full link.</p>'+vw.map(d=>'<div class="trk"><code>'+esc(d)+'</code><a href="https://urlscan.io/domain/'+encodeURIComponent(d)+'" target="_blank" rel="noopener noreferrer">See it on urlscan.io ↗</a></div>').join('')+'<p class="small">If the picture asks for your card or a password, it’s a scam. If it says nobody has checked it yet, press Scan there and wait a few seconds.</p></details>'}
-  {const hz=$('haz'),on=R.v==='r'||R.v==='a';hz.hidden=!on;hz.className='haz '+(R.v||'');if(on){const k=R.mentioned[0],st=[R.marks.some(m=>m.u)?'Don’t tap the link, don’t reply and don’t pay anything.':'Don’t reply, don’t call the number they give and don’t give any code or details.',k&&NAME[k]&&OFF[k]?'To check, go to the official '+esc(NAME[k])+' site yourself, <b>'+esc(OFF[k][0])+'</b>, or open their app. Never from the message.':'If in doubt, call the company or the person on the number you already have, not the one writing to you.','If you already paid or gave details, see <a href="#fell">what to do if you fell for it</a>.'];hz.innerHTML='<h3>What to do now</h3><ol>'+st.map(t=>'<li>'+t+'</li>').join('')+'</ol>'}else hz.innerHTML=''}
+  {const hz=$('haz'),on=R.v==='r'||R.v==='a';hz.hidden=!on;hz.className='haz '+(R.v||'');if(on){const k=R.mentioned[0],st=[R.marks.some(m=>m.u)?'Don’t tap the link, don’t reply and don’t pay anything.':'Don’t reply, don’t call the number they give and don’t give any code or details.',k&&NAME[k]&&OFF[k]?'To check, go to the official '+esc(NAME[k])+' site yourself, <b>'+esc(OFF[k][0])+'</b>, or open their app. Never from the message.':'If in doubt, call the company or the person on the number you already have, not the one writing to you.','If you already paid or gave details, see <a href="#fell">what to do</a> and <a href="#denuncia">prepare your report</a> with this message.'];hz.innerHTML='<h3>What to do now</h3><ol>'+st.map(t=>'<li>'+t+'</li>').join('')+'</ol>'}else hz.innerHTML=''}
   $('check').innerHTML=ck;$('check').style.display=ck?'':'none';
 }
 const EX=[
@@ -1243,7 +1314,7 @@ const LLA={
  d:['To move money or make a payment','There is no such thing as a safe account. They keep whatever money you move.'],
  i:['To install something or share my screen','They want to control your phone or computer and get into your bank.'],
  k:['My passwords, my card or my ID','A genuine caller doesn’t ask for your passwords. And if they already know your details, that doesn’t prove who they are.'],
- f:['Money for a relative in trouble','A voice can be copied. Hang up and call that person on their usual number.'],
+ f:['Money for a relative in trouble','A voice can be copied. Ask for your family code word. If they don’t know it, hang up and call that person on their usual number.'],
  n:['Not to hang up or not to tell anyone','They want you alone and in a hurry so you don’t think. It’s the clearest sign of all.'],
  o:['Something else, but I don’t trust it','If in doubt, hang up. If it’s real, you lose nothing by calling back yourself.']};
 const LLAYA={c:['Call your bank now and tell them which code you gave.','Ask them to block the card and access to your account.','Change your password from the official app.'],
@@ -1423,6 +1494,61 @@ Subject: Your account has been locked
 Date: Thu, 11 Dec 2026 12:13:58 -0500`;pinta()});
 $('cabBorra').addEventListener('click',()=>{box.value='';$('cabOut').innerHTML='';box.focus()});
 })();
+/* family code word and report */
+(function(){try{
+const SUS=['penguin','tomato','rocket','umbrella','volcano','sock','dolphin','drum','lantern','sunflower','crab','windmill','banana','hat','shark','castle','balloon','camel','lemon','pirate','spinning top','snail','owl','tractor','sponge cake','hedgehog','dragon','lighthouse','glove','ice cream','koala','parrot','melon','pickle','cheese','mouse','submarine','toucan','violin','yogurt','shoe','ostrich','donkey','canary','dice','elephant','flamingo','gorilla','hippo','magnet','boar','kiwi','lizard','raccoon','turnip','bear','panda','robot','satellite','accordion','avocado','bathrobe','pin','rainbow','wardrobe','asteroid','bus','walking stick','trunk','moustache','bottle','sandwich','pen','mailbox','pony','cactus','courgette','calendar','chameleon','kangaroo','captain','candy','carousel','bell','cherry','mushroom','bubblegum','sausage','doughnut','crocodile','cushion','swing','kite','rabbit','cone','dinosaur','gnome','funnel','scarecrow','pudding','float','ghost','cat','soup','tap','pea','hamster','fig','egg','igloo','ham','vase','goldfinch','pencil','ribbon','lion','keyring','wolf','macaroni','wizard','mammoth','manatee','mussel','microwave','skateboard','mosquito','bat','narwhal','platypus','parcel','scooter','turkey','pelican','fish','pepper','duster','grapefruit','octopus','porcupine','clock','rhino','grasshopper','toad','corkscrew','stool','badger','flask','thyme','mole','screw','clover','sledge','nougat','unicorn','vampire','sailboat','yeti','fox','walrus','pretzel','teapot','muffin'];
+const ADJ=['absent minded','grumpy','bouncy','sleepy','brave','vain','quiet','cheeky','elegant','shy','dancing','greedy','curious','giggly','scruffy','speedy','lazy','polite','singing','soggy','golden','clumsy','happy','huge','tiny','mysterious','patient','smiley','chatty','proud','calm','shiny','round','timid','hungry','early rising','travelling','chilly','dreamy','cheerful','hidden','cuddly','fluffy','left handed','hoarse','forgetful','ironed','seafaring','flying','snoozing','wrapped up','acrobatic','lucky','bored','adventurous','whiskered','jokey','tired','fussy','cranky','jealous','zany','funny','cooking','confused','flirty','ticklish','crunchy','square','delicate','barefoot','messy','talkative','sweet','soaked','enchanted','cross','tangled','eager','slippery','spacey','stretchy','eccentric','famous','fierce','thoughtful','floating','fluorescent','galactic','generous','giant','handsome','starving','puffy','impatient','clever','restless','invisible','playful','slow','smart','majestic','dizzy','shaggy','minuscule','spoilt','musical','nervous','noble','rookie','watchful','tidy','pensive','sneaky','painted','poetic','punctual','quick','stripy','relaxed','dawdling','sniffly','curly','snoring','pink','wise','wild','thirsty','serious','friendly','dreaming','sweaty','stubborn','tender','toasted','night owl','gloomy','idle','green','upside down','sparkly','wobbly'];
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+const nueva=()=>{$('palW').textContent=ADJ[rnd(ADJ.length)]+' '+SUS[rnd(SUS.length)]};
+nueva();$('palNew').addEventListener('click',nueva);
+$('palWA').href='https://wa.me/?text='+encodeURIComponent('Hi. AI can now copy our voices and call asking for money pretending to be us. Let’s have a family code word. If anyone calls asking for money in a hurry, we ask for it. I’ll tell you the word in person, not here. More info: https://esuntimo.es/en/#palabra');
+const lineas=(c,t,x,y,w,lh)=>{let l='';for(const p of t.split(' ')){const q=l?l+' '+p:p;if(c.measureText(q).width>w&&l){c.fillText(l,x,y);y+=lh;l=p}else l=q}if(l)c.fillText(l,x,y);return y+lh};
+const baja=(blob,n)=>{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
+$('palCard').addEventListener('click',()=>{
+  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const F='Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+  c.fillStyle='#fff';c.fillRect(0,0,W,H);c.fillStyle='#13293f';c.fillRect(0,0,W,300);c.fillStyle='#f2b13a';c.fillRect(0,300,W,16);
+  c.fillStyle='#fff';c.font='800 84px '+F;c.fillText('Family code word',80,150);c.font='600 46px '+F;c.fillStyle='#cfd8e3';c.fillText('just for us',80,225);
+  c.fillStyle='#0d0f11';c.font='600 44px '+F;let y=lineas(c,'If someone calls asking for money in a hurry, even with a family member’s voice:',80,420,W-160,60);
+  c.font='800 52px '+F;y+=30;for(const t of ['1. I ask for the code word.','2. If they don’t know it, I hang up.','3. I call them on their usual number.']){c.fillText(t,80,y);y+=86}
+  y+=40;c.font='600 40px '+F;c.fillStyle='#4a5560';c.fillText('Our word:',80,y);c.strokeStyle='#0d0f11';c.lineWidth=4;c.beginPath();c.moveTo(80,y+120);c.lineTo(W-80,y+120);c.stroke();
+  c.font='600 36px '+F;lineas(c,'Never share it on WhatsApp or email.',80,y+210,W-160,50);
+  c.fillStyle='#13293f';c.fillRect(0,H-120,W,120);c.fillStyle='#fff';c.font='800 46px '+F;c.fillText('esuntimo.es',80,H-45);
+  c.font='600 34px '+F;c.fillStyle='#cfd8e3';const t2='In Spain, help: 017';c.fillText(t2,W-80-c.measureText(t2).width,H-48);
+  cv.toBlob(b=>{if(b)baja(b,'family-code-word.png')},'image/png')});
+const QUE=[['pague','I paid by card or made a transfer'],['bizum','I sent a Bizum'],['tarjeta','I gave my card details'],['codigo','I gave a code sent to my phone or a password'],['app','I installed an app or let them control my phone'],['dni','I gave my ID or other personal details'],['nada','I lost nothing, I want it on record']];
+$('dQue').innerHTML=QUE.map(q=>'<label class="chk"><input type="checkbox" value="'+q[0]+'">'+q[1]+'</label>').join('');
+const hoy=new Date();$('dDia').value=hoy.getFullYear()+'-'+String(hoy.getMonth()+1).padStart(2,'0')+'-'+String(hoy.getDate()).padStart(2,'0');
+let rell='';
+const rellena=()=>{const t=$('msg').value.trim();if(!t||t===rell)return;rell=t;let R;try{R=analyze(t,false)}catch(e){return}
+  const hecho=[];$('dMsg').value=t.slice(0,3000);hecho.push('the message');
+  const us=R.marks.filter(m=>m.u),web=us.find(m=>!m.u.mail),mail=us.find(m=>m.u.mail);
+  if(web){$('dUrl').value=web.u.raw;hecho.push('the link')}
+  if(mail&&!$('dDe').value){$('dDe').value=mail.u.raw;$('dVia').value='an email';hecho.push('the email address')}
+  const k=R.mentioned&&R.mentioned[0];if(k&&NAME[k]){$('dQuien').value=NAME[k];hecho.push('who they claimed to be')}
+  $('dAuto').textContent='We filled in '+(hecho.length>1?hecho.slice(0,-1).join(', ')+' and '+hecho[hecho.length-1]:hecho[0])+' from what you checked above. Review it and add the rest.';$('dAuto').hidden=false};
+const mira=()=>{if(location.hash==='#denuncia')rellena()};
+window.addEventListener('hashchange',mira);mira();
+$('denuncia').addEventListener('focusin',rellena);
+const FR={pague:'I paid by card or made a bank transfer',bizum:'I sent a Bizum payment',tarjeta:'I gave my card details',codigo:'I gave a code sent to my phone or a password',app:'I installed an app or allowed remote control of my phone',dni:'I gave my ID or other personal details'};
+const fe=v=>{if(!v)return '';const [a,m,d]=v.split('-');return d+'/'+m+'/'+a};
+const li=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+$('den').addEventListener('submit',e=>{e.preventDefault();
+  const v=id=>$(id).value.trim(),sel=[...$('dQue').querySelectorAll('input:checked')].map(x=>x.value),f=fe(v('dDia')),h=v('dHora'),hh=sel.filter(x=>FR[x]).map(x=>FR[x]);
+  let t='STATEMENT OF FACTS\n\n'+(f?'On '+f+(h?', at about '+h+',':','):'On a date I don’t remember exactly,')+' I received '+$('dVia').value+(v('dDe')?' from '+v('dDe'):'')+(v('dQuien')?', in which someone pretended to be '+v('dQuien'):'')+'.\n\n';
+  if(v('dMsg'))t+='The message said:\n"'+v('dMsg')+'"\n\n';
+  if(v('dUrl'))t+='They used this link or website: '+v('dUrl')+'\n\n';
+  if(hh.length)t+='Believing it was genuine, '+li(hh)+'.\n\n';
+  if(v('dEur'))t+='The amount lost is '+v('dEur').replace(/\s*€$/,'')+' euros.\n\n';
+  if(v('dBanco'))t+='My bank is '+v('dBanco')+', which I have informed or will inform.\n\n';
+  if(v('dTxt'))t+='What happened:\n'+v('dTxt')+'\n\n';
+  if(sel.includes('nada')&&!hh.length)t+='I have not lost money, but I want these facts on record.\n\n';
+  t+='I attach screenshots of the message'+(hh.length?' and, where applicable, the payment receipts':'')+'.\n\nI ask that this report be recorded and the facts investigated.';
+  $('denOut').value=t;$('denRes').hidden=false;$('denOk').textContent='';$('denRes').scrollIntoView({behavior:'smooth',block:'start'})});
+$('denCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('denOut').value);$('denOk').textContent='Copied. Paste it into a note or an email to keep it handy.'}catch(err){$('denOut').select();$('denOk').textContent='Press and hold the text and choose Copy.'}});
+$('denDl').addEventListener('click',()=>baja(new Blob([$('denOut').value],{type:'text/plain;charset=utf-8'}),'scam-report.txt'));
+}catch(e){}})();
+
 }
 
 (function(){try{
