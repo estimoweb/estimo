@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-csh3K3n9CwthvdC31C81x5XLT8S9PSAXnLxRjGjARZE=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://esuntimo.goatcounter.com; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0/MEMJw1RBTRK83TJOXGo/5T0qq8h2qHA8UpuUbtWnc=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://esuntimo.goatcounter.com; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is it a scam? Free checker for fake texts, WhatsApps, emails and files</title>
@@ -398,6 +398,14 @@ footer{font-size:14px;color:var(--soft)}
         <article><p class="tag">Links</p><h4>urlscan.io</h4><p>Opens the link on its own servers and shows you the page, its redirects and what it loads, without you visiting it.</p><p class="sale a"><i>What leaves your device</i>The link. Mark the scan as private, because links sometimes contain your name or email.</p><a href="https://urlscan.io/" target="_blank" rel="noopener noreferrer">urlscan.io ↗</a></article>
         <article><p class="tag">Files · Sandbox</p><h4>Hybrid Analysis</h4><p>Runs the file on an isolated machine and details what it does, what it creates and which servers it contacts.</p><p class="sale r"><i>What leaves your device</i>The whole file, and the report is public. Search by fingerprint first.</p><a href="https://www.hybrid-analysis.com/" target="_blank" rel="noopener noreferrer">hybrid-analysis.com ↗</a></article>
       </div>
+      <h3 class="ent-h">Check an email’s headers</h3>
+      <div class="cabx">
+        <p>Paste the headers or the full original of an email and we’ll tell you whether it really comes from who it says. It’s analysed on your device and never leaves it. Careful, headers include your email address, so don’t paste them on sites you don’t know.</p>
+        <p class="small">How to get them. <b>Gmail</b>, three dots and Show original. <b>Outlook</b>, View and View message source. <b>Proton</b>, three dots and View headers. Most phone apps can’t do it, so use a computer.</p>
+        <textarea id="cabTxt" rows="7" spellcheck="false" autocomplete="off" aria-label="Email headers" placeholder="Delivered-To: ...&#10;Received: from ...&#10;Authentication-Results: ..."></textarea>
+        <div class="cab-b"><button type="button" id="cabBtn" class="cab-p">Check headers</button><button type="button" id="cabEj">Show an example</button><button type="button" id="cabBorra">Clear</button></div>
+        <div id="cabOut" aria-live="polite"></div>
+      </div>
       <h3 class="ent-h">Emails and official help</h3>
       <div class="ent-g">
         <article><p class="tag">Email</p><h4>Email headers</h4><p>They show the real sending server. Look at SPF, DKIM and DMARC. A fail on an email that claims to be from your bank gives the impersonation away.</p><ul><li><b>Gmail</b> · Three dots, Show original</li><li><b>Outlook</b> · View, View message source</li><li><b>Proton</b> · Three dots, View headers</li></ul></article>
@@ -432,6 +440,23 @@ footer{font-size:14px;color:var(--soft)}
 .sale i{display:block;font-style:normal;font:700 11px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 .sale.a{border-left-color:#a35a00}.sale.r{border-left-color:#c81b11}
 .incibe{border-color:var(--red)!important}
+.cabx{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg);display:grid;gap:10px}
+.cabx p{margin:0;max-width:80ch}
+.cabx textarea{font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:150px;background:var(--panel)}
+.cab-b{display:flex;flex-wrap:wrap;gap:8px}.cab-b button{width:auto;min-height:44px;font-size:15px;font-weight:600;text-align:center}
+.cab-b .cab-p{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.cab-v{border-radius:10px;padding:12px 14px;display:grid;gap:2px;border:1.5px solid}.cab-v b{font-size:18px}
+.cab-v.r{border-color:var(--red);color:var(--red)}.cab-v.a{border-color:var(--amber);color:var(--amber)}.cab-v.g{border-color:var(--green);color:var(--green)}.cab-v span{color:var(--ink)}
+.cab-l{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cab-l li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;align-items:start;overflow-wrap:anywhere}
+.cab-l li i{width:12px;height:12px;border-radius:50%;margin-top:6px;background:var(--soft)}
+.cab-l li.r i{background:var(--red)}.cab-l li.a i{background:var(--amber)}.cab-l li.g i{background:var(--green)}
+.cab-t{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+.cab-t th{text-align:left;font-weight:600;color:var(--soft);width:40%;padding:6px 8px 6px 0;vertical-align:top}
+.cab-t td{padding:6px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.cab-t tr+tr{border-top:1px solid var(--line)}
+.cab-s{font-weight:700}.cab-r{margin:0;padding-left:22px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.cab-e{color:var(--red)}
 </style>
 
 <section class="band" style="padding-top:0" id="how">
@@ -714,7 +739,7 @@ const SIG=[
  {re:/(?:[$£€₹]|\bRs\.?)\s?\d+(?:[.,]\d{2})?|\d+[.,]\d{2}\s?(?:usd|gbp|eur|dollars|pounds|euros)\b/gi,f:'d',q:1,lvl:'a',p:2,t:'A small amount of money appears. It’s the classic trick: pay a little so they can steal your card.'},
  {re:/urgent|final notice|last (?:notice|warning)|immediately|within (?:24|48) ?h(?:ours)?|expires?|today only|act now|deadline|\b(?:24|48|72)\s?(?:h|hrs?|hours|heures|horas)\b|dans un d[ée]lai|imm[ée]diatement|urgente/gi,f:'p',q:1,lvl:'a',p:2,t:'It rushes you. They want you to act before you think.'},
  {re:/\b(?:locked|suspended|disabled|blocked|restricted|deactivated|frozen|limited)\b(?! (?:edition|time|places))|reactivate your (?:account|card|access)/gi,f:'p',lvl:'a',p:2,t:'It threatens to lock or close something of yours.'},
- {re:/(?:verify|update|confirm|validate)\s+(?:your|the)\s+(?:details|information|info|identity|account)|password|\bPIN\b|\bCVV\b|card (?:number|details)|(?:verification|security|one-time) code/gi,lvl:'r',p:4,skip:/(?:don.t|do not|never) share/i,t:'It asks for details, passwords or codes. No real company asks for those by message.'},
+ {re:/(?:verify|update|confirm|validate)\s+(?:your|the)\s+(?:details|information|info|identity|account)|password|\bPIN\b|\bCVV\b|card (?:number|details)|(?:verification|security|one-time) code/gi,lvl:'r',p:4,skip:/(?:don.t|do not|never) share|(?:i |i.ve |i have |just )?(?:changed|forgot|can.t remember|reset)\b[^.\n]{0,30}\b(?:password|PIN)|what was (?:the|my|our) (?:wifi )?password/i,t:'It asks for details, passwords or codes. No real company asks for those by message.'},
  {re:/\bprize\b|you(?:’ve|'ve| have) won|\brefund\b|\breward\b|free gift|you are eligible|claim (?:your|now)/gi,q:1,lvl:'a',p:2,t:'It promises a prize, a gift or a refund.'},
  {re:/\bhi (?:mum|mom|dad)\b(?=[^\n]{0,160}(?:(?:this|new|other|temporary|different|friend.s) (?:number|phone)|whats?app|phone[^.\n]{0,20}(?:broke|lost|smashed|damaged|stolen)|(?:broken?|lost|dropped|smashed) my phone))|(?:new|changed my) number|(?:lost|dropped|broken?) my phone/gi,lvl:'r',p:5,t:'It’s the “Hi Mum, new number” scam. Call your child on their usual number before doing anything.'},
  {re:/on hold|could not be delivered|unable to deliver|delivery (?:attempt|failed)|incomplete address|incorrect address|reschedule (?:your )?delivery|redelivery|return(?:ed)? to (?:the )?sender|held at customs|retourn\w*\s+(?:\w+\s+)?(?:à|a)\s+l.exp[ée]diteur|centre de tri|retenid[oa]/gi,lvl:'a',p:2,t:'It says your parcel is on hold, couldn’t be delivered or will be sent back. That’s the favourite excuse.'},
@@ -734,7 +759,7 @@ const COMBO=[
  {all:[/\bloans?\b/i,/instantly|\binstant\b|apply now|no (?:documents?|paperwork|credit check)|in \d+ minutes/i],lvl:'a',p:4,t:'It offers a quick loan you didn’t ask for. Many ask for a fee first or steal your details. Check that the lender is registered.'},
  {all:[/\b(?:new|unread|pending|secure)\b[^.\n]{0,25}\b(?:messages?|notifications?|documents?|voicemails?)\b|message\(s\)/i,/(?:click|tap|press|use)\b[^.\n]{0,25}\b(?:button|link|below|here)|secure link/i],lvl:'a',p:4,t:'It says a message or document is waiting, won’t say what it is, and wants you to press a button. It’s a very common way to steal passwords. Open the usual website or app yourself and look there.'},
  {all:[/\b(?:jobs?|hiring|recruit\w*|vacanc\w+|résumé|resume|CV|HR|remote work|work from home|part[- ]time|side hustle|extra (?:income|cash|money)|simple tasks?|no experience)\b/i,/whats?app|telegram|wa\.me|t\.me|\blikes?\b|(?:earn|make|get|paid|pay)\w*\s+(?:up to |between |over )?[$£€]?\d+|(?:a|per) day|daily|(?:rat|review)ing (?:hotels|products|restaurants)/i],lvl:'r',p:5,t:'A job offer that moves you to WhatsApp or Telegram, or promises easy money. It’s a very common scam. Look the company up yourself and call its official number.'},
- {all:[/\b(?:invest\w*|trading|crypto\w*|bitcoin|forex|deposit|your money|platform)\b/i,/guarantee\w*|risk[- ]free|no risk|profits?|returns|(?:a|per) (?:month|week|day)|multipl\w+|doubl\w+|limited (?:places|spots)|passive income/i],lvl:'r',p:6,t:'It promises money from an investment. Nobody can guarantee profits. Check the company with your country’s financial regulator before you put any money in.'},
+ {all:[/\b(?:invest\w*|trading|crypto\w*|bitcoin|forex|deposit|your money|platform)\b/i,/guarantee\w*|risk[- ]free|no risk|profits?|returns|(?:a|per) (?:month|week|day)|multipl\w+|doubl\w+|limited (?:places|spots)|passive income/i],no:/lost more than|don.t trust|wary of|(?:got|been|was|were|have been|has been) (?:scammed|conned|ripped off|defrauded)|(?:i|he|she|they|we) lost (?:all|my|his|her|their|our|everything)|beware of|watch out for|be careful with/i,lvl:'r',p:6,t:'It promises money from an investment. Nobody can guarantee profits. Check the company with your country’s financial regulator before you put any money in.'},
  {all:[/video|camera|webcam|recorded you|intimate (?:images|photos|pictures)|nudes?\b/i,/bitcoin|\bbtc\b|crypto|wallet|(?:your|all your) contacts|your family/i,/send|pay|transfer|share|publish|release/i],lvl:'r',p:7,t:'It threatens to publish a video or photos unless you pay. It’s almost always a lie sent to thousands of people. Don’t pay or reply. If you know the person or they do have images of you, keep the evidence and report it to the police.'},
  {all:[/wrong (?:number|person)|got the wrong|mistaken number/i,/\bnice\b|friendly?\b|friends?\b|where are you from|get to know|fate|destiny|meet you|what do you do/i],lvl:'a',p:4,t:'A stranger who got the wrong number and wants to keep chatting. Many romance and investment scams start like this. You don’t have to reply.'},
  {all:[/accident|arrested|in custody|hospital|\bbail\b|\bjail\b|lawyer|solicitor|emergency/i,/relative|\bson\b|daughter|grand\w+|brother|sister|nephew|niece|mother|father|\bmum\b|\bmom\b|\bdad\b|family member/i,/transfer|\bbail\b|money|\bpay\b|payment|cash|[$£€]\s?\d/i],lvl:'r',p:5,t:'It says a relative is in serious trouble and asks for money. Call that relative on their usual number before doing anything.'},
@@ -781,7 +806,7 @@ const COMBO=[
  {all:[/\b(?:need|send|give|tell|provide|confirm|reply with|text)\b/i,/\bIBAN\b|social security|\bSSN\b|passport|driv(?:er.s|ing) licen[sc]e|national insurance|(?:account|card|routing) number|sort code|bank details|\bCVV\b|(?:photo|picture|copy) of your (?:ID|card|passport)/i],no:/(?:don.t|do not|never) (?:share|give|send|provide)/i,lvl:'r',p:5,t:'It asks for your ID, bank account or card. Don’t give them by message. Call the official number yourself and ask if they really need them.'},
  {all:[/\bQR\b/i,/reactivat\w+|verif\w+|your account|\bpay\b|payment|fine|unlock|bank/i],lvl:'a',p:4,t:'It asks you to scan a QR code. It’s a hidden link, you can’t see where it goes until you open it.'},
  {all:[/telegram|whats?app/i,/saw you|like you|your (?:profile|photo|picture)|beautiful|handsome|\bdear\b|honey|date\b/i],lvl:'a',p:4,t:'Someone you don’t know wants to move you to another app to chat. Many romance and investment scams start like this.'},
- {all:[/\b(?:send|lend|transfer|help|pay|need|borrow|wire|deposit)\b/i,/zelle|venmo|cash ?app|bank transfer|wire transfer|\bmoney\b|[$£€]\s?\d|\d\s?(?:dollars|pounds|euros|bucks|quid)\b|western union|moneygram/i],f:'d',lvl:'a',p:3,t:'It asks for money. If you’re not sure who it is, call them on their usual number before paying.'}
+ {all:[/\b(?:send|lend|transfer|help|pay|need|borrow|wire|deposit)\b/i,/zelle|venmo|cash ?app|bank transfer|wire transfer|\bmoney\b|[$£€]\s?\d|\d\s?(?:dollars|pounds|euros|bucks|quid)\b|western union|moneygram/i],no:/(?:all received|got it,? thanks|(?:i.ve|i have|just) (?:sent|paid|transferred) you (?:the|your) (?:money|payment|share|half|bit)\b)(?![\s\S]*(?:\bback\b|mistake|wrong|urgent|\bnew\b|refund))/i,f:'d',lvl:'a',p:3,t:'It asks for money. If you’re not sure who it is, call them on their usual number before paying.'}
 ];
 /* Turns xn--... into the letters you would see */
 const puny=l=>{if(!/^xn--/.test(l))return l;try{let i=0,n=128,b=72;const t=l.slice(4),c=t.lastIndexOf('-'),o=c>0?[...t.slice(0,c)].map(x=>x.charCodeAt(0)):[];
@@ -797,6 +822,7 @@ const WHO=[
  ['tech support',/tech(?:nical|nician)?\b(?: support)?|\bsupport\b|microsoft|antivirus/i],
  ['a utility company',/electric(?:ity)?\b|power company|\bgas\b|water company|phone company|provider/i],
  ['a relative or someone you know',/\b(?:i.m|i am|it.s|this is) your (?:son|daughter|grand|nephew|niece|cousin|brother|sister|friend|boss)|\b(?:mum|mom|dad|grandma|grandpa|nan|aunt(?:ie)?|uncle)\b,?/i],
+ ['a neighbour, colleague or acquaintance',/\b(?:i.m|i am|this is) (?:your|the) (?:new )?(?:neighbou?r|tenant|colleague|coworker|co-worker|flatmate|roommate)\b|\bwe work (?:at|together)|\b(?:i.ve |i have |i )?just moved in\b|\b(?:i.m|i am) (?:the )?(?:son|daughter|brother|sister|nephew|niece|grandson|granddaughter) of (?:the|your|mrs?\.?|ms\.?)\b|\b(?:i.m|i am) the (?:building|strata|HOA|block) (?:manager|president|chair)/i],
  ['your boss or a supplier',/\b(?:CEO|director|your boss|supplier|accounts department)\b/i],
  ['a delivery company',/courier|delivery (?:company|driver)|\busps\b|\bups\b|\bdhl\b|fedex|royal mail|\bevri\b/i]];
 const ASK=[
@@ -805,6 +831,7 @@ const ASK=[
  ['to let them control your device',3,/anydesk|teamviewer|rustdesk|remote access|control (?:of )?your (?:computer|phone|screen)|share your screen/i],
  ['to install something',2,/(?:install|download)\w*[^.\n]{0,40}\b(?:app|application|program|software)\b/i],
  ['your ID, account or card',2,/(?:tell|give|send|confirm|verify|need|enter|reply with|provide|update)\w*[^.\n]{0,50}\b(?:SSN|social security|passport|card (?:details|number)|bank details|account number|sort code|selfie|ID photo|photo of your ID|driving licence|driver.s license)\b/i],
+ ['your keys or to open the door',2,/\bkeys? (?:to|for|of) (?:your |the )?(?:flat|house|apartment|building|front door)|\b(?:open|buzz)\b[^.\n]{0,15}(?:gate|front door|main door|door for me|me in)/i],
  ['for money',2,/\b(?:send|lend|transfer|pay|wire|need|deposit|help|borrow)\b[^.\n]{0,50}(?:zelle|venmo|bank transfer|\bmoney\b|[$£€]\s?\d|\d\s?(?:dollars|pounds|euros|quid)|gift cards?|\bcash\b|\bbail\b)/i],
  ['you to call a number they give you',1,/\b(?:call|ring|phone|contact)\b[^\n]{0,60}(?:\+?\d[\d\s().-]{7,}\d|this number)/i]];
 const PUSH=[
@@ -1025,6 +1052,8 @@ function render(){
   let ck='';
   if(R.trk.length){ck='<h3>Check it yourself, without their link</h3>'+R.trk.slice(0,3).map(t=>'<div class="trk"><code>'+esc(t.n)+'</code>'+(t.k==='correos'?'<a href="https://www.correos.es/es/es/herramientas/localizador/envios/detalle?tracking-number='+encodeURIComponent(t.n)+'" rel="noopener noreferrer">Search on Correos</a>':'<button type="button" data-copy="'+esc(t.n)+'">Copy number</button>')+'</div>').join('')+'<p class="small">'+(R.trk.some(t=>t.k==='correos')?'This button opens the official Correos site, not the link in the message. If it finds nothing, be suspicious.':'Copy the number and paste it on the official site of your delivery company, listed below.')+'</p>'}
   else if(R.mentioned.length){const k=R.mentioned[0];ck='<h3>Check it yourself, without their link</h3><p class="small">Type the official address of '+esc(NAME[k])+' yourself, <b>'+esc(OFF[k][0])+'</b>, or open their app.</p>'}
+  if(R.v==='a'||R.v==='g'){const vw=[...new Set(R.marks.filter(m=>m.u&&!m.u.mail&&m.c&&!m.u.at&&!officialOf(m.u.reg)&&!isSafe(m.u.reg)&&!SHORT.includes(m.u.reg)&&!SHORT.includes(m.u.host)&&!QRDYN.includes(m.u.reg)&&!CHAT.test(m.u.host)&&!HOSTED.test(m.u.raw)&&/^[a-z0-9.-]+\.[a-z]{2,}$/.test(m.u.reg)).map(m=>m.u.reg))].slice(0,2);
+    if(vw.length)ck+='<details class="vista"><summary>Want to see the site without opening it?</summary><p class="small">A free service, urlscan.io, opens it on its own computers and shows you a picture. We only send it the site’s name, never the full link.</p>'+vw.map(d=>'<div class="trk"><code>'+esc(d)+'</code><a href="https://urlscan.io/domain/'+encodeURIComponent(d)+'" target="_blank" rel="noopener noreferrer">See it on urlscan.io ↗</a></div>').join('')+'<p class="small">If the picture asks for your card or a password, it’s a scam. If it says nobody has checked it yet, press Scan there and wait a few seconds.</p></details>'}
   $('check').innerHTML=ck;$('check').style.display=ck?'':'none';
 }
 const EX=[
@@ -1247,6 +1276,92 @@ $('arcC').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!
   else if(a==='picado'){arcFin();$('fell').scrollIntoView()}
   else if(a==='enlace'&&arcU.length){arcFin();$('msg').value=arcU.join('\n');verRes()}
   else if(a==='copiar'){const c=$('arcC').querySelector('code');if(!c)return;try{navigator.clipboard.writeText(c.textContent).then(()=>{b.textContent='Fingerprint copied';setTimeout(()=>b.textContent='Copy the fingerprint',2000)},()=>{})}catch(err){}}});
+
+/* Email header checker. Everything runs on the device, nothing leaves it */
+(()=>{
+const box=$('cabTxt');if(!box)return;
+const dec=v=>v.replace(/=\?([^?]+)\?([bq])\?([^?]*)\?=\s*/gi,(m,cs,en,tx)=>{try{let by;if(en.toLowerCase()==='b'){const b=atob(tx);by=Uint8Array.from(b,c=>c.charCodeAt(0))}else{const t=tx.replace(/_/g,' ');const a=[];for(let i=0;i<t.length;i++){if(t[i]==='='&&/^[0-9a-f]{2}$/i.test(t.substr(i+1,2))){a.push(parseInt(t.substr(i+1,2),16));i+=2}else a.push(t.charCodeAt(i)&255)}by=Uint8Array.from(a)}return new TextDecoder(cs.toLowerCase().replace('utf8','utf-8')).decode(by)}catch(e){return m}});
+function parte(raw){
+  const ls=raw.replace(/\r/g,'').split('\n');
+  let i=ls.findIndex(l=>/^(?:delivered-to|received|return-path|arc-[a-z-]+|x-[a-z0-9-]+|authentication-results|dkim-signature|from|to|subject|date|message-id|mime-version|reply-to|received-spf):/i.test(l));
+  if(i<0)return [];
+  const out=[];
+  for(;i<ls.length;i++){const l=ls[i];
+    if(!l.trim()){if(out.length&&out.some(h=>h[0]==='from'))break;continue}
+    if(/^[ \t]/.test(l)&&out.length){out[out.length-1][1]+=' '+l.trim();continue}
+    const m=l.match(/^([A-Za-z0-9-]+):\s?(.*)$/);if(m)out.push([m[1].toLowerCase(),m[2].trim()])}
+  return out}
+const dir=v=>{const m=(v||'').match(/<\s*([^<>\s]+@[^<>\s]+)\s*>/)||(v||'').match(/([^\s<>"(),;:]+@[^\s<>"(),;:]+)/);return m?m[1].toLowerCase():''};
+const dom=a=>a.includes('@')?a.split('@').pop().replace(/[>\].]+$/,''):'';
+const res=v=>(v||'').toLowerCase();
+const nivel=r=>r==='pass'?'g':/^(?:fail|hardfail|permerror)$/.test(r)?'r':r?'a':'';
+function analiza(raw){
+  const H=parte(raw);if(!H.length)return null;
+  const get=n=>H.filter(h=>h[0]===n).map(h=>h[1]);
+  const from=dec(get('from')[0]||''),fa=dir(from),fd=dom(fa),fr=fd?reg(fd):'';
+  const nombre=from.replace(/<[^>]*>/,'').replace(/["']/g,'').trim();
+  const rp=dir(get('return-path')[0]),rpd=dom(rp),rt=dir(dec(get('reply-to')[0]||'')),rtd=dom(rt);
+  const ar=get('authentication-results');let id=null;const sel=[];
+  for(const a of ar){const p=a.split(';')[0].trim();const k=/=/.test(p)?'':p.toLowerCase();if(id===null)id=k;if(k===id)sel.push(a)}
+  const all=sel.join(' ; ');
+  const pick=re=>{const m=[...all.matchAll(re)].map(x=>x[1].toLowerCase());return m.includes('pass')?'pass':m[0]||''};
+  let spf=pick(/\bspf=(\w+)/gi),dkim=pick(/\bdkim=(\w+)/gi);const dmarc=pick(/\bdmarc=(\w+)/gi);
+  if(!spf){const r=get('received-spf')[0];if(r)spf=res(r.split(/[\s(]/)[0])}
+  const dkd=[...new Set(get('dkim-signature').map(v=>(v.match(/\bd=([^;\s]+)/i)||[])[1]).filter(Boolean).map(x=>x.toLowerCase()))];
+  const dkp=(all.match(/dkim=pass[^;]*?header\.(?:d|i)=@?([^\s;]+)/i)||[])[1];
+  const L=[];const add=(l,t)=>L.push({l,t});
+  if(!fa)add('a','We can’t find the From line with the sender. Copy the full headers, from the very beginning.');
+  const mk=[...new Set(MENTION.filter(([re])=>re.test(nombre)).map(x=>x[1]))].find(k=>!['google','microsoft','apple'].includes(k));
+  const of=fr?officialOf(fr):'';
+  if(mk&&fr&&of!==mk)add('r','The name you see says '+NAME[mk]+', but the real address is '+fa+', which isn’t theirs.');
+  const otro=dir(nombre);if(otro&&dom(otro)&&reg(dom(otro))!==fr)add('r','The name contains another address, '+otro+', so you mistake it for the real one, which is '+fa+'.');
+  if(fd){const lk=lookalike(fd,fr);if(lk.length)add('r','The domain '+fr+' imitates '+NAME[lk[0]]+'.')}
+  if(fr&&WEBMAIL.includes(fr)&&!mk)add('n','It comes from a free email account, '+fr+'. Fine for a private person. A company or a government office doesn’t write like that.');
+  if(dmarc==='pass')add('g','DMARC passes. The sender’s domain, '+(fr||'the From domain')+', authorises this email.');
+  else if(nivel(dmarc)==='r')add('r','DMARC fails. The email claims to come from '+(fr||'a domain')+', but that domain hasn’t authorised it. It’s the clearest technical sign of impersonation.');
+  else if(dmarc)add('a','DMARC gives '+dmarc+'. We couldn’t confirm the domain authorises this email.');
+  else add('a','We can’t see a DMARC result. That proves nothing, but banks and government offices have it.');
+  const smf=(all.match(/smtp\.mailfrom=@?([^\s;]+)/i)||[])[1]||rpd;
+  if(spf==='pass')add('g','SPF passes. The server that sent it is authorised by '+(smf?reg(dom('x@'+smf.replace(/^.*@/,''))):'the envelope domain')+'.');
+  else if(nivel(spf)==='r')add('r','SPF fails. It was sent by a server the domain doesn’t authorise.');
+  else if(spf)add('a','SPF gives '+spf+'. The domain doesn’t confirm that server may send on its behalf.');
+  const fd2=dkp?reg(dkp.replace(/^.*@/,'')):dkd[0]?reg(dkd[0]):'';
+  if(dkim==='pass'){add('g','It has a valid DKIM signature'+(fd2?' from '+fd2:'')+'. The content wasn’t changed on the way.');if(fd2&&fr&&fd2!==fr)add('n','The signature is from '+fd2+', not '+fr+'. That’s normal for a bulk mailing service, but check whether you recognise it.')}
+  else if(nivel(dkim)==='r')add('r','The DKIM signature fails. The email was changed or the signature is fake.');
+  else if((!dkim||dkim==='none')&&(dkim==='none'||!dkd.length))add('a','It has no DKIM signature. Emails from serious companies almost always do.');
+  else if(dkim)add('a','DKIM gives '+dkim+'. The signature couldn’t be checked.');
+  if(rtd&&fr&&reg(rtd)!==fr)add('a','If you reply, your answer goes to '+rt+', not to '+fa+'. It’s a common trick to collect your replies.');
+  if(rpd&&fr&&reg(rpd)!==fr&&(!smf||reg(smf.replace(/^.*@/,''))!==fr))add('n','The email’s envelope comes from '+reg(rpd)+'. That happens with bulk mailing services. If you don’t recognise it at all, be wary.');
+  const saltos=get('received').map(v=>{const f=(v.match(/^from\s+(\S+)/i)||[])[1]||'',ip=(v.match(/\[(\d{1,3}(?:\.\d{1,3}){3}|[0-9a-f:]{6,})\]/i)||v.match(/\((?:[^()]*\s)?(\d{1,3}(?:\.\d{1,3}){3})\)/)||[])[1]||'',b=((v.match(/\bby\s+(\S+)/i)||[])[1]||'').replace(/[;,]+$/,'');return {f,ip,b}}).filter(s=>s.f).reverse();
+  const priv=ip=>/^(?:10\.|127\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.|::1|fe80|fc|fd)/i.test(ip);
+  const orig=saltos.find(s=>s.ip&&!priv(s.ip));const xo=(get('x-originating-ip')[0]||'').replace(/[\[\]]/g,'');
+  const rojo=L.some(x=>x.l==='r'),amb=L.some(x=>x.l==='a');
+  return {L,rojo,amb,fa,nombre,fr,rt,rp,spf,dkim,dmarc,saltos,orig,xo,n:H.length}}
+const col={r:'r',a:'a',g:'g',n:'n'};
+function pinta(){
+  const R=analiza(box.value);const o=$('cabOut');
+  if(!R){o.innerHTML='<p class="cab-e">We can’t find any headers. Copy the full original of the email from the first line, which usually starts with Delivered-To, Received or Return-Path.</p>';return}
+  const v=R.rojo?['r','Signs of impersonation','The technical side shows it isn’t who it says.']:R.amb?['a','Check it','Some things don’t quite add up.']:['g','The technical side is in order','But a scammer can have their own domain with everything green. Make sure the domain is the one you expect.'];
+  const ord={r:0,a:1,g:2,n:3};
+  let h='<div class="cab-v '+v[0]+'"><b>'+v[1]+'</b><span>'+v[2]+'</span></div><ul class="cab-l">'+R.L.slice().sort((a,b)=>ord[a.l]-ord[b.l]).map(x=>'<li class="'+col[x.l]+'"><i></i><span>'+esc(x.t)+'</span></li>').join('')+'</ul>';
+  const fila=(k,val)=>val?'<tr><th>'+k+'</th><td>'+esc(val)+'</td></tr>':'';
+  h+='<table class="cab-t">'+fila('Name you see',R.nombre)+fila('Real sender',R.fa)+fila('Reply to',R.rt)+fila('Envelope (Return-Path)',R.rp)+fila('SPF',R.spf||'no data')+fila('DKIM',R.dkim||'no data')+fila('DMARC',R.dmarc||'no data')+fila('Origin IP',R.xo||(R.orig?R.orig.ip+(R.orig.f?' ('+R.orig.f+')':''):''))+'</table>';
+  if(R.saltos.length)h+='<p class="cab-s">The email’s path, from origin to your inbox</p><ol class="cab-r">'+R.saltos.slice(0,10).map(s=>'<li>'+esc((s.f||'?')+(s.ip?' ['+s.ip+']':'')+' → '+(s.b||'?'))+'</li>').join('')+'</ol><p class="small">The sender can fake the first steps on the list. The last ones are added by your provider’s servers and are the reliable ones.</p>';
+  o.innerHTML=h}
+$('cabBtn').addEventListener('click',pinta);
+$('cabEj').addEventListener('click',()=>{box.value=`Delivered-To: your.name@gmail.com
+Received: from mail.secure-notice.top (mail.secure-notice.top [185.243.115.20])
+        by mx.google.com with ESMTPS id x12si; Thu, 11 Dec 2026 09:14:02 -0800 (PST)
+Authentication-Results: mx.google.com;
+       spf=softfail (google.com: domain of transitioning alerts@secure-notice.top does not designate 185.243.115.20 as permitted sender) smtp.mailfrom=alerts@secure-notice.top;
+       dmarc=fail (p=REJECT sp=REJECT dis=NONE) header.from=chase.com
+Return-Path: <alerts@secure-notice.top>
+From: "Chase Security" <alerts@chase.com>
+Reply-To: customer-support@chase-help.com
+Subject: Your account has been locked
+Date: Thu, 11 Dec 2026 12:13:58 -0500`;pinta()});
+$('cabBorra').addEventListener('click',()=>{box.value='';$('cabOut').innerHTML='';box.focus()});
+})();
 }
 
 (function(){try{
