@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BsbLDTcEE+ylHd1VfIkBKXZ497NxQZKfJhFk1cS3hwg=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://esuntimo.goatcounter.com; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+3qqo3n2CV6kAmQAz/K8V4Tvqs7cci6nTB/UncyGRkc=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://esuntimo.goatcounter.com; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Es timo? Detector gratis de SMS, WhatsApp, correos y archivos falsos</title>
@@ -1209,6 +1209,8 @@ function render(){
   let ck='';
   if(R.trk.length){ck='<h3>Compruébalo tú, sin usar su enlace</h3>'+R.trk.slice(0,3).map(t=>'<div class="trk"><code>'+esc(t.n)+'</code>'+(t.k==='correos'?'<a href="https://www.correos.es/es/es/herramientas/localizador/envios/detalle?tracking-number='+encodeURIComponent(t.n)+'" rel="noopener noreferrer">Buscar en Correos</a>':'<button type="button" data-copy="'+esc(t.n)+'">Copiar número</button>')+'</div>').join('')+'<p class="small">'+(R.trk.some(t=>t.k==='correos')?'Este botón abre la web oficial de Correos, no el enlace del mensaje. Si sale “No encontramos resultados”, desconfía.':'Copia el número y pégalo en la web oficial de tu empresa de paquetería, más abajo.')+'</p>'}
   else if(R.mentioned.length){const k=R.mentioned[0];ck='<h3>Compruébalo tú, sin usar su enlace</h3><p class="small">Escribe tú la dirección oficial de '+esc(NAME[k])+' en el navegador, <b>'+esc(OFF[k][0])+'</b>, o entra en su app.</p>'}
+  if(R.v==='a'||R.v==='g'){const vw=[...new Set(R.marks.filter(m=>m.u&&!m.u.mail&&m.c&&!m.u.at&&!officialOf(m.u.reg)&&!isSafe(m.u.reg)&&!SHORT.includes(m.u.reg)&&!SHORT.includes(m.u.host)&&!QRDYN.includes(m.u.reg)&&!CHAT.test(m.u.host)&&!HOSTED.test(m.u.raw)&&/^[a-z0-9.-]+\.[a-z]{2,}$/.test(m.u.reg)).map(m=>m.u.reg))].slice(0,2);
+    if(vw.length)ck+='<details class="vista"><summary>¿Quieres ver la web sin abrirla?</summary><p class="small">Un servicio gratuito, urlscan.io, la abre en sus ordenadores y te enseña una foto. Solo le mandamos el nombre de la web, nunca el enlace entero.</p>'+vw.map(d=>'<div class="trk"><code>'+esc(d)+'</code><a href="https://urlscan.io/domain/'+encodeURIComponent(d)+'" target="_blank" rel="noopener noreferrer">Ver en urlscan.io ↗</a></div>').join('')+'<p class="small">Si la foto pide tu tarjeta o una contraseña, es timo. Si pone que nadie la ha mirado aún, pulsa Scan allí y espera unos segundos. La página está en inglés.</p></details>'}
   $('check').innerHTML=ck;$('check').style.display=ck?'':'none';
   try{updActs(R)}catch(err){}
 }
