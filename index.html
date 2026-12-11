@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WdLsVTUSJPMQw9vjqmdiAvG7DzvPLOXu1ha6Cj/hsAA=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://esuntimo.goatcounter.com; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OoP08E5N1kRd/8e29QLbnw1lGqnKLg96leHh8o82bGQ=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://esuntimo.goatcounter.com; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Es timo? Detector gratis de SMS, WhatsApp, correos y archivos falsos</title>
@@ -84,7 +84,7 @@ button.main{background:var(--ink);color:var(--panel)}
 #bkVisor .visor>p{margin:0}
 @media(min-width:800px){#bkVisor .visor{display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:12px 28px;align-items:start}#bkVisor .visor>p{grid-column:1/-1}#bkVisor .pista{position:sticky;top:16px}}
 </style>
-<div class="aviso" role="note"><div class="wrap"><p>⚠️ <b>Aviso.</b> Mensajes falsos de hoteles con los datos reales de tu reserva.</p><a href="#reservas">Cómo reconocerlo →</a></div></div>
+<div class="aviso" role="note"><div class="wrap"><p>⚠️ <b>Aviso.</b> Mensajes falsos de hoteles y viviendas vacacionales con los datos reales de tu reserva.</p><a href="#reservas">Cómo reconocerlo →</a></div></div>
 
 <style>
 .nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-inline:16px}
@@ -94,12 +94,27 @@ button.main{background:var(--ink);color:var(--panel)}
 .top h1{font-size:clamp(36px,6vw,52px);font-weight:800}
 .top p{margin:8px 0 0;max-width:58ch;color:var(--soft)}
 .priv{font-size:14px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--panel)}
+
+/* 2026-12-11 portada azul, aviso ámbar, resultado con qué hacer primero */
+.aviso.aviso{background:#f2b13a;color:#1a1200}.aviso.aviso a{color:#1a1200}
+.band.cab{background:#13293f;color:#fff;padding-bottom:clamp(30px,5vw,52px)}
+.cab h1,.cab .sup a{color:#fff}
+.cab div p.llasub{color:#cfd8e3}
+.cab div p.lema{color:#fff;font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:800;font-size:clamp(23px,3.6vw,32px);letter-spacing:-.02em;margin-top:10px}
+button.main#go{background:light-dark(#13293f,#2d5a86);color:#fff}
+.why li[hidden]{display:none}
+.haz{margin:14px 0 4px;border:2px solid var(--red);background:var(--redbg);border-radius:14px;padding:14px 16px}
+.haz.a{border-color:var(--amber);background:var(--ambbg)}
+.haz h3{font-size:19px;margin:0 0 8px;color:var(--red)}.haz.a h3{color:var(--amber)}
+.haz ol{margin:0;padding-left:22px;display:grid;gap:6px}.haz a{color:inherit;font-weight:700}
+.btn.mas{margin-top:12px}
+.nopo{margin:14px 0 0;color:var(--soft);font-size:14px}
 </style>
 <header class="band cab">
   <p class="wrap sup"><a href="#picado">Ya he picado, ¿qué hago?</a><a href="en/" lang="en" hreflang="en">English</a></p>
   <div class="wrap">
     <h1>¿Es timo?</h1>
-    <p>Pega el mensaje que te ha llegado y te decimos si tiene pinta de timo.</p>
+    <p class="lema">Antes de pulsar, comprueba.</p>
     <a class="llamo" href="#llamada"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>Me llaman y no me fío</span></a>
     <p class="llasub">Qué hacer durante la llamada y después.</p>
   </div>
@@ -231,6 +246,7 @@ textarea{font-size:18px;min-height:132px}
         <p class="extag" id="exTag" hidden>Esto es un ejemplo. Borra el recuadro y pega tu mensaje para comprobarlo.</p>
         <div class="phone" id="out" aria-live="polite"></div>
         <div id="stamp"></div>
+        <div class="haz" id="haz" hidden></div>
         <div class="ask" id="ask" hidden><p id="askT">No vemos señales en el texto, pero tú sabes más que nosotros. Marca lo que se cumpla.</p><div><button type="button" data-q="p" aria-pressed="false">Me pide dinero, un código, mis datos o que instale algo</button><button type="button" data-q="d" aria-pressed="false">No sé seguro quién es, o escribe desde un número nuevo</button><button type="button" data-q="s" aria-pressed="false">Me mete prisa, me asusta o me pide que no lo cuente</button><button type="button" data-q="o" aria-pressed="false">Me ofrece dinero, un premio, trabajo o cariño sin haberlo buscado</button></div><p class="fin">Si no marcas nada, tampoco es seguro del todo. Si dudas, no contestes y pregunta a alguien de confianza.</p></div>
         <div class="acts" id="acts" hidden>
           <button type="button" id="speak">🔊 Leer en voz alta</button>
@@ -239,8 +255,10 @@ textarea{font-size:18px;min-height:132px}
       </div>
     </section>
     <section class="card why" aria-label="Resultado">
-      <h2 id="whyT">Por qué</h2>
+      <h2 id="whyT">Lo que hemos visto</h2>
       <ul id="why"></ul>
+      <button type="button" class="btn mas" id="mas" hidden></button>
+      <p class="nopo" id="nopo" hidden>Lo que no podemos saber: quién está detrás de verdad ni si la web o el número son de quien dicen. Que no veamos señales no garantiza que sea seguro.</p>
       <div class="check" id="check"></div>
     </section>
   </div>
@@ -1227,8 +1245,9 @@ function render(){
   $('stamp').innerHTML=R.v?'<div class="stamp '+R.v+'" role="status"><b>'+V[0]+'</b><span>'+V[1]+'</span></div>':'';
   const order={r:0,a:1,g:2,n:3};
   const rs=R.reasons.slice().sort((a,b)=>order[a.lvl]-order[b.lvl]);
-  $('whyT').textContent=R.v?'Por qué':'Pega un mensaje para empezar';
+  $('whyT').textContent=R.v?'Lo que hemos visto':'Pega un mensaje para empezar';
   $('why').innerHTML=R.v?(rs.length?rs:[raro?{lvl:'a',t:'Este idioma no lo entendemos, así que no hemos podido mirar lo que pide. Solo miramos los enlaces. No lo des por bueno.'}:{lvl:'g',t:'No hemos encontrado enlaces raros, peticiones de pago ni de datos.'}]).map(r=>'<li class="'+r.lvl+'"><i></i><span>'+esc(r.t)+'</span></li>').join(''):'<li><i></i><span>Copia el mensaje entero, con el enlace, y pégalo en el recuadro.</span></li>';
+  {const li=[...$('why').children],n=R.v?li.length-3:0;li.forEach((x,k)=>x.hidden=n>0&&k>=3);$('mas').hidden=!(n>0);$('mas').textContent='Ver '+n+(n===1?' pista más':' pistas más');$('mas').onclick=()=>{li.forEach(x=>x.hidden=false);$('mas').hidden=true};$('nopo').hidden=!R.v}
   if(R.v&&R.marks.some(m=>m.u)){const old=listsState==='ok'&&!(Date.now()-Date.parse(listsDate)<7*864e5);
     if(listsState==='fail'||old)$('why').innerHTML+='<li class="a"><i></i><span>'+(old?'Nuestras listas de webs de phishing llevan más de una semana sin actualizarse.':'Ahora mismo no hemos podido consultar las listas de webs de phishing.')+' El enlace puede ser malo aunque no lo marquemos.</span></li>'}
   if(R.v==='g'&&ingles(text))$('why').innerHTML+='<li class="a"><i></i><span>Parece que está en inglés. Pégalo también en <a href="en/">nuestra página en inglés</a>, que entiende mejor esos mensajes.</span></li>';
@@ -1236,9 +1255,10 @@ function render(){
   if(cut)$('why').innerHTML+='<li class="a"><i></i><span>El texto es muy largo y solo hemos analizado el principio. Pega la parte que te parezca sospechosa.</span></li>';
   let ck='';
   if(R.trk.length){ck='<h3>Compruébalo tú, sin usar su enlace</h3>'+R.trk.slice(0,3).map(t=>'<div class="trk"><code>'+esc(t.n)+'</code>'+(t.k==='correos'?'<a href="https://www.correos.es/es/es/herramientas/localizador/envios/detalle?tracking-number='+encodeURIComponent(t.n)+'" rel="noopener noreferrer">Buscar en Correos</a>':'<button type="button" data-copy="'+esc(t.n)+'">Copiar número</button>')+'</div>').join('')+'<p class="small">'+(R.trk.some(t=>t.k==='correos')?'Este botón abre la web oficial de Correos, no el enlace del mensaje. Si sale “No encontramos resultados”, desconfía.':'Copia el número y pégalo en la web oficial de tu empresa de paquetería, más abajo.')+'</p>'}
-  else if(R.mentioned.length){const k=R.mentioned[0];ck='<h3>Compruébalo tú, sin usar su enlace</h3><p class="small">Escribe tú la dirección oficial de '+esc(NAME[k])+' en el navegador, <b>'+esc(OFF[k][0])+'</b>, o entra en su app.</p>'}
+  else if(R.mentioned.length&&!(R.v==='r'||R.v==='a')){const k=R.mentioned[0];ck='<h3>Compruébalo tú, sin usar su enlace</h3><p class="small">Escribe tú la dirección oficial de '+esc(NAME[k])+' en el navegador, <b>'+esc(OFF[k][0])+'</b>, o entra en su app.</p>'}
   if(R.v==='a'||R.v==='g'){const vw=[...new Set(R.marks.filter(m=>m.u&&!m.u.mail&&m.c&&!m.u.at&&!officialOf(m.u.reg)&&!isSafe(m.u.reg)&&!SHORT.includes(m.u.reg)&&!SHORT.includes(m.u.host)&&!QRDYN.includes(m.u.reg)&&!CHAT.test(m.u.host)&&!HOSTED.test(m.u.raw)&&/^[a-z0-9.-]+\.[a-z]{2,}$/.test(m.u.reg)).map(m=>m.u.reg))].slice(0,2);
     if(vw.length)ck+='<details class="vista"><summary>¿Quieres ver la web sin abrirla?</summary><p class="small">Un servicio gratuito, urlscan.io, la abre en sus ordenadores y te enseña una foto. Solo le mandamos el nombre de la web, nunca el enlace entero.</p>'+vw.map(d=>'<div class="trk"><code>'+esc(d)+'</code><a href="https://urlscan.io/domain/'+encodeURIComponent(d)+'" target="_blank" rel="noopener noreferrer">Ver en urlscan.io ↗</a></div>').join('')+'<p class="small">Si la foto pide tu tarjeta o una contraseña, es timo. Si pone que nadie la ha mirado aún, pulsa Scan allí y espera unos segundos. La página está en inglés.</p></details>'}
+  {const hz=$('haz'),on=R.v==='r'||R.v==='a';hz.hidden=!on;hz.className='haz '+(R.v||'');if(on){const k=R.mentioned[0],st=[R.marks.some(m=>m.u)?'No pulses el enlace, no contestes y no pagues nada.':'No contestes, no llames al número que te dan y no des ningún código ni dato.',k&&NAME[k]&&OFF[k]?'Si quieres comprobarlo, entra tú en la web oficial de '+esc(NAME[k])+', <b>'+esc(OFF[k][0])+'</b>, o en su app. Nunca desde el mensaje.':'Si dudas, llama tú a la empresa o a la persona al número de siempre, no al que te escribe.','Si ya has pagado o has dado datos, mira <a href="#picado">qué hacer si ya has picado</a>.'];hz.innerHTML='<h3>Qué hacer ahora</h3><ol>'+st.map(t=>'<li>'+t+'</li>').join('')+'</ol>'}else hz.innerHTML=''}
   $('check').innerHTML=ck;$('check').style.display=ck?'':'none';
   try{updActs(R)}catch(err){}
 }
