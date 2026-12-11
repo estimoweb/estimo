@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+TKAuhpG+iYG1MgGaNJf057/T4hVFF1maVTsPBw3Wgo=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://esuntimo.goatcounter.com; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8U/dHg+tk8OUKSXNO+hoL2OBxxHMeJCux4rnwsXtba4=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://esuntimo.goatcounter.com; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is it a scam? Free checker for fake texts, WhatsApps, emails and files</title>
@@ -131,19 +131,34 @@ button.main{background:var(--ink);color:var(--panel)}
 .bk .sms{background:var(--bubble);border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:10px}
 .bk .src{font-size:14px;color:var(--soft)}
 </style>
-<div class="aviso" role="note"><div class="wrap"><p>⚠️ <b>Alert.</b> Fake hotel messages that use your real booking details.</p><a href="#bookings">How to spot it →</a></div></div>
+<div class="aviso" role="note"><div class="wrap"><p>⚠️ <b>Alert.</b> Fake hotel and holiday rental messages that use your real booking details.</p><a href="#bookings">How to spot it →</a></div></div>
 
 <style>
 .top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px}
 .top h1{font-size:clamp(36px,6vw,52px);font-weight:800}
 .top p{margin:8px 0 0;max-width:58ch;color:var(--soft)}
 .priv{font-size:14px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--panel)}
+
+/* 2026-12-11 portada azul, aviso ámbar, resultado con qué hacer primero */
+.aviso.aviso{background:#f2b13a;color:#1a1200}.aviso.aviso a{color:#1a1200}
+.band.cab{background:#13293f;color:#fff;padding-bottom:clamp(30px,5vw,52px)}
+.cab h1,.cab .sup a{color:#fff}
+.cab div p.llasub{color:#cfd8e3}
+.cab div p.lema{color:#fff;font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:800;font-size:clamp(23px,3.6vw,32px);letter-spacing:-.02em;margin-top:10px}
+button.main#go{background:light-dark(#13293f,#2d5a86);color:#fff}
+.why li[hidden]{display:none}
+.haz{margin:14px 0 4px;border:2px solid var(--red);background:var(--redbg);border-radius:14px;padding:14px 16px}
+.haz.a{border-color:var(--amber);background:var(--ambbg)}
+.haz h3{font-size:19px;margin:0 0 8px;color:var(--red)}.haz.a h3{color:var(--amber)}
+.haz ol{margin:0;padding-left:22px;display:grid;gap:6px}.haz a{color:inherit;font-weight:700}
+.btn.mas{margin-top:12px}
+.nopo{margin:14px 0 0;color:var(--soft);font-size:14px}
 </style>
 <header class="band cab">
   <p class="wrap sup"><a href="#fell">Already fell for it?</a><a href="../" lang="es" hreflang="es">Español</a></p>
   <div class="wrap">
     <h1>Is it a scam?</h1>
-    <p>Paste the message you got and we’ll tell you if it looks like a scam.</p>
+    <p class="lema">Before you tap, check.</p>
     <a class="llamo" href="#call"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>I don’t trust this call</span></a>
     <p class="llasub">What to do during the call and after.</p>
   </div>
@@ -267,12 +282,15 @@ textarea{font-size:18px;min-height:132px}
       <div class="view">
         <div class="phone" id="out" aria-live="polite"></div>
         <div id="stamp"></div>
+        <div class="haz" id="haz" hidden></div>
         <div class="ask" id="ask" hidden><p>We see no signs in the text, but you know more than we do. Tick what applies.</p><div><button type="button" data-q="p" aria-pressed="false">It asks for money, a code, my details or to install something</button><button type="button" data-q="d" aria-pressed="false">I’m not sure who it is, or it’s from a new number</button><button type="button" data-q="s" aria-pressed="false">It rushes me, scares me or asks me to keep it quiet</button><button type="button" data-q="o" aria-pressed="false">It offers money, a prize, a job or affection out of the blue</button></div><p class="fin">If nothing applies, that doesn’t make it safe. If in doubt, don’t reply and ask someone you trust.</p></div>
       </div>
     </section>
     <section class="card why" aria-label="Result">
       <h2 id="whyT">Why</h2>
       <ul id="why"></ul>
+      <button type="button" class="btn mas" id="mas" hidden></button>
+      <p class="nopo" id="nopo" hidden>What we can’t know: who is really behind it, or whether the site or number belongs to who they claim. No warning signs doesn’t guarantee it’s safe.</p>
       <div class="check" id="check"></div>
     </section>
   </div>
@@ -1075,16 +1093,18 @@ function render(){
   $('stamp').innerHTML=R.v?'<div class="stamp '+R.v+'" role="status"><b>'+V[0]+'</b><span>'+V[1]+'</span></div>':'';
   const order={r:0,a:1,g:2,n:3};
   const rs=R.reasons.slice().sort((a,b)=>order[a.lvl]-order[b.lvl]);
-  $('whyT').textContent=R.v?'Why':'Paste a message to start';
+  $('whyT').textContent=R.v?'What we found':'Paste a message to start';
   $('why').innerHTML=R.v?(rs.length?rs:[{lvl:'g',t:'We found no odd links and no requests for money or details.'}]).map(r=>'<li class="'+r.lvl+'"><i></i><span>'+esc(r.t)+'</span></li>').join(''):'<li><i></i><span>Copy the whole message, link included, and paste it in the box.</span></li>';
+  {const li=[...$('why').children],n=R.v?li.length-3:0;li.forEach((x,k)=>x.hidden=n>0&&k>=3);$('mas').hidden=!(n>0);$('mas').textContent='Show '+n+(n===1?' more clue':' more clues');$('mas').onclick=()=>{li.forEach(x=>x.hidden=false);$('mas').hidden=true};$('nopo').hidden=!R.v}
   if(R.v&&R.marks.some(m=>m.u)){const old=listsState==='ok'&&!(Date.now()-Date.parse(listsDate)<7*864e5);
     if(listsState==='fail'||old)$('why').innerHTML+='<li class="a"><i></i><span>'+(old?'Our lists of phishing sites haven’t been updated for over a week.':'We couldn’t check the lists of phishing sites just now.')+' The link may be bad even if we don’t flag it.</span></li>'}
   if(cut)$('why').innerHTML+='<li class="a"><i></i><span>The text is very long and we only checked the beginning. Paste the part that looks suspicious.</span></li>';
   let ck='';
   if(R.trk.length){ck='<h3>Check it yourself, without their link</h3>'+R.trk.slice(0,3).map(t=>'<div class="trk"><code>'+esc(t.n)+'</code>'+(t.k==='correos'?'<a href="https://www.correos.es/es/es/herramientas/localizador/envios/detalle?tracking-number='+encodeURIComponent(t.n)+'" rel="noopener noreferrer">Search on Correos</a>':'<button type="button" data-copy="'+esc(t.n)+'">Copy number</button>')+'</div>').join('')+'<p class="small">'+(R.trk.some(t=>t.k==='correos')?'This button opens the official Correos site, not the link in the message. If it finds nothing, be suspicious.':'Copy the number and paste it on the official site of your delivery company, listed below.')+'</p>'}
-  else if(R.mentioned.length){const k=R.mentioned[0];ck='<h3>Check it yourself, without their link</h3><p class="small">Type the official address of '+esc(NAME[k])+' yourself, <b>'+esc(OFF[k][0])+'</b>, or open their app.</p>'}
+  else if(R.mentioned.length&&!(R.v==='r'||R.v==='a')){const k=R.mentioned[0];ck='<h3>Check it yourself, without their link</h3><p class="small">Type the official address of '+esc(NAME[k])+' yourself, <b>'+esc(OFF[k][0])+'</b>, or open their app.</p>'}
   if(R.v==='a'||R.v==='g'){const vw=[...new Set(R.marks.filter(m=>m.u&&!m.u.mail&&m.c&&!m.u.at&&!officialOf(m.u.reg)&&!isSafe(m.u.reg)&&!SHORT.includes(m.u.reg)&&!SHORT.includes(m.u.host)&&!QRDYN.includes(m.u.reg)&&!CHAT.test(m.u.host)&&!HOSTED.test(m.u.raw)&&/^[a-z0-9.-]+\.[a-z]{2,}$/.test(m.u.reg)).map(m=>m.u.reg))].slice(0,2);
     if(vw.length)ck+='<details class="vista"><summary>Want to see the site without opening it?</summary><p class="small">A free service, urlscan.io, opens it on its own computers and shows you a picture. We only send it the site’s name, never the full link.</p>'+vw.map(d=>'<div class="trk"><code>'+esc(d)+'</code><a href="https://urlscan.io/domain/'+encodeURIComponent(d)+'" target="_blank" rel="noopener noreferrer">See it on urlscan.io ↗</a></div>').join('')+'<p class="small">If the picture asks for your card or a password, it’s a scam. If it says nobody has checked it yet, press Scan there and wait a few seconds.</p></details>'}
+  {const hz=$('haz'),on=R.v==='r'||R.v==='a';hz.hidden=!on;hz.className='haz '+(R.v||'');if(on){const k=R.mentioned[0],st=[R.marks.some(m=>m.u)?'Don’t tap the link, don’t reply and don’t pay anything.':'Don’t reply, don’t call the number they give and don’t give any code or details.',k&&NAME[k]&&OFF[k]?'To check, go to the official '+esc(NAME[k])+' site yourself, <b>'+esc(OFF[k][0])+'</b>, or open their app. Never from the message.':'If in doubt, call the company or the person on the number you already have, not the one writing to you.','If you already paid or gave details, see <a href="#fell">what to do if you fell for it</a>.'];hz.innerHTML='<h3>What to do now</h3><ol>'+st.map(t=>'<li>'+t+'</li>').join('')+'</ol>'}else hz.innerHTML=''}
   $('check').innerHTML=ck;$('check').style.display=ck?'':'none';
 }
 const EX=[
