@@ -28,3 +28,11 @@
 dominio: begusteinns.com
 frase: valide su reserva mediante el siguiente enlace | Te pide validar tu reserva en un enlace de fuera de Booking o Airbnb. Así empieza el timo de las reservas: los timadores tienen tus datos reales (hotel, fechas y referencia) porque los han robado. Abre tú la app oficial y mira si hay algo pendiente.
 frase: cualquier autorización temporal se libera | Dice que no se cobrará nada y que la autorización se libera enseguida. Es la frase con la que te convencen de meter la tarjeta o aprobar un pago en tu banco. Ningún hotel verifica una reserva así.
+
+# 13 dic 2026 · Falso aviso de nube llena (correo real)
+# Correo en inglés que dice que no se pudo renovar tu almacenamiento en la nube y que perderás tus fotos.
+# No dice de qué empresa es. Sale por nadajurnal.my.id y el botón va a una página colgada en storage.googleapis.com,
+# un almacén de Google donde cualquiera puede subir archivos, para que el enlace parezca de fiar.
+dominio: nadajurnal.my.id
+frase: renew your cloud storage subscription | Dice que no se pudo renovar tu almacenamiento en la nube. Es la frase de una campaña de correos falsos que se manda a miles de personas para que metas la tarjeta. Mira tu espacio entrando tú en Google One, iCloud u OneDrive.
+frase: your photos & videos are at risk of permanent deletion | Te mete miedo con que vas a perder tus fotos para siempre. Es el asunto de un correo falso de nube llena. Ningún servicio borra tus fotos de golpe por un pago.
