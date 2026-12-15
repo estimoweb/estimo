@@ -282,7 +282,79 @@ textarea{font-size:18px;min-height:132px}
   </div>
 </main>
 
-  <nav class="wrap nav" aria-label="Secciones"><a href="#reservas">Reservas de alojamiento</a><a href="#circulan">Timos que circulan ahora</a><a href="#picado">Ya he picado, ¿qué hago?</a><a href="#palabra">Palabra secreta familiar</a><a href="#reglas">Reglas de oro</a><a href="empresas.html">Para empresas</a><a href="#como">Cómo funciona</a></nav>
+  <nav class="wrap nav" aria-label="Secciones"><a href="#fotos">Fotos: ¿es real?</a><a href="#reservas">Reservas de alojamiento</a><a href="#circulan">Timos que circulan ahora</a><a href="#picado">Ya he picado, ¿qué hago?</a><a href="#palabra">Palabra secreta familiar</a><a href="#reglas">Reglas de oro</a><a href="empresas.html">Para empresas</a><a href="#como">Cómo funciona</a></nav>
+
+<section class="band" id="fotos">
+  <style>
+  .fo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+  @media(max-width:820px){.fo{grid-template-columns:minmax(0,1fr)}}
+  #fotos h2{font-size:clamp(28px,4.4vw,40px);font-weight:800;margin-bottom:8px}
+  #fotos h3{font-size:19px;margin-bottom:8px}
+  #fotos .card+.card{margin-top:16px}
+  .fo-aviso{background:var(--ambbg);border:1.5px solid var(--amber);border-radius:12px;padding:12px 14px;margin:12px 0 0}
+  .fo-aviso b{color:var(--amber)}
+  .fo-drop{display:block;border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;cursor:pointer;margin-top:14px;background:var(--bubble)}
+  .fo-drop:focus-within{outline:3px solid var(--red);outline-offset:2px}
+  .fo-drop input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+  .fo-drop strong{display:block;font-size:17px}.fo-drop span{font-size:14px;color:var(--soft)}
+  .fo-img{display:block;max-width:100%;max-height:260px;margin:14px auto 0;border-radius:10px}
+  .fo-err{color:var(--red);font-size:14px;margin:8px 0 0;min-height:1em}
+  .fo-sello{border-radius:12px;padding:12px 14px;border:1.5px solid var(--line);background:var(--bubble)}
+  .fo-sello b{display:block;font-size:17px}
+  .fo-rojo{background:var(--redbg);border-color:var(--red)}.fo-rojo b{color:var(--red)}
+  .fo-amb{background:var(--ambbg);border-color:var(--amber)}.fo-amb b{color:var(--amber)}
+  .fo-verde{background:light-dark(#dff3e6,#1c3a28);border-color:var(--green)}.fo-verde b{color:var(--green)}
+  #fotos dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:10px 0 0}
+  #fotos dt{color:var(--soft)}#fotos dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+  .fo-nota{font-size:14px;color:var(--soft);margin:10px 0 0}
+  .fo-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .fo-row a{display:inline-flex;align-items:center;font:600 16px/1 Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);text-decoration:none}
+  .fo-row a.main{background:var(--ink);color:var(--panel)}
+  #fotos ul{margin:6px 0 0;padding-left:20px}#fotos li{margin:4px 0}
+  #foLimpia{border:2px solid var(--green)}
+  #fotos [hidden]{display:none!important}
+  </style>
+  <div class="wrap">
+    <h2>Fotos: ¿es real? ¿qué revela?</h2>
+    <p style="margin:0;max-width:60ch">Todo se mira en tu móvil. La foto no se envía a ningún sitio.</p>
+    <div class="fo" style="margin-top:16px">
+      <div>
+        <div class="card">
+          <h3>¿Es real esta foto?</h3>
+          <p class="fo-aviso"><b>Antes de nada.</b> Si la foto te llegó por WhatsApp, Instagram, Facebook o TikTok, ya viene sin datos. No podremos saber de dónde sale ni si es de IA. Para esas, usa la búsqueda de más abajo.</p>
+          <label class="fo-drop"><input type="file" id="foIn" accept="image/jpeg,image/png,image/webp"><strong>Sube la foto</strong><span>JPG, PNG o WEBP. No sale de tu móvil.</span></label>
+          <p class="fo-err" id="foErr" role="alert"></p>
+          <img id="foPrev" class="fo-img" alt="Foto subida" hidden>
+        </div>
+        <div class="card" id="foR1" hidden><h3>1. ¿Dice que es de IA?</h3><div class="fo-sello" id="foIA"></div></div>
+        <div class="card" id="foR2" hidden><h3>2. Qué datos lleva dentro</h3><div id="foDatos"></div><p class="fo-nota">Los datos de una foto se pueden cambiar. Son una pista, no una prueba.</p></div>
+      </div>
+      <div>
+        <div class="card">
+          <h3>3. ¿Sale esta cara con otro nombre?</h3>
+          <p style="margin:0">Sube la misma foto en uno de estos buscadores. Si aparece en otras webs con otro nombre, el perfil es falso.</p>
+          <div class="fo-row"><a class="main" href="https://lens.google.com/" target="_blank" rel="noopener noreferrer">Buscar en Google Lens</a><a href="https://tineye.com/" target="_blank" rel="noopener noreferrer">Buscar en TinEye</a></div>
+        </div>
+        <div class="card">
+          <h3>4. Míralo tú mismo</h3>
+          <ul><li>Manos con dedos raros o de más.</li><li>Dientes demasiado iguales o borrosos.</li><li>Letras del fondo que no se leen.</li><li>Pendientes, gafas o botones que no casan entre un lado y otro.</li><li>Sombras que van hacia lados distintos.</li></ul>
+          <p class="fo-nota">No damos porcentajes. Ningún detector acierta siempre, y menos con fotos que han pasado por WhatsApp.</p>
+        </div>
+        <div class="card">
+          <h3>Antes de mandar una foto tuya</h3>
+          <p style="margin:0">Una foto enviada como archivo o por correo puede llevar dentro el sitio exacto donde la hiciste, por ejemplo tu casa. Súbela en el recuadro de Sube la foto y aquí te sacamos una copia limpia, sin ningún dato.</p>
+          <div id="foOk" hidden>
+            <div class="fo-sello fo-verde" style="margin-top:12px"><b>Copia limpia lista</b>Sin ubicación, sin fecha y sin modelo de móvil.</div>
+            <p class="fo-nota">Ojo, lo que se ve en la foto no se borra. Si sale el número de tu portal, la matrícula del coche o un cartel de la calle, sigue ahí.</p>
+            <img id="foLimpia" class="fo-img" alt="Copia de la foto sin datos">
+            <div class="fo-row"><button class="main" id="foBajar" type="button">Descargar foto limpia</button></div>
+          </div>
+          <p class="fo-nota" id="foNo">Sube una foto en el recuadro de Sube la foto para sacar su copia limpia.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="band" id="reservas">
   <div class="wrap bk">
@@ -1765,5 +1837,6 @@ var i=new Image();i.referrerPolicy='no-referrer';
 i.src='https://esuntimo.goatcounter.com/count?p='+encodeURIComponent(location.pathname)+'&t='+encodeURIComponent(document.title)+'&r='+encodeURIComponent(r)+'&s='+encodeURIComponent(screen.width+','+screen.height+','+(window.devicePixelRatio||1))+'&rnd='+Math.random().toString(36).slice(2);
 }catch(e){}})();
 </script>
+<script src="fotos.js" defer></script>
 </body>
 </html>
