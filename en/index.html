@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/AQO7/5Ai9pTjokwLiYWUBH3pRhggoyJ3CqXAm60nTM=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://esuntimo.goatcounter.com; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aXylt2sgfs8U0iVutyR8JXpGOPqnr5TpOYAiu96OSXI=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://esuntimo.goatcounter.com; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is it a scam? Free checker for fake texts, WhatsApps, emails and files</title>
@@ -607,12 +607,13 @@ footer{font-size:14px;color:var(--soft)}
         <article><p class="tag">Passwords</p><h4>Pwned Passwords</h4><p>Checks whether a password has appeared in breaches. If it has, don’t use it anywhere.</p><p class="ent-tip">Your password manager, such as Proton Pass or your browser’s, usually does this check for you.</p><p class="sale v"><i>What leaves your device</i>None of your password. Your browser sends only the first 5 characters of its SHA-1 hash and the comparison happens on your device. This is called k-anonymity.</p><a href="https://haveibeenpwned.com/Passwords" target="_blank" rel="noopener noreferrer">haveibeenpwned.com/Passwords ↗</a></article>
         <article><p class="tag">Email · University</p><h4>Identity Leak Checker</h4><p>From the Hasso Plattner Institute at the University of Potsdam. Besides telling you whether your email appears, it says what kind of data leaked with it, such as password, phone or date of birth.</p><p class="sale a"><i>What leaves your device</i>Your email. The result is sent to that same address, so nobody can look up someone else’s leaks.</p><a href="https://ilc.hpi.de/" target="_blank" rel="noopener noreferrer">ilc.hpi.de ↗</a></article>
       </div>
-      <h3 class="ent-h">Domains</h3>
+      <h3 class="ent-h">Domains and IP</h3>
       <div class="ent-g">
         <article><p class="tag">Domain registry</p><h4>ICANN Lookup</h4><p>Shows when a domain was created and who registered it. A 3-day-old domain claiming to be your bank is a clear red flag.</p><p class="ent-tip">Look at the creation date. Some country domains are not covered, so check that country’s registry.</p><p class="sale v"><i>What leaves your device</i>Only the domain.</p><a href="https://lookup.icann.org/" target="_blank" rel="noopener noreferrer">lookup.icann.org ↗</a></article>
         <article><p class="tag">Certificates</p><h4>crt.sh</h4><p>Lists the HTTPS certificates issued for a name. Useful to find fake sites imitating a brand, sometimes before they go live.</p><p class="ent-tip">Search with wildcards, for example %paypal% or %royalmail%.</p><p class="sale v"><i>What leaves your device</i>Only what you search for.</p><a href="https://crt.sh/" target="_blank" rel="noopener noreferrer">crt.sh ↗</a></article>
         <article><p class="tag">Domain email</p><h4>MXToolbox</h4><p>Checks whether the sender’s domain has SPF, DKIM and DMARC. A bank without DMARC, or with errors, is unusual.</p><p class="ent-tip">Type dmarc:domain.com or spf:domain.com in the search box.</p><p class="sale v"><i>What leaves your device</i>Only the domain.</p><a href="https://mxtoolbox.com/SuperTool.aspx" target="_blank" rel="noopener noreferrer">mxtoolbox.com ↗</a></article>
         <article><p class="tag">History</p><h4>Wayback Machine</h4><p>Shows what a website looked like in the past. A shop that claims to be years old but has no old snapshots has just appeared.</p><p class="sale v"><i>What leaves your device</i>Only the address you search for.</p><a href="https://web.archive.org/" target="_blank" rel="noopener noreferrer">web.archive.org ↗</a></article>
+        <article><p class="tag">IP · Servers</p><h4>AbuseIPDB</h4><p>Tells you whether a server’s IP has been reported for spam, phishing or attacks, and which country and company it belongs to. Get an email’s origin IP with the header checker below.</p><p class="ent-tip">It does not locate any person. It gives the server’s country and company, and the city is often wrong. Scammers use rented servers and VPNs. For more server details, <a href="https://ipinfo.io/" target="_blank" rel="noopener noreferrer">ipinfo.io</a>.</p><p class="sale v"><i>What leaves your device</i>Only the IP you search for.</p><a href="https://www.abuseipdb.com/" target="_blank" rel="noopener noreferrer">abuseipdb.com ↗</a></article>
       </div>
       <h3 class="ent-h">Links</h3>
       <div class="ent-g">
@@ -727,12 +728,32 @@ footer{font-size:14px;color:var(--soft)}
       <p class="small" id="lstSt" role="status"></p></div>
     <div class="rule"><h3>Install it on your phone</h3>
       <p>Open this site in your phone’s browser and choose <b>Add to Home screen</b>. You’ll have an icon to open it whenever you need it. Then copy the suspicious message and paste it here.</p></div>
+    <div class="rule"><h3>Change log</h3>
+      <p>What we have been adding, so you can see the site is alive and maintained.</p>
+      <ul class="hist">
+        <li><b>17 Dec 2026</b> · New section Has your data been leaked?. For experts expanded to 14 tools in groups. The header checker shows how to look up the origin IP.</li>
+        <li><b>15 Dec 2026</b> · Photo check: whether it says it is AI, what data it carries and a clean copy without it.</li>
+        <li><b>11 Dec 2026</b> · New design. Family secret word. Ready-made police report from the message. Email header checker. Test with 260 new messages.</li>
+        <li><b>9 Dec 2026</b> · File check. For experts section. Cookie-free visit counter. Real fake-hotel WhatsApp case.</li>
+        <li><b>8 Dec 2026</b> · Indian scams and fewer false alarms. Security tests of the site itself.</li>
+        <li><b>7 Dec 2026</b> · Live QR scanner. Someone is calling me button. Fake scams explained clue by clue.</li>
+        <li><b>6 Dec 2026</b> · Own screenshot reader, installable app and blocking of connections to other sites.</li>
+        <li><b>5 Dec 2026</b> · esuntimo.es domain, phishing lists updated daily.</li>
+        <li><b>4 Dec 2026</b> · The site is born.</li>
+      </ul></div>
     <div class="rule"><h3>Who makes it</h3>
       <p>It’s an independent project with public code. It doesn’t belong to any company or official body, including INCIBE, although we use its alerts as a source. The <a href="https://github.com/estimoweb/estimo" rel="noopener noreferrer">code is public on GitHub</a> so anyone can check it does what it says. It’s free and asks for nothing in return. We sell nothing, there are no subscriptions and we’ll never charge you. If someone charges you in our name, it’s a scam.</p>
       <p style="margin-top:10px"><b>A site with no funding.</b> No ads and no sponsors, and it will never ask you for anything to use it. For now we pay for it ourselves. Right now we don’t ask for donations. If someone asks you for one in our name, it isn’t us.</p>
-      <p style="margin-top:10px"><b>Found a bug on the site?</b> You can report it on <a href="https://github.com/estimoweb/estimo/issues" rel="noopener noreferrer">GitHub</a>. What you write there is public, so don’t include personal details.</p></div>
+      <p style="margin-top:10px"><b>Found a bug on the site?</b> You can report it on <a href="https://github.com/estimoweb/estimo/issues" rel="noopener noreferrer">GitHub</a>. What you write there is public, so don’t include personal details. If it is a security issue, report it privately <a href="https://github.com/estimoweb/estimo/security/advisories/new" rel="noopener noreferrer">here</a>.</p></div>
   </div>
 </section>
+<style>
+.cab-ip{border:1px dashed var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:8px}
+.cab-ip p{margin:0}.cab-ip code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--panel);padding:2px 6px;border-radius:6px}
+.cab-ip .cab-b a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:10px;font-weight:600;text-decoration:none;color:var(--ink)}
+.hist{list-style:none;padding-left:0!important;max-height:260px;overflow:auto}
+.hist li{border-left:3px solid var(--line);padding-left:10px}
+</style>
 
 <dialog class="esc sin" id="esc" aria-labelledby="escH"><video id="escV" playsinline muted></video><div class="marco"></div><h2 id="escH">Scan a QR code</h2><div class="pie"><p id="escT" role="status"></p><div class="bts"><button id="escL" type="button" aria-pressed="false" hidden>Torch</button><button id="escF" type="button">Take a photo</button><button id="escX" type="button">Close</button></div></div></dialog>
 <footer class="band" style="padding-top:0">
@@ -1597,7 +1618,9 @@ function pinta(){
   let h='<div class="cab-v '+v[0]+'"><b>'+v[1]+'</b><span>'+v[2]+'</span></div><ul class="cab-l">'+R.L.slice().sort((a,b)=>ord[a.l]-ord[b.l]).map(x=>'<li class="'+col[x.l]+'"><i></i><span>'+esc(x.t)+'</span></li>').join('')+'</ul>';
   const fila=(k,val)=>val?'<tr><th>'+k+'</th><td>'+esc(val)+'</td></tr>':'';
   h+='<table class="cab-t">'+fila('Name you see',R.nombre)+fila('Real sender',R.fa)+fila('Reply to',R.rt)+fila('Envelope (Return-Path)',R.rp)+fila('SPF',R.spf||'no data')+fila('DKIM',R.dkim||'no data')+fila('DMARC',R.dmarc||'no data')+fila('Origin IP',R.xo||(R.orig?R.orig.ip+(R.orig.f?' ('+R.orig.f+')':''):''))+'</table>';
-  if(R.saltos.length)h+='<p class="cab-s">The email’s path, from origin to your inbox</p><ol class="cab-r">'+R.saltos.slice(0,10).map(s=>'<li>'+esc((s.f||'?')+(s.ip?' ['+s.ip+']':'')+' → '+(s.b||'?'))+'</li>').join('')+'</ol><p class="small">The sender can fake the first steps on the list. The last ones are added by your provider’s servers and are the reliable ones.</p>';
+  let ipv=(R.xo||(R.orig?R.orig.ip:'')).trim();if(ipv&&!/^[0-9a-f.:]+$/i.test(ipv))ipv='';
+  if(ipv)h+='<div class="cab-ip"><p><b>Look up this IP</b> <code>'+esc(ipv)+'</code></p><p class="small">Tells you whether the IP of the server that sent the email has been reported, and which country and company it belongs to. It does not locate any person, scammers use rented servers and VPNs.</p><div class="cab-b"><a href="https://www.abuseipdb.com/check/'+encodeURIComponent(ipv)+'" target="_blank" rel="noopener noreferrer">Reported? AbuseIPDB ↗</a><a href="https://ipinfo.io/'+encodeURIComponent(ipv)+'" target="_blank" rel="noopener noreferrer">Where from? ipinfo.io ↗</a></div><p class="small">Tapping opens their site with this IP. Your email never leaves this page.</p></div>';
+    if(R.saltos.length)h+='<p class="cab-s">The email’s path, from origin to your inbox</p><ol class="cab-r">'+R.saltos.slice(0,10).map(s=>'<li>'+esc((s.f||'?')+(s.ip?' ['+s.ip+']':'')+' → '+(s.b||'?'))+'</li>').join('')+'</ol><p class="small">The sender can fake the first steps on the list. The last ones are added by your provider’s servers and are the reliable ones.</p>';
   o.innerHTML=h}
 $('cabBtn').addEventListener('click',pinta);
 $('cabEj').addEventListener('click',()=>{box.value=`Delivered-To: your.name@gmail.com
