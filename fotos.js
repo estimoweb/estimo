@@ -7,7 +7,7 @@
   const T = EN ? {
     tipo: 'This photo can’t be read here. Use a JPG, PNG or WEBP. Convert iPhone HEIC photos to JPG first.',
     grande: 'The photo is too large. Try one under 40 MB.',
-    retIA: ['It says it was edited with AI', 'The file carries an origin label that declares editing with artificial intelligence.'],
+    retIA: ['It says it was edited with AI', 'It is a real photo, but with parts changed or added by artificial intelligence. What you see may not be how it was.'],
     hechaIA: ['It says an AI made it', 'The file carries an origin mark from an artificial intelligence tool. Don’t trust anyone who presents it as real.'],
     nombre: n => 'The name ' + n + ' appears. ',
     c2pa: ['It has content credentials, no AI declared', 'It carries provenance data, but it doesn’t say it’s AI. You can look at it in detail at contentcredentials.org.'],
@@ -19,11 +19,12 @@
     sinCam: ['No camera data', 'Normal for an AI-made image: no phone or camera took it.'],
     sinDatos: ['No data', 'Normal if it went through WhatsApp or social media, or if it’s a screenshot. With this we can’t tell anything about where it comes from.'],
     noLimpia: 'We couldn’t make a clean copy of this photo.',
+    notaJpg: 'It is saved as a JPG. A transparent background turns white, and very large photos are scaled down a little.',
     fichero: 'clean-photo.jpg'
   } : {
     tipo: 'Esa foto no se puede leer aquí. Usa una JPG, PNG o WEBP. Las HEIC del iPhone, pásalas antes a JPG.',
     grande: 'La foto es demasiado grande. Prueba con una de menos de 40 MB.',
-    retIA: ['Dice que se retocó con IA', 'El archivo lleva una etiqueta de origen que declara edición con inteligencia artificial.'],
+    retIA: ['Dice que se retocó con IA', 'Es una foto, pero con partes cambiadas o añadidas con inteligencia artificial. Lo que ves puede no ser como era.'],
     hechaIA: ['Dice que la hizo una IA', 'El archivo lleva una marca de origen de una herramienta de inteligencia artificial. Desconfía de quien te la presente como real.'],
     nombre: n => 'Aparece el nombre de ' + n + '. ',
     c2pa: ['Trae credenciales de contenido, sin IA declarada', 'Lleva datos de procedencia, pero no dicen que sea de IA. Puedes verlos a fondo en contentcredentials.org.'],
@@ -35,6 +36,7 @@
     sinCam: ['No lleva datos de cámara', 'Lo normal en una imagen hecha con IA: no la hizo ningún móvil ni ninguna cámara.'],
     sinDatos: ['No lleva datos', 'Lo normal si pasó por WhatsApp o redes sociales, o si es una captura de pantalla. Con esto no podemos saber nada de su origen.'],
     noLimpia: 'No se ha podido sacar la copia limpia de esta foto.',
+    notaJpg: 'Se guarda como JPG. Si tenía fondo transparente sale blanco, y si era muy grande se reduce un poco.',
     fichero: 'foto-limpia.jpg'
   };
 
@@ -65,20 +67,22 @@
     return {i0, ex: i0[0x8769] ? ifd(i0[0x8769]) : {}, gp: i0[0x8825] ? ifd(i0[0x8825]) : {}};
   }
 
+  const LAT = new TextDecoder('latin1');
   // Recorre los trozos de datos del archivo (no la imagen) y devuelve el EXIF y el texto de los metadatos
   function leer(b) {
     const dv = new DataView(b.buffer), partes = [];
     let ex = null;
-    const txt = (a, z) => { let s = ''; for (let i = a; i < Math.min(z, b.length); i++) s += String.fromCharCode(b[i]); partes.push(s); };
+    const txt = (a, z) => { if (z > a) partes.push(LAT.decode(b.subarray(a, Math.min(z, b.length)))); };
     const str = (o, n) => String.fromCharCode(...b.subarray(o, o + n));
     if (b[0] === 0xFF && b[1] === 0xD8) {
-      let o = 2;
+      let o = 2, fin = false;
       while (o + 4 < b.length && b[o] === 0xFF) {
         const m = b[o + 1], len = dv.getUint16(o + 2);
-        if (m === 0xDA) break;
+        if (m === 0xDA) { fin = true; break; }
         if (m === 0xE1 && !ex && str(o + 4, 4) === 'Exif') ex = tiff(dv, o + 10);
         txt(o + 4, o + 2 + len); o += 2 + len;
       }
+      if (!fin && o + 2 + 2 > b.length) return null;
     } else if (b[0] === 0x89 && b[1] === 0x50) {
       let o = 8;
       while (o + 8 < b.length) {
@@ -99,7 +103,19 @@
     return {ex, t: partes.join(' ').toLowerCase()};
   }
 
-  const IAS = [['midjourney', 'Midjourney'], ['dall-e', 'DALL·E'], ['dall·e', 'DALL·E'], ['stable diffusion', 'Stable Diffusion'], ['firefly', 'Adobe Firefly'], ['gpt-4o', 'ChatGPT'], ['chatgpt', 'ChatGPT'], ['openai', 'OpenAI'], ['google imagen', 'Google Imagen'], ['gemini', 'Google Gemini'], ['grok', 'Grok'], ['flux', 'Flux'], ['leonardo.ai', 'Leonardo']];
+  const IAS = [['midjourney', 'Midjourney'], ['dall-e', 'DALL·E'], ['dall·e', 'DALL·E'], ['stable diffusion', 'Stable Diffusion'], ['firefly', 'Adobe Firefly'], ['gpt-4o', 'ChatGPT'], ['chatgpt', 'ChatGPT'], ['openai', 'OpenAI'], ['google imagen', 'Google Imagen'], ['gemini', 'Google Gemini'], ['grok', 'Grok'], ['flux', 'Flux'], ['leonardo.ai', 'Leonardo'],
+    ['ideogram', 'Ideogram'], ['bing image creator', 'Bing Image Creator'], ['microsoft designer', 'Microsoft Designer'],
+    ['meta ai', 'Meta AI'], ['imagined with ai', 'Meta AI'], ['made with google ai', 'Google'], ['synthid', 'Google SynthID'],
+    ['recraft', 'Recraft'], ['krea.ai', 'Krea'], ['playgroundai', 'Playground'], ['playground ai', 'Playground'],
+    ['image playground', 'Apple Image Playground'], ['nightcafe', 'NightCafe'], ['dreamstudio', 'DreamStudio'],
+    ['novelai', 'NovelAI'], ['adobe firefly', 'Adobe Firefly'], ['dreamina', 'Dreamina'], ['jimeng', 'Dreamina'],
+    ['hailuo', 'Hailuo'], ['tongyi wanxiang', 'Tongyi Wanxiang'], ['kling', 'Kling']];
+  // Retoques con IA sobre una foto real: borrar o rellenar partes
+  const RET = ['generative edit', 'magic editor', 'generative fill', 'generative expand', 'object eraser ai', 'ai edited'];
+  // Programas caseros de imágenes con IA: dejan dentro la orden, los pasos y el modelo
+  const casero = t => /\bksampler\b|"class_type"/.test(t) ? 'ComfyUI'
+    : /negative prompt:|steps: ?\d+[^]{0,200}sampler:/.test(t) ? 'Stable Diffusion (Automatic1111/Forge)'
+    : /\binvokeai\b|sd-metadata|"sd_model_name"/.test(t) ? 'Stable Diffusion' : '';
 
   function sello(el, clase, [tit, txt]) {
     el.className = 'fo-sello ' + clase; el.textContent = '';
@@ -120,16 +136,30 @@
   }
 
   let limpio = null;
+  // Lado mayor de la copia limpia. Sobra para mandarla y no cuelga un móvil antiguo.
+  const MAX = 4096;
   async function limpiar(file) {
-    const bmp = await createImageBitmap(file);
-    const c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height;
-    c.getContext('2d').drawImage(bmp, 0, 0);
+    let bmp;
+    try { bmp = await createImageBitmap(file, {imageOrientation: 'from-image'}); }
+    catch (e) { bmp = await createImageBitmap(file); }
+    const k = Math.min(1, MAX / Math.max(bmp.width, bmp.height));
+    const w = Math.max(1, Math.round(bmp.width * k)), h = Math.max(1, Math.round(bmp.height * k));
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d', {alpha: false});
+    x.fillStyle = '#fff'; x.fillRect(0, 0, w, h);
+    x.imageSmoothingQuality = 'high';
+    x.drawImage(bmp, 0, 0, w, h);
+    if (bmp.close) bmp.close();
     const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.92));
+    c.width = c.height = 0;
     if (!blob) throw new Error('canvas');
     if (limpio) URL.revokeObjectURL(limpio);
     limpio = URL.createObjectURL(blob);
     $('foLimpia').src = limpio;
     $('foOk').hidden = false; $('foNo').hidden = true;
+    let n = $('foNotaJpg');
+    if (!n) { n = document.createElement('p'); n.id = 'foNotaJpg'; n.className = 'fo-nota'; $('foLimpia').after(n); }
+    n.textContent = T.notaJpg;
   }
   $('foBajar').addEventListener('click', () => {
     if (!limpio) return;
@@ -144,13 +174,20 @@
     if (file.size > 40e6) { err.textContent = T.grande; return; }
     const pv = $('foPrev'); if (pv.src) URL.revokeObjectURL(pv.src);
     pv.src = URL.createObjectURL(file); pv.hidden = false;
+    // La copia limpia se prepara a la vez que se leen los datos
+    const pL = limpiar(file);
     let r = {ex: null, t: ''};
-    try { r = leer(new Uint8Array(await file.arrayBuffer())); } catch (e) {}
+    try {
+      // En las JPG los datos van al principio: basta con leer un trozo. Si no llega, se lee entera.
+      const jpg = file.type === 'image/jpeg' && file.size > 4e6;
+      r = (jpg && leer(new Uint8Array(await file.slice(0, 4e6).arrayBuffer()))) || leer(new Uint8Array(await file.arrayBuffer())) || r;
+    } catch (e) {}
     const t = r.t, ex = r.ex;
 
     $('foR1').hidden = false;
-    const h = IAS.find(([k]) => t.includes(k));
-    const retoque = t.includes('compositewithtrainedalgorithmicmedia');
+    const cs = casero(t);
+    const h = cs ? ['', cs] : IAS.find(([k]) => t.includes(k));
+    const retoque = t.includes('compositewithtrainedalgorithmicmedia') || RET.some(k => t.includes(k));
     const esIA = !retoque && (!!h || t.includes('trainedalgorithmicmedia'));
     if (retoque) sello($('foIA'), 'fo-amb', T.retIA);
     else if (esIA) sello($('foIA'), 'fo-rojo', [T.hechaIA[0], (h ? T.nombre(h[1]) : '') + T.hechaIA[1]]);
@@ -188,6 +225,6 @@
       const s = document.createElement('div'); sello(s, '', esIA ? T.sinCam : T.sinDatos); d.append(s);
     }
 
-    try { await limpiar(file); } catch (e) { $('foNo').textContent = T.noLimpia; }
+    try { await pL; } catch (e) { $('foOk').hidden = true; $('foNo').hidden = false; $('foNo').textContent = T.noLimpia; }
   });
 })();
