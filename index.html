@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+tN6zOHj11LBIkKPKj+G7PqF06pVzMUADkBBELngqAo=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://esuntimo.goatcounter.com; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GnhOBA/uQztXxs3wMxG/vMiQzv55KbVqpI7D+Bx12jw=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://esuntimo.goatcounter.com; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Es timo? Detector gratis de SMS, WhatsApp, correos y archivos falsos</title>
@@ -641,12 +641,13 @@ footer{font-size:14px;color:var(--soft)}
         <article><p class="tag">Contraseñas</p><h4>Pwned Passwords</h4><p>Comprueba si una contraseña ha salido en filtraciones. Si sale, no la uses en ningún sitio.</p><p class="ent-tip">Tu gestor de contraseñas, como Proton Pass o el de tu navegador, suele hacer esta comprobación solo.</p><p class="sale v"><i>Qué sale de tu equipo</i>Nada de tu contraseña. Tu navegador manda solo los 5 primeros caracteres de su huella SHA-1 y la comparación se hace en tu equipo. Es el método de k-anonimato.</p><a href="https://haveibeenpwned.com/Passwords" target="_blank" rel="noopener noreferrer">haveibeenpwned.com/Passwords ↗</a></article>
         <article><p class="tag">Correos · Universidad</p><h4>Identity Leak Checker</h4><p>Del Instituto Hasso Plattner, de la Universidad de Potsdam. Además de decirte si sale tu correo, te dice qué tipo de dato salió con él, como contraseña, teléfono o fecha de nacimiento.</p><p class="sale a"><i>Qué sale de tu equipo</i>Tu correo. El resultado te llega a esa misma dirección, así que nadie puede mirar las filtraciones de otra persona.</p><a href="https://ilc.hpi.de/" target="_blank" rel="noopener noreferrer">ilc.hpi.de ↗</a></article>
       </div>
-      <h3 class="ent-h">Dominios</h3>
+      <h3 class="ent-h">Dominios e IP</h3>
       <div class="ent-g">
         <article><p class="tag">Registro de dominios</p><h4>ICANN Lookup</h4><p>Muestra cuándo se creó un dominio y quién lo registró. Un dominio de hace 3 días que dice ser tu banco es una alarma clara.</p><p class="ent-tip">Mira la fecha de creación. Para dominios .es usa el buscador de <a href="https://www.dominios.es/" target="_blank" rel="noopener noreferrer">dominios.es</a>.</p><p class="sale v"><i>Qué sale de tu equipo</i>Solo el dominio.</p><a href="https://lookup.icann.org/" target="_blank" rel="noopener noreferrer">lookup.icann.org ↗</a></article>
         <article><p class="tag">Certificados</p><h4>crt.sh</h4><p>Lista los certificados HTTPS emitidos para un nombre. Sirve para descubrir webs falsas que imitan a una marca, a veces antes de que empiecen a usarse.</p><p class="ent-tip">Busca con comodines, por ejemplo %correos% o %bbva%.</p><p class="sale v"><i>Qué sale de tu equipo</i>Solo lo que buscas.</p><a href="https://crt.sh/" target="_blank" rel="noopener noreferrer">crt.sh ↗</a></article>
         <article><p class="tag">Correo del dominio</p><h4>MXToolbox</h4><p>Comprueba si el dominio de quien te escribe tiene SPF, DKIM y DMARC. Un banco sin DMARC o con fallos es raro.</p><p class="ent-tip">Escribe dmarc:dominio.com o spf:dominio.com en el buscador.</p><p class="sale v"><i>Qué sale de tu equipo</i>Solo el dominio.</p><a href="https://mxtoolbox.com/SuperTool.aspx" target="_blank" rel="noopener noreferrer">mxtoolbox.com ↗</a></article>
         <article><p class="tag">Historial</p><h4>Wayback Machine</h4><p>Enseña cómo era una web en el pasado. Una tienda que dice llevar años abierta y no tiene capturas antiguas acaba de aparecer.</p><p class="sale v"><i>Qué sale de tu equipo</i>Solo la dirección que buscas.</p><a href="https://web.archive.org/" target="_blank" rel="noopener noreferrer">web.archive.org ↗</a></article>
+        <article><p class="tag">IP · Servidores</p><h4>AbuseIPDB</h4><p>Dice si la IP de un servidor ha sido denunciada por spam, phishing o ataques, y de qué país y empresa es. La IP de origen de un correo la sacas con el analizador de cabeceras de abajo.</p><p class="ent-tip">No localiza a ninguna persona. Da el país y la empresa del servidor, y la ciudad a menudo falla. Los timadores usan servidores alquilados y VPN. Para más detalle del servidor, <a href="https://ipinfo.io/" target="_blank" rel="noopener noreferrer">ipinfo.io</a>.</p><p class="sale v"><i>Qué sale de tu equipo</i>Solo la IP que buscas.</p><a href="https://www.abuseipdb.com/" target="_blank" rel="noopener noreferrer">abuseipdb.com ↗</a></article>
       </div>
       <h3 class="ent-h">Enlaces</h3>
       <div class="ent-g">
@@ -768,12 +769,32 @@ footer{font-size:14px;color:var(--soft)}
     <div class="rule"><h3>Instálala en tu móvil</h3>
       <p>Abre esta web en el navegador del móvil y elige <b>Añadir a pantalla de inicio</b> o <b>Instalar aplicación</b>. Tendrás un icono para abrirla cuando la necesites.</p>
       <p style="margin-top:10px">Si la instalas con <b>Chrome en Android</b>, ábrela una vez. Después podrás mantener pulsado un SMS sospechoso, tocar <b>Compartir</b> y elegir <b>¿Es timo?</b>, sin copiar ni pegar. En iPhone y en otros navegadores, como Brave, puede que no salga al compartir. En ese caso copia el mensaje y pégalo aquí.</p></div>
+    <div class="rule"><h3>Historial de cambios</h3>
+      <p>Lo que hemos ido añadiendo, para que veas que la web está viva y se revisa.</p>
+      <ul class="hist">
+        <li><b>17 dic 2026</b> · Nueva sección ¿Tus datos están filtrados?. Para entendidos ampliado a 14 herramientas por grupos. El analizador de cabeceras enseña cómo investigar la IP de origen.</li>
+        <li><b>15 dic 2026</b> · Revisar fotos: si dicen ser de IA, qué datos llevan dentro y copia limpia sin datos.</li>
+        <li><b>11 dic 2026</b> · Nuevo diseño. Palabra secreta para la familia. Preparar la denuncia con el mensaje. Analizador de cabeceras de correo. Prueba con 260 mensajes nuevos.</li>
+        <li><b>9 dic 2026</b> · Revisar un archivo. Sección Para entendidos. Contador de visitas sin cookies. Caso real de hotel falso por WhatsApp.</li>
+        <li><b>8 dic 2026</b> · Timos frecuentes en francés y alemán. Pruebas de seguridad de la propia web.</li>
+        <li><b>7 dic 2026</b> · Escáner de QR con la cámara. Botón Me llaman y no me fío. Citación judicial falsa y chat falso de Booking explicados pista a pista.</li>
+        <li><b>6 dic 2026</b> · Lector de capturas propio, IA pequeña dentro del móvil, app instalable y bloqueo de conexiones a otras webs.</li>
+        <li><b>5 dic 2026</b> · Dominio esuntimo.es, listas de phishing que se actualizan cada día y página para empresas.</li>
+        <li><b>4 dic 2026</b> · Nace la web.</li>
+      </ul></div>
     <div class="rule"><h3>Quién la hace</h3>
       <p>Es un proyecto independiente y de código público. No pertenece a ninguna empresa ni a ningún organismo oficial, tampoco a INCIBE, aunque usamos sus avisos como fuente. El <a href="https://github.com/estimoweb/estimo" rel="noopener noreferrer">código es público en GitHub</a> para que cualquiera pueda revisar que hace lo que dice. Es gratuita y no pide nada a cambio. No vendemos nada, no hay suscripciones y nunca te cobraremos. Si alguien te cobra en nuestro nombre, es un timo.</p>
       <p style="margin-top:10px"><b>Una web sin financiación.</b> No tiene publicidad ni patrocinadores, y nunca te pedirá nada para usarla. De momento la pagamos nosotros. Ahora mismo no pedimos donativos. Si alguien te los pide en nuestro nombre, no somos nosotros.</p>
-      <p style="margin-top:10px"><b>¿Has visto un fallo en la web?</b> Puedes avisarlo en <a href="https://github.com/estimoweb/estimo/issues" rel="noopener noreferrer">GitHub</a>. Lo que escribas allí es público, así que no pongas datos personales.</p></div>
+      <p style="margin-top:10px"><b>¿Has visto un fallo en la web?</b> Puedes avisarlo en <a href="https://github.com/estimoweb/estimo/issues" rel="noopener noreferrer">GitHub</a>. Lo que escribas allí es público, así que no pongas datos personales. Si es un fallo de seguridad, avísalo en privado <a href="https://github.com/estimoweb/estimo/security/advisories/new" rel="noopener noreferrer">aquí</a>.</p></div>
   </div>
 </section>
+<style>
+.cab-ip{border:1px dashed var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:8px}
+.cab-ip p{margin:0}.cab-ip code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--panel);padding:2px 6px;border-radius:6px}
+.cab-ip .cab-b a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:10px;font-weight:600;text-decoration:none;color:var(--ink)}
+.hist{list-style:none;padding-left:0!important;max-height:260px;overflow:auto}
+.hist li{border-left:3px solid var(--line);padding-left:10px}
+</style>
 
 <dialog class="esc sin" id="esc" aria-labelledby="escH"><video id="escV" playsinline muted></video><div class="marco"></div><h2 id="escH">Escanear un código QR</h2><div class="pie"><p id="escT" role="status"></p><div class="bts"><button id="escL" type="button" aria-pressed="false" hidden>Linterna</button><button id="escF" type="button">Hacer una foto</button><button id="escX" type="button">Cerrar</button></div></div></dialog>
 <footer class="band" style="padding-top:0">
@@ -1808,7 +1829,9 @@ function pinta(){
   let h='<div class="cab-v '+v[0]+'"><b>'+v[1]+'</b><span>'+v[2]+'</span></div><ul class="cab-l">'+R.L.slice().sort((a,b)=>ord[a.l]-ord[b.l]).map(x=>'<li class="'+col[x.l]+'"><i></i><span>'+esc(x.t)+'</span></li>').join('')+'</ul>';
   const fila=(k,val)=>val?'<tr><th>'+k+'</th><td>'+esc(val)+'</td></tr>':'';
   h+='<table class="cab-t">'+fila('Nombre que ves',R.nombre)+fila('Remitente real',R.fa)+fila('Responder a',R.rt)+fila('Sobre (Return-Path)',R.rp)+fila('SPF',R.spf||'sin dato')+fila('DKIM',R.dkim||'sin dato')+fila('DMARC',R.dmarc||'sin dato')+fila('IP de origen',R.xo||(R.orig?R.orig.ip+(R.orig.f?' ('+R.orig.f+')':''):''))+'</table>';
-  if(R.saltos.length)h+='<p class="cab-s">Camino del correo, del origen a tu buzón</p><ol class="cab-r">'+R.saltos.slice(0,10).map(s=>'<li>'+esc((s.f||'?')+(s.ip?' ['+s.ip+']':'')+' → '+(s.b||'?'))+'</li>').join('')+'</ol><p class="small">Los primeros pasos de la lista los puede inventar quien envía el correo. Los últimos los ponen los servidores de tu proveedor y son los fiables.</p>';
+  let ipv=(R.xo||(R.orig?R.orig.ip:'')).trim();if(ipv&&!/^[0-9a-f.:]+$/i.test(ipv))ipv='';
+  if(ipv)h+='<div class="cab-ip"><p><b>Investigar esta IP</b> <code>'+esc(ipv)+'</code></p><p class="small">Te dice si la IP del servidor que envió el correo está denunciada y de qué país y empresa es. No localiza a ninguna persona, los timadores usan servidores alquilados y VPN.</p><div class="cab-b"><a href="https://www.abuseipdb.com/check/'+encodeURIComponent(ipv)+'" target="_blank" rel="noopener noreferrer">¿Está denunciada? AbuseIPDB ↗</a><a href="https://ipinfo.io/'+encodeURIComponent(ipv)+'" target="_blank" rel="noopener noreferrer">¿De dónde es? ipinfo.io ↗</a></div><p class="small">Al pulsar se abre su web con esta IP. Tu correo no sale de aquí.</p></div>';
+    if(R.saltos.length)h+='<p class="cab-s">Camino del correo, del origen a tu buzón</p><ol class="cab-r">'+R.saltos.slice(0,10).map(s=>'<li>'+esc((s.f||'?')+(s.ip?' ['+s.ip+']':'')+' → '+(s.b||'?'))+'</li>').join('')+'</ol><p class="small">Los primeros pasos de la lista los puede inventar quien envía el correo. Los últimos los ponen los servidores de tu proveedor y son los fiables.</p>';
   o.innerHTML=h}
 $('cabBtn').addEventListener('click',pinta);
 $('cabEj').addEventListener('click',()=>{box.value=`Delivered-To: tu.nombre@gmail.com
