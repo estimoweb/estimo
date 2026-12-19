@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GnhOBA/uQztXxs3wMxG/vMiQzv55KbVqpI7D+Bx12jw=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://esuntimo.goatcounter.com; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EoHv5yZllm3VnOQqIg8Sb2s0CUpoOH7KHNcdv2PAqYk=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://esuntimo.goatcounter.com; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Es timo? Detector gratis de SMS, WhatsApp, correos y archivos falsos</title>
@@ -46,6 +46,7 @@ button.main{background:var(--ink);color:var(--panel)}
 .btn:focus-within,.btn:hover{outline:3px solid var(--line)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>#mas[hidden]{display:none!important}</style>
 </head>
 <body>
 <style>
@@ -677,6 +678,7 @@ footer{font-size:14px;color:var(--soft)}
       <div class="ent-g">
         <article><p class="tag">VPN · Fugas</p><h4>ipleak.net</h4><p>Te enseña tu IP pública, el país que aparenta tu conexión y los servidores DNS que usas. Con la VPN puesta, todo debería ser de la VPN, no de tu compañía de internet.</p><p class="ent-tip">Si con la VPN activada ves tu compañía de siempre, como Movistar o Digi, en el apartado DNS, tienes una fuga de DNS. Revisa los ajustes de la VPN.</p><p class="sale a"><i>Qué sale de tu equipo</i>Tu IP y los datos de tu conexión. Es justo lo que mide.</p><a href="https://ipleak.net/" target="_blank" rel="noopener noreferrer">ipleak.net ↗</a></article>
         <article><p class="tag">Navegador · Huella</p><h4>BrowserLeaks</h4><p>Pruebas a fondo de lo que tu navegador revela: IP, fugas por WebRTC, huella digital, zona horaria e idioma. Sirve para ver si te pueden reconocer aunque uses VPN.</p><p class="ent-tip">Empieza por los apartados IP y WebRTC. Si WebRTC enseña tu IP real con la VPN puesta, tu navegador la está filtrando.</p><p class="sale a"><i>Qué sale de tu equipo</i>Tu IP y los datos de tu navegador. Es justo lo que mide.</p><a href="https://browserleaks.com/" target="_blank" rel="noopener noreferrer">browserleaks.com ↗</a></article>
+        <article><p class="tag">DNS · Protección</p><h4>Quad9</h4><p>Un DNS gratuito de una fundación suiza sin ánimo de lucro. Bloquea las webs de timos y malware que ya se conocen antes de que se abran, en todo el móvil y en todas las apps, también si pulsas un enlace sin querer.</p><p class="ent-tip">En Android ve a Ajustes, Red e internet, DNS privado, y escribe dns.quad9.net. En iPhone se instala un perfil desde su web. Para ver si funciona abre on.quad9.net, tiene que poner Yes.</p><div class="cmd"><code>dns.quad9.net</code><button type="button" data-mail="dns.quad9.net" data-ok="Copiado">Copiar</button></div><p class="ent-tip">Si en un hotel o aeropuerto no te sale la página para entrar al wifi, pon el DNS privado en Automático un momento y vuelve a cambiarlo cuando ya tengas conexión. En su portada puedes comprobar si tiene bloqueada una web concreta.</p><p class="sale a"><i>Qué sale de tu equipo</i>Los nombres de las webs que visitas van a Quad9 en vez de a tu compañía de internet. Dice que no guarda tu IP.</p><a href="https://quad9.net/" target="_blank" rel="noopener noreferrer">quad9.net ↗</a></article>
       </div>
       <h3 class="ent-h">Analiza las cabeceras de un correo</h3>
       <div class="cabx">
@@ -788,6 +790,7 @@ footer{font-size:14px;color:var(--soft)}
     <div class="rule"><h3>Historial de cambios</h3>
       <p>Lo que hemos ido añadiendo, para que veas que la web está viva y se revisa.</p>
       <ul class="hist">
+        <li><b>19 dic 2026</b> · Quad9 en Para entendidos, el DNS que bloquea webs de timos en todo el móvil. Nueva pista cuando un correo te llama por el principio de tu dirección.</li>
         <li><b>17 dic 2026</b> · Nueva sección ¿Tus datos están filtrados?. Para entendidos ampliado a 19 herramientas por grupos. El analizador de cabeceras enseña cómo investigar la IP de origen.</li>
         <li><b>15 dic 2026</b> · Revisar fotos: si dicen ser de IA, qué datos llevan dentro y copia limpia sin datos.</li>
         <li><b>11 dic 2026</b> · Nuevo diseño. Palabra secreta para la familia. Preparar la denuncia con el mensaje. Analizador de cabeceras de correo. Prueba con 260 mensajes nuevos.</li>
@@ -1398,6 +1401,7 @@ function analyze(raw,foto){let claveArch=false;
   for(const f of NEWF){const lo=text.toLowerCase();let i=lo.indexOf(f.q),hit=false;while(i>=0){hit=true;marks.push({s:i,e:i+f.q.length,c:'r'});i=lo.indexOf(f.q,i+f.q.length)}if(hit){add('r',5,f.why);strong=true}}
   /* La contraseña de un archivo adjunto no es una clave que te pidan a ti. Eso lo miran las reglas de archivos */
   for(const s of SIG){if(claveArch&&s.t.startsWith('Pide datos, claves')&&!/(?:tus|sus) datos|\bCVV\b|\bPIN\b|tarjeta|bancari|verificaci|por sms|\b(?:tu|su|tus|sus) (?:contraseña|clave)/i.test(plano))continue;if(s.q&&calm||s.f==='d'&&same)continue;if(s.skip&&s.skip.test(plano)&&!urls.length)continue;let hit=false;for(const m of plano.matchAll(s.re)){hit=true;marks.push({s:m.index,e:m.index+m[0].length,c:s.lvl})}if(hit)add(s.lvl,s.p,s.t,s.f)}
+  {/* Te llama por el principio de tu correo. Solo es una pista, no suma puntos */const hs=new Set(),rem=(text.match(/^\s*(?:(?:de|from)\s*:?\s*)?[^\n<@]{0,60}<([a-z0-9._-]+)@/i)||[])[1];for(const m of text.matchAll(/([a-z0-9._-]+)@[a-z0-9.-]+\.[a-z]{2,}/gi))if(m[1]!==rem)hs.add(m[1]);for(const m of text.matchAll(/(?:^|\s)(?:para|to)[ \t]+([a-z][a-z0-9._-]{3,})[ \t]*$/gim))hs.add(m[1]);const hn=[...hs].map(h=>h.toLowerCase().replace(/[0-9._-]+$/,'').replace(/^[0-9._-]+/,'')).filter(h=>h.length>=4&&!/^(?:info|hola|hello|admin|contacto|noreply|no-reply|soporte|support|mi|me)$/.test(h));if(hn.length){const gre=/(?:^|\n)[ \t]*(?:(?:hi|hiya|hey|hello|dear|hola|buenas|querid[oa])[ \t]+)?([A-Za-zÀ-ÿ]{4,})[ \t]*[,!]/gi;for(const m of text.matchAll(gre)){const w=m[1].toLowerCase();if(hn.includes(w)){const nm=m[1],s0=m.index+m[0].indexOf(nm,m[0].length-nm.length-3);marks.push({s:s0,e:s0+nm.length,c:'a'});add('a',0,'Te saluda como '+nm+', que es el principio de tu dirección de correo. Si quien te escribe no te llama así normalmente, es que solo tiene tu correo y no te conoce. Es típico del spam que prueba si la dirección está activa, así que mejor no contestes.');break}}}}
   {const odd=urls.some(u=>!u.mail&&!officialOf(u.reg)&&!isSafe(u.reg)&&!KNOWN.test(u.host));for(const c of COMBO){if(c.url&&!odd||c.f==='d'&&same)continue;const ms=c.all.map(re=>re.exec(bare));if(ms.some(m=>!m)||(c.no&&c.no.test(bare)))continue;if(/no (?:se )?(?:lo |la )?(?:compart|facilit|reenv)/i.test(bare)&&c.t.includes('le pases un código'))continue;for(const re of c.all){const m=re.exec(plano);if(m)marks.push({s:m.index,e:m.index+m[0].length,c:c.lvl})}add(c.lvl,c.p,c.t,c.f)}}
   {const g=bare.replace(/[^.\n!?]*(?:no|nunca|jam[aá]s) (?:te |le |se )?(?:lo |la |los |las )?(?:compart|facilit|d[eé]s?\b|dig[ao]|env[ií]|pedi|solicit|reenv)[^.\n!?]*/gi,m=>/no (?:se )?lo dig|no (?:se )?lo cuent/i.test(m)?m:' ');
    const who=WHO.find(x=>x[1].test(bare)),ask=ASK.filter(x=>x[2].test(g)).sort((a,b)=>b[1]-a[1])[0],push=PUSH.filter(x=>x[1].test(bare));
