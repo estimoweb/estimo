@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aXylt2sgfs8U0iVutyR8JXpGOPqnr5TpOYAiu96OSXI=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://esuntimo.goatcounter.com; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SDPpZWIV3dJ6bYyk/727ofHKHS+bU3jWRHPsJvaKp9U=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://esuntimo.goatcounter.com; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is it a scam? Free checker for fake texts, WhatsApps, emails and files</title>
@@ -42,6 +42,7 @@ button.main{background:var(--ink);color:var(--panel)}
 .btn:focus-within,.btn:hover{outline:3px solid var(--line)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>#mas[hidden]{display:none!important}</style>
 </head>
 <body>
 <style>
@@ -643,6 +644,7 @@ footer{font-size:14px;color:var(--soft)}
       <div class="ent-g">
         <article><p class="tag">VPN · Leaks</p><h4>ipleak.net</h4><p>Shows your public IP, the country your connection appears to be in and the DNS servers you use. With your VPN on, all of it should belong to the VPN, not your internet provider.</p><p class="ent-tip">If with the VPN on you still see your usual provider in the DNS section, you have a DNS leak. Check your VPN settings.</p><p class="sale a"><i>What leaves your device</i>Your IP and connection details. That is exactly what it measures.</p><a href="https://ipleak.net/" target="_blank" rel="noopener noreferrer">ipleak.net ↗</a></article>
         <article><p class="tag">Browser · Fingerprint</p><h4>BrowserLeaks</h4><p>In-depth tests of what your browser reveals: IP, WebRTC leaks, fingerprint, time zone and language. Shows whether you can be recognised even with a VPN.</p><p class="ent-tip">Start with the IP and WebRTC sections. If WebRTC shows your real IP with the VPN on, your browser is leaking it.</p><p class="sale a"><i>What leaves your device</i>Your IP and browser details. That is exactly what it measures.</p><a href="https://browserleaks.com/" target="_blank" rel="noopener noreferrer">browserleaks.com ↗</a></article>
+        <article><p class="tag">DNS · Protection</p><h4>Quad9</h4><p>A free DNS run by a Swiss nonprofit foundation. It blocks known scam and malware sites before they open, across the whole phone and every app, even if you tap a link by mistake.</p><p class="ent-tip">On Android go to Settings, Network and internet, Private DNS, and type dns.quad9.net. On iPhone you install a profile from their site. To check it works open on.quad9.net, it should say Yes.</p><div class="cmd"><code>dns.quad9.net</code><button type="button" data-mail="dns.quad9.net" data-ok="Copied">Copy</button></div><p class="ent-tip">If a hotel or airport wifi login page does not show up, set Private DNS to Automatic for a moment and switch it back once you are online. On their home page you can check whether a given site is blocked.</p><p class="sale a"><i>What leaves your device</i>The names of the sites you visit go to Quad9 instead of your internet provider. They say they do not keep your IP.</p><a href="https://quad9.net/" target="_blank" rel="noopener noreferrer">quad9.net ↗</a></article>
       </div>
       <h3 class="ent-h">Check an email’s headers</h3>
       <div class="cabx">
@@ -747,6 +749,7 @@ footer{font-size:14px;color:var(--soft)}
     <div class="rule"><h3>Change log</h3>
       <p>What we have been adding, so you can see the site is alive and maintained.</p>
       <ul class="hist">
+        <li><b>19 Dec 2026</b> · Quad9 in For experts, the DNS that blocks scam sites across your whole phone. New clue when an email calls you by the start of your address.</li>
         <li><b>17 Dec 2026</b> · New section Has your data been leaked?. For experts expanded to 19 tools in groups. The header checker shows how to look up the origin IP.</li>
         <li><b>15 Dec 2026</b> · Photo check: whether it says it is AI, what data it carries and a clean copy without it.</li>
         <li><b>11 Dec 2026</b> · New design. Family secret word. Ready-made police report from the message. Email header checker. Test with 260 new messages.</li>
@@ -1257,6 +1260,7 @@ function analyze(raw){
   const quietMsg=!urls.some(u=>!u.mail&&!officialOf(u.reg))&&!/\+?\d[\d\s().-]{8,}\d|this number/i.test(text)&&/(?:nothing (?:else )?(?:to do|is needed)|no (?:further )?action (?:is )?(?:needed|required)|(?:ignore|disregard) this (?:message|notice)|received your return|will be (?:credited|charged|refunded) (?:to|on)|is your (?:\w+ )?code)/i.test(text);
   for(const f of NEWF){const lo=text.toLowerCase();let i=lo.indexOf(f.q),hit=false;while(i>=0){hit=true;marks.push({s:i,e:i+f.q.length,c:'r'});i=lo.indexOf(f.q,i+f.q.length)}if(hit){add('r',5,f.why);strong=true}}
   for(const s of SIG){if(s.q&&quietMsg)continue;if(s.skip&&s.skip.test(text)&&!urls.length)continue;let hit=false;for(const m of calm.matchAll(s.re)){hit=true;marks.push({s:m.index,e:m.index+m[0].length,c:s.lvl})}if(hit)add(s.lvl,s.p,s.t,s.f)}
+  {/* Te llama por el principio de tu correo. Solo es una pista, no suma puntos */const hs=new Set(),rem=(text.match(/^\s*(?:(?:de|from)\s*:?\s*)?[^\n<@]{0,60}<([a-z0-9._-]+)@/i)||[])[1];for(const m of text.matchAll(/([a-z0-9._-]+)@[a-z0-9.-]+\.[a-z]{2,}/gi))if(m[1]!==rem)hs.add(m[1]);for(const m of text.matchAll(/(?:^|\s)(?:para|to)[ \t]+([a-z][a-z0-9._-]{3,})[ \t]*$/gim))hs.add(m[1]);const hn=[...hs].map(h=>h.toLowerCase().replace(/[0-9._-]+$/,'').replace(/^[0-9._-]+/,'')).filter(h=>h.length>=4&&!/^(?:info|hola|hello|admin|contacto|noreply|no-reply|soporte|support|mi|me)$/.test(h));if(hn.length){const gre=/(?:^|\n)[ \t]*(?:(?:hi|hiya|hey|hello|dear|hola|buenas|querid[oa])[ \t]+)?([A-Za-zÀ-ÿ]{4,})[ \t]*[,!]/gi;for(const m of text.matchAll(gre)){const w=m[1].toLowerCase();if(hn.includes(w)){const nm=m[1],s0=m.index+m[0].indexOf(nm,m[0].length-nm.length-3);marks.push({s:s0,e:s0+nm.length,c:'a'});add('a',0,'It greets you as '+nm+', which is the start of your email address. If the sender does not usually call you that, they only have your address and do not know you. This is typical of spam that tests whether an address is active, so better not to reply.');break}}}}
   {const odd=urls.some(u=>!u.mail&&!officialOf(u.reg)&&!isSafe(u.reg));for(const c of COMBO){if(c.url&&!odd)continue;if(c.all.some(re=>!re.test(bare))||(c.no&&c.no.test(bare)))continue;for(const re of c.all){const m=re.exec(text);if(m)marks.push({s:m.index,e:m.index+m[0].length,c:c.lvl})}add(c.lvl,c.p,c.t,c.f)}}
   {const g=bare.replace(/[^.\n!?]*(?:don.t|do not|never|will not|won.t) (?:ever )?(?:share|give|send|tell|ask|forward|provide)[^.\n!?]*/gi,m=>/tell (?:mum|mom|dad|any(?:one|body) about)/i.test(m)?m:' ');
    const who=WHO.find(x=>x[1].test(bare)),ask=ASK.filter(x=>x[2].test(g)).sort((a,b)=>b[1]-a[1])[0],push=PUSH.filter(x=>x[1].test(bare));
