@@ -1,0 +1,41 @@
+name: Avisos de INCIBE
+
+on:
+  schedule:
+    - cron: '43 6 * * *'   # cada día a las 6:43 (hora UTC)
+  workflow_dispatch:        # botón para lanzarlo a mano desde la pestaña Actions
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: listas
+  cancel-in-progress: false
+
+jobs:
+  avisos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Leer los avisos de INCIBE
+        run: python tools/avisos_incibe.py
+      - name: Guardar cambios
+        run: |
+          git config user.name "esuntimo-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add listas/incibe.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios"
+          else
+            git commit -m "Avisos de INCIBE actualizados $(date -u +%Y-%m-%d)"
+            git pull --rebase
+            git push
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "No se pudo pedir la publicación, se hará en el próximo cambio"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
