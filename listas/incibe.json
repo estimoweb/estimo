@@ -2,8 +2,35 @@
  "actualizado": "2026-12-20",
  "fuente": "https://www.incibe.es/ciudadania/avisos",
  "avisos": [
-  {"t": "Un anuncio malicioso en Instagram puede comprometer un iPhone sin actualizar", "f": "2026-12-16", "u": "https://www.incibe.es/ciudadania/avisos/un-anuncio-malicioso-en-instagram-puede-comprometer-un-iphone-sin-actualizar"},
-  {"t": "Un falso concurso de baile permite a los ciberdelincuentes utilizar tu cuenta de WhatsApp", "f": "2026-10-21", "u": "https://www.incibe.es/ciudadania/avisos/un-falso-concurso-de-baile-permite-los-ciberdelincuentes-utilizar-tu-cuenta-de"},
-  {"t": "Correos y SMS suplantan a la DGT para robar tus datos con falsas multas", "f": "2026-09-28", "u": "https://www.incibe.es/ciudadania/avisos/correos-y-sms-suplantan-la-dgt-para-robar-tus-datos-con-falsas-multas"}
+  {
+   "t": "Un anuncio malicioso en Instagram puede comprometer un iPhone sin actualizar",
+   "f": "2026-12-16",
+   "u": "https://www.incibe.es/ciudadania/avisos/un-anuncio-malicioso-en-instagram-puede-comprometer-un-iphone-sin-actualizar"
+  },
+  {
+   "t": "Un falso concurso de baile permite a los ciberdelincuentes utilizar tu cuenta de WhatsApp",
+   "f": "2026-10-21",
+   "u": "https://www.incibe.es/ciudadania/avisos/un-falso-concurso-de-baile-permite-los-ciberdelincuentes-utilizar-tu-cuenta-de"
+  },
+  {
+   "t": "Los ciberdelincuentes están utilizando cuentas de WhatsApp en iPhone sin actualizar para pedir dinero a sus contactos",
+   "f": "2026-10-14",
+   "u": "https://www.incibe.es/ciudadania/avisos/los-ciberdelincuentes-estan-utilizando-cuentas-de-whatsapp-en-iphone-sin"
+  },
+  {
+   "t": "Correos y SMS suplantan a la DGT para robar tus datos con falsas multas",
+   "f": "2026-09-28",
+   "u": "https://www.incibe.es/ciudadania/avisos/correos-y-sms-suplantan-la-dgt-para-robar-tus-datos-con-falsas-multas"
+  },
+  {
+   "t": "Campaña de smishing suplantando a la Seguridad Social",
+   "f": "2026-08-19",
+   "u": "https://www.incibe.es/ciudadania/avisos/campana-de-smishing-suplantando-la-seguridad-social"
+  },
+  {
+   "t": "Suplantan a hoteles a través de WhatsApp y otros medios para solicitar la confirmación de reservas mediante enlaces fraudulentos",
+   "f": "2026-07-31",
+   "u": "https://www.incibe.es/ciudadania/avisos/suplantan-hoteles-traves-de-whatsapp-y-otros-medios-para-solicitar-la"
+  }
  ]
 }
