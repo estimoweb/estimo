@@ -41,7 +41,8 @@ FUENTES = {
     # Proyecto de dominio público (CC0), actualizado cada hora. Se guarda entero.
     'phishunt': ('https://phishunt.io/feed.txt', False),
     # Proyecto de código abierto con cientos de miles de dominios. Se filtra por CLAVES.
-    'phishing_database': ('https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/phishing-domains-ACTIVE.txt', True),
+    # Viene en varios trozos y el manifiesto dice cuáles son.
+    'phishing_database': ('https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/phishing-domains-ACTIVE/phishing-domains-ACTIVE.manifest.txt', True),
 }
 
 
@@ -49,6 +50,18 @@ def descargar(url):
     req = urllib.request.Request(url, headers={'User-Agent': 'esuntimo.es list updater'})
     with urllib.request.urlopen(req, timeout=120) as r:
         return r.read().decode('utf-8', 'replace')
+
+
+def descargar_lista(url):
+    texto = descargar(url)
+    if not url.endswith('.manifest.txt'):
+        return texto
+    trozos = re.findall(r'[\w.-]+\.txt', texto)
+    trozos = [t for t in dict.fromkeys(trozos) if not t.endswith('.manifest.txt')]
+    if not 1 <= len(trozos) <= 20:
+        raise ValueError('el manifiesto no tiene el formato esperado')
+    base = url.rsplit('/', 1)[0] + '/'
+    return '\n'.join(descargar(base + t) for t in trozos)
 
 
 def host_de(linea):
@@ -88,7 +101,7 @@ def main():
     por_fuente = {}
     for nombre, (url, filtrar) in FUENTES.items():
         try:
-            texto = descargar(url)
+            texto = descargar_lista(url)
             hosts = set()
             for linea in texto.splitlines():
                 h = host_de(linea)
