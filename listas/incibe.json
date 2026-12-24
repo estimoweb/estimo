@@ -1,7 +1,12 @@
 {
- "actualizado": "2026-12-20",
+ "actualizado": "2026-12-24",
  "fuente": "https://www.incibe.es/ciudadania/avisos",
  "avisos": [
+  {
+   "t": "Recomendaciones de ciberseguridad ante ciberincidentes",
+   "f": "2026-12-22",
+   "u": "https://www.incibe.es/ciudadania/avisos/recomendaciones-de-ciberseguridad-ante-ciberincidentes"
+  },
   {
    "t": "Un anuncio malicioso en Instagram puede comprometer un iPhone sin actualizar",
    "f": "2026-12-16",
@@ -26,11 +31,6 @@
    "t": "Campaña de smishing suplantando a la Seguridad Social",
    "f": "2026-08-19",
    "u": "https://www.incibe.es/ciudadania/avisos/campana-de-smishing-suplantando-la-seguridad-social"
-  },
-  {
-   "t": "Suplantan a hoteles a través de WhatsApp y otros medios para solicitar la confirmación de reservas mediante enlaces fraudulentos",
-   "f": "2026-07-31",
-   "u": "https://www.incibe.es/ciudadania/avisos/suplantan-hoteles-traves-de-whatsapp-y-otros-medios-para-solicitar-la"
   }
  ]
 }
