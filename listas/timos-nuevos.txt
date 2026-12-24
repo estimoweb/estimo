@@ -36,3 +36,8 @@ frase: cualquier autorización temporal se libera | Dice que no se cobrará nada
 dominio: nadajurnal.my.id
 frase: renew your cloud storage subscription | Dice que no se pudo renovar tu almacenamiento en la nube. Es la frase de una campaña de correos falsos que se manda a miles de personas para que metas la tarjeta. Mira tu espacio entrando tú en Google One, iCloud u OneDrive.
 frase: your photos & videos are at risk of permanent deletion | Te mete miedo con que vas a perder tus fotos para siempre. Es el asunto de un correo falso de nube llena. Ningún servicio borra tus fotos de golpe por un pago.
+
+# 23 dic 2026 · Falso aviso de Amazon Prime (correo real)
+# Dice que el método de pago ya no funciona y que Prime se renueva el 25 de diciembre. Lo manda una cuenta gratuita de gmx.de.
+frase: parece que el método de pago que registró ya no funciona | Es la frase de un correo falso de Amazon Prime que circula desde diciembre de 2026. Quieren que metas la tarjeta. Mira tu suscripción entrando tú en la app de Amazon.
+frase: siga teniendo acceso completo a los beneficios prime | Es la frase de un correo falso de Amazon Prime que circula desde diciembre de 2026. Quieren que metas la tarjeta. Mira tu suscripción entrando tú en la app de Amazon.
