@@ -2,7 +2,7 @@ name: Avisos de INCIBE
 
 on:
   schedule:
-    - cron: '43 6 * * *'   # cada día a las 6:43 (hora UTC)
+    - cron: '43 6,12,18 * * *'   # tres intentos al día (hora UTC). Si uno ya lo ha leído, los demás no hacen nada
   workflow_dispatch:        # botón para lanzarlo a mano desde la pestaña Actions
 
 permissions:
@@ -16,7 +16,7 @@ concurrency:
 jobs:
   avisos:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
