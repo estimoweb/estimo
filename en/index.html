@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zPx6Z7bhQ/rqverpx2hBwFLKD1/B8PD4kj1i2qfjPe4=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://esuntimo.goatcounter.com; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-f8UX52KWchEW98c8lrvvp4vx13aaC8RoXF43gil6dkw=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://esuntimo.goatcounter.com; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is it a scam? Free checker for fake texts, WhatsApps, emails and files</title>
@@ -363,7 +363,7 @@ textarea{font-size:18px;min-height:132px}
       <div>
         <div class="card">
           <h3>Is this photo real?</h3>
-          <p class="fo-aviso"><b>First of all.</b> If the photo reached you through WhatsApp, Instagram, Facebook or TikTok, its data has already been removed. We won’t be able to tell where it comes from or whether it’s AI. For those, use Google Lens, TinEye or Gemini, right here.</p>
+          <p class="fo-aviso"><b>First of all.</b> If the photo reached you through WhatsApp, Instagram, Facebook or TikTok, its data has almost always been removed, unless it was sent as a document. Without that data we won’t be able to tell where it comes from or whether it’s AI. For those, use Google Lens, TinEye or Gemini, right here.</p>
           <label class="fo-drop"><input type="file" id="foIn" accept="image/jpeg,image/png,image/webp"><strong>Upload the photo</strong><span>JPG, PNG or WEBP. It never leaves your phone.</span></label>
           <p class="fo-err" id="foErr" role="alert"></p>
           <img id="foPrev" class="fo-img" alt="Uploaded photo" hidden>
@@ -1851,7 +1851,7 @@ try{document.querySelectorAll('.tm-f').forEach(b=>b.addEventListener('click',()=
 const abreDni=()=>{const e=location.hash&&document.getElementById(location.hash.slice(1));const d=e&&(e.matches('details')?e:e.querySelector('details.dn-pl'));if(d)d.open=true};addEventListener('hashchange',abreDni);abreDni();
 document.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="#"]');if(!a)return;const e=document.getElementById(a.getAttribute('href').slice(1));const d=e&&(e.matches('details')?e:e.querySelector('details.dn-pl'));if(d)d.open=true});
 const dnB=document.querySelectorAll('input[data-dn]'),dnP=document.getElementById('dnProg');let dnS={};try{dnS=JSON.parse(localStorage.getItem('dniRev')||'{}')}catch(e){}
-const dnU=()=>{const n=[...dnB].filter(x=>x.checked).length;if(dnP)dnP.textContent=n?(n===dnB.length?'Check done. Come back in 6 months.':'You have done '+n+' of '+dnB.length+'.'):''};
+const dnU=()=>{const n=[...dnB].filter(x=>x.checked).length;if(dnP)dnP.textContent=n?(n===dnB.length?'Check done. Finding nothing odd doesn’t guarantee that nobody has used your details, because these checks don’t cover everything. Come back in 6 months.':'You have done '+n+' of '+dnB.length+'.'):''};
 dnB.forEach(x=>{x.checked=!!dnS[x.dataset.dn];x.addEventListener('change',()=>{dnS[x.dataset.dn]=x.checked;try{localStorage.setItem('dniRev',JSON.stringify(dnS))}catch(e){}dnU()})});dnU();}catch(err){}
 try{const cb=document.getElementById('dnCop');if(cb)cb.addEventListener('click',async()=>{const t='Full name: \nID or passport no.: \nFor: \nDate: ';let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}const o=document.getElementById('dnCopOk');if(o)o.textContent=ok?'Copied. Paste it into your message and fill it in.':'Couldn’t copy. Type it yourself: full name, ID number, what it’s for and the date.'})}catch(err){}
 </script>
