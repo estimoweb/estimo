@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FjZH+vuUSFZufFp0uVfrJa8xOL80CIJd7G0EJIUAYSs=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://esuntimo.goatcounter.com; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-j5BMPhKXj7pq571dyV7EwBw68USlz4NI5n05MahFhU0=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://esuntimo.goatcounter.com; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Es timo? Detector gratis de SMS, WhatsApp, correos y archivos falsos</title>
@@ -321,7 +321,7 @@ textarea{font-size:18px;min-height:132px}
       <div>
         <div class="card">
           <h3>¿Es real esta foto?</h3>
-          <p class="fo-aviso"><b>Antes de nada.</b> Si la foto te llegó por WhatsApp, Instagram, Facebook o TikTok, ya viene sin datos. No podremos saber de dónde sale ni si es de IA. Para esas, usa Google Lens, TinEye o Gemini, aquí mismo.</p>
+          <p class="fo-aviso"><b>Antes de nada.</b> Si la foto te llegó por WhatsApp, Instagram, Facebook o TikTok, casi siempre viene sin datos, salvo que te la mandaran como documento. Sin datos no podremos saber de dónde sale ni si es de IA. Para esas, usa Google Lens, TinEye o Gemini, aquí mismo.</p>
           <label class="fo-drop"><input type="file" id="foIn" accept="image/jpeg,image/png,image/webp"><strong>Sube la foto</strong><span>JPG, PNG o WEBP. No sale de tu móvil.</span></label>
           <p class="fo-err" id="foErr" role="alert"></p>
           <img id="foPrev" class="fo-img" alt="Foto subida" hidden>
@@ -2178,7 +2178,7 @@ try{document.querySelectorAll('.tm-f').forEach(b=>b.addEventListener('click',()=
 const abreDni=()=>{const e=location.hash&&document.getElementById(location.hash.slice(1));const d=e&&(e.matches('details')?e:e.querySelector('details.dn-pl'));if(d)d.open=true};addEventListener('hashchange',abreDni);abreDni();
 document.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="#"]');if(!a)return;const e=document.getElementById(a.getAttribute('href').slice(1));const d=e&&(e.matches('details')?e:e.querySelector('details.dn-pl'));if(d)d.open=true});
 const dnB=document.querySelectorAll('input[data-dn]'),dnP=document.getElementById('dnProg');let dnS={};try{dnS=JSON.parse(localStorage.getItem('dniRev')||'{}')}catch(e){}
-const dnU=()=>{const n=[...dnB].filter(x=>x.checked).length;if(dnP)dnP.textContent=n?(n===dnB.length?'Revisión hecha. Vuelve dentro de 6 meses.':'Llevas '+n+' de '+dnB.length+'.'):''};
+const dnU=()=>{const n=[...dnB].filter(x=>x.checked).length;if(dnP)dnP.textContent=n?(n===dnB.length?'Revisión hecha. Que no salga nada raro no garantiza que nadie haya usado tus datos, porque estas consultas no lo cubren todo. Vuelve dentro de 6 meses.':'Llevas '+n+' de '+dnB.length+'.'):''};
 dnB.forEach(x=>{x.checked=!!dnS[x.dataset.dn];x.addEventListener('change',()=>{dnS[x.dataset.dn]=x.checked;try{localStorage.setItem('dniRev',JSON.stringify(dnS))}catch(e){}dnU()})});dnU();}catch(err){}
 
 try{const cb=document.getElementById('dnCop');if(cb)cb.addEventListener('click',async()=>{const t='Nombre y apellidos: \nDNI: \nPara: \nFecha: ';let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}const o=document.getElementById('dnCopOk');if(o)o.textContent=ok?'Copiada. Pégala en tu mensaje y rellénala.':'No se ha podido copiar. Escríbela a mano: nombre y apellidos, DNI, para qué es y la fecha.'})}catch(err){}
