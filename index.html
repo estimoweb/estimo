@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-G6tEBskAtdwl+Xwyp03IZNPqPvhTAtJQrkCnfFAz3V0=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://esuntimo.goatcounter.com; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FjZH+vuUSFZufFp0uVfrJa8xOL80CIJd7G0EJIUAYSs=' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://esuntimo.goatcounter.com; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Es timo? Detector gratis de SMS, WhatsApp, correos y archivos falsos</title>
@@ -283,7 +283,7 @@ textarea{font-size:18px;min-height:132px}
   </div>
 </main>
 
-  <nav class="wrap nav" aria-label="Secciones"><a href="#fotos">Fotos: ¿es real?</a><a href="#reservas">Reservas de alojamiento</a><a href="#circulan">Timos que circulan ahora</a><a href="#picado">Ya he picado, ¿qué hago?</a><a href="#palabra">Palabra secreta familiar</a><a href="#reglas">Reglas de oro</a><a href="#dni">¿Usan tu DNI?</a><a href="empresas.html">Para empresas</a><a href="#como">Cómo funciona</a></nav>
+  <nav class="wrap nav" aria-label="Secciones"><a href="#fotos">Fotos: ¿es real?</a><a href="#reservas">Reservas de alojamiento</a><a href="#circulan">Timos que circulan ahora</a><a href="#picado">Ya he picado, ¿qué hago?</a><a href="#dni">¿Usan tu DNI?</a><a href="#palabra">Palabra secreta familiar</a><a href="#reglas">Reglas de oro</a><a href="empresas.html">Para empresas</a><a href="#como">Cómo funciona</a></nav>
 
 <section class="band" id="fotos">
   <style>
@@ -581,6 +581,7 @@ footer{font-size:14px;color:var(--soft)}
         <li>Pon una denuncia para que conste, por si alguien usa tu identidad.</li>
         <li>Desconfía de llamadas o mensajes que usen esos datos para parecer de fiar.</li>
         <li>Vigila tus cuentas y cualquier préstamo o alta que no hayas pedido.</li>
+        <li><a href="#dni"><b>Haz la revisión de tu DNI</b></a>, gratis y en 5 pasos, para ver si ya lo están usando.</li>
       </ol></details>
     </div>
     <div class="always">
@@ -618,37 +619,6 @@ footer{font-size:14px;color:var(--soft)}
   </div>
 </section>
 
-<section class="band" style="padding-top:0" id="reglas">
-  <div class="wrap rules">
-    <h2>Lo que vale para cualquier mensaje</h2>
-    <div class="rule"><h3>No pinches el enlace</h3><p>Aunque parezca de verdad. Entra tú en la web o la app oficial escribiendo la dirección, y busca allí el envío, la multa o el aviso.</p></div>
-    <div class="rule"><h3>No pagues desde un enlace</h3><p>Desconfía de cualquier mensaje que te pida pagar o dar tu tarjeta con un enlace, aunque sea 1,99 €. Entra tú en la web o la app oficial y mira allí si debes algo.</p></div>
-    <div class="rule"><h3>Comprueba el número</h3><p>Si esperas un paquete, compara el número de seguimiento con el que te dio la tienda. Si no aparece en la web oficial, desconfía.</p></div>
-    <div class="rule"><h3>¿Te llama un familiar pidiendo dinero?</h3><p>Hoy se puede copiar una voz con unos segundos de audio. Si te pide dinero con prisa, cuelga y llámale tú a su número de siempre. Y ten en familia una <a href="#palabra">palabra secreta</a> que solo sepan ustedes.</p></div>
-    <div class="rule alert"><h3>¿Ya pinchaste y diste datos?</h3><p>Llama a tu banco ahora para bloquear la tarjeta. Si diste una contraseña, cámbiala. Y pide ayuda gratis a INCIBE en el</p><p class="tel">017</p></div>
-    <div class="rule" style="grid-column:1/-1"><h3>Webs oficiales de paquetería</h3><p>Entra desde aquí y pega tu número de seguimiento en su buscador.</p><div class="sites" id="sites"></div></div>
-  </div>
-</section>
-
-<section class="band" style="padding-top:0" id="filtrados">
-  <div class="wrap rules">
-    <h2>¿Tus datos están filtrados?</h2>
-    <div class="rule" style="grid-column:1/-1"><h3>Por qué te llegan timos con tu nombre o tu correo</h3><p>Cuando roban los datos de una web donde te registraste, tu correo, tu teléfono o tu nombre pueden acabar en manos de quien manda timos. Por eso a veces el mensaje sabe cosas tuyas. Que sepa tus datos <b>no lo hace verdadero</b>.</p></div>
-    <div class="fl-dos"><div class="rule"><h3>Compruébalo gratis, paso a paso</h3><ol class="fl-pasos"><li>Pulsa el botón de abajo. Se abre <b>Have I Been Pwned</b>, una web externa, seria y gratuita. Está en inglés, por eso te lo explicamos aquí.</li><li>Escribe tu correo en el recuadro grande y pulsa el botón que tiene al lado.</li><li>Si dice que no hay nada, tu correo no aparece en las filtraciones conocidas.</li><li>Si sale una lista de webs, son las webs a las que les robaron datos y donde estaba tu correo. Debajo de cada una pone qué datos salieron.</li></ol><p class="fl-bt"><a class="fl-a" href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer">Abrir Have I Been Pwned</a></p><p class="fl-nota">Es una web de fuera. Lo que escribas allí no pasa por esuntimo.es.</p></div>
-    <div class="rule alert"><h3>Si tu correo aparece</h3><ul><li>No te asustes. No significa que te hayan robado dinero ni que alguien haya entrado en tu correo.</li><li>Cambia la contraseña de esas webs y de cualquier otra donde usaras la misma.</li><li>Activa la verificación en dos pasos en tu correo y en tu banco.</li><li>Espera más timos con tus datos y desconfía aunque te llamen por tu nombre.</li></ul></div></div>
-    <div class="rule" style="grid-column:1/-1"><h3>Ojo con esto</h3><p>Ninguna web seria de filtraciones te pide la <b>contraseña</b> de tu correo, solo la dirección. Si te la piden, es un timo.</p></div>
-  </div>
-</section>
-<style>
-.fl-dos{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
-.fl-pasos{margin:8px 0 0;padding-left:22px;color:var(--soft)}
-.fl-pasos li{margin-bottom:6px}
-.fl-bt{margin-top:14px!important}
-.fl-a{display:inline-block;background:var(--ink);color:var(--panel);font-weight:700;text-decoration:none;padding:12px 18px;border-radius:12px}
-.fl-a:hover{opacity:.9}
-.fl-nota{font-size:14px;margin-top:8px!important}
-</style>
-
 <section class="band" style="padding-top:0" id="dni">
   <details class="wrap dn-pl" id="dniD"><summary><span class="dn-t">¿Están usando tu DNI?</span><span class="dn-s">Revisión guiada y gratis en 5 pasos, para ver si alguien ha pedido un préstamo, una línea de móvil o un trabajo a tu nombre. Toca para empezar.</span></summary>
   <div class="rules">
@@ -663,7 +633,7 @@ footer{font-size:14px;color:var(--soft)}
     <p class="dn-prog" id="dnProg" aria-live="polite"></p>
     <div class="fl-dos">
       <div class="rule alert"><h3>Si te sale algo raro</h3><ul><li>Guarda el informe en PDF o haz captura.</li><li>Pon una denuncia en la Policía Nacional o la Guardia Civil y lleva ese informe. Aquí te ayudamos a <a href="#denuncia">preparar la denuncia</a>.</li><li>Si es ASNEF o Badexcug, entra en el mismo portal, elige <b>Supresión</b> o <b>Rectificación</b> y adjunta la denuncia.</li><li>Si es la CIRBE, escribe a la entidad que lo declaró con la denuncia y pide que lo quite.</li><li>Si no te contestan en un mes, reclama ante la <a href="https://www.aepd.es/" target="_blank" rel="noopener noreferrer">Agencia de Protección de Datos</a>, o ante el <a href="https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/consultasreclama/comorealizarrecl/" target="_blank" rel="noopener noreferrer">Banco de España</a> si es la CIRBE.</li><li>Si perdiste el DNI o te lo robaron, denúncialo y renuévalo.</li></ul></div>
-      <div class="rule"><h3>Cuando tengas que mandar una foto del DNI</h3><ul><li>Mándala solo a quien conozcas y por un canal oficial, nunca a alguien que te escribe sin más.</li><li>Escribe encima para qué es y la fecha, por ejemplo <b>Solo para la reserva del 31/12/2026</b>. Así no les sirve para otra cosa.</li><li>Un piso en alquiler, un trabajo o un premio que te pide el DNI antes de verte es una señal de timo.</li></ul></div>
+      <div class="rule"><h3>¿Te piden una foto del DNI?</h3><p>Casi nunca hace falta. Mira qué datos mandar y qué no mandar nunca.</p><p class="fl-bt"><a class="fl-a" href="#dnifoto">Ver qué mandar</a></p></div>
     </div>
     <div class="rule" style="grid-column:1/-1"><h3>Ojo con esto</h3><p>Ninguna de estas consultas cuesta dinero. Si una web te cobra por mirar si estás en ASNEF, o te pide llamar a un teléfono que empieza por 806 o 905, <b>no es la oficial</b>. Entra tú con los botones de aquí.</p></div>
   </div>
@@ -695,6 +665,63 @@ footer{font-size:14px;color:var(--soft)}
 .dn-pl[open]>summary{margin-bottom:16px}
 </style>
 
+
+<section class="band" style="padding-top:0" id="dnifoto">
+  <details class="wrap dn-pl" id="fotoD"><summary><span class="dn-t">¿Te piden una foto del DNI?</span><span class="dn-s">Casi nunca hace falta. Manda solo los datos que necesitan, por escrito. Toca para ver un ejemplo y qué no mandar nunca.</span></summary>
+  <div class="rules">
+    <div class="rule" style="grid-column:1/-1"><h3>Primero pregunta qué datos necesitan</h3><p>Casi siempre basta con tu nombre y el número del DNI. Una foto lleva mucho más: tu cara, tu firma, la fecha de caducidad, el número de soporte, el código CAN y el nombre de tus padres. Con todo eso es mucho más fácil hacerse pasar por ti.</p></div>
+    <div class="fl-dos">
+      <div class="rule"><h3>Ejemplo: esto es lo que mandas</h3><p>Escrito en el mensaje, sin foto. Los datos son inventados.</p><div class="dn-ej">Nombre y apellidos: Ana Pérez López
+DNI: 12345678Z
+Para: reserva del apartamento Mar Azul, del 12 al 19 de enero
+Fecha: 31/12/2026</div><p class="fl-bt"><button type="button" class="fl-a dn-cop" id="dnCop">Copiar la plantilla vacía</button></p><p class="dn-sin" id="dnCopOk" aria-live="polite"></p></div>
+      <div class="rule alert"><h3>Esto no lo mandes nunca por mensaje</h3><ul><li>La foto de las dos caras del DNI.</li><li>Un selfie sujetando el DNI.</li><li>Tu firma.</li><li>El código CAN, los 6 números de la cara de delante. Sirve para leer el chip del DNI.</li><li>El número de soporte. Solo te lo pueden pedir en un trámite oficial o tu alojamiento para el registro de viajeros, y siempre en su formulario, no por WhatsApp.</li></ul></div>
+    </div>
+    <div class="fl-dos">
+      <div class="rule"><h3>Un hotel o un apartamento no puede pedirte la foto</h3><p>La Agencia de Protección de Datos lo ha dejado claro. El alojamiento tiene que recoger unos datos para el registro de viajeros, pero no una copia de tu DNI ni de tu pasaporte. Se piden en un formulario, y en persona basta con que enseñes el documento. Si alquilas un apartamento, no la pidas tú tampoco.</p><p class="dn-sin"><a href="https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-informa-de-que-no-esta-permitido-solicitar-copia-dni-o-pasaporte-en-hospedajes" target="_blank" rel="noopener noreferrer">Lo que dice la AEPD</a></p></div>
+      <div class="rule"><h3>Si de verdad te exigen la foto</h3><ul><li>Escribe encima, en grande y cruzando la foto, para qué es y la fecha. Por ejemplo <b>Solo para la reserva del 31/12/2026</b>.</li><li>Hazlo con el editor de fotos de tu móvil. No subas el DNI a webs o apps de marcas de agua.</li><li>Tapa lo que no te hayan pedido.</li><li>Mándala solo a quien conozcas y por su canal oficial. Si te la pide alguien que te escribe sin más, para un piso, un trabajo o un premio, es una señal de timo.</li></ul></div>
+    </div>
+  </div>
+  </details>
+</section>
+<style>
+.dn-ej{background:var(--bubble);border-radius:12px;padding:12px 14px;margin-top:10px;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;color:var(--ink)}
+.dn-cop{border:0;cursor:pointer;font:inherit;font-weight:700}
+#dnifoto .rule ul{margin:8px 0 0;padding-left:20px;color:var(--soft)}
+#dnifoto .rule li{margin-bottom:6px}
+</style>
+
+
+<section class="band" style="padding-top:0" id="reglas">
+  <div class="wrap rules">
+    <h2>Lo que vale para cualquier mensaje</h2>
+    <div class="rule"><h3>No pinches el enlace</h3><p>Aunque parezca de verdad. Entra tú en la web o la app oficial escribiendo la dirección, y busca allí el envío, la multa o el aviso.</p></div>
+    <div class="rule"><h3>No pagues desde un enlace</h3><p>Desconfía de cualquier mensaje que te pida pagar o dar tu tarjeta con un enlace, aunque sea 1,99 €. Entra tú en la web o la app oficial y mira allí si debes algo.</p></div>
+    <div class="rule"><h3>Comprueba el número</h3><p>Si esperas un paquete, compara el número de seguimiento con el que te dio la tienda. Si no aparece en la web oficial, desconfía.</p></div>
+    <div class="rule"><h3>¿Te llama un familiar pidiendo dinero?</h3><p>Hoy se puede copiar una voz con unos segundos de audio. Si te pide dinero con prisa, cuelga y llámale tú a su número de siempre. Y ten en familia una <a href="#palabra">palabra secreta</a> que solo sepan ustedes.</p></div>
+    <div class="rule alert"><h3>¿Ya pinchaste y diste datos?</h3><p>Llama a tu banco ahora para bloquear la tarjeta. Si diste una contraseña, cámbiala. Y pide ayuda gratis a INCIBE en el</p><p class="tel">017</p></div>
+    <div class="rule" style="grid-column:1/-1"><h3>Webs oficiales de paquetería</h3><p>Entra desde aquí y pega tu número de seguimiento en su buscador.</p><div class="sites" id="sites"></div></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="filtrados">
+  <div class="wrap rules">
+    <h2>¿Tus datos están filtrados?</h2>
+    <div class="rule" style="grid-column:1/-1"><h3>Por qué te llegan timos con tu nombre o tu correo</h3><p>Cuando roban los datos de una web donde te registraste, tu correo, tu teléfono o tu nombre pueden acabar en manos de quien manda timos. Por eso a veces el mensaje sabe cosas tuyas. Que sepa tus datos <b>no lo hace verdadero</b>.</p></div>
+    <div class="fl-dos"><div class="rule"><h3>Compruébalo gratis, paso a paso</h3><ol class="fl-pasos"><li>Pulsa el botón de abajo. Se abre <b>Have I Been Pwned</b>, una web externa, seria y gratuita. Está en inglés, por eso te lo explicamos aquí.</li><li>Escribe tu correo en el recuadro grande y pulsa el botón que tiene al lado.</li><li>Si dice que no hay nada, tu correo no aparece en las filtraciones conocidas.</li><li>Si sale una lista de webs, son las webs a las que les robaron datos y donde estaba tu correo. Debajo de cada una pone qué datos salieron.</li></ol><p class="fl-bt"><a class="fl-a" href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer">Abrir Have I Been Pwned</a></p><p class="fl-nota">Es una web de fuera. Lo que escribas allí no pasa por esuntimo.es.</p></div>
+    <div class="rule alert"><h3>Si tu correo aparece</h3><ul><li>No te asustes. No significa que te hayan robado dinero ni que alguien haya entrado en tu correo.</li><li>Cambia la contraseña de esas webs y de cualquier otra donde usaras la misma.</li><li>Activa la verificación en dos pasos en tu correo y en tu banco.</li><li>Espera más timos con tus datos y desconfía aunque te llamen por tu nombre.</li></ul></div></div>
+    <div class="rule" style="grid-column:1/-1"><h3>Ojo con esto</h3><p>Ninguna web seria de filtraciones te pide la <b>contraseña</b> de tu correo, solo la dirección. Si te la piden, es un timo.</p></div>
+  </div>
+</section>
+<style>
+.fl-dos{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.fl-pasos{margin:8px 0 0;padding-left:22px;color:var(--soft)}
+.fl-pasos li{margin-bottom:6px}
+.fl-bt{margin-top:14px!important}
+.fl-a{display:inline-block;background:var(--ink);color:var(--panel);font-weight:700;text-decoration:none;padding:12px 18px;border-radius:12px}
+.fl-a:hover{opacity:.9}
+.fl-nota{font-size:14px;margin-top:8px!important}
+</style>
 
 <section class="band" style="padding-top:0">
   <div class="wrap">
@@ -2144,6 +2171,8 @@ document.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="#"]')
 const dnB=document.querySelectorAll('input[data-dn]'),dnP=document.getElementById('dnProg');let dnS={};try{dnS=JSON.parse(localStorage.getItem('dniRev')||'{}')}catch(e){}
 const dnU=()=>{const n=[...dnB].filter(x=>x.checked).length;if(dnP)dnP.textContent=n?(n===dnB.length?'Revisión hecha. Vuelve dentro de 6 meses.':'Llevas '+n+' de '+dnB.length+'.'):''};
 dnB.forEach(x=>{x.checked=!!dnS[x.dataset.dn];x.addEventListener('change',()=>{dnS[x.dataset.dn]=x.checked;try{localStorage.setItem('dniRev',JSON.stringify(dnS))}catch(e){}dnU()})});dnU();}catch(err){}
+
+try{const cb=document.getElementById('dnCop');if(cb)cb.addEventListener('click',async()=>{const t='Nombre y apellidos: \nDNI: \nPara: \nFecha: ';let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}const o=document.getElementById('dnCopOk');if(o)o.textContent=ok?'Copiada. Pégala en tu mensaje y rellénala.':'No se ha podido copiar. Escríbela a mano: nombre y apellidos, DNI, para qué es y la fecha.'})}catch(err){}
 </script>
 <script src="fotos.js" defer></script>
 <script src="avisos.js" defer></script>
