@@ -324,7 +324,7 @@ textarea{font-size:18px;min-height:132px}
   </div>
 </main>
 
-  <nav class="wrap nav" aria-label="Sections"><a href="#fotos">Photos: is it real?</a><a href="#bookings">Booking scams</a><a href="#scams">Scams in Spain now</a><a href="#fell">Already fell for it?</a><a href="#dni">Is someone using your ID?</a><a href="#palabra">Family code word</a><a href="#rules">Golden rules</a><a href="#how">How it works</a></nav>
+  <nav class="wrap nav" aria-label="Sections"><a href="#fotos">Photos: is it real?</a><a href="#dnifoto">Clean copy of your ID</a><a href="#bookings">Booking scams</a><a href="#scams">Scams in Spain now</a><a href="#fell">Already fell for it?</a><a href="#dni">Is someone using your ID?</a><a href="#palabra">Family code word</a><a href="#rules">Golden rules</a><a href="#how">How it works</a></nav>
 
 <section class="band" id="fotos">
   <style>
@@ -402,6 +402,31 @@ textarea{font-size:18px;min-height:132px}
       </div>
     </div>
   </div>
+</section>
+
+<section class="band" style="padding-block:0" id="dnifoto">
+  <div class="wrap rules">
+    <div style="grid-column:1/-1"><h2 style="font-size:clamp(28px,4.4vw,40px);font-weight:800;margin-bottom:8px">Asked for a photo of your ID?</h2><p style="margin:0;color:var(--soft)">You almost never need to send one. If they insist, send this copy and not the whole photo.</p></div>
+    <div class="rule" id="dniLimpio"></div>
+  </div>
+</section>
+<section class="band" style="padding-block:16px 0" id="dniconsejos">
+  <details class="wrap dn-pl"><summary><span class="dn-t">What to send and what never to send</span><span class="dn-s">An example with no photo, what you should never send in a message and what accommodation can ask for. Tap to see it.</span></summary>
+  <div class="rules">
+    <div class="rule" style="grid-column:1/-1"><h3>First ask which details they need</h3><p>Your name and your ID number are usually enough. A photo shows much more: your face, your signature, the expiry date, the document’s support number, the CAN code and, on a DNI, your parents’ names. With all that it is much easier to pretend to be you.</p></div>
+    <div class="fl-dos">
+      <div class="rule"><h3>Example: this is what you send</h3><p>Typed in the message, no photo. The details are made up.</p><div class="dn-ej">Full name: Anna Smith Brown
+ID or passport no.: X1234567L
+For: booking at Mar Azul apartments, 12 to 19 January
+Date: 31/12/2026</div><p class="fl-bt"><button type="button" class="fl-a dn-cop" id="dnCop">Copy the blank template</button></p><p class="dn-sin" id="dnCopOk" aria-live="polite"></p></div>
+      <div class="rule alert"><h3>Never send these in a message</h3><ul><li>A photo of both sides of your ID.</li><li>A selfie holding your ID.</li><li>Your signature.</li><li>The CAN code, the 6 digits on the front of a DNI. It is used to read the chip.</li><li>The support number. Only an official procedure or your accommodation, for the traveller register required in Spain, can ask for it, and always on their own form, never on WhatsApp.</li></ul></div>
+    </div>
+    <div class="fl-dos">
+      <div class="rule"><h3>A hotel or apartment in Spain can’t ask for the photo</h3><p>The Spanish Data Protection Agency has made it clear. Accommodation must collect some details for the traveller register, but not a copy of your ID or passport. They ask for them on a form, and in person it is enough to show the document. If you rent out a flat, don’t ask for it either.</p><p class="dn-sin"><a href="https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-informa-de-que-no-esta-permitido-solicitar-copia-dni-o-pasaporte-en-hospedajes" target="_blank" rel="noopener noreferrer">What the AEPD says, in Spanish</a></p></div>
+      <div class="rule"><h3>If they really insist on the photo</h3><ul><li>Send the <a href="#dniLimpio">clean copy</a>. It covers what they didn’t ask for and says who it’s for and the date.</li><li>Don’t upload your ID to websites or apps that send the photo to their server, or to an AI chat. Ours stays on your device, and you can check that in airplane mode.</li><li>Send it only to someone you know, through their official channel. If someone who just messaged you asks for it, for a flat, a job or a prize, that’s a sign of a scam.</li></ul></div>
+    </div>
+  </div>
+  </details>
 </section>
 
 <section class="band" id="bookings">
@@ -600,30 +625,13 @@ footer{font-size:14px;color:var(--soft)}
     <p class="dn-prog" id="dnProg" aria-live="polite"></p>
     <div class="fl-dos">
       <div class="rule alert"><h3>If something looks odd</h3><ul><li>Save the report as a PDF or take a screenshot.</li><li>Report it to the Policía Nacional or the Guardia Civil and take the report with you. We help you <a href="#denuncia">prepare your police report</a>.</li><li>For ASNEF or Badexcug, go back to the same portal, choose <b>erasure</b> or <b>rectification</b> (Supresión or Rectificación) and attach the police report.</li><li>For CIRBE, write to the lender that reported it, with the police report, and ask them to remove it.</li><li>If nobody answers within a month, complain to the <a href="https://www.aepd.es/" target="_blank" rel="noopener noreferrer">Spanish Data Protection Agency</a>, or to the <a href="https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/consultasreclama/comorealizarrecl/" target="_blank" rel="noopener noreferrer">Banco de España</a> for CIRBE.</li><li>If you lost your ID or it was stolen, report it and renew it.</li></ul></div>
-      <div class="rule"><h3>Asked for a photo of your ID?</h3><p>You almost never need to send one. See what to send and what never to send.</p><p class="fl-bt"><a class="fl-a" href="#dnifoto">See what to send</a></p></div>
+      <div class="rule"><h3>Asked for a photo of your ID?</h3><p>You almost never need to send one. If they insist, make a clean copy with only the details they ask for.</p><p class="fl-bt"><a class="fl-a" href="#dnifoto">Make the clean copy</a></p></div>
     </div>
     <div class="rule" style="grid-column:1/-1"><h3>Watch out</h3><p>None of these checks cost money. If a website charges you to see whether you’re on ASNEF, or asks you to call a number starting with 806 or 905, <b>it isn’t the official one</b>. Use the buttons here.</p></div>
   </div>
   </details>
 </section>
-<section class="band" style="padding-top:0" id="dnifoto">
-  <details class="wrap dn-pl" id="fotoD"><summary><span class="dn-t">Asked for a photo of your ID?</span><span class="dn-s">You almost never need to send one. Send only the details they need, in writing. Tap to see an example and what never to send.</span></summary>
-  <div class="rules">
-    <div class="rule" style="grid-column:1/-1"><h3>First ask which details they need</h3><p>Your name and your ID number are usually enough. A photo shows much more: your face, your signature, the expiry date, the document’s support number, the CAN code and, on a DNI, your parents’ names. With all that it is much easier to pretend to be you.</p></div>
-    <div class="fl-dos">
-      <div class="rule"><h3>Example: this is what you send</h3><p>Typed in the message, no photo. The details are made up.</p><div class="dn-ej">Full name: Anna Smith Brown
-ID or passport no.: X1234567L
-For: booking at Mar Azul apartments, 12 to 19 January
-Date: 31/12/2026</div><p class="fl-bt"><button type="button" class="fl-a dn-cop" id="dnCop">Copy the blank template</button></p><p class="dn-sin" id="dnCopOk" aria-live="polite"></p></div>
-      <div class="rule alert"><h3>Never send these in a message</h3><ul><li>A photo of both sides of your ID.</li><li>A selfie holding your ID.</li><li>Your signature.</li><li>The CAN code, the 6 digits on the front of a DNI. It is used to read the chip.</li><li>The support number. Only an official procedure or your accommodation, for the traveller register required in Spain, can ask for it, and always on their own form, never on WhatsApp.</li></ul></div>
-    </div>
-    <div class="fl-dos">
-      <div class="rule"><h3>A hotel or apartment in Spain can’t ask for the photo</h3><p>The Spanish Data Protection Agency has made it clear. Accommodation must collect some details for the traveller register, but not a copy of your ID or passport. They ask for them on a form, and in person it is enough to show the document. If you rent out a flat, don’t ask for it either.</p><p class="dn-sin"><a href="https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-informa-de-que-no-esta-permitido-solicitar-copia-dni-o-pasaporte-en-hospedajes" target="_blank" rel="noopener noreferrer">What the AEPD says, in Spanish</a></p></div>
-      <div class="rule"><h3>If they really insist on the photo</h3><ul><li>Write across it, big, what it’s for and the date. For example <b>Only for the booking of 31/12/2026</b>.</li><li>Do it with your phone’s own photo editor. Don’t upload your ID to watermark websites or apps.</li><li>Cover anything they didn’t ask for.</li><li>Send it only to someone you know, through their official channel. If someone who just messaged you asks for it, for a flat, a job or a prize, that’s a sign of a scam.</li></ul></div>
-    </div>
-  </div>
-  </details>
-</section>
+
 <style>
 .dn-gr{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
 .dn-gr .rule{display:flex;flex-direction:column}
@@ -652,8 +660,8 @@ Date: 31/12/2026</div><p class="fl-bt"><button type="button" class="fl-a dn-cop"
 <style>
 .dn-ej{background:var(--bubble);border-radius:12px;padding:12px 14px;margin-top:10px;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;color:var(--ink)}
 .dn-cop{border:0;cursor:pointer;font:inherit;font-weight:700}
-#dnifoto .rule ul{margin:8px 0 0;padding-left:20px;color:var(--soft)}
-#dnifoto .rule li{margin-bottom:6px}
+#dniconsejos .rule ul{margin:8px 0 0;padding-left:20px;color:var(--soft)}
+#dniconsejos .rule li{margin-bottom:6px}
 </style>
 
 <section class="band" style="padding-top:0" id="rules">
@@ -844,6 +852,7 @@ Date: 31/12/2026</div><p class="fl-bt"><button type="button" class="fl-a dn-cop"
         <li>We count visits with GoatCounter, without cookies and without storing your IP or anything that identifies you. We only see how many visits there are, which page, country, device type and which site you came from. Your message is never sent.</li>
         <li>Your browser may keep a copy of the site, the reader and the lists so it works faster or offline. Your messages and screenshots aren’t saved. You can delete that copy in your browser settings.</li>
         <li>To read screenshots, a text reader is downloaded from this same site the first time. Your image never leaves your device.</li>
+        <li>The clean copy of your ID is made on your own device. Neither the photo nor the copy is sent, and the site doesn’t keep them.</li>
         <li>The site is hosted on GitHub Pages. Like any server, it logs technical visit data for security. We don’t see or keep it.</li>
         <li>We have no contact email and no forms, so we don’t receive any of your data in any way.</li>
       </ul></div>
@@ -1848,5 +1857,6 @@ try{const cb=document.getElementById('dnCop');if(cb)cb.addEventListener('click',
 </script>
 <script src="../fotos.js" defer></script>
 <script src="../avisos.js" defer></script>
+<script src="../dni.js" defer></script>
 </body>
 </html>
