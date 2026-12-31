@@ -16,12 +16,13 @@
     vacio: n => 'We can’t see any text where this should be: ' + n + '. Check in step 3 that you chose your model, and in step 4 that the dots are on the corners.',
     bn: 'Black and white', baja: 'Save the copy', comp: 'Share', borra: 'Delete and start again',
     mira: 'Look at it before sending it. If anything shows that shouldn’t, move the dots.', falta: 'Write who is asking for it first. It goes in the mark.', nada: 'Everything is covered. Choose at least one detail.',
+    duda: 'We couldn’t find the edges or the right way up. Put each dot on its corner before saving, and rotate the photo if it isn’t upright.', ojo: 'I’ve looked at the copy. My face isn’t showing, nor anything they didn’t ask for.', ojoFalta: 'Look at the copy first and tick the box above.',
     rechazo: 'If they turn it down, ask which detail is missing and uncover only that one.',
     avion: 'Don’t take our word for it. Open this page, turn on airplane mode and make the copy. It works just the same.',
     err: 'This photo can’t be read here. Use a JPG, PNG or WEBP. Convert iPhone HEIC photos to JPG first.', noSale: 'The copy could not be made. Try a smaller photo.',
     cab: 'PARTIAL COPY OF ID', solo: 'Only for', pie: 'Not valid for anything else. Covered details were not needed.', foto: 'PHOTO COVERED', firma: 'SIGNATURE COVERED', esq: ['Top left corner', 'Top right corner', 'Bottom right corner', 'Bottom left corner'], fich: 'id-copy-',
     usos: [
-      ['casa', 'Hotel or holiday flat', ['nom', 'num', 'nac', 'pais', 'sexo'], 'Accommodation in Spain can’t demand a photo of your ID, the data protection agency has said so. It is better to give the details on their form. If you still want to send an image, this one shows only details the traveller register asks for.'],
+      ['casa', 'Hotel or holiday flat', ['nom', 'num', 'nac', 'pais', 'sexo'], 'Accommodation in Spain can’t demand a photo of your ID, the data protection agency has said so. It is better to give the details on their form. If you still want to send an image, this one shows only details the traveller register asks for. In person you can also show the official MiDNI app, valid like the card since April 2026.'],
       ['luz', 'Power, water or gas', ['nom', 'num'], ''],
       ['tel', 'Internet or mobile', ['nom', 'num'], 'To open a new line some companies may ask for the whole document. If so, do it on their official website or app, never on WhatsApp.'],
       ['paq', 'Parcel or pick-up', ['nom', 'num'], ''],
@@ -41,12 +42,13 @@
     vacio: n => 'No se ve texto donde debería estar esto: ' + n + '. Mira en el paso 3 si es tu modelo y en el paso 4 si los puntos están en las esquinas.',
     bn: 'En blanco y negro', baja: 'Guardar la copia', comp: 'Compartir', borra: 'Borrar y empezar de nuevo',
     mira: 'Mírala antes de mandarla. Si se ve algo que no debe, mueve los puntos.', falta: 'Escribe antes quién te lo pide. Va en la marca.', nada: 'Está todo tapado. Elige al menos un dato.',
+    duda: 'No encontramos bien los bordes o la foto no está derecha. Pon cada punto en su esquina antes de guardar, y gira la foto si hace falta.', ojo: 'He mirado la copia. No se ve mi cara ni nada que no me hayan pedido.', ojoFalta: 'Mira antes la copia y marca la casilla de arriba.',
     rechazo: 'Si te la rechazan, pregunta qué dato falta y destapa solo ese.',
     avion: 'No te fíes de nuestra palabra. Abre esta página, pon el modo avión y haz la copia. Funciona igual.',
     err: 'Esa foto no se puede leer aquí. Usa una JPG, PNG o WEBP. Las HEIC del iPhone, pásalas antes a JPG.', noSale: 'No se ha podido hacer la copia. Prueba con una foto más pequeña.',
     cab: 'COPIA PARCIAL DEL DOCUMENTO', solo: 'Solo para', pie: 'No vale para nada más. Lo tapado no hacía falta para este trámite.', foto: 'FOTO TAPADA', firma: 'FIRMA TAPADA', esq: ['Esquina de arriba a la izquierda', 'Esquina de arriba a la derecha', 'Esquina de abajo a la derecha', 'Esquina de abajo a la izquierda'], fich: 'copia-dni-',
     usos: [
-      ['casa', 'Apartamento u hotel', ['nom', 'num', 'nac', 'pais', 'sexo'], 'Un alojamiento no puede exigirte la foto del DNI, lo ha dicho la Agencia de Protección de Datos. Es mejor darle los datos en su formulario. Si aun así quieres mandar una imagen, esta enseña solo datos que pide el registro de viajeros.'],
+      ['casa', 'Apartamento u hotel', ['nom', 'num', 'nac', 'pais', 'sexo'], 'Un alojamiento no puede exigirte la foto del DNI, lo ha dicho la Agencia de Protección de Datos. Es mejor darle los datos en su formulario. Si aun así quieres mandar una imagen, esta enseña solo datos que pide el registro de viajeros. En persona también puedes enseñar la app oficial MiDNI, que desde abril de 2026 vale igual que el carné.'],
       ['luz', 'Luz, agua o gas', ['nom', 'num'], ''],
       ['tel', 'Internet o móvil', ['nom', 'num'], 'Para dar de alta una línea, algunas compañías pueden pedirte el documento entero. Si es así, hazlo en su web o su app oficial, nunca por WhatsApp.'],
       ['paq', 'Paquete o recogida', ['nom', 'num'], ''],
@@ -80,7 +82,7 @@
 #dniLimpio input[type=text]:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 #dniLimpio label.dl-l{display:block;font-weight:700;margin:14px 0 6px}
 #dniLimpio label.dl-k{display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
-#dniLimpio label.dl-k input{width:20px;height:20px;accent-color:#1d7a3a}
+#dniLimpio label.dl-k input{flex:0 0 auto;width:20px;height:20px;accent-color:#1d7a3a}
 #dniLimpio .dl-av{background:var(--ambbg);border:1.5px solid var(--amber);border-radius:12px;padding:12px 14px;margin-top:12px;color:var(--ink)}
 #dniLimpio .dl-er{color:var(--red);font-weight:600;margin-top:8px}
 .dl-drop{display:block;border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;cursor:pointer;background:var(--bubble);position:relative}
@@ -102,7 +104,7 @@
   document.head.appendChild(css);
 
   const h = (tag, at, ...hijos) => { const e = document.createElement(tag); for (const k in at || {}) k in e && k !== 'list' ? e[k] = at[k] : e.setAttribute(k, at[k]); e.append(...hijos); return e; };
-  const S = {uso: null, mod: 'n4', atras: false, bn: true, img: null, esq: null, ver: new Set(), mano: [], enMano: false, arr: null, fijo: false};
+  const S = {uso: null, mod: 'n4', atras: false, bn: true, img: null, esq: null, ver: new Set(), mano: [], enMano: false, arr: null, fijo: false, duda: false, toco: false, falta: false};
 
   const avUso = h('p', {className: 'dl-av', hidden: true});
   const quien = h('input', {type: 'text', id: 'dlQuien', maxLength: 40, autocomplete: 'off', placeholder: T.ej});
@@ -110,7 +112,7 @@
   const fich = h('input', {type: 'file', accept: 'image/*'});
   const er1 = h('p', {className: 'dl-er', hidden: true}), er2 = h('p', {className: 'dl-er', hidden: true});
   er1.setAttribute('role', 'alert'); er2.setAttribute('role', 'alert');
-  const ckAt = h('input', {type: 'checkbox'}), ckBn = h('input', {type: 'checkbox', checked: true});
+  const ckAt = h('input', {type: 'checkbox'}), ckBn = h('input', {type: 'checkbox', checked: true}), ckOjo = h('input', {type: 'checkbox'}), lkOjo = h('label', {className: 'dl-k', hidden: true}, ckOjo, T.ojo);
   const lkAt = h('label', {className: 'dl-k'}, ckAt, T.cara);
   const cF = h('canvas'), lupa = h('canvas', {className: 'dl-lupa', width: 240, height: 240, hidden: true});
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), pol = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
@@ -129,7 +131,7 @@
     h('div', {className: 'dl-dos'},
       h('div', {}, h('h4', {}, T.p4), h('p', {}, T.p4b), caja, h('div', {className: 'dl-fin'}, bGira)),
       h('div', {}, h('h4', {}, T.p5), chDat, ayuda, avVacio, h('div', {className: 'dl-sal'}, cS), h('div', {className: 'dl-fin'}, bMano, bQuita, h('label', {className: 'dl-k'}, ckBn, T.bn)),
-        h('p', {}, h('b', {}, T.mira)), er2, h('div', {className: 'dl-fin'}, bBaja, bComp, bBorra), h('p', {}, T.rechazo))));
+        h('p', {}, h('b', {}, T.mira)), lkOjo, er2, h('div', {className: 'dl-fin'}, bBaja, bComp, bBorra), h('p', {}, T.rechazo))));
   raiz.append(h('h3', {}, T.t), h('p', {}, T.sub), h('h4', {}, T.p1), chUso, avUso,
     h('label', {className: 'dl-l', htmlFor: 'dlQuien'}, T.quien), quien,
     h('h4', {}, T.p2), h('label', {className: 'dl-drop'}, fich, h('strong', {}, T.sube), h('span', {}, T.sube2)), er1, paso3, h('p', {className: 'dn-sin'}, T.avion));
@@ -151,8 +153,9 @@
     pinta();
   }
   ckAt.addEventListener('change', () => { S.atras = ckAt.checked; S.mano = []; S.ver = new Set(S.atras ? ['dom'] : (T.usos.find(u => u[0] === S.uso) || T.usos[7])[2]); pinta(); });
+  ckOjo.addEventListener('change', () => { er2.hidden = true; });
   ckBn.addEventListener('change', () => { S.bn = ckBn.checked; pinta(); });
-  quien.addEventListener('input', () => { if (quien.value.trim()) er2.hidden = true; pinta(); });
+  quien.addEventListener('input', () => { if (quien.value.trim()) er2.hidden = true; const k = ckOjo.checked; pinta(); ckOjo.checked = k; });
 
   fich.addEventListener('change', () => {
     const f = fich.files[0]; fich.value = ''; if (!f) return;
@@ -165,7 +168,7 @@
       const c = h('canvas', {width: Math.max(1, Math.round(im.naturalWidth * e)), height: Math.max(1, Math.round(im.naturalHeight * e))});
       const x = c.getContext('2d', {willReadFrequently: true}); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
       if (!S.uso) bU.otro.click();
-      S.mano = []; S.fijo = false; if (S.mod === 'otro') S.mod = 'n4'; paso3.hidden = false; pon(c); modelo(); modo();
+      S.mano = []; S.fijo = false; if (S.mod === 'otro') S.mod = 'n4'; paso3.hidden = false; pon(derecha(c)); modelo(); modo();
     };
     im.onerror = () => { URL.revokeObjectURL(u); er1.textContent = T.err; er1.hidden = false; };
     im.src = u;
@@ -174,7 +177,20 @@
     S.img = c; S.dat = c.getContext('2d').getImageData(0, 0, c.width, c.height);
     const e = Math.min(1, 1000 / Math.max(c.width, c.height));
     cF.width = Math.round(c.width * e); cF.height = Math.round(c.height * e); cF.getContext('2d').drawImage(c, 0, 0, cF.width, cF.height);
-    S.esq = busca(cF) || [[.06, .06], [.94, .06], [.94, .94], [.06, .94]]; mueve();
+    const b = busca(cF); S.duda = !b; S.toco = false; S.esq = b || [[.06, .06], [.94, .06], [.94, .94], [.06, .94]]; mueve();
+  }
+  const gira = (o, n) => { const c = h('canvas', {width: n % 2 ? o.height : o.width, height: n % 2 ? o.width : o.height}), x = c.getContext('2d', {willReadFrequently: true}); x.translate(c.width / 2, c.height / 2); x.rotate(n * Math.PI / 2); x.drawImage(o, -o.width / 2, -o.height / 2); return c; };
+  // Una foto tumbada o boca abajo enseñaría lo que no toca. Prueba las cuatro posturas en pequeño y se queda con la que tiene letras donde debe haberlas
+  function derecha(c) {
+    if (S.atras) return c;
+    const e = Math.min(1, 1000 / Math.max(c.width, c.height)), p = h('canvas', {width: Math.round(c.width * e), height: Math.round(c.height * e)}); p.getContext('2d').drawImage(c, 0, 0, p.width, p.height);
+    let mejor = 0, nota = -1;
+    for (let n = 0; n < 4; n++) {
+      const g = gira(p, n), q = busca(g); if (!q) continue;
+      const r = recta(600, 379, g.getContext('2d').getImageData(0, 0, g.width, g.height), q); if (!r) continue;
+      for (const m of ['n4', 'n3']) { const z = Object.values(MAPA[m]).flat(), v = z.filter(k => letras(r, k)).length / z.length + (letras(r, m === 'n4' ? [.44, .175, .745, .248] : [.05, .888, .365, .955]) ? .5 : 0); if (v > nota + .01) { nota = v; mejor = n; } }
+    }
+    return mejor ? gira(c, mejor) : c;
   }
   bGira.addEventListener('click', () => {
     const o = S.img, c = h('canvas', {width: o.height, height: o.width}), x = c.getContext('2d', {willReadFrequently: true});
@@ -213,9 +229,9 @@
     let des = null;
     b.addEventListener('pointerdown', e => { e.preventDefault(); b.focus({preventScroll: true}); b.setPointerCapture(e.pointerId); const r = cF.getBoundingClientRect(); des = [e.clientX - r.left - S.esq[i][0] * r.width, e.clientY - r.top - S.esq[i][1] * r.height]; ampl(i); });
     b.addEventListener('pointermove', e => { if (!des) return; const r = cF.getBoundingClientRect(); S.esq[i] = [lim((e.clientX - r.left - des[0]) / r.width), lim((e.clientY - r.top - des[1]) / r.height)]; mueve(); ampl(i); pronto(); });
-    const fin = () => { if (!des) return; des = null; lupa.hidden = true; if (S.fijo) pinta(); else { modelo(); modo(); } };
+    const fin = () => { if (!des) return; des = null; S.toco = true; lupa.hidden = true; if (S.fijo) pinta(); else { modelo(); modo(); } };
     b.addEventListener('pointerup', fin); b.addEventListener('pointercancel', fin);
-    b.addEventListener('keydown', e => { const d = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[e.key]; if (!d) return; e.preventDefault(); S.esq[i] = [lim(S.esq[i][0] + d[0] * .003), lim(S.esq[i][1] + d[1] * .003)]; mueve(); pronto(); });
+    b.addEventListener('keydown', e => { const d = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[e.key]; if (!d) return; e.preventDefault(); S.esq[i] = [lim(S.esq[i][0] + d[0] * .003), lim(S.esq[i][1] + d[1] * .003)]; S.toco = true; mueve(); pronto(); });
   });
   function ampl(i) {
     const [a, b] = S.esq[i], x = lupa.getContext('2d'), z = S.img.width * .05;
@@ -225,8 +241,8 @@
   }
 
   // Endereza la tarjeta con la perspectiva de las cuatro esquinas
-  function recta(w, al) {
-    const I = S.dat, q = S.esq.map(p => [p[0] * (I.width - 1), p[1] * (I.height - 1)]), [a, b, c, d] = q;
+  function recta(w, al, dat, esq) {
+    const I = dat || S.dat, q = (esq || S.esq).map(p => [p[0] * (I.width - 1), p[1] * (I.height - 1)]), [a, b, c, d] = q;
     const sx = a[0] - b[0] + c[0] - d[0], sy = a[1] - b[1] + c[1] - d[1], x1 = b[0] - c[0], x2 = d[0] - c[0], y1 = b[1] - c[1], y2 = d[1] - c[1], den = x1 * y2 - x2 * y1;
     if (Math.abs(den) < 1e-6) return null;
     const g = (sx * y2 - x2 * sy) / den, k = (x1 * sy - sx * y1) / den;
@@ -288,7 +304,9 @@
     ayuda.textContent = S.enMano ? (S.mod === 'otro' ? T.otroAyuda + ' ' : '') + T.manoAyuda : S.atras ? T.atras : T.ver;
     bMano.textContent = S.enMano ? T.manoOk : T.mano; bQuita.hidden = !S.mano.length; cS.classList.toggle('dl-mano', S.enMano);
     const r = recta(600, 379), faltan = r ? [...S.ver].filter(k => mapa()[k] && !mapa()[k].some(v => letras(r, v))) : [];
-    avVacio.textContent = faltan.length ? T.vacio(faltan.map(k => T.campos[k].toLowerCase().replace('dni', 'DNI')).join(', ')) : ''; avVacio.hidden = !faltan.length;
+    const duda = S.duda && S.mod !== 'otro' && S.ver.size > 0;
+    avVacio.textContent = [duda && !S.toco ? T.duda : '', faltan.length ? T.vacio(faltan.map(k => T.campos[k].toLowerCase().replace('dni', 'DNI')).join(', ')) : ''].filter(Boolean).join(' '); avVacio.hidden = !avVacio.textContent;
+    S.falta = duda || faltan.length > 0; lkOjo.hidden = !S.falta; ckOjo.checked = false;
     dibuja(cS, false, false);
   }
   bMano.addEventListener('click', () => { S.enMano = !S.enMano; pinta(); });
@@ -305,6 +323,7 @@
     const falla = t => { er2.textContent = t; er2.hidden = false; return Promise.resolve(null); };
     if (!quien.value.trim()) { quien.focus(); return falla(T.falta); }
     if (!ventanas().length) return falla(T.nada);
+    if (S.falta && !ckOjo.checked) { ckOjo.focus(); return falla(T.ojoFalta); }
     er2.hidden = true;
     const c = h('canvas', {width: W, height: H + CAB + PIE}); dibuja(c, true, false);
     return new Promise(ok => c.toBlob(b => { if (!b) falla(T.noSale); ok(b && new File([b], T.fich + slug() + '.jpg', {type: 'image/jpeg'})); }, 'image/jpeg', .9));

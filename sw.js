@@ -1,7 +1,7 @@
 // Guarda la web para que funcione sin conexión. Primero intenta la red; si no hay, usa la copia.
 // Importante: lo que va detrás de ? en la dirección puede ser un mensaje compartido desde el móvil.
 // Nunca se manda al servidor ni se guarda en la copia.
-const CACHE = 'esuntimo-v8';
+const CACHE = 'esuntimo-v9';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 // Esto también se guarda para usarlo sin conexión. Si algo no se puede descargar, la web se instala igual.
 const EXTRA = ['./en/', './fotos.js', './dni.js', './listas/dominios.json', './listas/ia.json', './listas/timos-nuevos.txt', './lector/jsqr.js'];

@@ -37,6 +37,8 @@ En los mensajes de conversación normal quedan 10 timos sin detectar, y se ven a
 
 **La prueba del 9 de diciembre.** Se pidieron mensajes a varias IA y se juntaron 542. Se apartaron 8 que no servían para medir, como los que estaban mal etiquetados o los que podían ser timo o no. Una parte de los lotes repetía los mismos moldes con otro importe, y se dejó tal cual. Contando solo los tres lotes más variados, detectó 128 de 129 timos, y de 50 mensajes normales 2 salieron en rojo y 4 como sospechosos. Después se corrigió lo que falló: los falsos técnicos que quieren entrar en casa o en el router, las inversiones con ganancias garantizadas, los embargos de Hacienda y las amenazas de la DGT, y las falsas alarmas en rojo de familiares que piden poco dinero, de avisos reales del banco y de mensajes que te dan un código. Con esos cambios, en la misma prueba se escapan 3 timos y ningún mensaje normal sale en rojo, aunque 35 salen como sospechosos. Como se corrigió con esos mismos mensajes, esa tanda ya no sirve para medir. Está en `casos.json` como `examen-ia-2026-12-09` y la IA no aprende de ella.
 
+**Mensajes que te dan un código.** Desde el 31 de diciembre, un mensaje como "tu código es 482913" ya no sale como sospechoso. Solo pasa si todas sus palabras son de las normales en esos mensajes. Si trae un enlace, un teléfono, una petición o algo raro, se analiza como los demás. Los mensajes con los que se afinó están en `casos.json` como `examen-codigos-2026-12-31` y no sirven para poner nota.
+
 ## La IA
 
 La web en español lleva una IA pequeña hecha por nosotros, en `listas/ia.json`. Es un clasificador de texto que se calcula dentro del móvil. No usa ningún servicio de fuera y el mensaje no se envía a ningún sitio. Solo puede añadir un aviso, nunca quitar lo que encuentran las reglas.
@@ -59,7 +61,7 @@ El botón Escanear un QR abre la cámara y lee el código al apuntar, como cualq
 
 Si el navegador trae su propio lector de códigos, se usa primero. Tampoco sale nada del móvil.
 
-No todos los códigos llevan una web. El detector distingue también wifis, contactos, llamadas, SMS, transferencias, criptomonedas y los códigos que dan acceso a tu WhatsApp, Telegram, Signal o Discord. Cuando un código lleva a una web que no conocemos lo decimos así, sin llamarla timo. Las pruebas se repiten con `node tools/probar-qr.js`.
+No todos los códigos llevan una web. El detector distingue también wifis, contactos, llamadas, SMS, transferencias, criptomonedas y los códigos que dan acceso a tu WhatsApp, Telegram, Signal o Discord, las eSIM, las citas de calendario, los pagos de otras apps y los enlaces para pagar a una persona por PayPal o Revolut. Cuando un código lleva a una web que no conocemos lo decimos así, sin llamarla timo. Las pruebas se repiten con `node tools/probar-qr.js`.
 
 ## Revisar un archivo
 
