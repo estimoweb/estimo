@@ -282,7 +282,7 @@ textarea{font-size:18px;min-height:132px}
   </div>
 </main>
 
-  <nav class="wrap nav" aria-label="Secciones"><a href="#fotos">Fotos: ¿es real?</a><a href="#reservas">Reservas de alojamiento</a><a href="#circulan">Timos que circulan ahora</a><a href="#picado">Ya he picado, ¿qué hago?</a><a href="#dni">¿Usan tu DNI?</a><a href="#palabra">Palabra secreta familiar</a><a href="#reglas">Reglas de oro</a><a href="empresas.html">Para empresas</a><a href="#como">Cómo funciona</a></nav>
+  <nav class="wrap nav" aria-label="Secciones"><a href="#fotos">Fotos: ¿es real?</a><a href="#reservas">Reservas de alojamiento</a><a href="#circulan">Timos que circulan ahora</a><a href="#picado">Ya he picado, ¿qué hago?</a><a href="#dni">¿Usan tu DNI?</a><a href="#dnifoto">Copia limpia del DNI</a><a href="#palabra">Palabra secreta familiar</a><a href="#reglas">Reglas de oro</a><a href="empresas.html">Para empresas</a><a href="#como">Cómo funciona</a></nav>
 
 <section class="band" id="fotos">
   <style>
@@ -632,7 +632,7 @@ footer{font-size:14px;color:var(--soft)}
     <p class="dn-prog" id="dnProg" aria-live="polite"></p>
     <div class="fl-dos">
       <div class="rule alert"><h3>Si te sale algo raro</h3><ul><li>Guarda el informe en PDF o haz captura.</li><li>Pon una denuncia en la Policía Nacional o la Guardia Civil y lleva ese informe. Aquí te ayudamos a <a href="#denuncia">preparar la denuncia</a>.</li><li>Si es ASNEF o Badexcug, entra en el mismo portal, elige <b>Supresión</b> o <b>Rectificación</b> y adjunta la denuncia.</li><li>Si es la CIRBE, escribe a la entidad que lo declaró con la denuncia y pide que lo quite.</li><li>Si no te contestan en un mes, reclama ante la <a href="https://www.aepd.es/" target="_blank" rel="noopener noreferrer">Agencia de Protección de Datos</a>, o ante el <a href="https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/consultasreclama/comorealizarrecl/" target="_blank" rel="noopener noreferrer">Banco de España</a> si es la CIRBE.</li><li>Si perdiste el DNI o te lo robaron, denúncialo y renuévalo.</li></ul></div>
-      <div class="rule"><h3>¿Te piden una foto del DNI?</h3><p>Casi nunca hace falta. Mira qué datos mandar y qué no mandar nunca.</p><p class="fl-bt"><a class="fl-a" href="#dnifoto">Ver qué mandar</a></p></div>
+      <div class="rule"><h3>¿Te piden una foto del DNI?</h3><p>Casi nunca hace falta. Si te la exigen, haz una copia limpia solo con los datos que piden.</p><p class="fl-bt"><a class="fl-a" href="#dnifoto">Hacer la copia limpia</a></p></div>
     </div>
     <div class="rule" style="grid-column:1/-1"><h3>Ojo con esto</h3><p>Ninguna de estas consultas cuesta dinero. Si una web te cobra por mirar si estás en ASNEF, o te pide llamar a un teléfono que empieza por 806 o 905, <b>no es la oficial</b>. Entra tú con los botones de aquí.</p></div>
   </div>
@@ -666,8 +666,9 @@ footer{font-size:14px;color:var(--soft)}
 
 
 <section class="band" style="padding-top:0" id="dnifoto">
-  <details class="wrap dn-pl" id="fotoD"><summary><span class="dn-t">¿Te piden una foto del DNI?</span><span class="dn-s">Casi nunca hace falta. Manda solo los datos que necesitan, por escrito. Toca para ver un ejemplo y qué no mandar nunca.</span></summary>
+  <details class="wrap dn-pl" id="fotoD"><summary><span class="dn-t">¿Te piden una foto del DNI?</span><span class="dn-s">Haz una copia limpia, sin tu cara y solo con los datos que piden, sin que salga de tu móvil. Toca para hacerla y ver qué no mandar nunca.</span></summary>
   <div class="rules">
+    <div class="rule" id="dniLimpio"></div>
     <div class="rule" style="grid-column:1/-1"><h3>Primero pregunta qué datos necesitan</h3><p>Casi siempre basta con tu nombre y el número del DNI. Una foto lleva mucho más: tu cara, tu firma, la fecha de caducidad, el número de soporte, el código CAN y el nombre de tus padres. Con todo eso es mucho más fácil hacerse pasar por ti.</p></div>
     <div class="fl-dos">
       <div class="rule"><h3>Ejemplo: esto es lo que mandas</h3><p>Escrito en el mensaje, sin foto. Los datos son inventados.</p><div class="dn-ej">Nombre y apellidos: Ana Pérez López
@@ -678,7 +679,7 @@ Fecha: 31/12/2026</div><p class="fl-bt"><button type="button" class="fl-a dn-cop
     </div>
     <div class="fl-dos">
       <div class="rule"><h3>Un hotel o un apartamento no puede pedirte la foto</h3><p>La Agencia de Protección de Datos lo ha dejado claro. El alojamiento tiene que recoger unos datos para el registro de viajeros, pero no una copia de tu DNI ni de tu pasaporte. Se piden en un formulario, y en persona basta con que enseñes el documento. Si alquilas un apartamento, no la pidas tú tampoco.</p><p class="dn-sin"><a href="https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-informa-de-que-no-esta-permitido-solicitar-copia-dni-o-pasaporte-en-hospedajes" target="_blank" rel="noopener noreferrer">Lo que dice la AEPD</a></p></div>
-      <div class="rule"><h3>Si de verdad te exigen la foto</h3><ul><li>Escribe encima, en grande y cruzando la foto, para qué es y la fecha. Por ejemplo <b>Solo para la reserva del 31/12/2026</b>.</li><li>Hazlo con el editor de fotos de tu móvil. No subas el DNI a webs o apps de marcas de agua.</li><li>Tapa lo que no te hayan pedido.</li><li>Mándala solo a quien conozcas y por su canal oficial. Si te la pide alguien que te escribe sin más, para un piso, un trabajo o un premio, es una señal de timo.</li></ul></div>
+      <div class="rule"><h3>Si de verdad te exigen la foto</h3><ul><li>Manda la <a href="#dniLimpio">copia limpia</a>, que tapa lo que no te han pedido y lleva escrito para quién es y la fecha.</li><li>No subas el DNI a webs o apps que se lleven la foto a su servidor, ni a un chat de inteligencia artificial. La nuestra se queda en tu móvil y puedes comprobarlo en modo avión.</li><li>Mándala solo a quien conozcas y por su canal oficial. Si te la pide alguien que te escribe sin más, para un piso, un trabajo o un premio, es una señal de timo.</li></ul></div>
     </div>
   </div>
   </details>
@@ -883,6 +884,7 @@ Fecha: 31/12/2026</div><p class="fl-bt"><button type="button" class="fl-a dn-cop
         <li>Contamos las visitas con GoatCounter, sin cookies y sin guardar tu IP ni nada que te identifique. Solo vemos cuántas visitas hay, qué página, el país, el tipo de dispositivo y de qué web vienes. Tu mensaje nunca se envía.</li>
         <li>Tu navegador guarda una copia de la web, del lector, de la IA y de las listas para que funcione sin conexión. Tus mensajes y capturas no se guardan. Puedes borrar esa copia en los ajustes del navegador.</li>
         <li>Para leer capturas, la primera vez se descarga un lector de texto desde esta misma web. Tu imagen no sale de tu móvil.</li>
+        <li>La copia limpia del DNI se hace dentro de tu móvil. Ni la foto ni la copia se envían, y la web no las guarda.</li>
         <li>La web está alojada en GitHub Pages. Como cualquier servidor, registra datos técnicos de las visitas por seguridad. Nosotros no los vemos ni los guardamos.</li>
         <li>No tenemos correo de contacto ni formularios, así que no recibimos datos tuyos de ninguna forma.</li>
       </ul></div>
@@ -902,6 +904,7 @@ Fecha: 31/12/2026</div><p class="fl-bt"><button type="button" class="fl-a dn-cop
     <div class="rule"><h3>Historial de cambios</h3>
       <p>Lo que hemos ido añadiendo, para que veas que la web está viva y se revisa.</p>
       <ul class="hist">
+        <li><b>31 dic 2026</b> · Copia limpia del DNI. Tapa tu cara y lo que no hace falta, y lleva escrito para quién es. Revisión guiada para ver si usan tu DNI.</li>
         <li><b>19 dic 2026</b> · Quad9 en Para entendidos, el DNS que bloquea webs de timos en todo el móvil. Nueva pista cuando un correo te llama por el principio de tu dirección. pdfid y pdf-parser en Archivos.</li>
         <li><b>17 dic 2026</b> · Nueva sección ¿Tus datos están filtrados?. Para entendidos ampliado a 19 herramientas por grupos. El analizador de cabeceras enseña cómo investigar la IP de origen.</li>
         <li><b>15 dic 2026</b> · Revisar fotos: si dicen ser de IA, qué datos llevan dentro y copia limpia sin datos.</li>
@@ -2175,5 +2178,6 @@ try{const cb=document.getElementById('dnCop');if(cb)cb.addEventListener('click',
 </script>
 <script src="fotos.js" defer></script>
 <script src="avisos.js" defer></script>
+<script src="dni.js" defer></script>
 </body>
 </html>
