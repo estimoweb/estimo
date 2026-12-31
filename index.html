@@ -363,9 +363,14 @@ textarea{font-size:18px;min-height:132px}
 </section>
 
 <section class="band" style="padding-block:0" id="dnifoto">
-  <details class="wrap dn-pl" id="fotoD"><summary><span class="dn-t">¿Te piden una foto del DNI?</span><span class="dn-s">Haz una copia limpia, sin tu cara y solo con los datos que piden, sin que salga de tu móvil. Toca para hacerla y ver qué no mandar nunca.</span></summary>
-  <div class="rules">
+  <div class="wrap rules">
+    <div style="grid-column:1/-1"><h2 style="font-size:clamp(28px,4.4vw,40px);font-weight:800;margin-bottom:8px">¿Te piden una foto del DNI?</h2><p style="margin:0;color:var(--soft)">Casi nunca hace falta. Si te la exigen, manda esta copia y no la foto entera.</p></div>
     <div class="rule" id="dniLimpio"></div>
+  </div>
+</section>
+<section class="band" style="padding-block:16px 0" id="dniconsejos">
+  <details class="wrap dn-pl"><summary><span class="dn-t">Qué mandar y qué no mandar nunca</span><span class="dn-s">Un ejemplo sin foto, lo que no debes enviar por mensaje y qué pueden pedirte en un alojamiento. Toca para verlo.</span></summary>
+  <div class="rules">
     <div class="rule" style="grid-column:1/-1"><h3>Primero pregunta qué datos necesitan</h3><p>Casi siempre basta con tu nombre y el número del DNI. Una foto lleva mucho más: tu cara, tu firma, la fecha de caducidad, el número de soporte, el código CAN y el nombre de tus padres. Con todo eso es mucho más fácil hacerse pasar por ti.</p></div>
     <div class="fl-dos">
       <div class="rule"><h3>Ejemplo: esto es lo que mandas</h3><p>Escrito en el mensaje, sin foto. Los datos son inventados.</p><div class="dn-ej">Nombre y apellidos: Ana Pérez López
@@ -689,8 +694,8 @@ footer{font-size:14px;color:var(--soft)}
 <style>
 .dn-ej{background:var(--bubble);border-radius:12px;padding:12px 14px;margin-top:10px;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;color:var(--ink)}
 .dn-cop{border:0;cursor:pointer;font:inherit;font-weight:700}
-#dnifoto .rule ul{margin:8px 0 0;padding-left:20px;color:var(--soft)}
-#dnifoto .rule li{margin-bottom:6px}
+#dniconsejos .rule ul{margin:8px 0 0;padding-left:20px;color:var(--soft)}
+#dniconsejos .rule li{margin-bottom:6px}
 </style>
 
 
